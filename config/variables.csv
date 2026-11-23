@@ -1,0 +1,501 @@
+no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,isaret,kaynak,not
+1,A,Fed politika faizi,1,O,Olay bazlı,aktif,fred,DFEDTARU,level,F1,-1,İlgili merkez bankasının sitesi,Karar metni + piyasa tepkisi
+2,A,Fed faiz beklentisi (vadeli fon fiyatlaması),1,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Vadeli fon fiyatlaması; ücretsiz yaklaşık: CME FedWatch sayfası (kazıma)
+3,A,ABD 2 yıllık tahvil faizi,1,Sn,Açıklama bazlı,aktif,fred,DGS2,level,F1,-1,FRED (St. Louis Fed) / resmi ABD kaynakları,FRED günlük; gün içi için ücretli piyasa verisi
+4,A,ABD 10 yıllık tahvil faizi,2,Sn,Açıklama bazlı,aktif,fred,DGS10,level,F1,-1,FRED (St. Louis Fed) / resmi ABD kaynakları,FRED günlük; gün içi için ücretli piyasa verisi
+5,A,ABD 10 yıllık reel faiz (TIPS),2,Sn,Açıklama bazlı,aktif,fred,DFII10,level,F1,-1,FRED (St. Louis Fed) / resmi ABD kaynakları,FRED günlük; gün içi için ücretli piyasa verisi
+6,A,Fed bilançosu (parasal sıkılaşma ya da genişleme),2,H,Açıklama bazlı,aktif,fred,WALCL,yoy,F1,1,FRED (St. Louis Fed) / resmi ABD kaynakları,
+7,A,"ABD enflasyonu (TÜFE, PCE)",2,A,Açıklama bazlı,aktif,fred,CPIAUCSL,yoy,F1,-1,FRED (St. Louis Fed) / resmi ABD kaynakları,
+8,A,"ABD istihdamı (tarım dışı istihdam, işsizlik)",2,A,Açıklama bazlı,aktif,fred,UNRATE,level,F1,1,FRED (St. Louis Fed) / resmi ABD kaynakları,
+9,A,"ABD büyümesi (GSYH, ISM endeksleri)",2,A,Açıklama bazlı,aktif,fred,INDPRO,yoy,F2,-1,FRED (St. Louis Fed) / resmi ABD kaynakları,
+10,A,Avrupa Merkez Bankası faizi,2,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar metni + piyasa tepkisi
+11,A,Euro bölgesi tahvil faizleri ve İtalya spreadi,3,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,Tahvil faizleri; ücretsizde günlük
+12,A,Japonya merkez bankası faizi,1,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar metni + piyasa tepkisi
+13,A,Japonya 10 yıllık tahvil faizi,2,Sn,Gerçek zamanlı,aktif,fred,IRLTLT01JPM156N,level,F1,-1,Borsa/vadeli piyasa fiyatı,Aylık seri
+14,A,İngiltere merkez bankası faizi,3,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar metni + piyasa tepkisi
+15,A,Çin merkez bankası faizi ve likidite,3,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar metni + piyasa tepkisi
+16,A,İsviçre merkez bankası,3,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar metni + piyasa tepkisi
+17,A,ABD Hazine ihraç takvimi ve bütçe açığı,3,A,Açıklama bazlı,pasif-planli,,,,,0,FRED (St. Louis Fed) / resmi ABD kaynakları,
+18,A,ABD borç tavanı tartışması,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+19,A,Küresel M2 para arzı,2,A,Açıklama bazlı,aktif,fred,M2SL,yoy,F1,1,FRED (St. Louis Fed) / resmi ABD kaynakları,ABD M2 (küresel M2 vekili)
+20,A,"Dolar fonlama piyasası (SOFR, çapraz kur bazı)",2,G,Açıklama bazlı,aktif,fred,SOFR,level,F1,-1,FRED (St. Louis Fed) / resmi ABD kaynakları,
+21,B,VIX (ABD hisse oynaklığı),1,Sn,Gerçek zamanlı,aktif,yahoo,^VIX,level,F2,1,Borsa/vadeli piyasa fiyatı,
+22,B,MOVE (ABD tahvil oynaklığı),2,G,Gerçek zamanlı,aktif,yahoo,^MOVE,level,F2,1,Bloomberg / LSEG / S&P Global (Markit),Ücretsiz günlük yaklaşık: FRED (ICE BofA spread serileri)
+23,B,Gelişmekte olan ülke tahvil spreadi (EMBI),1,G,Gerçek zamanlı,aktif,fred,BAMLEMCBPIOAS,level,F2,1,Bloomberg / LSEG / S&P Global (Markit),Vekil: ICE BofA EM kurumsal spread (EMBI değil)
+24,B,ABD yüksek getirili şirket tahvil spreadi,2,G,Gerçek zamanlı,aktif,fred,BAMLH0A0HYM2,level,F2,1,Bloomberg / LSEG / S&P Global (Markit),Ücretsiz günlük yaklaşık: FRED (ICE BofA spread serileri)
+25,B,S&P 500,2,Sn,Gerçek zamanlı,aktif,yahoo,^GSPC,chg20,F2,-1,Borsa/vadeli piyasa fiyatı,
+26,B,Türkiye 5 yıllık CDS,1,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Türkiye 5Y CDS: gerçek zamanlı yalnızca ücretli (Markit/Bloomberg/LSEG); ücretsiz kaynaklar gecikmeli ve günlük
+27,B,MSCI Gelişmekte Olan Ülkeler endeksi,2,Sn,Gerçek zamanlı,aktif,yahoo,EEM,chg20,F2,-1,Borsa/vadeli piyasa fiyatı,MSCI EM ETF
+28,B,Gelişmekte olan ülke fon akımları (EPFR),2,H,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),EPFR ve anketler ücretli
+29,B,Küresel fon yöneticisi anketleri,3,A,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),EPFR ve anketler ücretli
+30,B,Bitcoin ve kripto paralar,3,Sn,Gerçek zamanlı,aktif,yahoo,BTC-USD,chg20,F2,-1,Bankalararası FX piyasası,Kripto borsası API'leri ücretsiz ve anlık
+31,B,"Kredi temerrüt endeksleri (CDX, iTraxx)",3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Ücretsiz günlük yaklaşık: FRED (ICE BofA spread serileri)
+32,B,ABD ve Avrupa banka hisseleri,3,Sn,Gerçek zamanlı,aktif,yahoo,KBE,chg20,F2,-1,Borsa/vadeli piyasa fiyatı,ABD banka ETF
+33,B,Ticaret politikası belirsizlik endeksi,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",policyuncertainty.com açık veri
+34,B,Ekonomik politika belirsizlik endeksi,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",policyuncertainty.com açık veri
+35,B,Gelişmekte olan ülke opsiyon çarpıklığı,2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Opsiyon verisi ücretli
+36,B,"Benzer ülkelerin CDS'leri (Brezilya, Güney Afrika, Mısır)",2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),
+37,B,"Kırılgan ülke krizleri (Arjantin, Mısır, Pakistan)",3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+38,B,Çin hisse piyasası ve emlak krizi,3,G,Gerçek zamanlı,aktif,yahoo,FXI,chg20,F2,-1,Borsa/vadeli piyasa fiyatı,Çin hisse ETF
+39,B,Kaldıraçlı fon pozisyonları (CFTC raporları),3,H,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","CFTC COT raporu, haftalık, ücretsiz"
+40,B,Büyük bir finansal kurumun iflası ya da likidite olayı,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+41,C,Dolar endeksi (DXY),1,Sn,Gerçek zamanlı,aktif,yahoo,DX-Y.NYB,level,F1,-1,Bankalararası FX piyasası,
+42,C,EUR/USD paritesi,1,Sn,Gerçek zamanlı,aktif,yahoo,EURUSD=X,level,F1,1,Bankalararası FX piyasası,
+43,C,USD/JPY,1,Sn,Gerçek zamanlı,aktif,yahoo,JPY=X,chg20,F1,1,Bankalararası FX piyasası,Yen değer kazanırsa (düşüş) carry riski
+44,C,USD/CNY,3,G,Gerçek zamanlı,aktif,yahoo,CNY=X,chg20,F2,1,Bankalararası FX piyasası,
+45,C,USD/MXN (Meksika pezosu),2,Sn,Gerçek zamanlı,aktif,yahoo,MXN=X,chg20,F2,1,Bankalararası FX piyasası,
+46,C,USD/BRL (Brezilya reali),2,Sn,Gerçek zamanlı,aktif,yahoo,BRL=X,chg20,F2,1,Bankalararası FX piyasası,
+47,C,USD/ZAR (Güney Afrika randı),2,Sn,Gerçek zamanlı,aktif,yahoo,ZAR=X,chg20,F2,1,Bankalararası FX piyasası,
+48,C,USD/RUB,3,G,Gerçek zamanlı,aktif,yahoo,RUB=X,chg20,F2,1,Bankalararası FX piyasası,
+49,C,USD/EGP (Mısır poundu),3,G,Gerçek zamanlı,aktif,yahoo,EGP=X,chg20,F8,1,Bankalararası FX piyasası,Rakip para değer kaybı → TL göreceli pahalı
+50,C,USD/INR,3,G,Gerçek zamanlı,aktif,yahoo,INR=X,chg20,F8,1,Bankalararası FX piyasası,
+51,C,GBP/USD,3,Sn,Gerçek zamanlı,aktif,yahoo,GBPUSD=X,level,,0,Bankalararası FX piyasası,İzleme
+52,C,USD/CHF,3,Sn,Gerçek zamanlı,aktif,yahoo,CHF=X,chg20,F2,-1,Bankalararası FX piyasası,Frank değer kazanırsa risk-off
+53,C,Gelişmekte olan ülke carry endeksi,2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Kurlardan ve faizlerden hesaplanır
+54,C,USD/TRY 1 ve 3 aylık ima edilen oynaklık,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Opsiyon/CCS verisi ücretli
+55,C,USD/TRY forward noktaları,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Forward noktaları; ücretsiz vekil: VİOP dolar vadeli fiyatı
+56,C,USD/TRY risk reversal,2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Opsiyon/CCS verisi ücretli
+57,C,Yurt dışı TL swap faizi (Londra),2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Offshore swap faizi ücretli; ücretsiz kaynak yok
+58,C,Çapraz kur swap (CCS) faizleri,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Opsiyon/CCS verisi ücretli
+59,C,EUR/TRY ve sepet kur,2,Sn,Gerçek zamanlı,aktif,yahoo,EURTRY=X,level,,0,Bankalararası FX piyasası,İzleme
+60,C,"Bölge kurları (Azerbaycan, Gürcistan, Irak, İran)",3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bankalararası FX piyasası,
+61,D,Brent petrol,1,Sn,Gerçek zamanlı,aktif,yahoo,BZ=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,
+62,D,WTI petrol,3,Sn,Gerçek zamanlı,aktif,yahoo,CL=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,
+63,D,Avrupa doğalgaz fiyatı (TTF),2,Sn,Gerçek zamanlı,aktif,yahoo,TTF=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,
+64,D,Asya LNG spot fiyatı (JKM),2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
+65,D,Rusya ve Azerbaycan boru gazı kontrat fiyatları,3,Ç,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Kontrat fiyatları gizli; petrol fiyatından gecikmeli formülle tahmin
+66,D,OPEC+ üretim kararları,2,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar/duyuru; OPEC ve ABD Enerji Bakanlığı siteleri
+67,D,ABD petrol stokları,3,H,Açıklama bazlı,aktif,fred,WCESTUS1,level,F3,-1,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",Haftalık ABD ham petrol stoku
+68,D,ABD kaya petrolü sondaj kuyusu sayısı,3,H,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","EIA haftalık stok (ücretsiz API), Baker Hughes sondaj sayısı"
+69,D,Rafineri marjları ve dizel fiyatı,3,G,Gerçek zamanlı,aktif,yahoo,HO=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Dizel vekili
+70,D,Kömür fiyatı,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
+71,D,Elektrik spot fiyatı (EPİAŞ PTF),3,G,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,EPİAŞ Şeffaflık Platformu – ücretsiz resmi API
+72,D,Türkiye baraj doluluk oranları,3,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,İSKİ/DSİ siteleri; günlük
+73,D,Rüzgar ve güneş üretim payı,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,EPİAŞ Şeffaflık Platformu üretim verisi (ücretsiz API)
+74,D,Karadeniz gazı üretimi (Sakarya sahası),2,A,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,Resmi açıklamalar; düzenli seri yok
+75,D,Akaryakıt ÖTV ve eşel mobil,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Resmi Gazete takibi
+76,D,BOTAŞ zararı ve enerji sübvansiyonu,2,Ç,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,BOTAŞ faaliyet raporu; yıllık/düzensiz
+77,D,Türkiye enerji ithalat faturası,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),"Dış ticaret istatistikleri, aylık"
+78,D,Petrol vadeli işlem pozisyonları,3,H,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",CFTC COT
+79,D,ABD stratejik petrol rezervi kararları,3,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar/duyuru; OPEC ve ABD Enerji Bakanlığı siteleri
+80,D,Boğazlardan tanker geçişi ve navlun,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Alternatif veri sağlayıcıları,Gemi takip verisi ücretli
+81,E,Ons altın,1,Sn,Gerçek zamanlı,aktif,yahoo,GC=F,level,,0,Borsa/vadeli piyasa fiyatı,Varlık
+82,E,Gümüş,3,Sn,Gerçek zamanlı,aktif,yahoo,SI=F,level,,0,Borsa/vadeli piyasa fiyatı,İzleme
+83,E,Altın/gümüş oranı,3,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,
+84,E,Merkez bankalarının altın alımı,2,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",World Gold Council ve IMF IFS (aylık)
+85,E,Altın ETF stokları,2,G,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",ETF sağlayıcı siteleri; CFTC COT
+86,E,COMEX altın vadeli pozisyonları,3,H,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",ETF sağlayıcı siteleri; CFTC COT
+87,E,Çin ve Hindistan fiziki altın talebi,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",World Gold Council (çeyreklik)
+88,E,Altın madeni arzı ve maliyeti,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",World Gold Council (çeyreklik)
+89,E,Bakır,2,Sn,Gerçek zamanlı,aktif,yahoo,HG=F,chg20,F2,-1,Borsa/vadeli piyasa fiyatı,Büyüme göstergesi
+90,E,Alüminyum,3,G,Gerçek zamanlı,aktif,yahoo,ALI=F,level,,0,Borsa/vadeli piyasa fiyatı,İzleme
+91,E,Çelik ve hurda fiyatı,2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
+92,E,Demir cevheri,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
+93,E,Nikel ve çinko,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
+94,E,Lityum ve batarya metalleri,3,H,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,Lityum fiyatı sınırlı; ücretli
+95,E,Platin ve paladyum,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
+96,E,TCMB altın rezervi,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+97,E,Türkiye altın ithalatı ve kotalar,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Dış ticaret + Resmi Gazete kota kararları
+98,E,Hazine altın tahvili ve altına dayalı kira sertifikaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,Hazine ihraç duyuruları
+99,E,Bankalardaki altın hesapları,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+100,E,Türkiye altın madeni üretimi,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,MAPEG yıllık
+101,F,Buğday fiyatı (Chicago ve Karadeniz),2,G,Gerçek zamanlı,aktif,yahoo,ZW=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Vadeli tarım fiyatları
+102,F,Mısır (tahıl),3,G,Gerçek zamanlı,aktif,yahoo,ZC=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Vadeli tarım fiyatları
+103,F,Soya ve soya küspesi,3,G,Gerçek zamanlı,aktif,yahoo,ZS=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Vadeli tarım fiyatları
+104,F,Ayçiçek yağı,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,Vadeli tarım fiyatları
+105,F,Şeker,3,G,Gerçek zamanlı,aktif,yahoo,SB=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Vadeli tarım fiyatları
+106,F,Kahve ve kakao,3,G,Gerçek zamanlı,aktif,yahoo,KC=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Kahve
+107,F,Pamuk,2,G,Gerçek zamanlı,aktif,yahoo,CT=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Vadeli tarım fiyatları
+108,F,Gübre ve amonyak fiyatı,3,H,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Gübre fiyatları ücretli (Argus/CRU); Dünya Bankası aylık emtia verisi ücretsiz
+109,F,FAO gıda fiyat endeksi,2,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","FAO, NOAA, Hindistan Meteoroloji"
+110,F,Karadeniz tahıl ticareti ve ihracat kısıtları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+111,F,Türkiye yağış ve kuraklık endeksi,2,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","MGM, Copernicus/ERA5 (ücretsiz)"
+112,F,"Türkiye'de don, sel ve dolu",3,O,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","MGM, Copernicus/ERA5 (ücretsiz)"
+113,F,"Hasat tahminleri (TMÖ, TÜİK)",3,Y,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","FAO, NOAA, Hindistan Meteoroloji"
+114,F,TMÖ alım fiyatları ve ithalat gümrük kararları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+115,F,El Niño ve La Niña döngüsü,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","NOAA ENSO bülteni, aylık, ücretsiz"
+116,F,Meksika Körfezi kasırga sezonu,3,O,Açıklama bazlı,aktif,gdelt,hurricane refinery Gulf of Mexico,vol,F3,1,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",Haber hacmi tetikleyicisi
+117,F,Hindistan muson yağmurları,3,Y,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","FAO, NOAA, Hindistan Meteoroloji"
+118,F,Brezilya ve Arjantin hasat havası,3,O,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",NOAA/ECMWF hava verisi + USDA hasat raporları
+119,F,Avrupa kış sıcaklıkları,3,G,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Copernicus/ECMWF sıcaklık verisi (ücretsiz, günlük)"
+120,F,"Hayvan hastalıkları (şap, kuş gribi)",3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+121,G,Rusya–Ukrayna savaşı ve barış süreci,1,O,Olay bazlı,aktif,gdelt,Russia Ukraine ceasefire,tone,F2,-1,Nitel olay,Haber tonu
+122,G,ABD–İran gerilimi,2,O,Olay bazlı,aktif,gdelt,Iran United States strike,vol,F2,1,Nitel olay,
+123,G,"İsrail, Gazze ve Lübnan",2,O,Olay bazlı,aktif,gdelt,Israel Lebanon Gaza,vol,F2,1,Nitel olay,
+124,G,"Suriye, sınır güvenliği ve göç",2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+125,G,"Irak ve Kuzey Irak (boru hattı, ticaret)",3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+126,G,Kızıldeniz ve Hürmüz Boğazı güvenliği,2,O,Olay bazlı,aktif,gdelt,Red Sea Hormuz shipping attack,vol,F3,1,Nitel olay,
+127,G,ABD–Türkiye ilişkileri ve yaptırım riski,2,O,Olay bazlı,aktif,gdelt,Turkey sanctions United States,vol,F10,1,Nitel olay,
+128,G,AB–Türkiye ilişkileri ve gümrük birliği,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+129,G,NATO ve savunma anlaşmaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+130,G,ABD–Çin rekabeti ve tarifeler,2,O,Olay bazlı,aktif,gdelt,tariffs China United States,vol,F2,1,Nitel olay,
+131,G,Tayvan riski,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+132,G,Kafkasya ve Orta Koridor,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+133,G,Kıbrıs ve Doğu Akdeniz enerji tartışmaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+134,G,Libya,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+135,G,Terör olayları,2,O,Olay bazlı,aktif,gdelt,Turkey terror attack,vol,F10,1,Nitel olay,
+136,G,Mülteci politikaları ve AB fonları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+137,G,Yaptırım uyumu ve Rusya ile ödeme kanalları,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+138,G,FATF gri liste durumu,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,FATF genel kurul takvimi
+139,G,"Kredi notu ve görünümü (S&P, Moody's, Fitch)",2,O,Olay bazlı,aktif,gdelt,Turkey credit rating Moody's Fitch S&P,tone,F10,-1,İlgili merkez bankasının sitesi,Derecelendirme kuruluşlarının duyuruları
+140,G,Küresel askeri harcama artışı,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,SIPRI yıllık
+141,H,Euro bölgesi büyümesi,2,Ç,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+142,H,Almanya imalat PMI,2,A,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),PMI: S&P Global/HCOB ücretli; manşet rakam basında ücretsiz
+143,H,İngiltere ekonomisi,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+144,H,ABD tüketici talebi,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+145,H,Irak ekonomisi ve petrol geliri,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",
+146,H,Rusya ekonomisi,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+147,H,Körfez ekonomileri,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+148,H,"Çin ekonomisi (büyüme, PMI)",2,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+149,H,Orta Asya ve Azerbaycan,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+150,H,Afrika talebi,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","Eurostat, OECD, IMF"
+151,H,Avrupa otomobil satışları,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","ACEA, Eurostat"
+152,H,Avrupa hazır giyim perakende satışları,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","ACEA, Eurostat"
+153,H,"Turist gönderen ülkelerin geliri (Almanya, Rusya, İngiltere)",2,Ç,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",
+154,H,Yurt dışı müteahhitlik projeleri,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Türk Müteahhitler Birliği
+155,H,Küresel ticaret hacmi,3,A,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","WTO, CPB World Trade Monitor"
+156,H,"Navlun endeksleri (Baltık kuru yük, konteyner)",3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,Baltık endeksi ücretli; konteyner endeksleri kısmen ücretsiz
+157,H,Rakip ülkelerin ihracat teşvikleri,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+158,H,Serbest ticaret anlaşmaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+159,H,AB Sınırda Karbon Düzenlemesi (SKDM),2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,AB mevzuat takibi
+160,H,Yurt dışındaki işçilerin döviz gönderimi,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Ödemeler dengesi
+161,I,Politika faizi,1,O,Olay bazlı,aktif-kod-kesfi,evds,?,level,F4,1,İlgili merkez bankasının sitesi,Politika faizi; seri kodu ilk çalıştırmada keşfedilir
+162,I,Reel politika faizi,1,A,Türetilmiş,turetilmis,derived,161-189,level,F4,1,Sistem içinde hesaplanır,Politika faizi − 12 ay sonrası TÜFE beklentisi
+163,I,Faiz koridoru (gecelik borç verme ve borçlanma),2,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,TCMB karar metni + EVDS
+164,I,Ortalama fonlama maliyeti ve fonlama yöntemi,2,G,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+165,I,PPK metni ve yönlendirme dili,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
+166,I,Enflasyon raporu ve ara hedefler,2,Ç,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
+167,I,TCMB brüt rezervi,2,H,Açıklama bazlı,aktif,evds,TP.AB.C2,level,F6,1,TCMB EVDS 3,Brüt döviz rezervi
+168,I,TCMB swap hariç net rezervi,1,H,Türetilmiş,aktif,evds,TP.AB.N06,level,F6,1,Sistem içinde hesaplanır,"Net uluslararası rezerv (swap düzeltmesi yok, yaklaşık)"
+169,I,TCMB'nin döviz alım-satımı (tahmini),2,G,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Doğrudan yayımlanmıyor; rezerv değişiminden ve piyasa haberlerinden tahmin
+170,I,Swap anlaşmaları (bankalarla ve diğer merkez bankalarıyla),2,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+171,I,Zorunlu karşılık oranları (TL ve döviz),2,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+172,I,Menkul kıymet tesisi ve diğer makroihtiyati düzenlemeler,3,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+173,I,Kredi büyüme sınırları,1,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,BDDK/TCMB makroihtiyati kararları
+174,I,KKM ve benzeri araçların stoku,2,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,level,F7,-1,TCMB EVDS 3,KKM stoku; kod keşfedilir
+175,I,Kur stratejisi (kontrollü reel değerlenme),2,A,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Kur ve TÜFE'den hesaplanır
+176,I,TCMB başkanı ve kurul değişiklikleri,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
+177,I,TCMB bağımsızlığına ilişkin siyasi söylem,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
+178,I,TCMB'nin Hazine'ye kâr transferi,3,Y,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+179,I,Likidite yönetimi ve ödeme sistemleri,3,G,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+180,I,Piyasa Katılımcıları Anketi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+181,J,Aylık TÜFE,1,A,Açıklama bazlı,aktif,evds,TP.FE.OKTG01,mom,F5,1,TÜİK (EVDS'de de yayımlanır),TÜFE genel endeksi → aylık %
+182,J,Yıllık TÜFE,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+183,J,Ana eğilim ve çekirdek enflasyon (B ve C endeksleri),2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+184,J,Hizmet enflasyonu,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+185,J,Kira enflasyonu,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+186,J,Gıda enflasyonu,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+187,J,"Yönetilen fiyatlar (elektrik, doğalgaz, sigara, alkol)",2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Resmi Gazete ve kurum duyuruları
+188,J,Yurt içi ÜFE,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+189,J,Piyasa katılımcılarının enflasyon beklentisi,1,A,Açıklama bazlı,aktif-kod-kesfi,evds,?,level,F5,1,TCMB EVDS 3,12 ay sonrası TÜFE beklentisi; kod keşfedilir
+190,J,Hanehalkı enflasyon beklentisi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Piyasa Katılımcıları Anketi; Sektörel Enflasyon Beklentileri
+191,J,Reel sektör enflasyon beklentisi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Piyasa Katılımcıları Anketi; Sektörel Enflasyon Beklentileri
+192,J,Başabaş enflasyon (TÜFE'ye endeksli tahvillerden),2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,TÜFE'ye endeksli ve sabit faizli tahvil faizlerinden
+193,J,İTO İstanbul enflasyonu,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,İTO aylık bülten
+194,J,Asgari ücret artışı,2,Y,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+195,J,Memur ve emekli maaş artışları,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+196,J,"Vergi ve harç ayarlamaları (ÖTV, KDV, yeniden değerleme)",2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Resmi Gazete ve kurum duyuruları
+197,J,Kur geçişkenliği tahmini,2,Ç,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Akademik/TCMB çalışmalarına dayalı model tahmini
+198,J,"Endeksleme davranışı (kira, okul ücretleri, sözleşmeler)",3,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Akademik/TCMB çalışmalarına dayalı model tahmini
+199,J,İnternetten toplanan anlık fiyat verileri,3,G,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,E-ticaret sitelerinden fiyat kazıma
+200,J,Bağımsız enflasyon tahminleri ve enflasyon algısı,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Bağımsız grupların yayınları (aylık)
+201,K,Merkezi yönetim bütçe dengesi,1,A,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+202,K,Faiz dışı denge,2,A,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+203,K,"Vergi gelirleri (KDV, ÖTV, kurumlar)",2,A,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+204,K,Personel ve sosyal transfer harcamaları,2,A,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+205,K,Deprem harcamaları ve yeniden yapılanma,2,A,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Düzensiz ve kısmi açıklama
+206,K,Hazine iç borçlanma takvimi ve çevirme oranı,2,A,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+207,K,Hazine ihale sonuçları (talep ve faiz),2,O,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,Hazine ihale sonuçları (aynı gün)
+208,K,Dövize endeksli ve döviz cinsi iç borç payı,2,A,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+209,K,Eurobond ihraçları ve faizleri,2,O,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,Eurobond fiyatları ücretli; ihraç duyuruları ücretsiz
+210,K,Kamu borç stoğu / GSYH,3,Ç,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+211,K,Hazine'nin nakit dengesi ve TCMB'deki mevduatı,3,A,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+212,K,Kamu bankaları üzerinden yarı-mali işlemler,2,Ç,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Düzensiz ve kısmi açıklama
+213,K,"KİT zararları (BOTAŞ, TEİAŞ, demiryolu)",3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Düzensiz ve kısmi açıklama
+214,K,Kamu-özel ortaklık garantileri (döviz cinsi),3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Düzensiz ve kısmi açıklama
+215,K,Vergi affı ve yapılandırma paketleri,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+216,K,Seçim öncesi ek bütçe ve teşvik paketleri,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+217,K,Ara zam ve ikramiye kararları,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+218,K,Yerel yönetim borçları,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Düzensiz ve kısmi açıklama
+219,K,Sosyal güvenlik açığı,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Düzensiz ve kısmi açıklama
+220,K,Orta Vadeli Program hedefleri ve sapmalar,2,Y,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
+221,L,Cari işlemler dengesi,1,A,Açıklama bazlı,aktif,evds,TP.HARICCARIACIK.K1,level,F6,1,TCMB EVDS 3,Cari işlemler hesabı
+222,L,Enerji ve altın hariç cari denge,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+223,L,Dış ticaret dengesi (öncü veri),2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Dış ticaret (Ticaret Bakanlığı öncü verisi ayın 2–4'ü)
+224,L,İhracat (TİM verileri),2,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,TİM aylık ihracat; Ticaret Bakanlığı öncü veri
+225,L,"İthalat (ara malı, yatırım malı, tüketim malı)",2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Dış ticaret (Ticaret Bakanlığı öncü verisi ayın 2–4'ü)
+226,L,Turizm gelirleri ve turist sayısı,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Kültür ve Turizm Bakanlığı turist sayısı (aylık)
+227,L,Net hata ve noksan,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+228,L,Doğrudan yabancı yatırım,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+229,L,Özel sektörün dış borç çevirme oranı,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+230,L,Kısa vadeli dış borç stoğu,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+231,L,12 aylık dış finansman ihtiyacı,2,Ç,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+232,L,Şirketlerin net döviz pozisyon açığı,2,Ç,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Finansal kesim dışı firmaların döviz varlık/yükümlülükleri
+233,L,Bankaların sendikasyon kredisi faizleri,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+234,L,Rezerv yeterlilik oranları (IMF ölçüsü),3,Y,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",IMF
+235,L,Uluslararası yatırım pozisyonu,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+236,L,Dış ticaret haddi (ihracat fiyatı / ithalat fiyatı),3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Dış ticaret (Ticaret Bakanlığı öncü verisi ayın 2–4'ü)
+237,L,Net altın ithalatı,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Dış ticaret (Ticaret Bakanlığı öncü verisi ayın 2–4'ü)
+238,L,Bavul ticareti ve kayıt dışı döviz girişi,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+239,L,"Hizmet ihracatı (lojistik, yazılım, sağlık turizmi)",3,Ç,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+240,L,Swap ve repo yoluyla dış finansman,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Ödemeler dengesi (aylık, ~6 hafta gecikmeli)"
+241,M,Toplam kredi büyümesi (TL ve döviz),1,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,yoy,F11,1,TCMB EVDS 3,Toplam krediler; kod keşfedilir
+242,M,Tüketici kredisi ve kredi kartı büyümesi,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
+243,M,Ticari kredi büyümesi,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
+244,M,"Kredi faizleri (ihtiyaç, taşıt, konut, ticari)",2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
+245,M,Mevduat faizleri,2,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,level,F4,1,TCMB EVDS 3,TL mevduat faizi; kod keşfedilir
+246,M,Kredi–mevduat faiz farkı,3,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
+247,M,Takipteki kredi oranı,2,A,Açıklama bazlı,pasif-api-yok,,,,,0,BDDK,
+248,M,Bankaların sermaye yeterlilik oranı,3,A,Açıklama bazlı,pasif-api-yok,,,,,0,BDDK,
+249,M,Bankaların döviz pozisyonu ve döviz likiditesi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
+250,M,Banka hisseleri performansı,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+251,M,Kart harcamaları (haftalık),2,H,Açıklama bazlı,aktif,evds,TP.KARTMETRE.D2,yoy,F11,1,TCMB EVDS 3,Reel kartlı ödeme endeksi
+252,M,2 ve 10 yıllık Hazine tahvil faizleri,1,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,Hazine tahvil gösterge faizleri: BIST Borçlanma Araçları Piyasası (lisanslı); ücretsiz günlük EVDS
+253,M,Katılım bankaları ve kira sertifikaları,3,A,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+254,M,Fintech ve dijital ödemeler,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+255,M,BDDK düzenlemeleri,2,O,Açıklama bazlı,pasif-api-yok,,,,,0,BDDK,
+256,M,Kredi Garanti Fonu kullanımı,2,O,Açıklama bazlı,pasif-api-yok,,,,,0,BDDK,
+257,M,Konkordato ve iflas başvuruları,2,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Ticaret Sicil Gazetesi ilanları
+258,M,Karşılıksız çek ve protestolu senet,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+259,M,Repo piyasası ve TLREF,2,Sn,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,TLREF: Borsa İstanbul (gün sonu ücretsiz)
+260,M,Bankalar arası para piyasası faizi,2,Sn,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+261,N,GSYH büyümesi,2,Ç,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+262,N,Sanayi üretimi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+263,N,İmalat PMI (İSO),2,A,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),"İSO PMI manşeti ücretsiz, alt kırılımlar ücretli"
+264,N,Kapasite kullanım oranı,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+265,N,Reel kesim güven endeksi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+266,N,Tüketici güven endeksi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+267,N,İşsizlik oranı ve atıl işgücü,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+268,N,Kayıtlı istihdam (SGK),3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+269,N,Reel ücretler,2,Ç,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+270,N,Perakende satışlar,3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+271,N,Beyaz eşya ve otomobil satışları,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"ODMD, TÜRKBESD aylık"
+272,N,Konut satışları (yabancıya satış dahil),2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+273,N,İnşaat maliyet endeksi ve yapı izinleri,3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),TÜİK/TCMB anketleri
+274,N,Elektrik tüketimi,3,G,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,EPİAŞ/TEİAŞ günlük tüketim (ücretsiz)
+275,N,Verimlilik ve potansiyel büyüme,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+276,N,"Demografi (yaşlanma, göç, beyin göçü)",3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+277,N,Eğitim ve beşeri sermaye,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+278,N,Kayıt dışı ekonominin büyüklüğü,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+279,N,Deprem riski ve yeniden yapılanma,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,AFAD/Kandilli anlık deprem verisi ücretsiz
+280,N,Turizm sezonu doluluk oranları,3,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"Turizm birlikleri, otel fiyat siteleri"
+281,O,Yabancıların haftalık hisse alım-satımı,1,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,level,F7,1,TCMB EVDS 3,Yabancı hisse alım-satımı; kod keşfedilir
+282,O,Yabancıların Hazine tahvili alım-satımı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık menkul kıymet istatistikleri (perşembe, bir hafta gecikmeli)"
+283,O,BIST'te yabancı payı,2,G,Açıklama bazlı,pasif-ucretli,,,,,0,Borsa İstanbul / MKK,
+284,O,Carry trade pozisyonu tahmini,1,H,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,"Doğrudan yayımlanmıyor: TCMB swap verisi, yabancı akımları, banka raporlarından tahmin"
+285,O,Swap piyasasında yabancı TL pozisyonu,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Yurt dışı yerleşiklerle swap işlemleri (TCMB, haftalık)"
+286,O,TL para piyasası fonlarına yabancı girişi,2,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"TEFAS fon akımları (günlük, ücretsiz)"
+287,O,Eurobond'lara yabancı talebi,3,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+288,O,Yabancıların şirket tahvili alımı,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+289,O,Yabancı bankaların strateji raporları ve tavsiyeleri,2,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,Raporların kendisi ücretli; özetleri basında
+290,O,"Endeks sağlayıcı kararları (MSCI, FTSE)",3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+291,O,"Kalkınma bankası kredileri (Dünya Bankası, EBRD)",3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+292,O,Körfez ve Çin sermaye girişleri,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+293,O,Hedge fonların kur korunma talebi,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),
+294,O,İhracatçıların döviz bozdurma zorunluluğu,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB/Ticaret Bakanlığı düzenlemeleri
+295,O,BES ve sigorta şirketlerinin portföy dağılımı,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,SPK/EGM aylık istatistikler
+296,O,"Yatırım fonlarına yurt içi giriş (hisse, para piyasası, altın)",2,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"TEFAS fon akımları (günlük, ücretsiz)"
+297,O,Kalabalık işlem riski (yabancıların aynı yönde yığılması),2,H,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Akım ve pozisyon verilerinden
+298,O,Rezerv dışı sermaye girişleri,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+299,O,Gayrimenkul yoluyla yabancı girişi (vatandaşlık),3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Yabancıya konut satışı (aylık)
+300,O,Doğrudan yatırım duyuruları,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+301,P,Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış),1,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,chg20,F7,-1,TCMB EVDS 3,Yerleşik döviz mevduatı; kod keşfedilir
+302,P,Mevduat dolarizasyon oranı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
+303,P,Bireylerin haftalık net döviz alımı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
+304,P,Şirketlerin döviz mevduatı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
+305,P,Yastık altı döviz ve altın tahmini,3,Y,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Tahmin
+306,P,Kapalıçarşı–ekran makası,1,Sn,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Kapalıçarşı fiyatları (döviz büroları/kuyumcu siteleri) − ekran kuru
+307,P,Bankaların döviz alış-satış makası,2,G,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Banka sitelerindeki döviz fiyatları
+308,P,Döviz alımındaki vergiler (BSMV),2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Resmi Gazete
+309,P,Hanehalkı kur beklentisi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Hanehalkı beklenti anketi
+310,P,"İnternette ""dolar"" ve ""altın"" aramaları",3,G,Gerçek zamanlı,pasif-tahmin,,,,,0,Sosyal medya / arama verisi,Google Trends
+311,P,TL çiftlerinde kripto işlem hacmi,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bankalararası FX piyasası,"Kripto borsası API'leri (BtcTurk, Binance TR) – ücretsiz, anlık"
+312,P,USDT/TRY primi,2,Sn,Gerçek zamanlı,aktif,btcturk,USDTTRY,level,F7,-1,Bankalararası FX piyasası,USDT/TRY primi (geçmişi sistem biriktirir)
+313,P,Yurt dışı hesaplara para transferi,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+314,P,Konut ve araç fiyatlamasında dövize endeksleme,3,Y,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,İlan siteleri
+315,P,Bireysel yatırımcı sayısı ve BIST'teki payı,2,A,Açıklama bazlı,pasif-ucretli,,,,,0,Borsa İstanbul / MKK,MKK yatırımcı istatistikleri
+316,P,Kredi kartıyla borç çevirme davranışı,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+317,P,Borç kapatma ve erken ödeme eğilimi,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+318,P,Emekli ve sabit gelirlilerin tasarruf tercihi,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Anketler
+319,P,Mevduat stopaj oranları,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Resmi Gazete
+320,P,TL'ye güven anketleri,3,Y,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Hanehalkı beklenti anketi
+321,Q,Seçim takvimi ve erken seçim kararı,1,O,Olay bazlı,aktif,gdelt,Türkiye erken seçim,vol,F9,1,Nitel olay,
+322,Q,Kamuoyu anketleri,2,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Anket şirketlerinin yayınları; güvenilirlik değişken
+323,Q,"Ekonomi yönetimi kadrosu (Hazine ve Maliye Bakanı, TCMB Başkanı)",1,O,Olay bazlı,aktif,gdelt,Turkey finance minister Simsek central bank governor,vol,F10,1,Nitel olay,
+324,Q,Cumhurbaşkanlığının faiz ve enflasyon söylemi,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+325,Q,Kabine değişiklikleri,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+326,Q,Muhalefet partilerine yönelik davalar,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+327,Q,Yargı bağımsızlığı ve hukukun üstünlüğü göstergeleri,2,Y,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+328,Q,Anayasa değişikliği tartışmaları,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+329,Q,Terörsüz Türkiye süreci,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+330,Q,Meclis aritmetiği ve ittifak ilişkileri,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+331,Q,Toplumsal protestolar,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+332,Q,Siyasetçi ve iş insanlarına yönelik gözaltılar,2,O,Olay bazlı,aktif,gdelt,Turkey opposition detained arrested,vol,F10,1,Nitel olay,
+333,Q,Basın özgürlüğü ve sosyal medya kısıtlamaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+334,Q,Kayyum atamaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+335,Q,Mülkiyet hakları ve TMSF el koyma kararları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+336,Q,Vergi ve düzenleme öngörülebilirliği,3,Y,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+337,Q,Belediyeler ve merkezi yönetim arası gerilim,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+338,Q,Yerel seçim sonuçları,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+339,Q,Liderlik geçişi belirsizliği,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+340,Q,AB raporları ve AİHM kararları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+341,R,USD/TRY emir defteri derinliği,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+342,R,Alış-satış farkı,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+343,R,İşlem hacmi ve hacim profili,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+344,R,Asya seansı ve gece hareketleri,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+345,R,Kamu bankalarının piyasadaki döviz satışı,2,Sn,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Kamu bankası satışları gözlem/haber; resmi veri yok
+346,R,Büyük blok işlemler,3,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+347,R,Emir akışı dengesizliği,2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+348,R,Algoritmik ve yüksek frekanslı işlem varlığı,3,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+349,R,Opsiyon vadeleri ve gamma pozisyonları,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,VİOP verisi (Borsa İstanbul lisansı)
+350,R,VİOP açık pozisyonları,2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,VİOP verisi (Borsa İstanbul lisansı)
+351,R,VİOP bazı (vadeli–spot farkı),2,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,VİOP verisi (Borsa İstanbul lisansı)
+352,R,Fixing saatleri ve TCMB gösterge kur saati,3,G,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Takvim ve kurallar; statik
+353,R,Bayram ve tatil öncesi likidite,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Takvim ve kurallar; statik
+354,R,Londra ve New York açılış-kapanış saatleri,3,G,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Takvim ve kurallar; statik
+355,R,Haber kaynağı hızı ve gecikme,3,Sn,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+356,R,Kaldıraç ve marj çağrısı seviyeleri,3,Sn,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Aracı kurum içi veri; kamuya açık değil
+357,R,Zarar kes emirlerinin kümelendiği seviyeler,3,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+358,R,BIST devre kesici ve fiyat marjı kuralları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Takvim ve kurallar; statik
+359,R,Açığa satış yasakları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Takvim ve kurallar; statik
+360,R,Piyasa yapıcı davranışı,3,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Tick ve emir defteri verisi: USD/TRY için yalnızca ücretli (bankalar arası platformlar); BIST için Düzey 2 lisansı
+361,S,"Hareketli ortalamalar (50, 100, 200 gün)",2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+362,S,"Momentum göstergeleri (RSI, MACD)",2,Sn,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+363,S,Trend gücü (ADX),3,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+364,S,Destek ve direnç seviyeleri,2,Sn,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+365,S,Fibonacci düzeltme seviyeleri,3,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+366,S,Bollinger bantları ve gerçekleşen oynaklık,2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+367,S,"Hacim teyidi (OBV, hacim ağırlıklı ortalama fiyat)",3,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+368,S,Grafik formasyonları,3,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+369,S,Piyasa genişliği (yükselen/düşen hisse oranı),2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+370,S,Dolar bazında BIST 100,2,G,Türetilmiş,turetilmis,derived,bist-usd,chg20,F12,-1,Sistem içinde hesaplanır,Dolar bazlı BIST 100
+371,S,Reel kur endeksi (TÜFE bazında),1,A,Türetilmiş,aktif,evds,TP.RK.T1.Y,level,F8,1,Sistem içinde hesaplanır,TÜFE bazlı reel efektif kur
+372,S,BIST F/K ve PD/DD oranları,2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,Bilanço verisi KAP'tan (ücretsiz) + fiyat
+373,S,Hisse risk primi (kazanç getirisi eksi tahvil faizi),2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+374,S,Gram altın / BIST oranı,3,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+375,S,Kümülatif kur artışı ile enflasyon farkı,2,A,Türetilmiş,turetilmis,derived,kur-tufe,level,F8,1,Sistem içinde hesaplanır,12 aylık kur artışı − 12 aylık TÜFE
+376,S,Getiri eğrisinin eğimi (10 yıl eksi 2 yıl),2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+377,S,Mevsimsel desenler,3,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+378,S,Ortalamaya dönüş sinyalleri,3,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+379,S,Varlıklar arası korelasyon değişimi,2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Fiyat verisinden hesaplanır
+380,S,Oynaklık rejimi (düşük ya da yüksek),2,G,Türetilmiş,turetilmis,derived,usdtry-vol,level,F12,1,Sistem içinde hesaplanır,USD/TRY 20 günlük oynaklık
+381,T,Gram altın fiyatı,2,Sn,Gerçek zamanlı,turetilmis,derived,gramaltin,level,,0,Bankalararası FX piyasası,"Varlık: ons × USD/TRY ÷ 31,1035"
+382,T,Kapalıçarşı altın primi (ons × kur'a göre),2,Sn,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Kuyumcu/altın bürosu siteleri
+383,T,"Çeyrek, yarım ve tam altın işçilik primi",3,G,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Kuyumcu/altın bürosu siteleri
+384,T,Kuyumcu alış-satış makası,3,G,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Kuyumcu/altın bürosu siteleri
+385,T,Altın fonlarına ve altın ETF'lerine yurt içi giriş,2,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,TEFAS ve ETF verisi
+386,T,Altın karşılığı kredi uygulamaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+387,T,Zorunlu karşılıklarda altın kullanımı,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+388,T,"Altın ihracatı (Irak, İsviçre, BAE)",3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Dış ticaret
+389,T,Yurt içi maden kapatma ve çevre davaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+390,T,Altın üzerindeki vergiler,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+391,T,Darphane sikke üretimi,3,A,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+392,T,Hurda altın arzı (yüksek fiyatta satış),3,A,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,
+393,T,Dijital altın ürünleri,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,
+394,T,Mücevher ihracatı,3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Dış ticaret
+395,T,Altın ile dolar arasındaki tercih anketleri,3,Y,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,
+396,T,Ons altında Asya ve Londra seans farkları,3,Sn,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,LBMA fiyatı ücretli lisanslı; gecikmeli ücretsiz
+397,T,Londra altın fiyatı (LBMA fixing),3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,LBMA fiyatı ücretli lisanslı; gecikmeli ücretsiz
+398,T,Altın kiralama oranları,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,LBMA fiyatı ücretli lisanslı; gecikmeli ücretsiz
+399,T,Altına endeksli Hazine tahvili getirisi,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,BIST Borçlanma Araçları Piyasası
+400,T,"Bayram, düğün ve hasat sonrası kırsal altın talebi",3,O,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Takvim + geçmiş talep örüntüsü
+401,U,Banka hisseleri endeksi (XBANK),1,Sn,Gerçek zamanlı,aktif,yahoo,XBANK.IS,chg20,F7,1,Borsa İstanbul,Banka endeksi (yabancı ilgisi vekili)
+402,U,Şirket bilançoları ve kâr büyümesi,2,Ç,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,KAP bildirimleri – ücretsiz (RSS/web)
+403,U,Enflasyon muhasebesi etkisi,3,Ç,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,KAP bildirimleri – ücretsiz (RSS/web)
+404,U,Temettü verimi,3,Y,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,KAP bildirimleri – ücretsiz (RSS/web)
+405,U,Bedelsiz ve bedelli sermaye artırımları,3,O,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,KAP bildirimleri – ücretsiz (RSS/web)
+406,U,Halka arzlar ve arz baskısı,3,O,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,KAP bildirimleri – ücretsiz (RSS/web)
+407,U,Hisse geri alımları,3,O,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,KAP bildirimleri – ücretsiz (RSS/web)
+408,U,Holdinglerin net borç ve döviz pozisyonu,3,Ç,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,KAP bildirimleri – ücretsiz (RSS/web)
+409,U,İhracatçı hisseler (döviz geliri payı),2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+410,U,Savunma ve havacılık hisseleri,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+411,U,Havayolu hisseleri,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+412,U,Perakende hisseleri,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+413,U,Enerji ve elektrik şirketleri,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+414,U,Gayrimenkul yatırım ortaklıkları (net aktif değere iskonto),3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+415,U,Telekom hisseleri,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa İstanbul,
+416,U,SPK düzenlemeleri ve manipülasyon soruşturmaları,2,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
+417,U,Endeks değişiklikleri (BIST 30 ve 100),3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
+418,U,Halka açıklık oranı ve kurumsal yönetim,3,Y,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
+419,U,Türkiye Varlık Fonu portföy kararları,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
+420,U,Özelleştirmeler,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
+421,V,Konut fiyat endeksi (nominal ve reel),2,A,Açıklama bazlı,aktif,evds,TP.HKFE01,yoy,F11,1,TCMB EVDS 3,Konut fiyat endeksi
+422,V,Konut kredisi faizi ve hacmi,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+423,V,Kentsel dönüşüm destekleri ve kredileri,3,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
+424,V,"İnşaat maliyetleri (çimento, demir, işçilik)",2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+425,V,Kira getirisi oranı,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Konut fiyat endeksi (aylık, ~2 ay gecikmeli)"
+426,V,Ticari gayrimenkul fiyat endeksi,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Konut fiyat endeksi (aylık, ~2 ay gecikmeli)"
+427,V,Arsa fiyatları ve imar kararları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+428,V,Tapu harcı ve emlak vergisi düzenlemeleri,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
+429,V,Yabancıya konut satışı ve vatandaşlık eşiği,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+430,V,Otomotiv üretimi ve ihracatı,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"OSD, sektör birlikleri (aylık)"
+431,V,Tekstil ve hazır giyim siparişleri,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"OSD, sektör birlikleri (aylık)"
+432,V,Turizm rezervasyonları (erken rezervasyon),2,A,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Tur operatörü haberleri; ücretli rezervasyon verisi
+433,V,Tarım girdi maliyetleri,3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
+434,V,Lojistik ve taşımacılık hacmi,3,A,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),
+435,V,Savunma sanayi ihracat sözleşmeleri,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+436,V,Elektronik ve beyaz eşya üretimi,3,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"OSD, sektör birlikleri (aylık)"
+437,V,Petrokimya marjları,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),
+438,V,Sağlık turizmi,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+439,V,Yazılım ve teknoloji ihracatı,3,Ç,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
+440,V,Madencilik ruhsatları,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+441,W,PPK toplantı takvimi,2,O,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+442,W,TÜFE açıklama günü (her ayın 3'ü),2,A,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+443,W,"ABD veri takvimi (istihdam, TÜFE, Fed toplantıları)",2,O,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+444,W,Ay sonu ve çeyrek sonu bilanço günleri,2,A,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+445,W,Yıl sonu bilanço dönemi,3,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+446,W,Turizm sezonu,2,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+447,W,Kış enerji ithalatı mevsimselliği,2,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+448,W,Ramazan ve Kurban Bayramı,3,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+449,W,Asgari ücret belirleme dönemi (Aralık),2,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+450,W,Ocak ayı yönetilen fiyat ve vergi ayarlamaları,2,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+451,W,Temmuz memur ve emekli zammı,2,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+452,W,Hazine itfa yoğunluğu olan aylar,3,A,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+453,W,Eurobond ve dış borç itfa takvimi,3,A,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+454,W,Kredi notu değerlendirme takvimi,2,O,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+455,W,MSCI dönemsel endeks gözden geçirme tarihleri,3,Ç,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+456,W,Bilanço açıklama sezonu,3,Ç,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+457,W,Okul dönemi,3,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+458,W,Hasat dönemleri,3,Y,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+459,W,Seçime kalan gün sayısı,2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+460,W,ABD ve Türkiye tatil günleri,3,O,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,Takvim verisi; resmi takvimlerden önceden yüklenir
+461,X,Büyük İstanbul depremi,2,O,Olay bazlı,aktif,usgs,turkiye-m6,count,F10,1,Nitel olay,Türkiye ve çevresinde M≥6 deprem
+462,X,Pandemi,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+463,X,Bankacılık ve ödeme sistemlerine siber saldırı,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+464,X,Yurt içinde büyük bir banka sorunu,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+465,X,Anayasal kriz,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+466,X,Ani sermaye kontrolü kararı,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+467,X,Yabancı yaptırım paketi,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+468,X,Büyük orman yangınları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,"Tetikleyici: MGM uyarıları, NASA FIRMS yangın verisi (ücretsiz)"
+469,X,Sel ve iklim felaketleri,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,"Tetikleyici: MGM uyarıları, NASA FIRMS yangın verisi (ücretsiz)"
+470,X,Boğazlarda kaza ya da kapanma,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+471,X,Enerji altyapısına saldırı (boru hatları),3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+472,X,Bölgede nükleer tesis kazası,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+473,X,Güneş fırtınası ya da küresel internet kesintisi,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+474,X,Algoritmaların tetiklediği ani çöküş (flash crash),3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+475,X,ABD dolarının rezerv statüsünün sarsılması,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+476,X,Avrupa'da büyük banka krizi,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+477,X,Körfez'de savaş,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+478,X,Küresel gıda krizi,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+479,X,Kitlesel göç dalgası,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+480,X,Kilit bir liderin aniden görevden ayrılması,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Tetikleyici: haber akışı ve resmi uyarı sistemleri
+481,Y,Haber akışının duygu skoru (Türkçe ve İngilizce),2,Sn,Olay bazlı,aktif,gdelt,Turkey economy lira,tone,F10,-1,Haber akışı ve resmi açıklamalar,Haber tonu
+482,Y,Sosyal medyada finansal panik kelimeleri,2,Sn,Gerçek zamanlı,pasif-tahmin,,,,,0,Sosyal medya / arama verisi,
+483,Y,Ekonomi yönetiminin yatırımcı toplantıları,2,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+484,Y,"Yabancı basında Türkiye haberleri (FT, Bloomberg, Reuters)",2,G,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+485,Y,Analist tahmin revizyonları,2,H,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Konsensüs tahminleri ücretli
+486,Y,Piyasa söylentileri,3,Sn,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,LLM ile duygu skoru; GDELT
+487,Y,Resmi Gazete gece yarısı kararları,2,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+488,Y,Bakan ve TCMB yetkililerinin konuşmaları,2,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
+489,Y,Anket sonuçlarının kamuoyunda yayılması,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,LLM ile duygu skoru; GDELT
+490,Y,Sosyal medyada yatırım tavsiyesi veren hesaplar,3,G,Gerçek zamanlı,pasif-tahmin,,,,,0,Sosyal medya / arama verisi,
+491,Y,Bankacılık ve yatırım uygulaması indirmeleri,3,H,Gerçek zamanlı,pasif-ucretli,,,,,0,Alternatif veri sağlayıcıları,Uygulama mağazası verisi ücretli
+492,Y,"Uydu verileri (liman yoğunluğu, gece ışıkları)",3,H,Gerçek zamanlı,pasif-ucretli,,,,,0,Alternatif veri sağlayıcıları,"Uydu, gemi ve trafik verisi pahalı"
+493,Y,Anlık kart harcama ve e-ticaret verileri,3,G,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Kart harcamaları (haftalık, TCMB)"
+494,Y,Gemi takip verileri (petrol ve tahıl),3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Alternatif veri sağlayıcıları,"Uydu, gemi ve trafik verisi pahalı"
+495,Y,Fabrika ve otoyol trafiği,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Alternatif veri sağlayıcıları,"Uydu, gemi ve trafik verisi pahalı"
+496,Y,Konut ilan sitelerindeki fiyatlar,3,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,İlan sitelerinden kazıma
+497,Y,İkinci el otomobil fiyatları,3,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,İlan sitelerinden kazıma
+498,Y,İş ilanı sayıları,3,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,İlan sitelerinden kazıma
+499,Y,Hava trafiği ve otel fiyatları,3,G,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"DHMİ (aylık, ücretsiz); otel fiyatları kazıma"
+500,Y,Duygu ile fiyat arasındaki uyumsuzluk,2,G,Türetilmiş,pasif-turetilmis,,,,,0,Sistem içinde hesaplanır,

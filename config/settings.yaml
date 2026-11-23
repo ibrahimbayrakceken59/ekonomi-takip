@@ -1,0 +1,52 @@
+# Ekonomi Takip Sistemi ayarları
+baslangic_tarihi: "2015-01-01"     # geçmiş veri bu tarihten çekilir
+zscore_pencere_gun: 756            # ~3 yıl (iş günü)
+zscore_min_gozlem: 120             # bundan az gözlemle z-skor hesaplanmaz
+
+# Yayın gecikmesi (geriye dönük testte gelecek verinin kullanılmasını önler)
+yayin_gecikmesi_gun:
+  Sn: 0
+  G: 1
+  H: 7
+  A: 45
+  Ç: 75
+  Y: 120
+  O: 0
+
+# Bir veri kaynağı bu kadar gün yeni veri vermezse "kesinti" sayılır
+kesinti_esigi_gun:
+  Sn: 4
+  G: 5
+  H: 14
+  A: 70
+  Ç: 120
+  Y: 400
+  O: 9999
+
+# Katman 3 değişkenleri ancak |z| bu eşiği aşınca analize girer
+katman3_tetik_z: 2.0
+anomali_z: 3.0
+
+# Sinyal sınıfları (skor = rejime göre ağırlıklı faktör toplamı, kendi 3 yıllık geçmişine göre z-skor)
+sinyal:
+  cok_guclu: {skor: 2.0, min_faktor: 3}
+  guclu:     {skor: 1.5, min_faktor: 2}
+  izleme:    {skor: 1.0, min_faktor: 1}
+  risk_uyarisi_r3_olasilik: 0.40
+  min_backtest_ornek: 30         # bundan az geçmiş örnekte hedef/olasılık verilmez
+
+ufuklar:
+  gunluk:   {ileri_gun: 5,  aciklama: "1-5 iş günü"}
+  haftalik: {ileri_gun: 20, aciklama: "1-4 hafta"}
+
+# İşlem maliyeti varsayımları (tek yön, yüzde)
+maliyet_yuzde:
+  usdtry: 0.30
+  gramaltin: 1.00
+  xu100: 0.15
+  xbank: 0.15
+
+# Bilinen PPK ve TÜFE takvimi (yeni yıl takvimi açıklanınca güncellenmeli)
+takvim:
+  ppk: ["2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10"]
+  tufe_gunu: 3
