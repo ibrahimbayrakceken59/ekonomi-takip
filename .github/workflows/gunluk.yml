@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 60
     env:
       EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PYTHONPATH: src
@@ -36,6 +37,8 @@ jobs:
             git fetch origin veri --depth=1
             git checkout origin/veri -- data/ekotakip.db || true
             git checkout origin/veri -- config/evds_kodlar.csv || true
+            git checkout origin/veri -- data/evds_metaveri.csv || true
+            git checkout origin/veri -- data/evds_adaylar.csv || true
             git reset -q
           fi
       - name: Modu belirle
