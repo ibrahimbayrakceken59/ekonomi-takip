@@ -65,7 +65,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 64,D,Asya LNG spot fiyatı (JKM),2,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
 65,D,Rusya ve Azerbaycan boru gazı kontrat fiyatları,3,Ç,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Kontrat fiyatları gizli; petrol fiyatından gecikmeli formülle tahmin
 66,D,OPEC+ üretim kararları,2,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,Karar/duyuru; OPEC ve ABD Enerji Bakanlığı siteleri
-67,D,ABD petrol stokları,3,H,Açıklama bazlı,aktif,fred,WCESTUS1,level,F3,-1,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",Haftalık ABD ham petrol stoku
+67,D,ABD petrol stokları,3,H,Açıklama bazlı,pasif-planli,,,level,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)",FRED WCESTUS1 kodu kabul edilmedi; EIA API ile sonraki aşamada
 68,D,ABD kaya petrolü sondaj kuyusu sayısı,3,H,Açıklama bazlı,pasif-planli,,,,,0,"Uluslararası kuruluş (IMF, Dünya Bankası, FAO, EIA, CFTC, BIS)","EIA haftalık stok (ücretsiz API), Baker Hughes sondaj sayısı"
 69,D,Rafineri marjları ve dizel fiyatı,3,G,Gerçek zamanlı,aktif,yahoo,HO=F,chg20,F3,1,Borsa/vadeli piyasa fiyatı,Dizel vekili
 70,D,Kömür fiyatı,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Borsa/vadeli piyasa fiyatı,
@@ -319,7 +319,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 318,P,Emekli ve sabit gelirlilerin tasarruf tercihi,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,Anketler
 319,P,Mevduat stopaj oranları,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,Resmi Gazete
 320,P,TL'ye güven anketleri,3,Y,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Hanehalkı beklenti anketi
-321,Q,Seçim takvimi ve erken seçim kararı,1,O,Olay bazlı,aktif,gdelt,Türkiye erken seçim,vol,F9,1,Nitel olay,
+321,Q,Seçim takvimi ve erken seçim kararı,1,O,Olay bazlı,aktif,gdelt,Turkey early election,vol,F9,1,Nitel olay,
 322,Q,Kamuoyu anketleri,2,A,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,Anket şirketlerinin yayınları; güvenilirlik değişken
 323,Q,"Ekonomi yönetimi kadrosu (Hazine ve Maliye Bakanı, TCMB Başkanı)",1,O,Olay bazlı,aktif,gdelt,Turkey finance minister Simsek central bank governor,vol,F10,1,Nitel olay,
 324,Q,Cumhurbaşkanlığının faiz ve enflasyon söylemi,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
