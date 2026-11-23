@@ -40,6 +40,8 @@ def gunluk_ozet(rapor):
     if kir:
         s += ["", "Bozulan ilişkiler:"] + [f" • {i['iliski']}: {i['korelasyon_onceki_yil']} → {i['korelasyon_120g']}" for i in kir]
     th = r.get("toplama", {})
+    if th.get("haber_alinamadi"):
+        s += ["", f"Haber verisi (GDELT) bu tur alınamadı: {len(th['haber_alinamadi'])} seri, sonraki turda tekrar denenecek."]
     if th.get("hatalar"):
         s += ["", f"Veri çekme hataları ({len(th['hatalar'])}):"] + [f" • {h}" for h in th["hatalar"][:8]]
     ks = [d for d in r["saglik"] if d["kesinti"]]

@@ -35,7 +35,8 @@ def _cek(kon, anahtar, bas, v=None):
 
 def topla(depo=None, sadece=None):
     a = ayarlar(); depo = depo or Depo(); kodlar = evds_eslesme()
-    ozet = {"ok": 0, "hata": 0, "atlandi": 0, "hatalar": []}
+    ozet = {"ok": 0, "hata": 0, "atlandi": 0, "hatalar": [], "haber_alinamadi": []}
+    gdelt_kapali = False
     isler = [(k, {"konektor": kon, "anahtar": an, "siklik": "G", "donusum": "level"}) for k, (kon, an) in VARLIKLAR.items()]
     for v in degiskenler():
         if v["durum"] not in ("aktif", "aktif-kod-kesfi"):
@@ -51,6 +52,9 @@ def topla(depo=None, sadece=None):
     for seri, v in isler:
         if sadece and v["konektor"] not in sadece:
             continue
+        if v["konektor"] == "gdelt" and gdelt_kapali:
+            ozet["haber_alinamadi"].append(seri); depo.log(seri, "gdelt", "atlandi", 0, "GDELT hız sınırı")
+            continue
         try:
             bas = _baslangic(depo, seri, a["baslangic_tarihi"])
             s = _cek(v["konektor"], v["anahtar"], bas, v)
@@ -60,6 +64,11 @@ def topla(depo=None, sadece=None):
             if not n:
                 ozet["hatalar"].append(f"{seri} ({v['anahtar']}): boş yanıt")
         except Exception as e:
+            if v["konektor"] == "gdelt":                 # haber verisi yardımcı katman: hata sayılmaz, sonraki turda tekrar denenir
+                ozet["haber_alinamadi"].append(seri)
+                depo.log(seri, "gdelt", "hata", 0, str(e)[:300])
+                gdelt_kapali = True                      # hız sınırına takıldıysa kalan GDELT isteklerini bu tur atla
+                continue
             ozet["hata"] += 1
             ozet["hatalar"].append(f"{seri} ({v['anahtar']}): {type(e).__name__}: {str(e)[:120]}")
             depo.log(seri, v["konektor"], "hata", 0, traceback.format_exc()[-400:])
