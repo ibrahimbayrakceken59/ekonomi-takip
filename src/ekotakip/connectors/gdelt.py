@@ -7,7 +7,7 @@ def gdelt_cek(sorgu, tur="vol", gun=90):
     mod = "timelinevolraw" if tur == "vol" else "timelinetone"
     params = {"query": sorgu, "mode": mod, "format": "json", "timespan": f"{gun}d", "timelinesmooth": 0}
     son = None
-    for deneme in range(4):
+    for deneme in range(2):
         time.sleep(20 + 40 * deneme)                   # GDELT paylaşılan bulut IP'lerini sıkı sınırlıyor
         try:
             r = requests.get("https://api.gdeltproject.org/api/v2/doc/doc", params=params, timeout=(15, 60),
