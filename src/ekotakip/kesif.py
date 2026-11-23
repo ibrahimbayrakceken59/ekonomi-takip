@@ -31,8 +31,13 @@ def _guncel(end):
         return False
 
 def kesfet():
-    meta = metaveri_indir()
-    meta.to_csv(DATA / "evds_metaveri.csv", index=False)
+    DATA.mkdir(parents=True, exist_ok=True)
+    yol = DATA / "evds_metaveri.csv"
+    if yol.exists() and (datetime.now().timestamp() - yol.stat().st_mtime) < 30 * 86400:
+        meta = pd.read_csv(yol)                    # 30 günden yeni liste varsa yeniden indirme
+    else:
+        meta = metaveri_indir()
+        meta.to_csv(yol, index=False)
     from .ayarlar import degiskenler
     sabit = {v["no"]: v["anahtar"] for v in degiskenler() if v["konektor"] == "evds" and v["anahtar"] not in ("", "?")}
     secim, adaylar = [], []
