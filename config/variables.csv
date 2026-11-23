@@ -279,7 +279,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 278,N,Kayıt dışı ekonominin büyüklüğü,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
 279,N,Deprem riski ve yeniden yapılanma,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,AFAD/Kandilli anlık deprem verisi ücretsiz
 280,N,Turizm sezonu doluluk oranları,3,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"Turizm birlikleri, otel fiyat siteleri"
-281,O,Yabancıların haftalık hisse alım-satımı,1,H,Açıklama bazlı,aktif,evds,TP.PYUK3,level,F7,1,TCMB EVDS 3,"Yurt dışı yerleşiklerin hisse senedi net hareketleri (milyon $, haftalık)"
+281,O,Yabancıların haftalık hisse alım-satımı,1,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,level,F7,1,TCMB EVDS 3,"Yurt dışı yerleşiklerin hisse senedi net hareketleri (milyon $, haftalık)"
 282,O,Yabancıların Hazine tahvili alım-satımı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık menkul kıymet istatistikleri (perşembe, bir hafta gecikmeli)"
 283,O,BIST'te yabancı payı,2,G,Açıklama bazlı,pasif-ucretli,,,,,0,Borsa İstanbul / MKK,
 284,O,Carry trade pozisyonu tahmini,1,H,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,"Doğrudan yayımlanmıyor: TCMB swap verisi, yabancı akımları, banka raporlarından tahmin"
