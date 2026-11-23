@@ -1,0 +1,66 @@
+"""Veri toplama motoru: aktif değişkenleri kendi kaynağından çeker, depoya yazar, her çekimi loglar."""
+import traceback, pandas as pd
+from datetime import timedelta
+from .ayarlar import ayarlar, degiskenler, evds_eslesme
+from .depo import Depo
+from . import connectors as C
+
+VARLIKLAR = {"a_usdtry": ("yahoo", "TRY=X"), "a_xu100": ("yahoo", "XU100.IS")}
+
+def seri_adi(no):
+    return f"v{no}"
+
+def _baslangic(depo, seri, varsayilan, geri_gun=45):
+    son, _ = depo.son_tarih(seri)
+    if not son:
+        return varsayilan
+    return (pd.Timestamp(son) - timedelta(days=geri_gun)).strftime("%Y-%m-%d")
+
+def _cek(kon, anahtar, bas, v=None):
+    if kon == "fred":
+        return C.fred_cek(anahtar, bas)
+    if kon == "yahoo":
+        return C.yahoo_cek(anahtar, bas)
+    if kon == "evds":
+        gunluk = (v or {}).get("siklik") in ("Sn", "G", "H")
+        return C.evds_cek(anahtar, bas, gunluk=gunluk)
+    if kon == "gdelt":
+        tur = (v or {}).get("donusum", "vol")
+        return C.gdelt_cek(anahtar, "tone" if tur == "tone" else "vol", gun=90)
+    if kon == "btcturk":
+        return C.btcturk_cek(anahtar)
+    if kon == "usgs":
+        return C.usgs_cek(bas)
+    raise ValueError(f"bilinmeyen konektör {kon}")
+
+def topla(depo=None, sadece=None):
+    a = ayarlar(); depo = depo or Depo(); kodlar = evds_eslesme()
+    ozet = {"ok": 0, "hata": 0, "atlandi": 0, "hatalar": []}
+    isler = [(k, {"konektor": kon, "anahtar": an, "siklik": "G", "donusum": "level"}) for k, (kon, an) in VARLIKLAR.items()]
+    for v in degiskenler():
+        if v["durum"] not in ("aktif", "aktif-kod-kesfi"):
+            continue
+        an = v["anahtar"]
+        if v["konektor"] == "evds":
+            an = kodlar.get(v["no"], an)
+            if an in ("", "?"):
+                ozet["atlandi"] += 1
+                depo.log(seri_adi(v["no"]), "evds", "kod-yok", 0, "EVDS kodu henüz keşfedilmedi (kesfet komutu)")
+                continue
+        isler.append((seri_adi(v["no"]), {**v, "anahtar": an}))
+    for seri, v in isler:
+        if sadece and v["konektor"] not in sadece:
+            continue
+        try:
+            bas = _baslangic(depo, seri, a["baslangic_tarihi"])
+            s = _cek(v["konektor"], v["anahtar"], bas, v)
+            n = depo.yaz(seri, s, v["konektor"])
+            depo.log(seri, v["konektor"], "ok" if n else "bos", n, "")
+            ozet["ok" if n else "hata"] += 1
+            if not n:
+                ozet["hatalar"].append(f"{seri} ({v['anahtar']}): boş yanıt")
+        except Exception as e:
+            ozet["hata"] += 1
+            ozet["hatalar"].append(f"{seri} ({v['anahtar']}): {type(e).__name__}: {str(e)[:120]}")
+            depo.log(seri, v["konektor"], "hata", 0, traceback.format_exc()[-400:])
+    return ozet

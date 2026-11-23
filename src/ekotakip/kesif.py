@@ -1,0 +1,59 @@
+"""EVDS seri kodu keşfi. Kodu bilinmeyen ya da artık güncellenmeyen EVDS değişkenleri için
+güncel metaveride ada göre arama yapar, en iyi adayı config/evds_kodlar.csv'ye yazar.
+Tüm adaylar data/evds_adaylar.csv'de insan kontrolü için tutulur."""
+import re, csv, pandas as pd
+from datetime import datetime
+from . import CONFIG, DATA
+from .connectors.evds import metaveri_indir
+
+ARAMA = {  # no: (zorunlu regex, dışla regex)
+ 161: (r"bir hafta vadeli repo", r"beklenti|ihale miktar|tutar"),
+ 174: (r"kur korumal|kkm", r""),
+ 189: (r"12 ay sonras.*t[uü]fe beklenti", r"standart|en b[uü]y|en k[uü][cç]|mod|g[oö]zlem"),
+ 241: (r"toplam kredi", r"beklenti"),
+ 245: (r"mevduat.*faiz.*tl|tl.*mevduat.*faiz", r"beklenti|verilen faizler"),
+ 281: (r"yurt ?d[ıi][sş][ıi] yerle[sş]ik.*hisse", r""),
+ 301: (r"yurt ?i[cç]i yerle[sş]ik.*d[oö]viz", r"beklenti"),
+ 167: (r"br[uü]t d[oö]viz rezerv", r"bin tl"),
+ 168: (r"net uluslararas[ıi] rezerv", r"ar[sş]iv"),
+ 181: (r"t[uü]ketici fiyat endeksi.*genel|t[uü]fe.*genel", r"beklenti|ar[sş]iv"),
+ 221: (r"^cari i[sş]lemler hesab", r""),
+ 251: (r"kartl[ıi] [oö]deme endeksi.*reel", r""),
+ 371: (r"t[uü]fe bazl[ıi] reel efektif", r"geli[sş]"),
+ 421: (r"konut fiyat endeksi", r"birim|il bazl"),
+}
+FREK_ONCELIK = {"GÜNLÜK": 0, "İŞ GÜNÜ": 0, "HAFTALIK(CUMA)": 1, "HAFTALIK": 1, "AYLIK": 2, "ÜÇ AYLIK": 3}
+
+def _guncel(end):
+    try:
+        return (datetime.now() - datetime.strptime(str(end), "%d-%m-%Y")).days < 200
+    except ValueError:
+        return False
+
+def kesfet():
+    meta = metaveri_indir()
+    meta.to_csv(DATA / "evds_metaveri.csv", index=False)
+    from .ayarlar import degiskenler
+    sabit = {v["no"]: v["anahtar"] for v in degiskenler() if v["konektor"] == "evds" and v["anahtar"] not in ("", "?")}
+    secim, adaylar = [], []
+    for no, (zor, dis) in ARAMA.items():
+        k = sabit.get(no)
+        if k:
+            hit = meta[meta["SERIE_CODE"] == k]
+            if len(hit) and _guncel(hit.iloc[0]["END_DATE"]):
+                secim.append({"no": no, "kod": k, "ad": hit.iloc[0]["SERIE_NAME"]})
+                continue
+        ad = meta["SERIE_NAME"].fillna("").str.lower()
+        m = meta[ad.str.contains(zor, regex=True) & meta["END_DATE"].map(_guncel)]
+        if dis:
+            m = m[~m["SERIE_NAME"].fillna("").str.lower().str.contains(dis, regex=True)]
+        m = m.assign(_f=m["FREQUENCY_STR"].map(lambda f: FREK_ONCELIK.get(str(f), 9)))
+        m = m.sort_values(["_f", "SERIE_CODE"])
+        for _, r in m.head(5).iterrows():
+            adaylar.append({"no": no, "kod": r["SERIE_CODE"], "ad": r["SERIE_NAME"], "siklik": r["FREQUENCY_STR"], "son": r["END_DATE"]})
+        if len(m):
+            secim.append({"no": no, "kod": m.iloc[0]["SERIE_CODE"], "ad": m.iloc[0]["SERIE_NAME"]})
+    with open(CONFIG / "evds_kodlar.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["no", "kod", "ad"]); w.writeheader(); w.writerows(secim)
+    pd.DataFrame(adaylar).to_csv(DATA / "evds_adaylar.csv", index=False)
+    return secim

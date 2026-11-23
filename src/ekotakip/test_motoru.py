@@ -1,0 +1,87 @@
+"""Geriye dönük test (yürüyen pencere).
+
+- Panel zaman-noktası doğrudur: her veri yayın gecikmesi kadar kaydırılmıştır.
+- z-skorlar sadece geçmiş pencereden hesaplanır (rolling), gelecek veri kullanılmaz.
+- Ağırlıklar önceden belirlenmiştir; teste uydurulmaz. Bu yüzden her gün bir "test dışı" gündür.
+- Sinyaller üst üste binmesin diye ufuk kadar aralıkla değerlendirilir.
+- İşlem maliyeti (alış+satış) her sinyalden düşülür."""
+import numpy as np, pandas as pd
+from .ayarlar import ayarlar
+from .sinyal import skorla, siniflandir, FIYAT, W
+
+
+def _getiri(fiyat, h):
+    return (fiyat.shift(-h) / fiyat - 1) * 100
+
+
+def calistir(sonuc, isinma_gun=500):
+    a = ayarlar(); F = sonuc["F"]; R = sonuc["R"]; fiyat = sonuc["fiyat"]
+    istat, rapor = {}, []
+    for ufuk, yum in (("gunluk", 1), ("haftalik", 5)):
+        h = a["ufuklar"][ufuk]["ileri_gun"]
+        S, K = skorla(F, R, yumusat=yum)
+        for v in W:
+            if v == "tlmevduat":
+                if "a_usdtry" not in fiyat:
+                    continue
+                # TL'de kalma getirisi ≈ politika faizi/252*h − kur getirisi (yaklaşık)
+                faiz = sonuc["P"].get(161)
+                if faiz is None:
+                    continue
+                g = faiz / 252 * h - _getiri(fiyat["a_usdtry"], h)
+                maliyet = 0.0
+            else:
+                if FIYAT[v] not in fiyat:
+                    continue
+                g = _getiri(fiyat[FIYAT[v]], h)
+                maliyet = 2 * a["maliyet_yuzde"].get(v, 0.2)
+            sig = g.rolling(260, min_periods=60).std().shift(h)   # sadece geçmiş oynaklık
+            gunler = S.index[isinma_gun::h]
+            kayit = []
+            for t in gunler:
+                sk = S.at[t, v]
+                if pd.isna(sk) or pd.isna(g.get(t)):
+                    continue
+                sinif, _ = siniflandir(sk, K[v].loc[t].to_dict(), a)
+                yon = np.sign(sk) or 1
+                net = yon * g[t] - maliyet
+                kayit.append({"tarih": t, "sinif": sinif, "skor": sk, "net": net, "ham": g[t], "sigma": sig.get(t)})
+            if not kayit:
+                continue
+            df = pd.DataFrame(kayit)
+            buyuk = df[df["ham"].abs() > 2 * df["sigma"]]
+            for sinif, grp in df.groupby("sinif"):
+                if sinif == "SİNYAL YOK":
+                    continue
+                esit = grp["net"].cumsum()
+                dd = float((esit - esit.cummax()).min()) if len(esit) else 0.0
+                istat[f"{v}|{ufuk}|{sinif}"] = {
+                    "n": int(len(grp)), "isabet": float((grp["net"] > 0).mean()),
+                    "yanlis": float((grp["net"] <= 0).mean()), "ort_net": float(grp["net"].mean()),
+                    "medyan_getiri": float((np.sign(grp["skor"]) * grp["ham"]).median()),
+                    "sigma": float(grp["sigma"].median()) if grp["sigma"].notna().any() else 0.0,
+                    "max_dusus": dd}
+            yakalanan = buyuk["sinif"].isin(["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"]).mean() if len(buyuk) else np.nan
+            # öncü süre: büyük hareketten önceki son 20 günde ilk GÜÇLÜ+ sinyal kaç gün önce geldi
+            tam = S[v]
+            sure = []
+            for t in buyuk["tarih"]:
+                pencere = tam.loc[:t].iloc[-21:-1]
+                guclu = pencere[pencere.abs() >= a["sinyal"]["guclu"]["skor"]]
+                if len(guclu):
+                    sure.append(len(pencere) - list(pencere.index).index(guclu.index[0]))
+            rapor.append({"varlik": v, "ufuk": ufuk, "toplam_gun": int(len(df)),
+                          "guclu_ve_ustu": int(df["sinif"].isin(["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"]).sum()),
+                          "isabet_guclu": _ort(df, ["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"], "isabet"),
+                          "ort_net_guclu": _ort(df, ["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"], "net"),
+                          "buyuk_hareket": int(len(buyuk)),
+                          "kacirma_orani": None if pd.isna(yakalanan) else round(1 - float(yakalanan), 2),
+                          "ort_oncu_sure_gun": round(float(np.mean(sure)), 1) if sure else None})
+    return istat, rapor
+
+
+def _ort(df, siniflar, tur):
+    g = df[df["sinif"].isin(siniflar)]
+    if g.empty:
+        return None
+    return round(float((g["net"] > 0).mean()), 2) if tur == "isabet" else round(float(g["net"].mean()), 2)

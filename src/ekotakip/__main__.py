@@ -1,0 +1,94 @@
+"""Komut satırı:
+  python -m ekotakip calistir --mod gunluk|haftalik   tam akış (topla, analiz, sinyal, bildirim, panel)
+  python -m ekotakip kesfet                            EVDS seri kodlarını keşfet (ilk kurulum)
+  python -m ekotakip saglik                            sadece veri sağlığı kontrolü
+  python -m ekotakip demo                              simüle veriyle uçtan uca deneme (internet gerekmez)
+"""
+import argparse, json, sys
+import pandas as pd
+from .depo import Depo
+from . import RAPOR, DATA
+
+
+def akis(depo, mod="gunluk", topla_=True, bildir=True):
+    from .topla import topla
+    from .analiz import analiz_et
+    from . import test_motoru, sinyal, uyari, panel, bildirim, metin
+    ozet = topla(depo) if topla_ else {"ok": 0, "hata": 0, "atlandi": 0, "hatalar": []}
+    sonuc = analiz_et(depo)
+    istat = depo.durum_al("backtest_istat")
+    bt = depo.durum_al("backtest_rapor", [])
+    if mod == "haftalik" or istat is None:
+        istat, bt = test_motoru.calistir(sonuc)
+        depo.durum_yaz("backtest_istat", istat); depo.durum_yaz("backtest_rapor", bt)
+    S = sinyal.sinyaller(sonuc, istat)
+    R = sonuc["R"]; F = sonuc["F"]
+    rapor = {
+        "zaman": pd.Timestamp.now(tz="Europe/Istanbul").strftime("%Y-%m-%d %H:%M"), "mod": mod,
+        "rejim": R.iloc[-1].idxmax() if len(R) else "R1",
+        "rejim_olasilik": {k: float(v) for k, v in R.iloc[-1].items()} if len(R) else {},
+        "faktorler": {k: (None if pd.isna(v) else float(v)) for k, v in F.iloc[-1].items()} if len(F) else {},
+        "faktor_uye": {k: int(v) for k, v in sonuc["Fsayi"].iloc[-1].items()} if len(sonuc["Fsayi"]) else {},
+        "sinyaller": S, "uyarilar": uyari.erken_uyarilar(sonuc) + uyari.rejim_gecisi(R),
+        "anomaliler": uyari.anomaliler(sonuc), "iliskiler": uyari.iliski_analizi(sonuc),
+        "saglik": uyari.veri_sagligi(depo), "backtest": bt, "toplama": ozet,
+    }
+    RAPOR.mkdir(exist_ok=True)
+    (RAPOR / "son_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    yol = panel.uret(rapor)
+    # yeni ve önemli sinyaller için anlık bildirim (aynı sinyal tekrar gönderilmez)
+    onceki = set(map(tuple, depo.durum_al("son_onemli", [])))
+    simdi = set()
+    for s in S:
+        if s["sinif"] in ("ÇOK GÜÇLÜ FIRSAT", "GÜÇLÜ FIRSAT", "RİSK UYARISI"):
+            anahtar = (s["varlik"], s["ufuk"], s["sinif"], s["yon"])
+            simdi.add(anahtar)
+            depo.sinyal_kaydet(s)
+            if bildir and anahtar not in onceki:
+                bildirim.gonder(metin.sinyal_metni(s))
+    depo.durum_yaz("son_onemli", [list(x) for x in simdi])
+    # veri kesintisi bildirimi
+    kes = sorted(d["no"] for d in rapor["saglik"] if d["kesinti"])
+    onceki_kes = set(depo.durum_al("son_kesinti", []))
+    yeni_kes = [n for n in kes if n not in onceki_kes]
+    if bildir and yeni_kes:
+        bildirim.gonder("⚠️ VERİ KESİNTİSİ: " + ", ".join(f"no {n}" for n in yeni_kes) +
+                        "\nBu seriler beklenen sürede yeni veri vermedi. Sinyaller bu verileri eski değerleriyle kullanıyor.")
+    depo.durum_yaz("son_kesinti", kes)
+    if bildir:
+        bildirim.gonder(metin.gunluk_ozet(rapor))
+        bildirim.dosya_gonder(yol, "Kontrol paneli (tarayıcıda açın)")
+    return rapor
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="ekotakip")
+    alt = p.add_subparsers(dest="komut", required=True)
+    c = alt.add_parser("calistir"); c.add_argument("--mod", default="gunluk", choices=["gunluk", "haftalik"])
+    alt.add_parser("kesfet"); alt.add_parser("saglik"); alt.add_parser("demo")
+    a = p.parse_args(argv)
+    if a.komut == "calistir":
+        r = akis(Depo(), a.mod)
+        print(json.dumps(r["toplama"], ensure_ascii=False, indent=1))
+    elif a.komut == "kesfet":
+        from .kesif import kesfet
+        for s in kesfet():
+            print(s)
+    elif a.komut == "saglik":
+        from .uyari import veri_sagligi
+        from . import bildirim
+        d = Depo(); kes = [x for x in veri_sagligi(d) if x["kesinti"]]
+        print(f"{len(kes)} kesinti")
+        if kes:
+            bildirim.gonder("⚠️ Sağlık kontrolü: " + ", ".join(f"{x['no']} {x['degisken']}" for x in kes[:20]))
+    elif a.komut == "demo":
+        from .demo import demo_veri
+        d = Depo(DATA / "demo.db"); demo_veri(d)
+        r = akis(d, "haftalik", topla_=False, bildir=False)
+        print("Demo tamam. Rejim:", r["rejim"], "| Panel:", RAPOR / "panel.html")
+        for s in r["sinyaller"]:
+            print(f"  {s['varlik_adi']:<20} {s['ufuk']:<9} {s['sinif']:<18} {s['skor']:+.2f}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
