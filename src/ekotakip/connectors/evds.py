@@ -62,19 +62,24 @@ def evds_cek(kod, baslangic, gunluk=True):
         time.sleep(0.3)
     return pd.Series(veriler, dtype=float).sort_index()
 
-def metaveri_indir():
-    """Tüm veri grupları ve seriler (bir kez, ilk kurulumda)."""
+def metaveri_indir(paralel=8):
+    """Tüm veri grupları ve seriler (bir kez, ilk kurulumda). Gruplar paralel indirilir."""
+    from concurrent.futures import ThreadPoolExecutor
     gruplar = _get("datagroups/", {"mode": 0, "code": "", "type": "json"})
-    satirlar = []
-    for g in gruplar:
-        kod = str(g.get("DATAGROUP_CODE", "")).strip()
-        if not kod:
-            continue
+    kodlar = [str(g.get("DATAGROUP_CODE", "")).strip() for g in gruplar]
+    kodlar = [k for k in kodlar if k]
+
+    def grup(kod):
         try:
-            for s in _get("serieList/", {"type": "json", "code": kod}):
+            liste = _get("serieList/", {"type": "json", "code": kod})
+            for s in liste:
                 s["DATAGROUP_CODE"] = kod
-                satirlar.append(s)
+            return liste
         except Exception:
-            continue
-        time.sleep(0.2)
+            return []
+
+    satirlar = []
+    with ThreadPoolExecutor(max_workers=paralel) as ex:
+        for liste in ex.map(grup, kodlar):
+            satirlar.extend(liste)
     return pd.DataFrame(satirlar)
