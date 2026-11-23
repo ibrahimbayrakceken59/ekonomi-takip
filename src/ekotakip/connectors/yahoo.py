@@ -10,4 +10,14 @@ def yahoo_cek(sembol, baslangic):
     if isinstance(c, pd.DataFrame):
         c = c.iloc[:, 0]
     c.index = pd.to_datetime(c.index).tz_localize(None)
-    return c.dropna().astype(float)
+    return sicrama_ayikla(c.dropna().astype(float))
+
+
+def sicrama_ayikla(s, esik=0.15):
+    """Bir gün %15'ten fazla sıçrayıp ertesi gün geri dönen değerler veri hatasıdır, çıkarılır."""
+    import numpy as np
+    if len(s) < 3:
+        return s
+    r = np.log(s).diff()
+    hatali = (r.abs() > esik) & (r.shift(-1).abs() > esik) & (np.sign(r) != np.sign(r.shift(-1)))
+    return s[~hatali]
