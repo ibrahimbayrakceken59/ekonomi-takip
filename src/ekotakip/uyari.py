@@ -133,7 +133,12 @@ def veri_sagligi(depo):
         s = seri_adi(v["no"]); son, gelis = depo.son_tarih(s)
         l = log.loc[s] if s in log.index else None
         gun = (bugun - pd.Timestamp(son)).days if son else None
-        kesik = son is None or gun > lim.get(v["siklik"], 30)
+        esik = lim.get(v["siklik"], 30)
+        seri = depo.oku(s)
+        if len(seri) >= 6:                                   # seri aslında daha seyrek yayımlanıyorsa
+            aralik = seri.index.to_series().diff().dt.days.iloc[-6:].median()
+            esik = max(esik, int(aralik * 2 + 45))
+        kesik = son is None or gun > esik
         out.append({"no": v["no"], "degisken": v["degisken"], "kaynak": v["konektor"], "son_veri": son,
                     "son_cekim": l["zaman"] if l is not None else None, "cekim_durumu": l["durum"] if l is not None else "hiç",
                     "gun": gun, "kesinti": bool(kesik)})

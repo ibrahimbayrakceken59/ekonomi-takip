@@ -15,7 +15,7 @@ YON = {"usdtry": ("USD/TRY yükselir (TL değer kaybeder)", "USD/TRY geriler (TL
        "gramaltin": ("Gram altın yükselir", "Gram altın geriler"),
        "xu100": ("BIST 100 yükselir", "BIST 100 geriler"),
        "xbank": ("Banka endeksi yükselir", "Banka endeksi geriler"),
-       "tlmevduat": ("TL'de kalmak döviz/altına göre avantajlı", "TL'de kalmak dezavantajlı")}
+       "tlmevduat": ("TL'de kalmak döviz/altına göre avantajlı", "Döviz/altın, TL mevduata göre avantajlı")}
 
 W = {
  "usdtry":   {"F1": -.6, "F2": .8, "F3": .4, "F4": -.8, "F5": .4, "F6": -.6, "F7": -.8, "F8": .5, "F9": .4, "F10": .7, "F11": .2, "F12": .3},

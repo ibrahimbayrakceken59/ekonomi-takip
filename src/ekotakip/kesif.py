@@ -7,13 +7,13 @@ from . import CONFIG, DATA
 from .connectors.evds import metaveri_indir
 
 ARAMA = {  # no: (zorunlu regex, dışla regex)
- 161: (r"bir hafta vadeli repo", r"beklenti|ihale miktar|tutar"),
+ 161: (r"politika faiz|bir hafta vadeli repo|1 hafta vadeli repo", r"beklenti|miktar|tutar|hacim"),
  174: (r"kur korumal|kkm", r""),
  189: (r"12 ay sonras.*t[uü]fe beklenti", r"standart|en b[uü]y|en k[uü][cç]|mod|g[oö]zlem"),
  241: (r"toplam kredi", r"beklenti"),
- 245: (r"mevduat.*faiz.*tl|tl.*mevduat.*faiz", r"beklenti|verilen faizler"),
- 281: (r"yurt ?d[ıi][sş][ıi] yerle[sş]ik.*hisse", r""),
- 301: (r"yurt ?i[cç]i yerle[sş]ik.*d[oö]viz", r"beklenti"),
+ 245: (r"(tl|türk liras).*mevduat.*(faiz|akım)|mevduat.*(faiz|akım).*(tl|türk liras)", r"beklenti|verilen faizler|bin tl|milyon"),
+ 281: (r"hisse senedi net hareket|yurt ?d[ıi][sş][ıi] yerle[sş]ik.*hisse", r"stok"),
+ 301: (r"yurt ?i[cç]i yerle[sş]ik.*(d[oö]viz|yabanc[ıi] para).*(mevduat|tevdiat)|(d[oö]viz|yp) mevduat.*yurt ?i[cç]i yerle[sş]ik|parite etkisi", r"beklenti|kamu|bankalar[ıi]n"),
  167: (r"br[uü]t d[oö]viz rezerv", r"bin tl"),
  168: (r"net uluslararas[ıi] rezerv", r"ar[sş]iv"),
  181: (r"t[uü]ketici fiyat endeksi.*genel|t[uü]fe.*genel", r"beklenti|ar[sş]iv"),
