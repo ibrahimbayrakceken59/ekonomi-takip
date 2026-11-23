@@ -1,0 +1,85 @@
+name: Gunluk ve haftalik calisma
+on:
+  schedule:
+    - cron: "30 16 * * 1-5"   # hafta içi 19:30 TSİ: günlük rapor (Borsa İstanbul kapanışından sonra)
+    - cron: "0 15 * * 0"      # pazar 18:00 TSİ: haftalık rapor + tam geriye dönük test
+    - cron: "0 6 * * *"       # her gün 09:00 TSİ: sadece veri sağlığı kontrolü
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "gunluk, haftalik, saglik ya da kesfet"
+        default: "gunluk"
+permissions:
+  contents: write
+concurrency:
+  group: ekotakip
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Veritabanini veri dalindan getir
+        run: |
+          if git ls-remote --exit-code --heads origin veri; then
+            git fetch origin veri --depth=1
+            git checkout origin/veri -- data/ekotakip.db || true
+            git checkout origin/veri -- config/evds_kodlar.csv || true
+            git reset -q
+          fi
+      - name: Modu belirle
+        id: mod
+        run: |
+          M="${{ github.event.inputs.mod }}"
+          if [ -z "$M" ]; then
+            case "${{ github.event.schedule }}" in
+              "0 15 * * 0") M=haftalik ;;
+              "0 6 * * *") M=saglik ;;
+              *) M=gunluk ;;
+            esac
+          fi
+          echo "mod=$M" >> "$GITHUB_OUTPUT"
+      - name: EVDS kodlarini kesfet (ilk kurulumda ya da istenirse)
+        if: steps.mod.outputs.mod == 'kesfet' || hashFiles('config/evds_kodlar.csv') == ''
+        run: python -m ekotakip kesfet
+      - name: Calistir
+        run: |
+          case "${{ steps.mod.outputs.mod }}" in
+            saglik) python -m ekotakip saglik ;;
+            kesfet) python -m ekotakip calistir --mod haftalik ;;
+            *) python -m ekotakip calistir --mod "${{ steps.mod.outputs.mod }}" ;;
+          esac
+      - name: Veritabanini ve raporu veri dalina kaydet
+        if: always()
+        run: |
+          mkdir -p /tmp/veri && cp -r data rapor config /tmp/veri/ 2>/dev/null || true
+          git config user.name "ekotakip-bot"; git config user.email "ekotakip-bot@users.noreply.github.com"
+          git checkout --orphan veri-yeni
+          git rm -rq --cached . && git clean -fdq -e /tmp
+          mkdir -p data rapor config
+          cp /tmp/veri/data/ekotakip.db data/ 2>/dev/null || true
+          cp /tmp/veri/data/evds_*.csv data/ 2>/dev/null || true
+          cp /tmp/veri/config/evds_kodlar.csv config/ 2>/dev/null || true
+          cp -r /tmp/veri/rapor/* rapor/ 2>/dev/null || true
+          git add -f data rapor config
+          git commit -qm "Veri $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push -f origin veri-yeni:veri
+      - name: Hata bildirimi
+        if: failure()
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              -d chat_id="${TELEGRAM_CHAT_ID}" \
+              -d text="❌ Ekonomi takip sistemi çalışırken hata oluştu. Ayrıntı: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
