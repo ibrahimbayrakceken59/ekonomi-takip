@@ -159,7 +159,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 158,H,Serbest ticaret anlaşmaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
 159,H,AB Sınırda Karbon Düzenlemesi (SKDM),2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,AB mevzuat takibi
 160,H,Yurt dışındaki işçilerin döviz gönderimi,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Ödemeler dengesi
-161,I,Politika faizi,1,O,Olay bazlı,aktif-kod-kesfi,evds,?,level,F4,1,İlgili merkez bankasının sitesi,Politika faizi; seri kodu ilk çalıştırmada keşfedilir
+161,I,Politika faizi,1,O,Olay bazlı,aktif,evds,TP.APIFON4,level,F4,1,İlgili merkez bankasının sitesi,Politika faizi; seri kodu ilk çalıştırmada keşfedilir
 162,I,Reel politika faizi,1,A,Türetilmiş,turetilmis,derived,161-189,level,F4,1,Sistem içinde hesaplanır,Politika faizi − 12 ay sonrası TÜFE beklentisi
 163,I,Faiz koridoru (gecelik borç verme ve borçlanma),2,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,TCMB karar metni + EVDS
 164,I,Ortalama fonlama maliyeti ve fonlama yöntemi,2,G,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
@@ -243,7 +243,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 242,M,Tüketici kredisi ve kredi kartı büyümesi,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
 243,M,Ticari kredi büyümesi,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
 244,M,"Kredi faizleri (ihtiyaç, taşıt, konut, ticari)",2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
-245,M,Mevduat faizleri,2,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,level,F4,1,TCMB EVDS 3,TL mevduat faizi; kod keşfedilir
+245,M,Mevduat faizleri,2,H,Açıklama bazlı,aktif,evds,TP.TRY.MT01,level,F4,1,TCMB EVDS 3,TL mevduat faizi; kod keşfedilir
 246,M,Kredi–mevduat faiz farkı,3,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Haftalık; BDDK haftalık bülten
 247,M,Takipteki kredi oranı,2,A,Açıklama bazlı,pasif-api-yok,,,,,0,BDDK,
 248,M,Bankaların sermaye yeterlilik oranı,3,A,Açıklama bazlı,pasif-api-yok,,,,,0,BDDK,
@@ -279,7 +279,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 278,N,Kayıt dışı ekonominin büyüklüğü,3,Y,Açıklama bazlı,pasif-planli,,,,,0,Resmi yıllık/yapısal veri,
 279,N,Deprem riski ve yeniden yapılanma,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,AFAD/Kandilli anlık deprem verisi ücretsiz
 280,N,Turizm sezonu doluluk oranları,3,H,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,"Turizm birlikleri, otel fiyat siteleri"
-281,O,Yabancıların haftalık hisse alım-satımı,1,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,level,F7,1,TCMB EVDS 3,"Yurt dışı yerleşiklerin hisse senedi net hareketleri (milyon $, haftalık)"
+281,O,Yabancıların haftalık hisse alım-satımı,1,H,Açıklama bazlı,aktif,evds,TP.MKNETHAR.M1,level,F7,1,TCMB EVDS 3,"TCMB haftalık menkul kıymet net hareketleri (bie_mknethar), hisse senedi"
 282,O,Yabancıların Hazine tahvili alım-satımı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık menkul kıymet istatistikleri (perşembe, bir hafta gecikmeli)"
 283,O,BIST'te yabancı payı,2,G,Açıklama bazlı,pasif-ucretli,,,,,0,Borsa İstanbul / MKK,
 284,O,Carry trade pozisyonu tahmini,1,H,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,"Doğrudan yayımlanmıyor: TCMB swap verisi, yabancı akımları, banka raporlarından tahmin"
@@ -299,7 +299,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 298,O,Rezerv dışı sermaye girişleri,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 299,O,Gayrimenkul yoluyla yabancı girişi (vatandaşlık),3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Yabancıya konut satışı (aylık)
 300,O,Doğrudan yatırım duyuruları,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
-301,P,Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış),1,H,Açıklama bazlı,aktif-kod-kesfi,evds,?,chg20,F7,-1,TCMB EVDS 3,Yerleşik döviz mevduatı; kod keşfedilir
+301,P,Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış),1,H,Açıklama bazlı,aktif,evds,TP.HPBITABLO5.1,chg20,F7,-1,TCMB EVDS 3,Yerleşik döviz mevduatı; kod keşfedilir
 302,P,Mevduat dolarizasyon oranı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
 303,P,Bireylerin haftalık net döviz alımı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
 304,P,Şirketlerin döviz mevduatı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
