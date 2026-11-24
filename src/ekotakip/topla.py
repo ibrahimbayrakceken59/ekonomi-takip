@@ -43,7 +43,8 @@ def topla(depo=None, sadece=None):
             continue
         an = v["anahtar"]
         if v["konektor"] == "evds":
-            an = kodlar.get(v["no"], an)
+            if an in ("", "?"):                         # ayar dosyasında sabit kod varsa o önceliklidir
+                an = kodlar.get(v["no"], an)
             if an in ("", "?"):
                 ozet["atlandi"] += 1
                 depo.log(seri_adi(v["no"]), "evds", "kod-yok", 0, "EVDS kodu henüz keşfedilmedi (kesfet komutu)")
