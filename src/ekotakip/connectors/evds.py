@@ -14,12 +14,17 @@ def _anahtar():
 
 def _get(endpoint, params):
     url = BASE + endpoint + urlencode(params)
+    hata = ""
     for deneme in range(3):
-        r = requests.get(url, headers={"key": _anahtar()}, timeout=60)
-        if r.status_code == 200:
-            return r.json()
-        time.sleep(3 * (deneme + 1))
-    raise RuntimeError(f"EVDS HTTP {r.status_code}")
+        try:
+            r = requests.get(url, headers={"key": _anahtar()}, timeout=(15, 90))
+            if r.status_code == 200:
+                return r.json()
+            hata = f"HTTP {r.status_code}"
+        except requests.RequestException as e:          # zaman aşımı ve bağlantı kopması da yeniden denenir
+            hata = type(e).__name__
+        time.sleep(5 * (deneme + 1))
+    raise RuntimeError(f"EVDS {hata}")
 
 def _tarih(s):
     s = str(s).strip()
