@@ -179,7 +179,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 178,I,TCMB'nin Hazine'ye kâr transferi,3,Y,Açıklama bazlı,pasif-api-yok,,,,,0,Hazine ve Maliye Bakanlığı,
 179,I,Likidite yönetimi ve ödeme sistemleri,3,G,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 180,I,Piyasa Katılımcıları Anketi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
-181,J,Aylık TÜFE,1,A,Açıklama bazlı,aktif,evds,TP.FE.OKTG01,mom,F5,1,TÜİK (EVDS'de de yayımlanır),TÜFE genel endeksi → aylık %
+181,J,Aylık TÜFE,1,A,Açıklama bazlı,aktif,evds,TP.TUKFIYARND.OKTG01,mom,F5,1,TÜİK (EVDS'de de yayımlanır),TÜFE genel endeksi → aylık %
 182,J,Yıllık TÜFE,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
 183,J,Ana eğilim ve çekirdek enflasyon (B ve C endeksleri),2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
 184,J,Hizmet enflasyonu,2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
@@ -419,7 +419,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 418,U,Halka açıklık oranı ve kurumsal yönetim,3,Y,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
 419,U,Türkiye Varlık Fonu portföy kararları,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
 420,U,Özelleştirmeler,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,"SPK bültenleri, Borsa İstanbul duyuruları, KAP"
-421,V,Konut fiyat endeksi (nominal ve reel),2,A,Açıklama bazlı,aktif,evds,TP.HKFE01,yoy,F11,1,TCMB EVDS 3,Konut fiyat endeksi
+421,V,Konut fiyat endeksi (nominal ve reel),2,A,Açıklama bazlı,aktif,evds,TP.KFE.TR,yoy,F11,1,TCMB EVDS 3,Konut fiyat endeksi
 422,V,Konut kredisi faizi ve hacmi,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 423,V,Kentsel dönüşüm destekleri ve kredileri,3,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 424,V,"İnşaat maliyetleri (çimento, demir, işçilik)",2,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),
