@@ -55,10 +55,17 @@ def topla(depo=None, sadece=None):
         if v["konektor"] == "gdelt" and gdelt_kapali:
             ozet["haber_alinamadi"].append(seri); depo.log(seri, "gdelt", "atlandi", 0, "GDELT hız sınırı")
             continue
+        if v["konektor"] == "evds":
+            eski = depo.durum_al(f"kod_{seri}"); son, _ = depo.son_tarih(seri)
+            bayat = eski is None and son is not None and (pd.Timestamp.today() - pd.Timestamp(son)).days > 365
+            if (eski not in (None, v["anahtar"])) or bayat:
+                depo.con.execute("DELETE FROM gozlem WHERE seri=?", (seri,)); depo.con.commit()   # kod değişti / ölü eski seri: silinir
         try:
             bas = _baslangic(depo, seri, a["baslangic_tarihi"])
             s = _cek(v["konektor"], v["anahtar"], bas, v)
             n = depo.yaz(seri, s, v["konektor"])
+            if v["konektor"] == "evds":
+                depo.durum_yaz(f"kod_{seri}", v["anahtar"])
             depo.log(seri, v["konektor"], "ok" if n else "bos", n, "")
             ozet["ok" if n else "hata"] += 1
             if not n:
