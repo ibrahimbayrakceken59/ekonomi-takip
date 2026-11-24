@@ -10,6 +10,18 @@ from .depo import Depo
 from . import RAPOR, DATA
 
 
+def _son_degerler(depo, adet=4):
+    """Kontrol için: Katman 1 ve EVDS serilerinin son birkaç ham değeri (kaynakla karşılaştırmak için)."""
+    from .ayarlar import degiskenler
+    out = {}
+    for v in degiskenler():
+        if v["durum"] not in ("aktif", "aktif-kod-kesfi") or not (str(v["katman"]) == "1" or v["konektor"] == "evds"):
+            continue
+        s = depo.oku(f"v{v['no']}").dropna().tail(adet)
+        if len(s):
+            out[f"{v['no']} {v['degisken']}"] = {str(t)[:10]: round(float(x), 4) for t, x in s.items()}
+    return out
+
 def akis(depo, mod="gunluk", topla_=True, bildir=True):
     from .topla import topla
     from .analiz import analiz_et
@@ -32,6 +44,7 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
         "sinyaller": S, "uyarilar": uyari.erken_uyarilar(sonuc) + uyari.rejim_gecisi(R),
         "anomaliler": uyari.anomaliler(sonuc), "iliskiler": uyari.iliski_analizi(sonuc),
         "saglik": uyari.veri_sagligi(depo), "backtest": bt, "toplama": ozet,
+        "son_degerler": _son_degerler(depo),
     }
     RAPOR.mkdir(exist_ok=True)
     (RAPOR / "son_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
