@@ -12,7 +12,7 @@ ARAMA = {  # no: (zorunlu regex, dışla regex)
  189: (r"12 ay sonras.*t[uü]fe beklenti", r"standart|en b[uü]y|en k[uü][cç]|mod|g[oö]zlem"),
  241: (r"toplam kredi", r"beklenti"),
  245: (r"(tl|türk liras).*mevduat.*(faiz|akım)|mevduat.*(faiz|akım).*(tl|türk liras)", r"beklenti|verilen faizler|bin tl|milyon"),
- 281: (r"(?=.*hisse sened)(?=.*(yurt ?d[ıi][sş][ıi]|yerle[sş]ik olmayan|yabanc[ıi]|non-?resident))", r"beklenti|ar[sş]iv"),
+ 281: (r"hisse", r"endeks|fiyat|beklenti|ar[sş]iv|i[sş]lem hacmi|piyasa de[gğ]eri"),
  301: (r"yurt ?i[cç]i yerle[sş]ik.*(d[oö]viz|yabanc[ıi] para).*(mevduat|tevdiat)|(d[oö]viz|yp) mevduat.*yurt ?i[cç]i yerle[sş]ik|parite etkisi", r"beklenti|kamu|bankalar[ıi]n"),
  167: (r"br[uü]t d[oö]viz rezerv", r"bin tl"),
  168: (r"net uluslararas[ıi] rezerv", r"ar[sş]iv"),
@@ -52,10 +52,13 @@ def kesfet():
         m = meta[ad.str.contains(zor, regex=True) & meta["END_DATE"].map(_guncel)]
         if dis:
             m = m[~m["SERIE_NAME"].fillna("").str.lower().str.contains(dis, regex=True)]
+        if no == 281:                                  # seri adı kısa ("Hisse Senedi"); haftalık olanlar, grup koduyla
+            m = m[m["FREQUENCY_STR"].astype(str).str.startswith("HAFTALIK")]
         m = m.assign(_f=m["FREQUENCY_STR"].map(lambda f: FREK_ONCELIK.get(str(f), 9)))
         m = m.sort_values(["_f", "SERIE_CODE"])
-        for _, r in m.head(5).iterrows():
-            adaylar.append({"no": no, "kod": r["SERIE_CODE"], "ad": r["SERIE_NAME"], "siklik": r["FREQUENCY_STR"], "son": r["END_DATE"]})
+        for _, r in m.head(30 if no == 281 else 5).iterrows():
+            adaylar.append({"no": no, "kod": r["SERIE_CODE"], "ad": r["SERIE_NAME"], "siklik": r["FREQUENCY_STR"], "son": r["END_DATE"],
+                            "grup": r.get("DATAGROUP_CODE", "")})
         if len(m):
             secim.append({"no": no, "kod": m.iloc[0]["SERIE_CODE"], "ad": m.iloc[0]["SERIE_NAME"]})
     with open(CONFIG / "evds_kodlar.csv", "w", newline="", encoding="utf-8") as f:
