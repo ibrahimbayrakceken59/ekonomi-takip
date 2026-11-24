@@ -43,8 +43,9 @@ def topla(depo=None, sadece=None):
             continue
         an = v["anahtar"]
         if v["konektor"] == "evds":
-            if an in ("", "?"):                         # ayar dosyasında sabit kod varsa o önceliklidir
-                an = kodlar.get(v["no"], an)
+            k = kodlar.get(v["no"])
+            if an in ("", "?") or (k and k != an and depo.durum_al(f"bayat_{an}")):
+                an = k or an                            # sabit kod öncelikli; yayımı durmuşsa keşfedilen koda geçilir
             if an in ("", "?"):
                 ozet["atlandi"] += 1
                 depo.log(seri_adi(v["no"]), "evds", "kod-yok", 0, "EVDS kodu henüz keşfedilmedi (kesfet komutu)")
@@ -67,6 +68,8 @@ def topla(depo=None, sadece=None):
             n = depo.yaz(seri, s, v["konektor"])
             if v["konektor"] == "evds":
                 depo.durum_yaz(f"kod_{seri}", v["anahtar"])
+                son, _ = depo.son_tarih(seri)                 # 400 günden eski veri: seri yayımdan kalkmış sayılır
+                depo.durum_yaz(f"bayat_{v['anahtar']}", bool(son and (pd.Timestamp.today() - pd.Timestamp(son)).days > 400))
             depo.log(seri, v["konektor"], "ok" if n else "bos", n, "")
             ozet["ok" if n else "hata"] += 1
             if not n:
