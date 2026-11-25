@@ -21,7 +21,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 20,A,"Dolar fonlama piyasası (SOFR, çapraz kur bazı)",2,G,Açıklama bazlı,aktif,fred,SOFR,level,F1,-1,FRED (St. Louis Fed) / resmi ABD kaynakları,
 21,B,VIX (ABD hisse oynaklığı),1,Sn,Gerçek zamanlı,aktif,yahoo,^VIX,level,F2,1,Borsa/vadeli piyasa fiyatı,
 22,B,MOVE (ABD tahvil oynaklığı),2,G,Gerçek zamanlı,aktif,yahoo,^MOVE,level,F2,1,Bloomberg / LSEG / S&P Global (Markit),Ücretsiz günlük yaklaşık: FRED (ICE BofA spread serileri)
-23,B,Gelişmekte olan ülke tahvil spreadi (EMBI),1,G,Gerçek zamanlı,aktif,fred,BAMLEMCBPIOAS,level,F2,1,Bloomberg / LSEG / S&P Global (Markit),Vekil: ICE BofA EM kurumsal spread (EMBI değil)
+23,B,Gelişmekte olan ülke şirket tahvil spreadi (EMBI yerine vekil),1,G,Gerçek zamanlı,aktif,fred,BAMLEMCBPIOAS,level,F2,1,Bloomberg / LSEG / S&P Global (Markit),FRED BAMLEMCBPIOAS: ICE BofA EM şirket tahvili spreadi. EMBI (devlet) ücretsiz değil; yakın vekil olarak kullanılıyor
 24,B,ABD yüksek getirili şirket tahvil spreadi,2,G,Gerçek zamanlı,aktif,fred,BAMLH0A0HYM2,level,F2,1,Bloomberg / LSEG / S&P Global (Markit),Ücretsiz günlük yaklaşık: FRED (ICE BofA spread serileri)
 25,B,S&P 500,2,Sn,Gerçek zamanlı,aktif,yahoo,^GSPC,chg20,F2,-1,Borsa/vadeli piyasa fiyatı,
 26,B,Türkiye 5 yıllık CDS,1,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bloomberg / LSEG / S&P Global (Markit),Türkiye 5Y CDS: gerçek zamanlı yalnızca ücretli (Markit/Bloomberg/LSEG); ücretsiz kaynaklar gecikmeli ve günlük
@@ -159,14 +159,14 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 158,H,Serbest ticaret anlaşmaları,3,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,
 159,H,AB Sınırda Karbon Düzenlemesi (SKDM),2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,AB mevzuat takibi
 160,H,Yurt dışındaki işçilerin döviz gönderimi,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Ödemeler dengesi
-161,I,Politika faizi,1,O,Olay bazlı,aktif,evds,TP.APIFON4,level,F4,1,İlgili merkez bankasının sitesi,Politika faizi; seri kodu ilk çalıştırmada keşfedilir
+161,I,Politika faizi,1,G,Olay bazlı,aktif,evds,TP.APIFON4,level,F4,1,İlgili merkez bankasının sitesi,Politika faizi; seri kodu ilk çalıştırmada keşfedilir
 162,I,Reel politika faizi,1,A,Türetilmiş,turetilmis,derived,161-189,level,F4,1,Sistem içinde hesaplanır,Politika faizi − 12 ay sonrası TÜFE beklentisi
 163,I,Faiz koridoru (gecelik borç verme ve borçlanma),2,O,Olay bazlı,pasif-planli,,,,,0,İlgili merkez bankasının sitesi,TCMB karar metni + EVDS
 164,I,Ortalama fonlama maliyeti ve fonlama yöntemi,2,G,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 165,I,PPK metni ve yönlendirme dili,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
 166,I,Enflasyon raporu ve ara hedefler,2,Ç,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
-167,I,TCMB brüt rezervi,2,H,Açıklama bazlı,aktif,evds,TP.AB.C2,level,F6,1,TCMB EVDS 3,Brüt döviz rezervi
-168,I,TCMB swap hariç net rezervi,1,H,Türetilmiş,aktif,evds,TP.AB.N06,level,F6,1,Sistem içinde hesaplanır,"Net uluslararası rezerv (swap düzeltmesi yok, yaklaşık)"
+167,I,TCMB brüt rezervi,2,H,Açıklama bazlı,aktif,evds,TP.AB.C2,chg20,F6,1,TCMB EVDS 3,Seviye yerine 4 haftalık % değişim. Seri tanımı doğrulanacak (kesif adayları)
+168,I,TCMB swap hariç net rezervi,1,H,Türetilmiş,aktif,evds,TP.AB.N06,fark4,F6,1,Sistem içinde hesaplanır,Seviye yerine 4 haftalık mutlak değişim. Seri tanımı ve birimi doğrulanacak (kesif adayları)
 169,I,TCMB'nin döviz alım-satımı (tahmini),2,G,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Doğrudan yayımlanmıyor; rezerv değişiminden ve piyasa haberlerinden tahmin
 170,I,Swap anlaşmaları (bankalarla ve diğer merkez bankalarıyla),2,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 171,I,Zorunlu karşılık oranları (TL ve döviz),2,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
@@ -299,7 +299,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 298,O,Rezerv dışı sermaye girişleri,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 299,O,Gayrimenkul yoluyla yabancı girişi (vatandaşlık),3,A,Açıklama bazlı,pasif-planli,,,,,0,TÜİK (EVDS'de de yayımlanır),Yabancıya konut satışı (aylık)
 300,O,Doğrudan yatırım duyuruları,3,O,Olay bazlı,pasif-nitel,,,,,0,Haber akışı ve resmi açıklamalar,
-301,P,Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış),1,H,Açıklama bazlı,aktif,evds,TP.HPBITABLO5.1,chg20,F7,-1,TCMB EVDS 3,Yerleşik döviz mevduatı; kod keşfedilir
+301,P,Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış),1,H,Açıklama bazlı,aktif,evds,TP.HPBITABLO5.1,akim4,F7,-1,TCMB EVDS 3,Seri yıl başından birikimli mi haftalık akım mı otomatik tespit edilir; 4 haftalık akım kullanılır
 302,P,Mevduat dolarizasyon oranı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
 303,P,Bireylerin haftalık net döviz alımı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
 304,P,Şirketlerin döviz mevduatı,2,H,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,"Haftalık yerleşik döviz mevduatı (TCMB, perşembe)"
@@ -310,7 +310,7 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 309,P,Hanehalkı kur beklentisi,2,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,Hanehalkı beklenti anketi
 310,P,"İnternette ""dolar"" ve ""altın"" aramaları",3,G,Gerçek zamanlı,pasif-tahmin,,,,,0,Sosyal medya / arama verisi,Google Trends
 311,P,TL çiftlerinde kripto işlem hacmi,3,G,Gerçek zamanlı,pasif-ucretli,,,,,0,Bankalararası FX piyasası,"Kripto borsası API'leri (BtcTurk, Binance TR) – ücretsiz, anlık"
-312,P,USDT/TRY primi,2,Sn,Gerçek zamanlı,aktif,btcturk,USDTTRY,level,F7,-1,Bankalararası FX piyasası,USDT/TRY primi (geçmişi sistem biriktirir)
+312,P,USDT/TRY primi,2,Sn,Gerçek zamanlı,aktif,btcturk,USDTTRY,level,F7,-1,Bankalararası FX piyasası,Prim = BtcTurk USDT/TRY / USD/TRY − 1 (%). Fiyat seviyesi değil
 313,P,Yurt dışı hesaplara para transferi,3,A,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 314,P,Konut ve araç fiyatlamasında dövize endeksleme,3,Y,Gerçek zamanlı,pasif-kazima,,,,,0,Kamuya açık web siteleri,İlan siteleri
 315,P,Bireysel yatırımcı sayısı ve BIST'teki payı,2,A,Açıklama bazlı,pasif-ucretli,,,,,0,Borsa İstanbul / MKK,MKK yatırımcı istatistikleri

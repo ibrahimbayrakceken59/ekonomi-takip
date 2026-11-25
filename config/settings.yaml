@@ -1,7 +1,13 @@
 # Ekonomi Takip Sistemi ayarları
-baslangic_tarihi: "2015-01-01"     # geçmiş veri bu tarihten çekilir
+baslangic_tarihi: "2002-01-01"     # geçmiş veri bu tarihten çekilir (verisi olan serilerde)
 zscore_pencere_gun: 756            # ~3 yıl (iş günü)
 zscore_min_gozlem: 120             # bundan az gözlemle z-skor hesaplanmaz
+# Haftalık, aylık ve çeyreklik seriler kendi sıklıklarında değerlendirilir (günlüğe kopyalanmaz):
+# [pencere, en az gözlem] = yaklaşık 3 yıl
+zscore_yerel:
+  H: [156, 52]
+  A: [36, 24]
+  Ç: [12, 8]
 
 # Yayın gecikmesi (geriye dönük testte gelecek verinin kullanılmasını önler)
 yayin_gecikmesi_gun:
@@ -39,12 +45,27 @@ ufuklar:
   gunluk:   {ileri_gun: 5,  aciklama: "1-5 iş günü"}
   haftalik: {ileri_gun: 20, aciklama: "1-4 hafta"}
 
+# Sinyal kapanış verisiyle üretilir; işlem en erken ertesi iş günü yapılabilir
+islem_gecikmesi_gun: 1
+
+# TL mevduat net getirisi için stopaj (6 aya kadar vade, Temmuz 2025 kararı). Oran değişirse güncelleyin.
+mevduat_stopaj: 0.175
+
 # İşlem maliyeti varsayımları (tek yön, yüzde)
 maliyet_yuzde:
   usdtry: 0.30
   gramaltin: 1.00
   xu100: 0.15
   xbank: 0.15
+
+# Trend katmanı (Sürüm 3). Parametreler literatürdeki standart değerlerdir; geçmiş veriye göre AYARLANMAZ.
+teknik:
+  ufuk: 20                 # birleşik sinyalin test ufku (iş günü)
+  trend_esik: 0.5          # 4 trend bileşeninin en az 3'ü aynı yönde olmalı
+  makro_esik: 1.0          # makro skor bu kadar güçlü ve TERS yöndeyse trend sinyali bastırılır
+  atr_kat: 2.0             # stop mesafesi = 2 x ortalama günlük hareket
+  sakli_baslangic: "2022-01-01"   # bu tarihten sonrası saklı test dönemi
+  sakli_test_ac: false     # Ocak kalibrasyonundan sonra TEK SEFER true yapılacak
 
 # Bilinen PPK ve TÜFE takvimi (yeni yıl takvimi açıklanınca güncellenmeli)
 takvim:
