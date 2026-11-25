@@ -81,6 +81,15 @@ def siniflandir(skor, katki_satir, a, fsayi_satir=None):
     return "SİNYAL YOK", uyumlu
 
 
+def nihai_sinif(v, skor, katki_satir, r3, a):
+    """Canlı sinyal ve geçmiş test için TEK ortak kural: temel sınıf + stres rejiminde risk uyarısı."""
+    sinif, uyumlu = siniflandir(skor, katki_satir, a)
+    if pd.notna(skor) and pd.notna(r3) and r3 >= a["sinyal"]["risk_uyarisi_r3_olasilik"]:
+        if (v == "usdtry" and skor > 0) or (v not in ("usdtry", "tlmevduat") and skor < 0):
+            sinif = "RİSK UYARISI"
+    return sinif, uyumlu
+
+
 def _deger_ozeti(sonuc, faktor, n=3):
     """Bir faktörü oluşturan en uç z-skorlu değişkenler ve güncel ham değerleri."""
     Z = sonuc["Z"]; meta = sonuc["meta"]; ham = sonuc["ham"]; P = sonuc["P"]
@@ -106,11 +115,7 @@ def sinyaller(sonuc, istatistik=None, simdi=None):
         S, K = skorla(F, R, yumusat=yum)
         for v in W:
             sk = float(S[v].iloc[-1]) if pd.notna(S[v].iloc[-1]) else 0.0; kat = K[v].iloc[-1].fillna(0).to_dict()
-            sinif, uyumlu = siniflandir(sk, kat, a)
-            if v != "tlmevduat" and v != "usdtry" and rejim_p["R3"] >= a["sinyal"]["risk_uyarisi_r3_olasilik"] and sk < 0:
-                sinif = "RİSK UYARISI"
-            if v == "usdtry" and rejim_p["R3"] >= a["sinyal"]["risk_uyarisi_r3_olasilik"] and sk > 0:
-                sinif = "RİSK UYARISI"
+            sinif, uyumlu = nihai_sinif(v, sk, kat, rejim_p["R3"], a)
             yon = YON[v][0] if sk > 0 else YON[v][1]
             ayrisma = _ayrisma(sonuc, v, sk)
             ana = sorted(kat.items(), key=lambda x: -abs(x[1]))[:3]

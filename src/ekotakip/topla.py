@@ -5,6 +5,7 @@ from .ayarlar import ayarlar, degiskenler, evds_eslesme
 from .depo import Depo
 from . import connectors as C
 
+GERI_DOLDURULUR = ("fred", "yahoo", "evds")
 VARLIKLAR = {"a_usdtry": ("yahoo", "TRY=X"), "a_xu100": ("yahoo", "XU100.IS")}
 
 def seri_adi(no):
@@ -64,8 +65,16 @@ def topla(depo=None, sadece=None):
                 depo.con.execute("DELETE FROM gozlem WHERE seri=?", (seri,)); depo.con.commit()   # kod değişti / ölü eski seri: silinir
         try:
             bas = _baslangic(depo, seri, a["baslangic_tarihi"])
+            geri = False
+            if v["konektor"] in GERI_DOLDURULUR and not depo.durum_al(f"geri_{seri}_{a['baslangic_tarihi']}"):
+                ilk = depo.ilk_tarih(seri)               # başlangıç tarihi geriye çekildiyse bir kez geçmiş doldurulur
+                if ilk and pd.Timestamp(ilk) > pd.Timestamp(a["baslangic_tarihi"]) + timedelta(days=400):
+                    bas = a["baslangic_tarihi"]
+                geri = True
             s = _cek(v["konektor"], v["anahtar"], bas, v)
             n = depo.yaz(seri, s, v["konektor"])
+            if geri and n:
+                depo.durum_yaz(f"geri_{seri}_{a['baslangic_tarihi']}", True)
             if v["konektor"] == "evds":
                 depo.durum_yaz(f"kod_{seri}", v["anahtar"])
                 son, _ = depo.son_tarih(seri)                 # 400 günden eski veri: seri yayımdan kalkmış sayılır

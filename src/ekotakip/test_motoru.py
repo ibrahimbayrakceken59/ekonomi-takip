@@ -4,19 +4,24 @@
 - z-skorlar sadece geçmiş pencereden hesaplanır (rolling), gelecek veri kullanılmaz.
 - Ağırlıklar önceden belirlenmiştir; teste uydurulmaz. Bu yüzden her gün bir "test dışı" gündür.
 - Sinyaller üst üste binmesin diye ufuk kadar aralıkla değerlendirilir.
-- İşlem maliyeti (alış+satış) her sinyalden düşülür."""
+- İşlem maliyeti (alış+satış) her sinyalden düşülür.
+- Sinyal kapanış verisiyle üretilir; getiri ertesi iş gününden itibaren ölçülür (işlem gecikmesi).
+- Sınıflandırma canlı sistemle aynı fonksiyonu kullanır (risk uyarısı dahil).
+- TL mevduat getirisi gerçek TL mevduat faizinden (stopaj düşülerek) hesaplanır."""
 import numpy as np, pandas as pd
 from .ayarlar import ayarlar
-from .sinyal import skorla, siniflandir, FIYAT, W
+from .sinyal import skorla, nihai_sinif, FIYAT, W
 
 
-def _getiri(fiyat, h):
-    return (fiyat.shift(-h) / fiyat - 1) * 100
+def _getiri(fiyat, h, gecikme=0):
+    """t gününde üretilen sinyal için, t+gecikme kapanışından t+gecikme+h kapanışına getiri (%)."""
+    return (fiyat.shift(-(h + gecikme)) / fiyat.shift(-gecikme) - 1) * 100
 
 
 def calistir(sonuc, isinma_gun=500):
     a = ayarlar(); F = sonuc["F"]; R = sonuc["R"]; fiyat = sonuc["fiyat"]
     istat, rapor = {}, []
+    gec = a.get("islem_gecikmesi_gun", 1)
     for ufuk, yum in (("gunluk", 1), ("haftalik", 5)):
         h = a["ufuklar"][ufuk]["ileri_gun"]
         S, K = skorla(F, R, yumusat=yum)
@@ -24,25 +29,28 @@ def calistir(sonuc, isinma_gun=500):
             if v == "tlmevduat":
                 if "a_usdtry" not in fiyat:
                     continue
-                # TL'de kalma getirisi ≈ politika faizi/252*h − kur getirisi (yaklaşık)
-                faiz = sonuc["P"].get(161)
+                # TL'de kalma getirisi = net mevduat faizi (stopaj sonrası) − kur getirisi
+                faiz = sonuc["P"].get(245)
+                if faiz is None or faiz.notna().sum() < 100:
+                    faiz = sonuc["P"].get(161)              # mevduat faizi yoksa politika faizi (yaklaşık)
                 if faiz is None:
                     continue
-                g = faiz / 252 * h - _getiri(fiyat["a_usdtry"], h)
+                net_faiz = faiz * (1 - a.get("mevduat_stopaj", 0.0))
+                g = net_faiz / 252 * h - _getiri(fiyat["a_usdtry"], h, gec)
                 maliyet = 0.0
             else:
                 if FIYAT[v] not in fiyat:
                     continue
-                g = _getiri(fiyat[FIYAT[v]], h)
+                g = _getiri(fiyat[FIYAT[v]], h, gec)
                 maliyet = 2 * a["maliyet_yuzde"].get(v, 0.2)
-            sig = g.rolling(260, min_periods=60).std().shift(h)   # sadece geçmiş oynaklık
+            sig = g.rolling(260, min_periods=60).std().shift(h + gec)   # sadece geçmiş oynaklık
             gunler = S.index[isinma_gun::h]
             kayit = []
             for t in gunler:
                 sk = S.at[t, v]
                 if pd.isna(sk) or pd.isna(g.get(t)):
                     continue
-                sinif, _ = siniflandir(sk, K[v].loc[t].to_dict(), a)
+                sinif, _ = nihai_sinif(v, sk, K[v].loc[t].to_dict(), R.at[t, "R3"], a)
                 yon = np.sign(sk) or 1
                 net = yon * g[t] - maliyet
                 kayit.append({"tarih": t, "sinif": sinif, "skor": sk, "net": net, "ham": g[t], "sigma": sig.get(t)})
@@ -74,6 +82,8 @@ def calistir(sonuc, isinma_gun=500):
                           "guclu_ve_ustu": int(df["sinif"].isin(["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"]).sum()),
                           "isabet_guclu": _ort(df, ["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"], "isabet"),
                           "ort_net_guclu": _ort(df, ["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"], "net"),
+                          "risk_uyarisi_n": int((df["sinif"] == "RİSK UYARISI").sum()),
+                          "isabet_risk": _ort(df, ["RİSK UYARISI"], "isabet"),
                           "buyuk_hareket": int(len(buyuk)),
                           "kacirma_orani": None if pd.isna(yakalanan) else round(1 - float(yakalanan), 2),
                           "ort_oncu_sure_gun": round(float(np.mean(sure)), 1) if sure else None})

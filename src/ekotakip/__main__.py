@@ -25,14 +25,17 @@ def _son_degerler(depo, adet=4):
 def akis(depo, mod="gunluk", topla_=True, bildir=True):
     from .topla import topla
     from .analiz import analiz_et
-    from . import test_motoru, sinyal, uyari, panel, bildirim, metin
+    from . import test_motoru, sinyal, uyari, panel, bildirim, metin, teknik
+    from .ayarlar import degiskenler
     ozet = topla(depo) if topla_ else {"ok": 0, "hata": 0, "atlandi": 0, "hatalar": []}
     sonuc = analiz_et(depo)
     istat = depo.durum_al("backtest_istat")
     bt = depo.durum_al("backtest_rapor", [])
-    if mod == "haftalik" or istat is None:
+    from . import SURUM
+    if mod == "haftalik" or istat is None or depo.durum_al("model_surum") != SURUM:
         istat, bt = test_motoru.calistir(sonuc)
         depo.durum_yaz("backtest_istat", istat); depo.durum_yaz("backtest_rapor", bt)
+        depo.durum_yaz("teknik_test", teknik.karsilastir(sonuc)); depo.durum_yaz("model_surum", SURUM)
     S = sinyal.sinyaller(sonuc, istat)
     R = sonuc["R"]; F = sonuc["F"]
     rapor = {
@@ -45,6 +48,10 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
         "anomaliler": uyari.anomaliler(sonuc), "iliskiler": uyari.iliski_analizi(sonuc),
         "saglik": uyari.veri_sagligi(depo), "backtest": bt, "toplama": ozet,
         "son_degerler": _son_degerler(depo),
+        "surum": SURUM, "veri_tespitleri": {str(k): v for k, v in sonuc.get("tespit", {}).items()},
+        "katalog": {"toplam": len(degiskenler()), "aktif": sum(1 for v in degiskenler() if v["durum"] in ("aktif", "aktif-kod-kesfi"))},
+        "teknik": teknik.analiz(sonuc), "teknik_test": depo.durum_al("teknik_test", []),
+        "revizyon_sayisi": int(depo.con.execute("SELECT COUNT(*) FROM revizyon").fetchone()[0]),
     }
     RAPOR.mkdir(exist_ok=True)
     (RAPOR / "son_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")

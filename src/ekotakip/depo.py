@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS cekim_log(
 CREATE TABLE IF NOT EXISTS sinyal(
   zaman TEXT, varlik TEXT, ufuk TEXT, sinif TEXT, skor REAL, yon TEXT, rejim TEXT, icerik TEXT);
 CREATE TABLE IF NOT EXISTS durum(anahtar TEXT PRIMARY KEY, deger TEXT);
+CREATE TABLE IF NOT EXISTS revizyon(
+  seri TEXT, tarih TEXT, eski_deger REAL, yeni_deger REAL, eski_gelis TEXT, yeni_gelis TEXT);
 """
 
 def simdi():
@@ -33,6 +35,13 @@ class Depo:
         s = s.dropna()
         g = simdi()
         rows = [(seri, pd.Timestamp(t).strftime("%Y-%m-%d"), float(v), g, kaynak) for t, v in s.items()]
+        # Revizyon: kaynak geçmiş bir değeri değiştirdiyse eski değer silinmeden kayda geçer
+        eski = {t: (d, gl) for t, d, gl in self.con.execute(
+            "SELECT tarih, deger, gelis FROM gozlem WHERE seri=? AND tarih>=?", (seri, min(r[1] for r in rows) if rows else "9999"))}
+        rev = [(seri, t, eski[t][0], v, eski[t][1], g) for _, t, v, _, _ in rows
+               if t in eski and abs(eski[t][0] - v) > 1e-9 * max(1.0, abs(v))]
+        if rev:
+            self.con.executemany("INSERT INTO revizyon VALUES(?,?,?,?,?,?)", rev)
         self.con.executemany(
             "INSERT INTO gozlem VALUES(?,?,?,?,?) ON CONFLICT(seri,tarih) DO UPDATE SET "
             "deger=excluded.deger, kaynak=excluded.kaynak, "
@@ -45,6 +54,13 @@ class Depo:
         if df.empty:
             return pd.Series(dtype=float, name=seri)
         return pd.Series(df.deger.values, index=pd.to_datetime(df.tarih), name=seri)
+
+    def ilk_tarih(self, seri):
+        return self.con.execute("SELECT MIN(tarih) FROM gozlem WHERE seri=?", (seri,)).fetchone()[0]
+
+    def revizyonlar(self, seri=None):
+        q = "SELECT * FROM revizyon" + (" WHERE seri=?" if seri else "") + " ORDER BY yeni_gelis"
+        return pd.read_sql(q, self.con, params=(seri,) if seri else ())
 
     def son_tarih(self, seri):
         r = self.con.execute("SELECT MAX(tarih), MAX(gelis) FROM gozlem WHERE seri=?", (seri,)).fetchone()

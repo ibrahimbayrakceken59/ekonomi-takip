@@ -7,7 +7,7 @@ def sinyal_metni(s):
     satir = [f"{ISARET.get(s['sinif'],'')} {s['sinif']} | {s['varlik_adi']} | {s['ufuk_aciklama']}",
              f"Tespit: {s['zaman']} (TSİ)",
              f"Beklenen yön: {s['yon']} (skor {s['skor']:+.2f})",
-             f"Rejim: {s['rejim_adi']} " + " ".join(f"{k}:%{v*100:.0f}" for k, v in s['rejim_olasilik'].items()),
+             f"Rejim (kalibre edilmemiş skor): {s['rejim_adi']} " + " ".join(f"{k}:%{v*100:.0f}" for k, v in s['rejim_olasilik'].items()),
              "Sinyali oluşturan değişkenler:"]
     for d in s["degiskenler"]:
         satir.append(f" • {d['faktor_adi']} (katkı {d['katki']:+.2f})")
@@ -25,13 +25,21 @@ def sinyal_metni(s):
 def gunluk_ozet(rapor):
     r = rapor; rp = r["rejim_olasilik"]
     s = [f"📊 {'HAFTALIK' if r['mod']=='haftalik' else 'GÜNLÜK'} EKONOMİ RAPORU · {r['zaman']}",
-         f"Rejim: {REJIMLER[r['rejim']]} | " + " ".join(f"{k}:%{v*100:.0f}" for k, v in rp.items()), ""]
+         f"Rejim: {REJIMLER[r['rejim']]} | " + " ".join(f"{k}:%{v*100:.0f}" for k, v in rp.items()),
+         "(Rejim yüzdeleri kalibre edilmemiş model skorudur, gerçek olasılık değildir.)", ""]
     s.append("Sinyaller:")
     for x in r["sinyaller"]:
         if x["sinif"] != "SİNYAL YOK":
             s.append(f" {ISARET[x['sinif']]} {x['varlik_adi']} ({x['ufuk']}): {x['sinif']} · {x['yon']}")
     if not any(x["sinif"] != "SİNYAL YOK" for x in r["sinyaller"]):
         s.append(" Sinyal yok. İşlem önerisi yok.")
+    tk = r.get("teknik") or []
+    if tk:
+        s += ["", "Trend katmanı (izleme, işlem önerisi değil):"]
+        for t in tk:
+            ek = f" · stop {t['stop']:.2f} (%{t['stop_mesafe_yuzde']:.1f})" if t.get("stop") else ""
+            s.append(f" • {t['varlik_adi']}: trend {t['trend_skor']:+.2f} · makro {t['makro_skor'] if t['makro_skor'] is not None else '—'}"
+                     f" · {t['uyum']} → birleşik: {t['birlesik']}{ek}")
     if r["uyarilar"]:
         s += ["", "Erken uyarılar:"] + [f" [{u['durum']}] {u['baslik']}: {u['aciklama']}" for u in r["uyarilar"]]
     if r["anomaliler"]:
@@ -45,6 +53,8 @@ def gunluk_ozet(rapor):
     if th.get("hatalar"):
         s += ["", f"Veri çekme hataları ({len(th['hatalar'])}):"] + [f" • {h}" for h in th["hatalar"][:8]]
     ks = [d for d in r["saglik"] if d["kesinti"]]
+    kat = r.get("katalog", {})
     s += ["", f"Veri sağlığı: {len(r['saglik'])-len(ks)}/{len(r['saglik'])} seri güncel" +
-          (f" · kesinti: {', '.join(str(d['no']) for d in ks[:12])}{'…' if len(ks)>12 else ''}" if ks else "")]
+          (f" · kesinti: {', '.join(str(d['no']) for d in ks[:12])}{'…' if len(ks)>12 else ''}" if ks else "") +
+          (f" · katalog kapsamı: {kat['aktif']}/{kat['toplam']} değişken otomatik izleniyor" if kat else "")]
     return "\n".join(s)

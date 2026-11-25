@@ -19,8 +19,15 @@ def _is_gunleri(bas, son):
     return pd.bdate_range(bas, son)
 
 
+YEREL = {"H": "W-FRI", "A": "MS", "Ç": "QS"}            # kendi sıklığında değerlendirilen seriler
+DONEM = {  # dönüşüm → (haftalık, aylık, çeyreklik) dönem sayısı
+    "chg20": {"H": 4, "A": 1, "Ç": 1}, "yoy": {"H": 52, "A": 12, "Ç": 4},
+    "mom": {"H": 4, "A": 1, "Ç": 1}, "fark4": {"H": 4, "A": 1, "Ç": 1}}
+TESPIT = {}   # veri tanımıyla ilgili otomatik tespitler (rapora yazılır)
+
+
 def donustur(s, tur):
-    """Ham seriyi analiz edilecek forma çevirir. Seri kendi sıklığında gelir."""
+    """Günlük (ya da olay bazlı) seriyi analiz edilecek forma çevirir."""
     if s.empty:
         return s
     s = s.sort_index()
@@ -30,20 +37,47 @@ def donustur(s, tur):
     if tur == "yoy":
         return gunluk.pct_change(260, fill_method=None) * 100
     if tur == "mom":
-        aylik = s.resample("MS").last()
-        return (aylik.pct_change(fill_method=None) * 100)
+        return s.resample("MS").last().pct_change(fill_method=None) * 100
+    if tur == "fark4":
+        return gunluk.diff(20)
     if tur == "count":
         return gunluk.rolling(30, min_periods=1).sum()
     return s  # level, vol, tone
 
 
+def _akim(n, no=None):
+    """Haftalık akım serisi. Seri yıl başından birikimli yayımlanıyorsa haftalık akıma çevrilir.
+    Tespit: yılın ilk değeri, önceki yılın son değerinden belirgin küçükse (sıfırlanma) birikimlidir."""
+    yil = n.index.year
+    sinir = [(n[yil == y].iloc[0], n[yil == y - 1].iloc[-1]) for y in sorted(set(yil))[1:] if (yil == y - 1).any()]
+    sifirlanma = [abs(a) < 0.5 * abs(b) for a, b in sinir if b != 0]
+    birikimli = len(sifirlanma) >= 3 and sum(sifirlanma) / len(sifirlanma) >= 0.7
+    if no is not None:
+        TESPIT[no] = "yıl başından birikimli (haftalık akıma çevrildi)" if birikimli else "haftalık akım"
+    akim = n.groupby(yil).diff().fillna(n) if birikimli else n
+    return akim.rolling(4, min_periods=4).sum()
+
+
+def donustur_yerel(n, tur, siklik, no=None):
+    """Haftalık/aylık/çeyreklik seriyi kendi sıklığında dönüştürür (günlüğe kopyalamadan)."""
+    if tur == "akim4":
+        return _akim(n, no)
+    k = DONEM.get(tur, {}).get(siklik)
+    if tur in ("chg20", "yoy", "mom"):
+        return n.pct_change(k, fill_method=None) * 100
+    if tur == "fark4":
+        return n.diff(k)
+    return n
+
+
 def panel_kur(depo, bugun=None):
-    """Zaman-noktası doğru, iş günü frekansında, dönüştürülmüş değişken paneli + varlık fiyatları."""
+    """Zaman-noktası doğru, iş günü frekansında, dönüştürülmüş değişken paneli + varlık fiyatları.
+    Haftalık/aylık seriler kendi sıklığında dönüştürülüp z-skorlanır, yayın gecikmesi kadar kaydırılır,
+    sonra iş günlerine taşınır. Böylece etkin gözlem sayısı şişirilmez."""
     a = ayarlar(); bugun = pd.Timestamp(bugun or pd.Timestamp.today().normalize())
     idx = _is_gunleri(a["baslangic_tarihi"], bugun)
-    gec = a["yayin_gecikmesi_gun"]
-    sutunlar, meta = {}, {}
-    ham = {}
+    gec = a["yayin_gecikmesi_gun"]; yerel_pencere = a.get("zscore_yerel", {})
+    sutunlar, meta, ham, Zy = {}, {}, {}, {}
     for v in degiskenler():
         if v["durum"] not in ("aktif", "aktif-kod-kesfi"):
             continue
@@ -51,9 +85,20 @@ def panel_kur(depo, bugun=None):
         if s.empty:
             continue
         ham[v["no"]] = s
-        t = donustur(s, v["donusum"] or "level")
-        t.index = t.index + pd.Timedelta(days=gec.get(v["siklik"], 1))  # yayın gecikmesi
-        sutunlar[v["no"]] = t.groupby(level=0).last().reindex(idx, method="ffill")
+        tur = v["donusum"] or "level"
+        kay = pd.Timedelta(days=gec.get(v["siklik"], 1))       # yayın gecikmesi
+        if v["siklik"] in YEREL and v["siklik"] in yerel_pencere:
+            n = s.resample(YEREL[v["siklik"]]).last().dropna()
+            t = donustur_yerel(n, tur, v["siklik"], v["no"])
+            w, mn = yerel_pencere[v["siklik"]]
+            z = ((t - t.rolling(w, min_periods=mn).mean()) / t.rolling(w, min_periods=mn).std().replace(0, np.nan)).clip(-5, 5)
+            t.index = t.index + kay; z.index = z.index + kay
+            sutunlar[v["no"]] = t.groupby(level=0).last().reindex(idx, method="ffill")
+            Zy[v["no"]] = z.groupby(level=0).last().reindex(idx, method="ffill")
+        else:
+            t = donustur(s, tur)
+            t.index = t.index + kay
+            sutunlar[v["no"]] = t.groupby(level=0).last().reindex(idx, method="ffill")
         meta[v["no"]] = v
     fiyat = {}
     for k in ("a_usdtry", "a_xu100"):
@@ -66,6 +111,9 @@ def panel_kur(depo, bugun=None):
         fiyat["a_xbank"] = ham[401].reindex(idx, method="ffill")
     # türetilmiş değişkenler
     dv = {v["no"]: v for v in degiskenler()}
+    if 312 in ham and "a_usdtry" in fiyat:        # USDT/TRY primi: kripto kuru / resmi kur − 1
+        u = ham[312].resample("B").last()
+        sutunlar[312] = (u / fiyat["a_usdtry"].reindex(u.index) - 1).mul(100).reindex(idx, method="ffill", limit=3)
     if 161 in sutunlar and 189 in sutunlar:
         sutunlar[162] = sutunlar[161] - sutunlar[189]; meta[162] = dv[162]
     if "a_usdtry" in fiyat:
@@ -83,15 +131,19 @@ def panel_kur(depo, bugun=None):
         meta[381] = dv[381]
     P = pd.DataFrame(sutunlar, index=idx)
     F = pd.DataFrame(fiyat, index=idx)
-    return P, F, meta, ham
+    return P, F, meta, ham, pd.DataFrame(Zy, index=idx)
 
 
-def zskor(P):
+def zskor(P, Zyerel=None):
+    """Günlük seriler için 3 yıllık yürüyen z-skor; haftalık/aylık seriler için kendi sıklığında hesaplanmış z."""
     a = ayarlar(); w = a["zscore_pencere_gun"]; mn = a["zscore_min_gozlem"]
     ort = P.rolling(w, min_periods=mn).mean()
     ss = P.rolling(w, min_periods=mn).std()
-    Z = (P - ort) / ss.replace(0, np.nan)
-    return Z.clip(-5, 5)
+    Z = ((P - ort) / ss.replace(0, np.nan)).clip(-5, 5)
+    if Zyerel is not None:
+        for c in Zyerel.columns:
+            Z[c] = Zyerel[c]
+    return Z
 
 
 def faktorler(Z, meta):
@@ -120,8 +172,8 @@ def _g(F, k):
 
 
 def rejim_olasiliklari(F):
-    """Kural tabanlı başlangıç rejim modeli. Az sayıda tarihsel kriz olduğu için
-    olasılıklar yumuşak (softmax) tutulur; gözlem döneminden sonra kalibre edilecek."""
+    """Kural tabanlı başlangıç rejim modeli. Çıktı softmax ile normalleştirilmiş SKORDUR, kalibre edilmiş
+    olasılık değildir; raporlarda öyle etiketlenir. Gözlem döneminden sonra geçmiş verilere göre kalibre edilecek."""
     F = F.fillna(0)
     d4 = _g(F, "F4").diff(20)
     skor = pd.DataFrame({
@@ -135,8 +187,9 @@ def rejim_olasiliklari(F):
 
 
 def analiz_et(depo, bugun=None):
-    P, Fiyat, meta, ham = panel_kur(depo, bugun)
-    Z = zskor(P)
+    P, Fiyat, meta, ham, Zy = panel_kur(depo, bugun)
+    Z = zskor(P, Zy)
     F, Fsayi = faktorler(Z, meta)
     R = rejim_olasiliklari(F)
-    return {"P": P, "Z": Z, "F": F, "Fsayi": Fsayi, "R": R, "fiyat": Fiyat, "meta": meta, "ham": ham}
+    return {"P": P, "Z": Z, "F": F, "Fsayi": Fsayi, "R": R, "fiyat": Fiyat, "meta": meta, "ham": ham,
+            "tespit": dict(TESPIT)}

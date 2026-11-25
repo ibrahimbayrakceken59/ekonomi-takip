@@ -8,3 +8,5 @@ RAPOR = KOK / "rapor"
 # Klasörler yoksa oluştur (boş klasörler git deposunda saklanmaz)
 for _k in (DATA, RAPOR):
     _k.mkdir(parents=True, exist_ok=True)
+
+SURUM = "3.0"   # model/veri tanımı sürümü: değişince geçmiş test yeniden hesaplanır

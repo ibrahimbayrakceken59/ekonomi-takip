@@ -22,6 +22,12 @@ ARAMA = {  # no: (zorunlu regex, dışla regex)
  371: (r"t[uü]fe bazl[ıi] reel efektif", r"geli[sş]"),
  421: (r"konut fiyat endeksi", r"birim|il bazl"),
 }
+# Sabit kodu olan ama tanımı/birimi doğrulanacak seriler: adaylar listelenir, üretim kodu DEĞİŞTİRİLMEZ
+DOGRULA = {
+ 167: r"rezerv",
+ 168: r"rezerv|swap",
+ 301: r"parite etkisi|yurt ?i[cç]i yerle[sş]ik.*(d[oö]viz|yabanc[ıi] para)",
+}
 FREK_ONCELIK = {"GÜNLÜK": 0, "İŞ GÜNÜ": 0, "HAFTALIK(CUMA)": 1, "HAFTALIK": 1, "AYLIK": 2, "ÜÇ AYLIK": 3}
 
 def _guncel(end):
@@ -61,6 +67,13 @@ def kesfet():
                             "grup": r.get("DATAGROUP_CODE", "")})
         if len(m):
             secim.append({"no": no, "kod": m.iloc[0]["SERIE_CODE"], "ad": m.iloc[0]["SERIE_NAME"]})
+    ad = meta["SERIE_NAME"].fillna("").str.lower()
+    for no, desen in DOGRULA.items():
+        m = meta[ad.str.contains(desen, regex=True) & meta["END_DATE"].map(_guncel)
+                 & meta["FREQUENCY_STR"].astype(str).str.startswith("HAFTALIK")]
+        for _, r in m.sort_values("SERIE_CODE").head(40).iterrows():
+            adaylar.append({"no": no, "kod": r["SERIE_CODE"], "ad": r["SERIE_NAME"], "siklik": r["FREQUENCY_STR"],
+                            "son": r["END_DATE"], "grup": r.get("DATAGROUP_CODE", ""), "amac": "dogrulama"})
     with open(CONFIG / "evds_kodlar.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["no", "kod", "ad"]); w.writeheader(); w.writerows(secim)
     pd.DataFrame(adaylar).to_csv(DATA / "evds_adaylar.csv", index=False)
