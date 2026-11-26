@@ -212,8 +212,8 @@ Birleşik sinyal trendi izler, ancak makro model ters yönde güçlüyse sinyal 
 <div class="kart" style="overflow-x:auto"><table><tr><th>Varlık</th><th>Trend</th><th>12 ay</th><th>3 ay</th><th>200g ort.</th><th>Kırılım</th><th>Makro</th><th>Uyum</th><th>Birleşik</th><th>Stop</th></tr>{tk}</table></div>
 
 <h2>Üçlü karşılaştırma (20 iş günü ufuk)</h2>
-<div class="not">Aynı kurallarla üç model: sadece makro, sadece trend, ikisinin birleşimi. Ertesi gün uygulama ve işlem maliyeti dahildir. Şu an yalnızca geliştirme dönemi (2022 öncesi) gösterilir;
-2022 sonrası saklı tutulur ve Ocak kalibrasyonundan sonra tek sefer açılacaktır. "Al-tut" sütunu aynı günlerde varlığı sadece tutmanın ortalama getirisidir.</div>
+<div class="not">Aynı kurallarla üç model: sadece makro, sadece trend, ikisinin birleşimi. Getiriler TL mevduata göre fazla getiridir (net mevduat faizi düşülmüş); ertesi gün uygulama ve işlem maliyeti dahildir. Şu an yalnızca geliştirme dönemi (2022 öncesi) gösterilir;
+2022 sonrası saklı tutulur ve Ocak kalibrasyonundan sonra tek sefer açılacaktır. "Al-tut" sütunu aynı günlerde varlığı sadece tutmanın mevduata göre ortalama fazla getirisidir.</div>
 <div class="kart" style="overflow-x:auto"><table><tr><th>Varlık</th><th>Model</th><th>Dönem</th><th>İşlem</th><th>İsabet</th><th>Ort. net %</th><th>Toplam net %</th><th>Al-tut ort. %</th></tr>{tt}</table></div>
 
 <h2>Ayrıntılar</h2>

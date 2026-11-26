@@ -23,11 +23,7 @@ ARAMA = {  # no: (zorunlu regex, dışla regex)
  421: (r"konut fiyat endeksi", r"birim|il bazl"),
 }
 # Sabit kodu olan ama tanımı/birimi doğrulanacak seriler: adaylar listelenir, üretim kodu DEĞİŞTİRİLMEZ
-DOGRULA = {
- 167: r"rezerv",
- 168: r"rezerv|swap",
- 301: r"parite etkisi|yurt ?i[cç]i yerle[sş]ik.*(d[oö]viz|yabanc[ıi] para)",
-}
+DOGRULA = {}   # 167, 168, 301 Kasım 2026'da resmi açıklamalarla doğrulandı
 FREK_ONCELIK = {"GÜNLÜK": 0, "İŞ GÜNÜ": 0, "HAFTALIK(CUMA)": 1, "HAFTALIK": 1, "AYLIK": 2, "ÜÇ AYLIK": 3}
 
 def _guncel(end):

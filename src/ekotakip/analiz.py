@@ -84,6 +84,10 @@ def panel_kur(depo, bugun=None):
         s = depo.oku(seri_adi(v["no"]))
         if s.empty:
             continue
+        if v["no"] == 168:                      # bin TL → milyar dolar (kur etkisini ayıklar)
+            k = depo.oku("a_usdtry")
+            if not k.empty:
+                s = (s / k.reindex(s.index, method="ffill") / 1e6).dropna()
         ham[v["no"]] = s
         tur = v["donusum"] or "level"
         kay = pd.Timedelta(days=gec.get(v["siklik"], 1))       # yayın gecikmesi

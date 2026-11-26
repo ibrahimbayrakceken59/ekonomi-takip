@@ -14,7 +14,7 @@ import numpy as np, pandas as pd
 from .ayarlar import ayarlar
 from .sinyal import skorla, FIYAT, VARLIK_ADI
 
-VARSAYILAN = {"ufuk": 20, "trend_esik": 0.5, "makro_esik": 1.0, "atr_kat": 2.0,
+VARSAYILAN = {"ufuk": 20, "trend_esik": 0.5, "makro_esik": 1.0, "atr_kat": 2.0, "min_stop_yuzde": 2.0,
               "sakli_baslangic": "2022-01-01", "sakli_test_ac": False, "isinma_gun": 300}
 YON_AD = {"usdtry": ("dolar yükseliş", "dolar düşüş"), "gramaltin": ("yükseliş", "düşüş"),
           "xu100": ("yükseliş", "düşüş"), "xbank": ("yükseliş", "düşüş")}
@@ -85,7 +85,8 @@ def analiz(sonuc):
                 else "uyumlu" if np.sign(s_makro) == np.sign(son["skor"]) and abs(s_makro) >= a["makro_esik"]
                 else "makro ters, işlem yok" if np.sign(s_makro) == -np.sign(son["skor"]) and abs(s_makro) >= a["makro_esik"]
                 else "makro nötr")
-        stop = son["fiyat"] - poz * a["atr_kat"] * son["atr"] if poz else None
+        mesafe = max(a["atr_kat"] * son["atr"], son["fiyat"] * a["min_stop_yuzde"] / 100)
+        stop = son["fiyat"] - poz * mesafe if poz else None
         out.append({
             "varlik": v, "varlik_adi": VARLIK_ADI[v], "tarih": str(t.dropna(subset=["skor"]).index[-1].date()),
             "fiyat": round(float(son["fiyat"]), 4), "trend_skor": round(float(son["skor"]), 2),
@@ -94,13 +95,28 @@ def analiz(sonuc):
             "makro_skor": None if np.isnan(s_makro) else round(s_makro, 2), "uyum": uyum,
             "birlesik": "yok" if poz == 0 else YON_AD[v][0 if poz > 0 else 1],
             "stop": None if stop is None else round(float(stop), 4),
-            "stop_mesafe_yuzde": None if stop is None else round(float(a["atr_kat"] * son["atr"] / son["fiyat"] * 100), 2),
+            "stop_mesafe_yuzde": None if stop is None else round(float(mesafe / son["fiyat"] * 100), 2),
         })
     return out
 
 
+def _mevduat_getirisi(sonuc, idx, h):
+    """Aynı ufukta TL mevduatın net (stopaj sonrası) getirisi, %. Mevduat faizi yoksa politika faizi."""
+    A = ayarlar(); P = sonuc.get("P")
+    if P is None:
+        return pd.Series(0.0, index=idx)
+    faiz = P.get(245)
+    if faiz is None or faiz.notna().sum() < 100:
+        faiz = P.get(161)
+    if faiz is None:
+        return pd.Series(0.0, index=idx)
+    return (faiz.reindex(idx).ffill() * (1 - A.get("mevduat_stopaj", 0.0)) / 252 * h).fillna(0.0)
+
+
 def karsilastir(sonuc):
     """Üç modelin karşılaştırmalı testi: 20 günlük ufuk, ertesi gün uygulama, maliyet düşülür, örtüşmeyen adımlar.
+    Getiri TL mevduata GÖRE ölçülür: "yükseliş" sinyali varlık mevduatı geçerse, "düşüş" sinyali mevduat varlığı geçerse kazanır.
+    Al-tut sütunu da mevduata göre fazla getiridir (Türkiye'de nominal getiri enflasyonla şişer).
     Geliştirme dönemi her zaman raporlanır; saklı dönem yalnızca `sakli_test_ac` açıkken."""
     a = _ayar(); A = ayarlar(); h = a["ufuk"]; gec = A.get("islem_gecikmesi_gun", 1)
     S, _ = skorla(sonuc["F"], sonuc["R"])
@@ -111,7 +127,7 @@ def karsilastir(sonuc):
             continue
         f = sonuc["fiyat"][fk].dropna()
         t = ozellikler(f)
-        g = (f.shift(-(h + gec)) / f.shift(-gec) - 1) * 100
+        g = (f.shift(-(h + gec)) / f.shift(-gec) - 1) * 100 - _mevduat_getirisi(sonuc, f.index, h)  # TL mevduata göre fazla getiri
         mal = A.get("maliyet_yuzde", {}).get(v, 0.2)
         s = S[v].reindex(f.index).ffill()
         poz = {"makro": np.sign(s).where(s.abs() >= a["makro_esik"], 0.0),

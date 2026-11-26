@@ -15,7 +15,7 @@ def sinyal_metni(s):
             satir.append(f"    - {o['degisken']}: {o['deger']} [{o['veri_tarihi']}, {o['kaynak']}] z={o['z']:+.2f}")
     satir += [f"Neden birlikte önemli: {s['neden']}",
               f"Hedef: {s['hedef']}", f"Geçersizlik: {s['gecersizlik']}", f"Risk/getiri: {s['risk_getiri']}",
-              f"Tarihsel olasılık: {s['tarihsel_olasilik']}", f"Öznel güven: {s['oznel_guven']}",
+              f"Tarihsel olasılık: {s['tarihsel_olasilik']}",
               "Geçersiz kılabilecekler: " + "; ".join(s["gecersiz_kilar"]),
               f"Fiyatlama: {s.get('fiyatlama','')}",
               f"Veri tazeliği: {s['veri_tazeligi']}",
@@ -33,6 +33,9 @@ def gunluk_ozet(rapor):
             s.append(f" {ISARET[x['sinif']]} {x['varlik_adi']} ({x['ufuk']}): {x['sinif']} · {x['yon']}")
     if not any(x["sinif"] != "SİNYAL YOK" for x in r["sinyaller"]):
         s.append(" Sinyal yok. İşlem önerisi yok.")
+    if r.get("bastirilan"):
+        s += ["", f"Anlık bildirim gönderilmeyenler (geçmiş isabeti %50'nin altında ya da yetersiz veri, {len(r['bastirilan'])}):"] + \
+             [f" • {b}" for b in r["bastirilan"]]
     tk = r.get("teknik") or []
     if tk:
         s += ["", "Trend katmanı (izleme, işlem önerisi değil):"]

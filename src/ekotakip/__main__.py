@@ -58,15 +58,22 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
     yol = panel.uret(rapor)
     # yeni ve önemli sinyaller için anlık bildirim (aynı sinyal tekrar gönderilmez)
     onceki = set(map(tuple, depo.durum_al("son_onemli", [])))
-    simdi = set()
+    simdi = set(); bastirilan = []
+    from .ayarlar import ayarlar
+    esik = ayarlar()["sinyal"].get("bildirim_min_isabet", 0.5)
     for s in S:
         if s["sinif"] in ("ÇOK GÜÇLÜ FIRSAT", "GÜÇLÜ FIRSAT", "RİSK UYARISI"):
             anahtar = (s["varlik"], s["ufuk"], s["sinif"], s["yon"])
             simdi.add(anahtar)
             depo.sinyal_kaydet(s)
-            if bildir and anahtar not in onceki:
+            guvenilir = s.get("gecmis_isabet") is not None and s["gecmis_isabet"] >= esik
+            if not guvenilir:
+                bastirilan.append(f"{s['varlik_adi']} ({s['ufuk']}) {s['sinif']}: {s['tarihsel_olasilik']}")
+            elif bildir and anahtar not in onceki:
                 bildirim.gonder(metin.sinyal_metni(s))
     depo.durum_yaz("son_onemli", [list(x) for x in simdi])
+    rapor["bastirilan"] = bastirilan
+    (RAPOR / "son_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     # veri kesintisi bildirimi
     kes = sorted(d["no"] for d in rapor["saglik"] if d["kesinti"])
     onceki_kes = set(depo.durum_al("son_kesinti", []))
