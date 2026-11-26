@@ -35,6 +35,7 @@ anomali_z: 3.0
 
 # Sinyal sınıfları (skor = rejime göre ağırlıklı faktör toplamı, kendi 3 yıllık geçmişine göre z-skor)
 sinyal:
+  bildirim_min_isabet: 0.5     # geçmiş isabeti bunun altındaki sinyal Telegram'a anlık gönderilmez, sadece günlük özette listelenir
   cok_guclu: {skor: 2.0, min_faktor: 3}
   guclu:     {skor: 1.5, min_faktor: 2}
   izleme:    {skor: 1.0, min_faktor: 1}
@@ -64,6 +65,7 @@ teknik:
   trend_esik: 0.5          # 4 trend bileşeninin en az 3'ü aynı yönde olmalı
   makro_esik: 1.0          # makro skor bu kadar güçlü ve TERS yöndeyse trend sinyali bastırılır
   atr_kat: 2.0             # stop mesafesi = 2 x ortalama günlük hareket
+  min_stop_yuzde: 2.0      # yönetilen kurda günlük hareket çok küçük; stop en az bu kadar uzak
   sakli_baslangic: "2022-01-01"   # bu tarihten sonrası saklı test dönemi
   sakli_test_ac: false     # Ocak kalibrasyonundan sonra TEK SEFER true yapılacak
 

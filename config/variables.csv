@@ -165,8 +165,8 @@ no,grup,degisken,katman,siklik,veri_turu,durum,konektor,anahtar,donusum,faktor,i
 164,I,Ortalama fonlama maliyeti ve fonlama yöntemi,2,G,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 165,I,PPK metni ve yönlendirme dili,2,O,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
 166,I,Enflasyon raporu ve ara hedefler,2,Ç,Olay bazlı,pasif-nitel,,,,,0,Nitel olay,TCMB metinleri LLM ile ton analizi
-167,I,TCMB brüt rezervi,2,H,Açıklama bazlı,aktif,evds,TP.AB.C2,chg20,F6,1,TCMB EVDS 3,Seviye yerine 4 haftalık % değişim. Seri tanımı doğrulanacak (kesif adayları)
-168,I,TCMB swap hariç net rezervi,1,H,Türetilmiş,aktif,evds,TP.AB.N06,fark4,F6,1,Sistem içinde hesaplanır,Seviye yerine 4 haftalık mutlak değişim. Seri tanımı ve birimi doğrulanacak (kesif adayları)
+167,I,TCMB brüt döviz rezervi (altın hariç),2,H,Açıklama bazlı,aktif,evds,TP.AB.C2,chg20,F6,1,TCMB EVDS 3,Milyon dolar. 13.11.2026 değeri (59.250) TCMB açıklamasıyla doğrulandı. Altın dahil toplam rezerv değildir
+168,I,TCMB net rezervi (swap dahil),1,H,Türetilmiş,aktif,evds,TP.AB.N06,fark4,F6,1,TCMB EVDS 3,EVDS'de bin TL; sistem kurla milyar dolara çevirir. 13.11.2026 değeri (~41 milyar $) TCMB açıklamasıyla doğrulandı. Swap hariç net rezerv ayrı seri değildir
 169,I,TCMB'nin döviz alım-satımı (tahmini),2,G,Türetilmiş,pasif-tahmin,,,,,0,Doğrudan yayımlanmıyor,Doğrudan yayımlanmıyor; rezerv değişiminden ve piyasa haberlerinden tahmin
 170,I,Swap anlaşmaları (bankalarla ve diğer merkez bankalarıyla),2,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
 171,I,Zorunlu karşılık oranları (TL ve döviz),2,O,Açıklama bazlı,pasif-planli,,,,,0,TCMB EVDS 3,
