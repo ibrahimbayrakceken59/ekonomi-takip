@@ -13,7 +13,7 @@ zscore_yerel:
 yayin_gecikmesi_gun:
   Sn: 0
   G: 1
-  H: 7
+  H: 6           # TCMB haftalık verileri perşembe açıklar (cuma tarihli veri + 6 gün)
   A: 45
   Ç: 75
   Y: 120
