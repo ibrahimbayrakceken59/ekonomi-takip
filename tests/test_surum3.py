@@ -50,7 +50,14 @@ def test_sakli_donem_kapali(monkeypatch):
     S = pd.DataFrame({"usdtry": np.sin(np.arange(len(f)) / 50) * 2}, index=f.index)
     monkeypatch.setattr(teknik, "skorla", lambda F, R: (S, None))
     monkeypatch.setattr(teknik, "FIYAT", {"usdtry": "a_usdtry"})
-    rap = teknik.karsilastir({"F": F, "R": R, "fiyat": {"a_usdtry": f}})
+    rap = teknik.karsilastir({"F": F, "R": R, "P": pd.DataFrame({161: 10.0}, index=f.index), "fiyat": {"a_usdtry": f}})
     assert rap and all(r["donem"] == "gelistirme" for r in rap)
     assert {r["model"] for r in rap} == {"makro", "trend", "birlesik"}
     assert all(r["bitis"] < "2022-01-01" for r in rap)
+
+
+def test_mevduat_getirisi_dusulur():
+    idx = pd.bdate_range("2020-01-01", periods=300)
+    P = pd.DataFrame({161: 25.2}, index=idx)
+    g = teknik._mevduat_getirisi({"P": P}, idx, 20)
+    assert abs(g.iloc[-1] - 25.2 * (1 - 0.175) / 252 * 20) < 1e-9
