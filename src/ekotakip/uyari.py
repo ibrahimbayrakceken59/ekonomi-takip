@@ -143,3 +143,39 @@ def veri_sagligi(depo):
                     "son_cekim": l["zaman"] if l is not None else None, "cekim_durumu": l["durum"] if l is not None else "hiç",
                     "gun": gun, "kesinti": bool(kesik)})
     return out
+
+
+# Model tahmini değil, açıklanmış veri olayı: kritik haftalık serilerde olağan dışı hareket.
+# Geriye dönük test gerektirmez; resmi veri açıklandığı gün bildirilir.
+SOK_SERILERI = {
+    167: ("TCMB brüt döviz rezervi", "fark", 1e-3, "milyar $"),     # EVDS milyon $ → milyar $
+    168: ("TCMB net rezervi", "fark", 1.0, "milyar $"),             # analizde milyar $'a çevrildi
+    301: ("Yerleşiklerin döviz mevduatı akımı", "akim", 1e-3, "milyar $"),
+    281: ("Yabancıların haftalık hisse alım-satımı", "akim", 1.0, "milyon $"),
+}
+
+
+def veri_soklari(sonuc, esik=2.5, pencere=156):
+    out = []
+    for no, (ad, tur, carpan, birim) in SOK_SERILERI.items():
+        s = sonuc.get("ham", {}).get(no)
+        if s is None or len(s.dropna()) < 60:
+            continue
+        s = s.dropna().resample("W-FRI").last().dropna() * carpan
+        d = s.diff() if tur == "fark" else s
+        d = d.dropna()
+        if len(d) < 60:
+            continue
+        gecmis = d.iloc[-pencere - 1:-1]
+        sd = gecmis.std()
+        if not sd or pd.isna(sd):
+            continue
+        z = (d.iloc[-1] - gecmis.mean()) / sd
+        if abs(z) < esik:
+            continue
+        hareket = f"{d.iloc[-1]:+,.1f} {birim}"
+        seviye = f" (seviye {s.iloc[-1]:,.1f} {birim})" if tur == "fark" else ""
+        out.append({"durum": "GERÇEKLEŞMİŞ", "baslik": f"Veri şoku: {ad}", "no": no, "tarih": str(s.index[-1].date()), "z": round(float(z), 1),
+                    "aciklama": f"{s.index[-1].date()} haftası {hareket}{seviye}. Son 3 yılın haftalık hareketlerine göre {z:+.1f} standart sapma. "
+                                "Bu bir model tahmini değil, açıklanmış resmi veridir."})
+    return out

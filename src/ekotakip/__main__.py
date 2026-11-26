@@ -44,7 +44,7 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
         "rejim_olasilik": {k: float(v) for k, v in R.iloc[-1].items()} if len(R) else {},
         "faktorler": {k: (None if pd.isna(v) else float(v)) for k, v in F.iloc[-1].items()} if len(F) else {},
         "faktor_uye": {k: int(v) for k, v in sonuc["Fsayi"].iloc[-1].items()} if len(sonuc["Fsayi"]) else {},
-        "sinyaller": S, "uyarilar": uyari.erken_uyarilar(sonuc) + uyari.rejim_gecisi(R),
+        "sinyaller": S, "uyarilar": uyari.veri_soklari(sonuc) + uyari.erken_uyarilar(sonuc) + uyari.rejim_gecisi(R),
         "anomaliler": uyari.anomaliler(sonuc), "iliskiler": uyari.iliski_analizi(sonuc),
         "saglik": uyari.veri_sagligi(depo), "backtest": bt, "toplama": ozet,
         "son_degerler": _son_degerler(depo),
@@ -74,6 +74,15 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
     depo.durum_yaz("son_onemli", [list(x) for x in simdi])
     rapor["bastirilan"] = bastirilan
     (RAPOR / "son_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    # veri şoku bildirimi (her veri tarihi için bir kez)
+    onceki_sok = set(depo.durum_al("son_sok", []))
+    for u in rapor["uyarilar"]:
+        if u["baslik"].startswith("Veri şoku"):
+            k = f"{u['no']}|{u['tarih']}"
+            if bildir and k not in onceki_sok:
+                bildirim.gonder(f"🚨 {u['baslik']}\n{u['aciklama']}")
+            onceki_sok.add(k)
+    depo.durum_yaz("son_sok", sorted(onceki_sok)[-50:])
     # veri kesintisi bildirimi
     kes = sorted(d["no"] for d in rapor["saglik"] if d["kesinti"])
     onceki_kes = set(depo.durum_al("son_kesinti", []))
