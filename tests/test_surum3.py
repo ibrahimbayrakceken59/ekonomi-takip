@@ -61,3 +61,22 @@ def test_mevduat_getirisi_dusulur():
     P = pd.DataFrame({161: 25.2}, index=idx)
     g = teknik._mevduat_getirisi({"P": P}, idx, 20)
     assert abs(g.iloc[-1] - 25.2 * (1 - 0.175) / 252 * 20) < 1e-9
+
+
+def test_veri_soku_rezerv_dususu():
+    from ekotakip import uyari
+    idx = pd.date_range("2022-01-07", periods=200, freq="W-FRI")
+    rng = np.random.default_rng(5)
+    s = pd.Series(60000 + rng.normal(0, 800, 200).cumsum(), index=idx)
+    s.iloc[-1] = s.iloc[-2] - 8874          # 20 Kasım 2026 benzeri düşüş
+    out = uyari.veri_soklari({"ham": {167: s}})
+    assert out and out[0]["no"] == 167 and out[0]["z"] < -2.5
+
+
+def test_veri_soku_normalde_sessiz():
+    from ekotakip import uyari
+    idx = pd.date_range("2022-01-07", periods=200, freq="W-FRI")
+    rng = np.random.default_rng(6)
+    s = pd.Series(60000 + rng.normal(0, 800, 200).cumsum(), index=idx)
+    s.iloc[-1] = s.iloc[-2] + 100
+    assert uyari.veri_soklari({"ham": {167: s}}) == []
