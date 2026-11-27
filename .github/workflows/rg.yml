@@ -2,36 +2,33 @@ name: Resmi Gazete fihrist
 on:
   push:
     branches: [main]
-    paths: ["scripts/rg_fihrist.py", ".github/workflows/rg.yml"]
+    paths: ["scripts/rg_fihrist.py", "scripts/rg_eksik.txt", ".github/workflows/rg.yml"]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   cek:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
       fail-fast: false
+      max-parallel: 4            # aynı siteye eşzamanlı en fazla 4 istemci
       matrix:
-        parca: ["2023-01-01:2023-06-30", "2023-07-01:2023-12-31", "2024-01-01:2024-06-30", "2024-07-01:2024-12-31",
-                "2025-01-01:2025-06-30", "2025-07-01:2025-12-31", "2026-01-01:2026-12-31"]
+        parca: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - run: |
-          B="${{ matrix.parca }}"; timeout 50m python scripts/rg_fihrist.py "${B%%:*}" "${B##*:}" || echo "yarim kaldi"
-          wc -l rg_fihrist.csv || true
-      - name: rg-veri-<parca> dalina yaz
+      - run: timeout 70m python scripts/rg_fihrist.py scripts/rg_eksik.txt ${{ matrix.parca }} 4 || echo "yarim kaldi"
+      - name: rg-eksik-<parca> dalina yaz
         if: always()
         run: |
-          B="${{ matrix.parca }}"; AD="rg-veri-${B%%:*}"
-          cp rg_fihrist.csv /tmp/ || exit 0
+          cp rg_fihrist.csv rg_durum.csv /tmp/ || exit 0
           git config user.name "rg-bot"; git config user.email "rg-bot@users.noreply.github.com"
           git checkout --orphan rg-yeni
           git rm -rq --cached . && git clean -fdq
-          cp /tmp/rg_fihrist.csv .
-          git add -f rg_fihrist.csv && git commit -qm "RG fihrist $B"
-          git push -f origin rg-yeni:$AD
+          cp /tmp/rg_fihrist.csv /tmp/rg_durum.csv .
+          git add -f rg_fihrist.csv rg_durum.csv && git commit -qm "RG eksik parca ${{ matrix.parca }}"
+          git push -f origin rg-yeni:rg-eksik-${{ matrix.parca }}
