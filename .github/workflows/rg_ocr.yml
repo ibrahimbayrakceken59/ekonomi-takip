@@ -10,18 +10,13 @@ jobs:
   ocr:
     runs-on: ubuntu-latest
     timeout-minutes: 85
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        parca: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-tur >/dev/null && pip install requests
-      - run: timeout 80m python scripts/rg_ocr.py ${{ matrix.parca }} 3 || echo "yarim kaldi"
+      - run: timeout 80m python scripts/rg_ocr.py 0 1 || echo "yarim kaldi"
       - name: dala yaz
         if: always()
         run: |
@@ -30,5 +25,5 @@ jobs:
           git checkout --orphan rg-yeni
           git rm -rq --cached . && git clean -fdq
           cp -r /tmp/o/* .
-          git add -f . && git commit -qm "RG OCR parca ${{ matrix.parca }}"
-          git push -f origin rg-yeni:rg-ocr-${{ matrix.parca }}
+          git add -f . && git commit -qm "RG OCR"
+          git push -f origin rg-yeni:rg-ocr
