@@ -175,7 +175,16 @@ def veri_soklari(sonuc, esik=2.5, pencere=156):
             continue
         hareket = f"{d.iloc[-1]:+,.1f} {birim}"
         seviye = f" (seviye {s.iloc[-1]:,.1f} {birim})" if tur == "fark" else ""
+        dd, sev = float(d.iloc[-1]), float(s.iloc[-1])
+        tr = lambda x: f"{x:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        if tur == "fark":
+            kisa = f"{ad} bir haftada {tr(abs(dd))} {birim} {'azaldı' if dd < 0 else 'arttı'}; şu an {tr(sev)} {birim}."
+        else:
+            kisa = f"{ad}: bir haftada {tr(abs(dd))} {birim} {'çıkış' if dd < 0 else 'giriş'}."
+        neden = ("Son 3 yılın en sert haftalık hareketlerinden biri." if abs(z) >= 3
+                 else "Son 3 yılın olağan haftalık hareketlerinin belirgin dışında.")
         out.append({"durum": "GERÇEKLEŞMİŞ", "baslik": f"Veri şoku: {ad}", "no": no, "tarih": str(s.index[-1].date()), "z": round(float(z), 1),
+                    "kisa": kisa, "neden": neden, "kisa_konu": f"{ad} sert {'düştü' if dd < 0 else 'arttı'}" if tur == "fark" else f"{ad.lower()}nda olağan dışı hareket",
                     "aciklama": f"{s.index[-1].date()} haftası {hareket}{seviye}. Son 3 yılın haftalık hareketlerine göre {z:+.1f} standart sapma. "
                                 "Bu bir model tahmini değil, açıklanmış resmi veridir."})
     return out

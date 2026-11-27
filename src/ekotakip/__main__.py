@@ -80,7 +80,7 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
         if u["baslik"].startswith("Veri şoku"):
             k = f"{u['no']}|{u['tarih']}"
             if bildir and k not in onceki_sok:
-                bildirim.gonder(f"🚨 {u['baslik']}\n{u['aciklama']}")
+                bildirim.gonder(metin.sok_metni(u))
             onceki_sok.add(k)
     depo.durum_yaz("son_sok", sorted(onceki_sok)[-50:])
     # veri kesintisi bildirimi
@@ -88,8 +88,8 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
     onceki_kes = set(depo.durum_al("son_kesinti", []))
     yeni_kes = [n for n in kes if n not in onceki_kes]
     if bildir and yeni_kes:
-        bildirim.gonder("⚠️ VERİ KESİNTİSİ: " + ", ".join(f"no {n}" for n in yeni_kes) +
-                        "\nBu seriler beklenen sürede yeni veri vermedi. Sinyaller bu verileri eski değerleriyle kullanıyor.")
+        adlar = {d["no"]: d["degisken"] for d in rapor["saglik"]}
+        bildirim.gonder(metin.kesinti_metni([adlar.get(n, str(n)) for n in yeni_kes]))
     depo.durum_yaz("son_kesinti", kes)
     if bildir:
         bildirim.gonder(metin.gunluk_ozet(rapor))
@@ -116,7 +116,8 @@ def main(argv=None):
         d = Depo(); kes = [x for x in veri_sagligi(d) if x["kesinti"]]
         print(f"{len(kes)} kesinti")
         if kes:
-            bildirim.gonder("⚠️ Sağlık kontrolü: " + ", ".join(f"{x['no']} {x['degisken']}" for x in kes[:20]))
+            from . import metin
+            bildirim.gonder(metin.kesinti_metni([x["degisken"] for x in kes]))
     elif a.komut == "demo":
         from .demo import demo_veri
         d = Depo(DATA / "demo.db"); demo_veri(d)
