@@ -4,7 +4,7 @@ import pandas as pd
 
 from firsat import raf
 
-E = {"raf_min_gun": 14, "raf_acik": 5, "raf_fiyatlandi": 15, "satis_kaybi_yuzde": 12, "karne_gun": 90}
+E = {"raf_min_gun": 30, "raf_acik": 5, "raf_fiyatlandi": 15, "satis_kaybi_yuzde": 12, "karne_gun": 90}
 
 
 def _sayfa(urunler):
@@ -63,3 +63,10 @@ def test_karne_satis_kaybini_duser():
 def test_stok_puani():
     p, et = raf.stok_puani({"bozulur": False, "likidite": "yuksek", "eskime": "hizli", "birim_sermaye": "orta"})
     assert (p, et) == (5, "orta")
+
+
+def test_degisim_kisa_gecmiste_hesaplanmaz():
+    s = pd.Series([100.0, 110.0], index=pd.to_datetime(["2026-01-01", "2026-01-15"]))
+    assert raf.degisim(s, 30) is None                       # 14 günü 30 gün diye göstermez
+    s2 = pd.Series([100.0, 105.0, 110.0], index=pd.to_datetime(["2026-01-01", "2026-01-31", "2026-02-10"]))
+    assert raf.degisim(s2, 30) == 10.0

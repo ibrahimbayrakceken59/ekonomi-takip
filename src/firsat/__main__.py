@@ -179,7 +179,7 @@ def raf_satiri(t, onek="Türkiye raf fiyatı: "):
     parca = []
     for k in t["raf"]:
         ad = KATEGORI_AD.get(k["kategori"], k["kategori"])
-        if k["gun"] < 14:
+        if k["usd_30"] is None or k["tl_30"] is None:
             parca.append(f"{ad}: kayıt birikiyor ({k['gun']} gün)")
         else:
             parca.append(f"{ad} 30 günde TL %{k['tl_30']:+.0f}, dolar %{k['usd_30']:+.0f}")

@@ -155,7 +155,7 @@ esik:
   genislik: 0.6            # GÜÇLÜ için sembollerin en az bu oranı z > 1 olmalı
   haber_sicrama: 2.0
   # raf fiyatı (zincirin sonu) ve stoklama karnesi
-  raf_min_gun: 14          # bundan az raf kaydı varsa durum "veri birikiyor"
+  raf_min_gun: 30          # bundan az raf kaydı varsa durum "veri birikiyor" (30 günlük değişim için en az 30 gün)
   raf_acik: 5              # raf (dolar) son 30 günde bundan az yükseldiyse pencere AÇIK
   raf_fiyatlandi: 15       # bundan fazla yükseldiyse FİYATLANDI (geç kalındı)
   satis_kaybi_yuzde: 12    # karne: ikinci el satışta kaybedilen pay (komisyon, fiyat kırma)

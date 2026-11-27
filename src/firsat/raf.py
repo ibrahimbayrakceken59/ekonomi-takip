@@ -9,7 +9,7 @@ Yöntem
   fiyat değişiminin medyanı alınır ve toplanır. Popüler listesi değişse bile aynı ürün aynı ürünle kıyaslanır.
 - Endeks hem TL hem dolar cinsinden tutulur. Dolar endeksi kur etkisini ayıklar: TL'deki artış
   sadece kurdan mı, yoksa malın kendisi mi pahalanıyor?
-- Geçmiş yok: kayıt ilk çalıştırmadan itibaren birikir. 14 günden az veride durum "veri birikiyor" olur.
+- Geçmiş yok: kayıt ilk çalıştırmadan itibaren birikir. 30 günden az veride durum "veri birikiyor" olur ve 30 günlük değişim hesaplanmaz.
 """
 import json
 import re
@@ -105,7 +105,9 @@ def degisim(seri, gun=30):
         return None
     son = seri.index[-1]
     once = seri[seri.index <= son - pd.Timedelta(days=gun)]
-    ilk = once.iloc[-1] if len(once) else seri.iloc[0]
+    if once.empty:                       # pencere kadar geçmiş yoksa hesaplama yapma (kısa dönemi 30 gün diye gösterme)
+        return None
+    ilk = once.iloc[-1]
     return round(float((seri.iloc[-1] / ilk - 1) * 100), 1)
 
 
@@ -115,7 +117,7 @@ def gun_sayisi(seri):
 
 def durum(asama, raf_usd_30, gun, e):
     """Zincir başı (aşama) ile raf hareketini birleştirir."""
-    if gun < e.get("raf_min_gun", 14):
+    if gun < e.get("raf_min_gun", 30):
         return "veri birikiyor"
     if asama not in ("GÜÇLÜ", "OLUŞUYOR"):
         if raf_usd_30 is not None and raf_usd_30 >= e.get("raf_fiyatlandi", 15):

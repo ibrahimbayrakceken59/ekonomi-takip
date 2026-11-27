@@ -7,7 +7,10 @@
 - İşlem maliyeti (alış+satış) her sinyalden düşülür.
 - Sinyal kapanış verisiyle üretilir; getiri ertesi iş gününden itibaren ölçülür (işlem gecikmesi).
 - Sınıflandırma canlı sistemle aynı fonksiyonu kullanır (risk uyarısı dahil).
-- TL mevduat getirisi gerçek TL mevduat faizinden (stopaj düşülerek) hesaplanır."""
+- TL mevduat getirisi gerçek TL mevduat faizinden (stopaj düşülerek) hesaplanır.
+- Varlık getirileri MEVDUATI AŞAN getiri olarak ölçülür: alternatif her zaman TL mevduatta beklemektir.
+  "Al" sinyali: varlık − mevduat; "sat / uzak dur" sinyali: mevduat − varlık. (27.11.2026 düzeltmesi;
+  öncesinde ham nominal getiri kullanılıyordu ve enflasyonlu dönemde "al" isabetini şişiriyordu.)"""
 import numpy as np, pandas as pd
 from .ayarlar import ayarlar
 from .sinyal import skorla, nihai_sinif, FIYAT, W
@@ -41,7 +44,9 @@ def calistir(sonuc, isinma_gun=500):
             else:
                 if FIYAT[v] not in fiyat:
                     continue
+                from .teknik import _mevduat_getirisi
                 g = _getiri(fiyat[FIYAT[v]], h, gec)
+                g = g - _mevduat_getirisi(sonuc, g.index, h)       # mevduatı aşan getiri
                 maliyet = 2 * a["maliyet_yuzde"].get(v, 0.2)
             sig = g.rolling(260, min_periods=60).std().shift(h + gec)   # sadece geçmiş oynaklık
             gunler = S.index[isinma_gun::h]

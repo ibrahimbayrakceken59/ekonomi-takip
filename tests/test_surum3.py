@@ -93,3 +93,9 @@ def test_ileri_kayit_gelecege_bakar_geriye_uydurmaz():
     assert len(K) == 1 and K[0]["getiri"] > 0
     o = teknik.ileri_ozet(K)
     assert o["trend"]["isabet"] == 1.0 and o["makro"]["isabet"] == 0.0
+
+
+def test_test_motoru_mevduati_dusuyor():
+    import inspect
+    from ekotakip import test_motoru
+    assert "_mevduat_getirisi" in inspect.getsource(test_motoru.calistir)
