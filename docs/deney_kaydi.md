@@ -93,3 +93,15 @@ Başarısız ve başarılı bütün deneyler burada tutulur. Silinmez. Amaç: ay
 - **Hüküm:** Ölçüt dört varlığın yalnızca birinde (XBANK) sağlandı. Bu sonradan seçilmemeli: dört denemeden birinin tutması şansla uyumlu. **D5 bütün olarak olumsuz ya da kararsız.**
 - **Betimleyici gözlem:** Hisse endekslerinde maksimum düşüş yarıya iniyor, getiri kaybı 0–3,5 puan. Döviz ve altında düşüşü azaltmıyor; altında ciddi getiri kaybı var (CAGR farkı 8 puan).
 - **Karar:** Üretime girmez. Parametre araması yapılmaz. XBANK tek başına ileriye dönük gözleme alınmaz (sonradan seçim olur).
+
+### D5.1 (2026-11-27): uygulama düzeltmesi, tek seferlik yeniden hesap (`arastirma/d5_1_sonuc.csv`; D5 dosyası korunuyor)
+
+- **Düzeltmeler:** İşlem ertesi gün kapanışında yapılıyor, getiri bir sonraki günden başlıyor. Maksimum düşüşte başlangıç sermayesi hesaba katılıyor. Eksik gün raporu eklendi. Maliyet etkisi bileşik hesaplanıyor. Mevduat "teorik endeks" olarak etiketlendi. Strateji değişmedi.
+- **Eksik gün:** fiyatta 0, mevduatta 0.
+- **Sonuçta değişen:**
+  - XBANK: CAGR %14,4 → %15,2.
+  - Diğer varlıklarda fark ±0,1 puandan az.
+  - Ölçüt yine yalnızca XBANK'ta sağlanıyor (1/4).
+- **Eşit maksimum düşüş teşhisi** (USD/TRY ve altın): Düşüş, 20–27 Aralık 2021 haftasındaki kur sert dönüşü (Kur Korumalı Mevduat açıklaması). Zirve ve dip tarihleri iki stratejide aynı; D5 bu dönemde %100 varlıkta, pozisyon değişimi 0. Hata yok.
+- **Maliyet etkisi (bileşik):** CAGR'den 0,2–1,9 puan. Altında 1,9 puan, çünkü tek yön maliyet %1.
+- **Kapanış:** D5 deneyi kapatıldı. Momentum varyantı aranmayacak. Ekonomik gerekçesi farklı teknik analiz hipotezleri ileride bağımsız olarak değerlendirilebilir.
