@@ -1,0 +1,53 @@
+# TAM MALİYET TARAYICISI — katman 1 (kategori taraması)
+# Kaynak: BM dünya ticaret veritabanı (UN Comtrade). Yıllık, 6 haneli gümrük kodu (HS6) düzeyinde.
+# Amaç: Türkiye'nin bir ürün grubuna ödediği ortalama ithalat fiyatı ile o ürünü dünyaya en ucuza satan
+# büyük kaynakların fiyatı arasındaki farkı bulmak; vergi ve navlundan sonra fark kalıp kalmadığını kabaca ölçmek.
+
+turkiye: 792
+kaynaklar:                 # dünyaya ihracat fiyatı izlenecek tedarikçi ülkeler
+  156: "Çin"
+  704: "Vietnam"
+  699: "Hindistan"
+  276: "Almanya"
+  380: "İtalya"
+ithalat_ortaklari:         # Türkiye'nin bu ülkelerden ithalat fiyatı ayrıca hesaplanır
+  156: "Çin"
+  276: "Almanya"
+  380: "İtalya"
+  704: "Vietnam"
+  699: "Hindistan"
+  784: "BAE"
+  368: "Irak"
+yaptirim_riski: [364]      # İran: ABD yaptırımları; kısa listeye alınmaz
+
+# Navlun ve sigorta: kabaca varsayım, $/kg (deniz yolu, konteyner). Gerçek teklifle değiştirilmeli.
+navlun_usd_kg:
+  156: 0.30
+  704: 0.32
+  699: 0.30
+  276: 0.20
+  380: 0.20
+sigorta_orani: 0.005
+
+filtre:
+  tr_ithalat_min_usd: 2000000       # Türkiye'nin yıllık ithalatı bundan küçükse pazar yok sayılır
+  kaynak_ihracat_min_usd: 20000000  # kaynak ülkenin dünyaya ihracatı bundan küçükse kapasite yok sayılır
+  min_kg: 10000
+  kisa_liste: 40
+
+# Bu fasıllar ithalatı izne, lisansa ya da özel vergiye (ÖTV, tekel) bağlı; listede işaretlenir.
+duzenlemeye_tabi_fasillar:
+  "22": "alkollü içki (ÖTV, tekel)"
+  "24": "tütün (ÖTV, tekel)"
+  "27": "enerji ürünleri (ÖTV, lisans)"
+  "30": "ilaç (ruhsat)"
+  "33": "kozmetik (ürün bildirimi)"
+  "71": "kıymetli maden ve taş"
+  "87": "taşıtlar (ÖTV)"
+  "93": "silah ve mühimmat (yasak/izin)"
+  "97": "sanat eserleri"
+
+# Tek tek işaretlenen kodlar (HS 2022)
+duzenlemeye_tabi_kodlar:
+  "851713": "akıllı telefon: ÖTV ve kayıt (IMEI) düzenlemesi"
+  "851714": "cep telefonu: ÖTV ve kayıt (IMEI) düzenlemesi"
