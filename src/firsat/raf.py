@@ -162,7 +162,8 @@ def stok_puani(s):
 KARNE_SUTUN = ["acilis", "kapanis_plan", "durum", "tema", "kategori", "model_surumu",
                "giris", "giris_mevduat_yillik_net", "iskonto_normal", "iskonto_stres",
                "son", "son_tarih", "brut_yuzde", "mevduat_yuzde", "doviz_yuzde",
-               "ekonomik_yuzde", "ekonomik_stres_yuzde"]
+               "ekonomik_yuzde", "ekonomik_stres_yuzde",
+               "azami_iskonto_mevduat", "azami_iskonto_doviz"]
 METIN = ("acilis", "kapanis_plan", "durum", "tema", "kategori", "model_surumu", "son_tarih")
 
 
@@ -170,6 +171,14 @@ def ekonomik_getiri(oran, iskonto_yuzde, mevduat_yuzde):
     """Raf fiyatı oranı (son/giriş) → mevduata göre ekonomik getiri, %.
     net_satis = guncel_raf × (1 − iskonto); ekonomik = net_satis − alis × (1 + mevduat)."""
     return round((oran * (1 - iskonto_yuzde / 100) - (1 + mevduat_yuzde / 100)) * 100, 1)
+
+
+def azami_iskonto(oran, alternatif_yuzde, hedef_kar_yuzde=0.0):
+    """Başabaş: ürünü güncel raf fiyatına göre en fazla yüzde kaç iskontoyla satarsak alternatifi
+    (mevduat ya da dolar) + hedef kârı yakalarız. azami = 1 − alış × (1 + alternatif + hedef) / güncel_raf.
+    Satış giderleri (kargo, komisyon) TL cinsinden sabit olduğu için endeks oranında yer almaz; ürün düzeyinde eklenir.
+    Negatifse: iskontosuz satış bile alternatifi geçemiyor."""
+    return round((1 - (1 + (alternatif_yuzde + hedef_kar_yuzde) / 100) / oran) * 100, 1)
 
 
 def _bos_karne(K):
@@ -232,7 +241,9 @@ def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None, mod
         for c, deger in (("son", float(s.iloc[-1])), ("son_tarih", s.index[-1].strftime("%Y-%m-%d")),
                          ("brut_yuzde", round((oran - 1) * 100, 1)), ("mevduat_yuzde", dep), ("doviz_yuzde", dov),
                          ("ekonomik_yuzde", None if dep is None else ekonomik_getiri(oran, row["iskonto_normal"], dep)),
-                         ("ekonomik_stres_yuzde", None if dep is None else ekonomik_getiri(oran, row["iskonto_stres"], dep))):
+                         ("ekonomik_stres_yuzde", None if dep is None else ekonomik_getiri(oran, row["iskonto_stres"], dep)),
+                         ("azami_iskonto_mevduat", None if dep is None else azami_iskonto(oran, dep)),
+                         ("azami_iskonto_doviz", None if dov is None else azami_iskonto(oran, dov))):
             K.at[i, c] = np.nan if deger is None else deger
         if bugun_t >= kap:                                     # dönem doldu: kapat ve dondur
             K.at[i, "durum"] = "TAMAMLANDI" if s.index[-1] >= kap - pd.Timedelta(days=7) else "VERİ YETERSİZ"

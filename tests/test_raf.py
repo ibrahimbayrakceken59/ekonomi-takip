@@ -129,3 +129,9 @@ def test_karne_veri_kaybolsa_da_kapanir_ve_kesintisiz_pencere_ikinci_kayit_acmaz
     # pencere kapanıp yeniden açılınca → yeni kayıt
     K3 = raf.karne_guncelle(K, oz, "2026-06-03", E, 30, onceki_durum={"ram": "sakin"})
     assert len(K3) == 2
+
+
+def test_azami_iskonto_gpt_ornegi():
+    # alış 10.000, raf 13.000, mevduat %8, hedef kâr 500 TL (=%5), gider yok → 1 − 10.000×1,13/13.000 = %13,1
+    assert raf.azami_iskonto(1.3, 8, 5) == 13.1
+    assert raf.azami_iskonto(1.0, 10) < 0                    # raf yükselmediyse mevduatı geçemez

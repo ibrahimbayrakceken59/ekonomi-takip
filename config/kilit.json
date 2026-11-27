@@ -1,5 +1,5 @@
 {
- "parmak_izi": "0e8c56912471383cfcae56b2fdf2daf868f258f67b975d2ce3a9e8d3c101c2aa",
+ "parmak_izi": "d77901eb3cd5eb6a2bc96ad94746995888b7c56318ebbf3907256ed9eb2762e4",
  "gecmis": [
   {
    "tarih": "2026-11-27",
@@ -20,6 +20,11 @@
    "tarih": "2026-11-27",
    "parmak_izi": "0e8c56912471383cfcae56b2fdf2daf868f258f67b975d2ce3a9e8d3c101c2aa",
    "gerekce": "GPT tur 5 açık ölçüm hataları: (1) test_motoru çıkış günü saklı sınırdan önce olmalı (ileri getiri sızıntısı); (2) mevduat faizi bilinmeyen günler 0 değil NaN, testten düşer; (3) karne: veri kaybında süre sonu kapanış, yalnızca AÇIK geçişinde yeni kayıt. Model parametreleri değişmedi."
+  },
+  {
+   "tarih": "2026-11-27",
+   "parmak_izi": "d77901eb3cd5eb6a2bc96ad94746995888b7c56318ebbf3907256ed9eb2762e4",
+   "gerekce": "Karneye başabaş alanları (azami_iskonto_mevduat, azami_iskonto_doviz) eklendi; bültende kesin kâr yerine başabaş gösterilir. Eşik ve parametre değişmedi."
   }
  ]
 }

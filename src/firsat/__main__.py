@@ -222,16 +222,24 @@ def stok_satiri(t):
 
 
 def karne_metni(K):
+    """Karne: kesin kâr iddiası yerine başabaş. Satış iskontosu ölçülmediği için, fırsatın ekonomik olması
+    için ürünün güncel raf fiyatının en az yüzde kaçına satılması gerektiği gösterilir."""
     if not K:
         return None
-    s = ["📒 Stoklama karnesi (sanal alım; satış iskontosu ve mevduat getirisi düşülmüş)"]
+    s = ["📒 Stoklama karnesi (sanal alım)"]
     for r in K[-6:]:
         ad = KATEGORI_AD.get(r["kategori"], r["kategori"])
-        if pd.isna(r.get("ekonomik_yuzde")):
-            s.append(f"• {ad}, {r['acilis']} alım: raf %{float(r['brut_yuzde']):+.0f} (mevduat bilgisi yok)")
+        bas = f"• {ad}, {r['acilis']} alım ({r.get('durum', '')}): raf %{float(r['brut_yuzde']):+.0f}"
+        if pd.isna(r.get("azami_iskonto_mevduat")):
+            s.append(bas + " (mevduat bilgisi yok)")
             continue
-        s.append(f"• {ad}, {r['acilis']} → {r['son_tarih']}: mevduata göre %{float(r['ekonomik_yuzde']):+.0f}"
-                 f" (kötü senaryo %{float(r['ekonomik_stres_yuzde']):+.0f}; dolar tutmak {'%' + format(float(r['doviz_yuzde']), '+.0f') if pd.notna(r.get('doviz_yuzde')) else 'bilinmiyor'})")
+        m = float(r["azami_iskonto_mevduat"])
+        bas += (f". Mevduatı geçmek için en fazla %{m:.0f} iskontoyla satmak gerekir" if m > 0
+                else ". İskontosuz satış bile mevduatı geçemiyor")
+        if pd.notna(r.get("azami_iskonto_doviz")):
+            d = float(r["azami_iskonto_doviz"])
+            bas += f"; doları geçmek için en fazla %{d:.0f}" if d > 0 else "; doları geçemiyor"
+        s.append(bas + ".")
     return "\n".join(s)
 
 
