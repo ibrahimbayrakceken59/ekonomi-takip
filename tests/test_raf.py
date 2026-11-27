@@ -111,3 +111,21 @@ def test_degisim_kisa_gecmiste_hesaplanmaz():
     assert raf.degisim(s, 30) is None                       # 14 günü 30 gün diye göstermez
     s2 = pd.Series([100.0, 105.0, 110.0], index=pd.to_datetime(["2026-01-01", "2026-01-31", "2026-02-10"]))
     assert raf.degisim(s2, 30) == 10.0
+
+
+def test_karne_veri_kaybolsa_da_kapanir_ve_kesintisiz_pencere_ikinci_kayit_acmaz():
+    G = _gecmis(40, lambda g: 1.0)
+    s = raf.endeks(G, "ram")
+    oz = [{"tema": "b", "kategori": "ram", "durum": "AÇIK", "seri": s}]
+    K = raf.karne_guncelle(None, oz, "2026-02-09", E, 30, onceki_durum={})
+    assert len(K) == 1
+    # kategori verisi tamamen kayboldu, süre doldu → VERİ YETERSİZ
+    K = raf.karne_guncelle(K, [{"tema": "b", "kategori": "ram", "durum": "veri eksik", "seri": pd.Series(dtype=float)}],
+                           "2026-06-01", E, 30, onceki_durum={"ram": "AÇIK"})
+    assert K.iloc[0]["durum"] == "VERİ YETERSİZ"
+    # pencere kesintisiz açık (önceki gün de AÇIK) → yeni kayıt açılmaz
+    K2 = raf.karne_guncelle(K, oz, "2026-06-02", E, 30, onceki_durum={"ram": "AÇIK"})
+    assert len(K2) == 1
+    # pencere kapanıp yeniden açılınca → yeni kayıt
+    K3 = raf.karne_guncelle(K, oz, "2026-06-03", E, 30, onceki_durum={"ram": "sakin"})
+    assert len(K3) == 2

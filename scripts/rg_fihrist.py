@@ -6,7 +6,7 @@ import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
 bas = date.fromisoformat(sys.argv[1] if len(sys.argv) > 1 else "2023-01-01")
-bit = date.today()
+bit = min(date.fromisoformat(sys.argv[2]), date.today()) if len(sys.argv) > 2 else date.today()
 out = open("rg_fihrist.csv", "w", newline="", encoding="utf-8")
 w = csv.writer(out); w.writerow(["tarih", "sira", "baslik", "bag"])
 d, hata = bas, 0

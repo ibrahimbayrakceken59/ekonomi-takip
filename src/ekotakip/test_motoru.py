@@ -82,12 +82,16 @@ def calistir(sonuc, isinma_gun=500, islemler=None):
             sig = ham_g.rolling(260, min_periods=60).std().shift(h + gec)   # sadece geçmiş oynaklık (ham getiri)
             gunler = S.index[isinma_gun::h]
             if not sakli_acik:
-                gunler = gunler[gunler < sakli]
+                # sinyal günü değil ÇIKIŞ günü saklı sınırdan önce olmalı (ileri getiri saklı fiyatı kullanmasın)
+                fi = fiyat["a_usdtry"] if v == "tlmevduat" else fiyat[FIYAT[v]]
+                fidx = fi.index
+                cikis = pd.Series([fidx[min(fidx.searchsorted(t) + gec + h, len(fidx) - 1)] for t in gunler], index=gunler)
+                gunler = gunler[(cikis < sakli).values]
             kayit = []
             for t in gunler:
                 sk = S.at[t, v]
-                if pd.isna(sk) or pd.isna(ham_g.get(t)):
-                    continue
+                if pd.isna(sk) or pd.isna(ham_g.get(t)) or pd.isna(fazla.get(t)):
+                    continue                               # mevduatı bilinmeyen dönem testten düşer
                 sinif, _ = nihai_sinif(v, sk, K[v].loc[t].to_dict(), R.at[t, "R3"], a)
                 yon = np.sign(sk) or 1
                 net = yon * fazla[t] - maliyet

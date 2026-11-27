@@ -131,7 +131,7 @@ def _csv_oku(ad):
     return pd.read_csv(p, dtype={"id": str}) if p.exists() else None
 
 
-def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, bekle=3):
+def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, bekle=3, onceki_kat=None):
     """Zincirin sonu: Türkiye raf fiyatlarını kaydeder, endeksler, temaya 'raf' bilgisi ve karne ekler."""
     e = cfg["esik"]
     bugun = pd.Timestamp(bugun or pd.Timestamp.today().normalize())
@@ -173,7 +173,9 @@ def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, b
         mev = e.get("mevduat_net_yillik_yedek")
         print(f"UYARI: mevduat faizi ana veritabanından okunamadı; yedek değer: {mev}")
     rapor["mevduat_net_yillik"] = mev
-    K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e, mev, kur, model_surumu=SURUM)
+    K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e, mev, kur, model_surumu=SURUM,
+                           onceki_durum=onceki_kat or {})
+    rapor["raf_kategori_durum"] = {o["kategori"]: o["durum"] for o in ozet}
     K.to_csv(DATA / "karne.csv", index=False)
     rapor["karne"] = K.to_dict("records")
     rapor["raf_izleme"] = []
@@ -296,7 +298,7 @@ def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bil
     rapor, HG = analiz(cfg, fiyat_fn, haber_fn, bugun)
     _haber_kaydet(HG)
     try:
-        rapor = raf_adimi(cfg, rapor, fiyat_fn, raf_fn, bugun, bekle)
+        rapor = raf_adimi(cfg, rapor, fiyat_fn, raf_fn, bugun, bekle, _durum_oku().get("raf_kategori", {}))
     except Exception as hata:                              # raf adımı radarı durdurmaz
         print(f"UYARI: raf adımı çalışmadı: {type(hata).__name__}: {hata}")
         rapor["raf_hata"] = f"{type(hata).__name__}: {hata}"
@@ -320,6 +322,7 @@ def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bil
             telegram.gonder(ozet_metni(rapor))
     durum["asama"] = {t["tema"]: t["asama"] for t in rapor["temalar"]}
     durum["raf"] = {t["tema"]: t.get("raf_durum") for t in rapor["temalar"] if t.get("raf_durum")}
+    durum["raf_kategori"] = rapor.get("raf_kategori_durum", durum.get("raf_kategori", {}))
     durum["son_calisma"] = rapor["zaman"]
     _durum_yaz(durum)
     rapor["yeni_bildirim"] = [t["tema"] for t in yukselen + dusen + pencere]

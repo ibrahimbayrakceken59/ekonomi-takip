@@ -82,3 +82,14 @@ def test_backtest_sakli_donemi_hesaplamaz_ve_islem_kaydi_verir(sonuc):
     for alan in ("ham_getiri", "mevduat", "fazla_getiri", "maliyet", "net", "yon", "sinif"):
         assert alan in x
     assert abs(x["fazla_getiri"] - (x["ham_getiri"] - x["mevduat"])) < 1e-9
+
+
+def test_backtest_cikis_gunu_sakli_sinirdan_once(sonuc):
+    d, s = sonuc
+    L = []
+    test_motoru.calistir(s, islemler=L)
+    fidx = s["fiyat"]["a_xu100"].index
+    for x in L:
+        if x["varlik"] == "xu100":
+            i = fidx.searchsorted(x["tarih"]) + 1 + (20 if x["ufuk"] == "haftalik" else 5)
+            assert fidx[min(i, len(fidx) - 1)] < pd.Timestamp("2022-01-01")

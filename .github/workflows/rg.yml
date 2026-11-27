@@ -9,21 +9,29 @@ permissions:
 jobs:
   cek:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: ["2023-01-01:2023-06-30", "2023-07-01:2023-12-31", "2024-01-01:2024-06-30", "2024-07-01:2024-12-31",
+                "2025-01-01:2025-06-30", "2025-07-01:2025-12-31", "2026-01-01:2026-12-31"]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - run: timeout 80m python scripts/rg_fihrist.py 2023-01-01 || echo "yarim kaldi"
-      - name: rg-veri dalina yaz
+      - run: |
+          B="${{ matrix.parca }}"; timeout 50m python scripts/rg_fihrist.py "${B%%:*}" "${B##*:}" || echo "yarim kaldi"
+          wc -l rg_fihrist.csv || true
+      - name: rg-veri-<parca> dalina yaz
         if: always()
         run: |
-          cp rg_fihrist.csv /tmp/
+          B="${{ matrix.parca }}"; AD="rg-veri-${B%%:*}"
+          cp rg_fihrist.csv /tmp/ || exit 0
           git config user.name "rg-bot"; git config user.email "rg-bot@users.noreply.github.com"
           git checkout --orphan rg-yeni
           git rm -rq --cached . && git clean -fdq
           cp /tmp/rg_fihrist.csv .
-          git add -f rg_fihrist.csv && git commit -qm "RG fihrist $(date -u +%F)"
-          git push -f origin rg-yeni:rg-veri
+          git add -f rg_fihrist.csv && git commit -qm "RG fihrist $B"
+          git push -f origin rg-yeni:$AD

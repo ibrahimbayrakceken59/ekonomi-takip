@@ -101,16 +101,19 @@ def analiz(sonuc):
 
 
 def _mevduat_getirisi(sonuc, idx, h):
-    """Aynı ufukta TL mevduatın net (stopaj sonrası) getirisi, %. Mevduat faizi yoksa politika faizi."""
+    """Aynı ufukta TL mevduatın net (stopaj sonrası) getirisi, %. Mevduat faizi yoksa politika faizi.
+    Faiz bilgisi olmayan günlerde NaN döner (0 DEĞİL): bilinmeyen mevduat getirisi sıfır sayılırsa
+    fazla getiri ham getiriye eşit olur ve sonuç iyimser çıkar. Bu günler testten düşer."""
     A = ayarlar(); P = sonuc.get("P")
+    nan = pd.Series(np.nan, index=idx)
     if P is None:
-        return pd.Series(0.0, index=idx)
+        return nan
     faiz = P.get(245)
     if faiz is None or faiz.notna().sum() < 100:
         faiz = P.get(161)
     if faiz is None:
-        return pd.Series(0.0, index=idx)
-    return (faiz.reindex(idx).ffill() * (1 - A.get("mevduat_stopaj", 0.0)) / 252 * h).fillna(0.0)
+        return nan
+    return faiz.reindex(idx).ffill() * (1 - A.get("mevduat_stopaj", 0.0)) / 252 * h
 
 
 def karsilastir(sonuc):

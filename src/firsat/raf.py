@@ -179,14 +179,18 @@ def _bos_karne(K):
     return K
 
 
-def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None, model_surumu=""):
+def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None, model_surumu="", onceki_durum=None):
     """Sanal alım karnesi.
     - Pencere AÇIK olduğu ilk gün kategori için kayıt açılır. Giriş günü varsayımları KAYDA YAZILIR ve sonra
       değişmez: net mevduat faizi (vadeli mevduat açılışta kilitlenir), iskonto varsayımları, model sürümü.
       Giriş faizi bilinmiyorsa ekonomik sonuç hesaplanmaz (geriye dönük doldurulmaz).
     - Kayıt `karne_gun` dolunca TAMAMLANDI olur ve bir daha yeniden hesaplanmaz. Dönem sonunda yakın tarihli
       raf verisi yoksa VERİ YETERSİZ olarak kapanır.
+    - Yeni kayıt yalnızca pencere AÇIK'a GEÇTİĞİNDE açılır (`onceki_durum[kategori]` AÇIK değilken). Kesintisiz açık
+      kalan bir pencere, önceki kayıt kapandıktan sonra ikinci bir kayıt açmaz.
+    - Kategori verisi tamamen kaybolsa bile dönem sonu gelince kayıt VERİ YETERSİZ olarak kapanır.
     - Karşılaştırma: aynı parayı net TL mevduatta ya da dolarda tutmak. İskontolar varsayımdır, ölçülmüş değildir."""
+    onceki_durum = onceki_durum or {}
     bugun_t = pd.Timestamp(bugun).normalize()
     bugun = bugun_t.strftime("%Y-%m-%d")
     K = _bos_karne(K)
@@ -196,7 +200,8 @@ def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None, mod
         if s is None or s.empty:
             continue
         acik_var = ((K["kategori"] == r["kategori"]) & (K["durum"] == "AÇIK")).any()
-        if r["durum"] == "AÇIK" and not acik_var:
+        gecis = onceki_durum.get(r["kategori"]) != "AÇIK"
+        if r["durum"] == "AÇIK" and gecis and not acik_var:
             K.loc[len(K)] = {"acilis": bugun, "kapanis_plan": (bugun_t + pd.Timedelta(days=sure)).strftime("%Y-%m-%d"),
                              "durum": "AÇIK", "tema": r["tema"], "kategori": r["kategori"], "model_surumu": model_surumu,
                              "giris": float(s.iloc[-1]),
@@ -207,13 +212,14 @@ def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None, mod
     for i, row in K.iterrows():
         if row["durum"] != "AÇIK":
             continue                                           # tamamlanmış kayıt değişmez
-        seri = next((r["seri"] for r in raf_ozet if r["kategori"] == row["kategori"]), None)
-        if seri is None or seri.dropna().empty:
-            continue
         ac, kap = pd.Timestamp(row["acilis"]), pd.Timestamp(row["kapanis_plan"])
-        s = seri.dropna()
-        s = s[(s.index >= ac) & (s.index <= kap)]
+        seri = next((r["seri"] for r in raf_ozet if r["kategori"] == row["kategori"]), None)
+        s = seri.dropna() if seri is not None else pd.Series(dtype=float)
+        if not s.empty:
+            s = s[(s.index >= ac) & (s.index <= kap)]
         if s.empty:
+            if bugun_t >= kap:                                 # veri tamamen kayıp: açık kalmasın
+                K.at[i, "durum"] = "VERİ YETERSİZ"
             continue
         gun = (s.index[-1] - ac).days
         oran = float(s.iloc[-1] / row["giris"])

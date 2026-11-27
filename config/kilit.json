@@ -1,5 +1,5 @@
 {
- "parmak_izi": "31e0234e344eaff96fb0424f2113069edb8d6f6b1394350059e6c88c1796733c",
+ "parmak_izi": "0e8c56912471383cfcae56b2fdf2daf868f258f67b975d2ce3a9e8d3c101c2aa",
  "gecmis": [
   {
    "tarih": "2026-11-27",
@@ -15,6 +15,11 @@
    "tarih": "2026-11-27",
    "parmak_izi": "31e0234e344eaff96fb0424f2113069edb8d6f6b1394350059e6c88c1796733c",
    "gerekce": "Ön kayıt belgesi (docs/on_kayit_2027_01.md) kilit kapsamına alındı; GPT tur 4 düzeltmeleri işlendi. Model parametreleri değişmedi."
+  },
+  {
+   "tarih": "2026-11-27",
+   "parmak_izi": "0e8c56912471383cfcae56b2fdf2daf868f258f67b975d2ce3a9e8d3c101c2aa",
+   "gerekce": "GPT tur 5 açık ölçüm hataları: (1) test_motoru çıkış günü saklı sınırdan önce olmalı (ileri getiri sızıntısı); (2) mevduat faizi bilinmeyen günler 0 değil NaN, testten düşer; (3) karne: veri kaybında süre sonu kapanış, yalnızca AÇIK geçişinde yeni kayıt. Model parametreleri değişmedi."
   }
  ]
 }
