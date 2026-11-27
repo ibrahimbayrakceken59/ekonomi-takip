@@ -19,16 +19,18 @@ DAMPING_RISKI = {"40", "54", "55", "64", "69", "72", "73"}  # Türkiye'nin Çin 
 
 def _birim(df, ad):
     if df is None or df.empty:
-        return pd.DataFrame(columns=[f"{ad}_deger", f"{ad}_kg"])
+        return pd.DataFrame(columns=[f"{ad}_deger", f"{ad}_kg", f"{ad}_adet"])
     d = df.copy()
     d["cmdCode"] = d["cmdCode"].astype(str).str.zfill(6)
     d["primaryValue"] = pd.to_numeric(d["primaryValue"], errors="coerce")
     d["netWgt"] = pd.to_numeric(d["netWgt"], errors="coerce")
-    g = d.groupby("cmdCode").agg(deger=("primaryValue", "sum"), kg=("netWgt", "sum"))
-    return g.rename(columns={"deger": f"{ad}_deger", "kg": f"{ad}_kg"})
+    d["adet"] = pd.to_numeric(d.get("qty"), errors="coerce").where(d.get("qtyUnitAbbr", pd.Series(index=d.index, dtype=object)).astype(str).str.lower().isin(["u", "pcs", "items", "n"]))
+    g = d.groupby("cmdCode").agg(deger=("primaryValue", "sum"), kg=("netWgt", "sum"), adet=("adet", "sum"))
+    g["adet"] = g["adet"].replace(0, np.nan)
+    return g.rename(columns={"deger": f"{ad}_deger", "kg": f"{ad}_kg", "adet": f"{ad}_adet"})
 
 
-def tablo(tr_dunya, tr_ortak, kaynak_ihr, cfg):
+def tablo(tr_dunya, tr_ortak, kaynak_ihr, cfg, cin_ortak=None, tr_ihr=None):
     f = cfg["filtre"]
     T = _birim(tr_dunya, "tr")
     if T.empty:
@@ -76,6 +78,30 @@ def tablo(tr_dunya, tr_ortak, kaynak_ihr, cfg):
     if "tr368_deger" in T:
         T["irak_payi"] = T["tr368_deger"] / T["tr_deger"]
 
+    # Aynı kaynak karşılaştırması: Türkiye'nin Çin'e ödediği (CIF) ile Avrupalı alıcıların Çin'e ödediği (Çin'in bildirdiği FOB).
+    # Kaynak ve kalite seviyesi daha benzer olduğu için kategori karışımı etkisi azalır. Adet verisi varsa adet başı kullanılır.
+    if cin_ortak is not None and not cin_ortak.empty and "tr156_deger" in T:
+        c = cin_ortak.copy()
+        c["cmdCode"] = c["cmdCode"].astype(str).str.zfill(6)
+        avr = _birim(c[c["partnerCode"].astype(int).isin([276, 380])], "cin_avr")
+        T = T.join(avr, how="left")
+        kg_farki = (T["tr156_deger"] / T["tr156_kg"]) / (T["cin_avr_deger"] / T["cin_avr_kg"])
+        adet_farki = (T["tr156_deger"] / T["tr156_adet"]) / (T["cin_avr_deger"] / T["cin_avr_adet"])
+        T["avrupa_farki"] = adet_farki.where(adet_farki.notna(), kg_farki)
+        T["avrupa_birim"] = np.where(adet_farki.notna(), "adet", "kg")
+        T["tr_cinden_adet_fiyat"] = T["tr156_deger"] / T["tr156_adet"]
+        T["avrupa_cinden_adet_fiyat"] = T["cin_avr_deger"] / T["cin_avr_adet"]
+        T["tr_cinden_kg_fiyat"] = T["tr156_deger"] / T["tr156_kg"]
+        T["avrupa_cinden_kg_fiyat"] = T["cin_avr_deger"] / T["cin_avr_kg"]
+        T = T.replace([np.inf, -np.inf], np.nan)
+    # Yerli üretim gücü: Türkiye bu kodda ithal ettiğinin en az %80'i kadar ihraç ediyorsa yurt içinde güçlü üretici vardır;
+    # ucuz ithal mal yerli fiyatlarla yarışmakta zorlanır (ör. priz: kilo farkı ürün düzeyinde kayboluyor).
+    if tr_ihr is not None and not tr_ihr.empty:
+        T = T.join(_birim(tr_ihr, "trx")[["trx_deger"]], how="left")
+        T["ihracat_orani"] = T["trx_deger"].fillna(0) / T["tr_deger"]
+    else:
+        T["ihracat_orani"] = np.nan
+    T["yerli_guclu"] = T["ihracat_orani"] >= 0.8
     # en ucuz kaynaktan Türkiye'nin halihazırda aldığı pay (Türkiye o kaynaktan neredeyse almıyorsa fark kalite/teknik özellik farkı olabilir)
     T["kaynak_payi"] = [T.at[i, f"tr{k}_deger"] / T.at[i, "tr_deger"] if isinstance(k, str) and f"tr{k}_deger" in T and pd.notna(T.at[i, f"tr{k}_deger"])
                         else np.nan for i, k in zip(T.index, T["en_ucuz_kaynak"])]
@@ -95,8 +121,19 @@ def kisa_liste(T, cfg, en_az_vergi_payi=0.30, en_az_kaynak_payi=0.05):
     if T.empty:
         return T
     K = T[(T["vergi_payi"] >= en_az_vergi_payi) & T["duzenleme"].isna() & T["inis"].notna() & ~T["sepet"]
-          & (T["kaynak_payi"].fillna(0) >= en_az_kaynak_payi)]
+          & (T["kaynak_payi"].fillna(0) >= en_az_kaynak_payi) & ~T["yerli_guclu"]]
     return K.sort_values("potansiyel_fark_usd", ascending=False).head(cfg["filtre"]["kisa_liste"])
+
+
+def avrupa_listesi(T, n=15, esik=1.3):
+    """Türkiye'nin aynı Çin malına, Almanya ve İtalya'daki alıcılardan belirgin fazla ödediği kategoriler.
+    CIF-FOB farkı (navlun, sigorta) yaklaşık %5-10 olduğundan eşik 1,3 seçildi."""
+    if T.empty or "avrupa_farki" not in T:
+        return T.iloc[0:0]
+    A = T[(T["avrupa_farki"] >= esik) & (T["tr156_deger"] >= 1_000_000) & (T["cin_avr_deger"] >= 5_000_000)
+          & T["duzenleme"].isna() & ~T["sepet"]]
+    return A.assign(fazla_odeme_usd=A["tr156_deger"] * (1 - 1 / A["avrupa_farki"])) \
+            .sort_values("fazla_odeme_usd", ascending=False).head(n)
 
 
 def araci_listesi(T, n=15):

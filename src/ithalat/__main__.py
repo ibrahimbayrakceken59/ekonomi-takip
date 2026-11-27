@@ -63,15 +63,19 @@ def veri_topla(cfg, cek_fn=comtrade.cek):
             yil = y
             break
     if yil is None:
-        return None, None, None, {}
+        return None, None, None, {}, None, None
+    tr_ihr = _onbellekli(f"{yil}_tr_ihracat", lambda: cek_fn(tr, [0], "X", yil))
     tr_ortak = _onbellekli(f"{yil}_tr_ortak", lambda: cek_fn(tr, list(cfg["ithalat_ortaklari"]), "M", yil))
+    cin_ortak = _onbellekli(f"{yil}_cin_ortak", lambda: cek_fn(156, [276, 380, 792], "X", yil))
+    if len(cin_ortak) < 1000:
+        cin_ortak = _onbellekli(f"{yil - 1}_cin_ortak", lambda: cek_fn(156, [276, 380, 792], "X", yil - 1))
     kaynak = {}
     for kod in cfg["kaynaklar"]:
         df = _onbellekli(f"{yil}_k{kod}", lambda: cek_fn(kod, [0], "X", yil))
         if len(df) < 1000:   # kaynak ülke o yılı henüz bildirmediyse bir önceki yıl
             df = _onbellekli(f"{yil - 1}_k{kod}", lambda: cek_fn(kod, [0], "X", yil - 1))
         kaynak[int(kod)] = df
-    return yil, tr_dunya, tr_ortak, kaynak
+    return yil, tr_dunya, tr_ortak, kaynak, cin_ortak, tr_ihr
 
 
 def _usd(x):
@@ -84,49 +88,55 @@ def _tr(x, n=0):
     return f"{x:,.{n}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def _fiyat(x):
+    return _tr(x, 2 if x < 1 else 1 if x < 10 else 0)
+
+
 def mesaj(yil, K, A, toplam_kod):
     ay = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][datetime.now().month - 1]
-    s = [f"🧾 İthalat Fırsatları · {ay}", "",
-         f"Türkiye'nin pahalıya aldığı, daha ucuza gelebilecek {min(len(K), 8)} ürün grubu ({yil} verisi, {_tr(toplam_kod)} kod tarandı):"]
-    for i, (kod, r) in enumerate(K.head(8).iterrows(), 1):
-        kay = ULKE.get(str(r["en_ucuz_kaynak"]), str(r["en_ucuz_kaynak"]))
-        s += ["", f"{i}) {'🏗 ' if r.get('insaat') else ''}{r['ad']}",
-              f"   Türkiye ortalaması {_tr(r['tr_bf'], 1 if r['tr_bf'] < 10 else 0)} $/kg · {kay} {_tr(r['kaynak_bf'], 1 if r['kaynak_bf'] < 10 else 0)} $/kg"]
-        if r.get("damping_riski"):
-            s.append("   Kontrol edilecek: damping vergisi olabilir")
-        elif pd.notna(r.get("kaynak_payi")) and r["kaynak_payi"] >= 0.4:
-            s.append(f"   Türkiye bunun büyük kısmını zaten {kay}'dan alıyor")
-        else:
-            s.append("   Kontrol edilecek: gümrük vergisi")
+    s = [f"🧾 İthalat Fırsatları · {ay}", "", f"{yil} verisi, {_tr(toplam_kod)} ürün kodu tarandı."]
     if len(A):
-        s += ["", "Çin'den, Çin'in dünya ortalamasından pahalıya alınanlar:"]
-        for kod, r in A.head(4).iterrows():
-            s.append(f"• {'🏗 ' if r.get('insaat') else ''}{r['ad']}: {_tr(r['araci_orani'], 1)} katı")
-    s += ["", "Bunlar aday; vergi ve tedarikçi teklifiyle doğrulanmalı. Tam liste rapor dosyasında."]
+        s += ["", "Aynı Çin malına Avrupa'dan fazla ödediğimiz ürünler",
+              "(kaynak aynı, kalite seviyesi daha benzer; en güvenilir liste):"]
+        for i, (kod, r) in enumerate(A.head(6).iterrows(), 1):
+            if r.get("avrupa_birim") == "adet":
+                fiyat = f"Türkiye {_fiyat(r['tr_cinden_adet_fiyat'])} $/adet · Avrupa {_fiyat(r['avrupa_cinden_adet_fiyat'])} $/adet"
+            else:
+                fiyat = f"Türkiye {_fiyat(r['tr_cinden_kg_fiyat'])} $/kg · Avrupa {_fiyat(r['avrupa_cinden_kg_fiyat'])} $/kg"
+            s += ["", f"{i}) {'🏗 ' if r.get('insaat') else ''}{r['ad']}", f"   {fiyat}",
+                  f"   Türkiye {_tr(r['avrupa_farki'], 1)} katı ödüyor" + (" · damping vergisi olabilir" if r.get("damping_riski") else "")
+                  + (" · yerli üretim güçlü" if r.get("yerli_guclu") else "")]
+    if len(K):
+        s += ["", "Kategori farkları (ürün karışımı ve kalite farkı içerir, sadece bakılacak yer):"]
+        for kod, r in K.head(5).iterrows():
+            kay = ULKE.get(str(r["en_ucuz_kaynak"]), str(r["en_ucuz_kaynak"]))
+            s.append(f"• {'🏗 ' if r.get('insaat') else ''}{r['ad']}: Türkiye {_fiyat(r['tr_bf'])} $/kg · {kay} {_fiyat(r['kaynak_bf'])} $/kg")
+    s += ["", "Bunlar aday; aynı model üzerinden tedarikçi teklifi ve gerçek vergiyle doğrulanmalı."]
     return "\n".join(s)
 
 
 def calistir(cek_fn=comtrade.cek, bildir=True):
     cfg = _cfg()
     try:
-        yil, tr_dunya, tr_ortak, kaynak = veri_topla(cfg, cek_fn)
+        yil, tr_dunya, tr_ortak, kaynak, cin_ortak, tr_ihr = veri_topla(cfg, cek_fn)
     except comtrade.AnahtarYok as e:
         _gonder(f"🧾 TAM MALİYET TARAYICISI çalışmadı: {e}. GitHub'da COMTRADE_KEY gizli değerini kontrol et.")
         raise SystemExit(1)
     if yil is None:
         _gonder("🧾 TAM MALİYET TARAYICISI: Türkiye'nin son iki yıl için ithalat verisi alınamadı.")
         raise SystemExit(1)
-    T = analiz.tablo(tr_dunya, tr_ortak, kaynak, cfg)
+    T = analiz.tablo(tr_dunya, tr_ortak, kaynak, cfg, cin_ortak, tr_ihr)
     K = analiz.kisa_liste(T, cfg)
-    A = analiz.araci_listesi(T)
+    A = analiz.avrupa_listesi(T)
     RAPOR.mkdir(parents=True, exist_ok=True)
     T.sort_values("potansiyel_fark_usd", ascending=False).to_csv(RAPOR / "tum_kodlar.csv", encoding="utf-8-sig")
     K.to_csv(RAPOR / "kisa_liste.csv", encoding="utf-8-sig")
-    kolon = ["ad", "insaat", "damping_riski", "kaynak_payi", "aciklama", "tr_deger", "tr_bf", "en_ucuz_kaynak", "kaynak_bf", "inis", "vergi_payi", "potansiyel_fark_usd",
+    kolon = ["ad", "insaat", "yerli_guclu", "ihracat_orani", "damping_riski", "kaynak_payi", "aciklama", "tr_deger", "tr_bf", "en_ucuz_kaynak", "kaynak_bf", "inis", "vergi_payi", "potansiyel_fark_usd",
              "cin_payi", "araci_orani", "irak_payi"]
     rapor = {"zaman": datetime.now().strftime("%Y-%m-%d %H:%M"), "surum": SURUM, "veri_yili": yil, "taranan_kod": int(len(T)),
              "kisa_liste": json.loads(K.reindex(columns=kolon).round(3).to_json(orient="index", force_ascii=False)),
-             "araci_listesi": json.loads(A.reindex(columns=kolon + ["fazla_odeme_usd"]).round(3).to_json(orient="index", force_ascii=False))}
+             "avrupa_listesi": json.loads(A.reindex(columns=kolon + ["avrupa_farki", "avrupa_birim", "tr_cinden_adet_fiyat", "avrupa_cinden_adet_fiyat",
+                                                                    "tr_cinden_kg_fiyat", "avrupa_cinden_kg_fiyat", "fazla_odeme_usd"]).round(3).to_json(orient="index", force_ascii=False))}
     (RAPOR / "ithalat_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
     m = mesaj(yil, K, A, len(T))
     if bildir:
