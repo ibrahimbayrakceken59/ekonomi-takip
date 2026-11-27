@@ -1,0 +1,951 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40"
+xmlns:ns0="http://schemas.microsoft.com/office/2004/12/omml">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=Windows-1254">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List href="20231128-9_dosyalar/filelist.xml">
+<!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>130</w:Zoom>
+  <w:ActiveWritingStyle Lang="EN-GB" VendorID="64" DLLVersion="131078"
+   NLCheck="1">1</w:ActiveWritingStyle>
+  <w:ActiveWritingStyle Lang="TR" VendorID="1" DLLVersion="512" NLCheck="0">1</w:ActiveWritingStyle>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:AutoHyphenation/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:DontVertAlignCellWithSp/>
+   <w:DontBreakConstrainedForcedTables/>
+   <w:DontVertAlignInTxbx/>
+   <w:Word11KerningPairs/>
+   <w:CachedColBalance/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+  <w:TrackMoves/>
+  <w:TrackFormatting/>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>TR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <m:mathPr>
+   <m:mathFont m:val="Cambria Math"/>
+   <m:brkBin m:val="before"/>
+   <m:brkBinSub m:val="--"/>
+   <m:smallFrac m:val="off"/>
+   <m:dispDef/>
+   <m:lMargin m:val="0"/>
+   <m:rMargin m:val="0"/>
+   <m:defJc m:val="centerGroup"/>
+   <m:wrapIndent m:val="1440"/>
+   <m:intLim m:val="subSup"/>
+   <m:naryLim m:val="undOvr"/>
+  </m:mathPr>
+  <u1:mathPr>
+   <u1:mathFont u1:val="Cambria Math"/>
+   <u1:brkBin u1:val="before"/>
+   <u1:brkBinSub u1:val="--"/>
+   <u1:smallFrac u1:val="off"/>
+   <u1:dispDef/>
+   <u1:lMargin u1:val="0"/>
+   <u1:rMargin u1:val="0"/>
+   <u1:defJc u1:val="centerGroup"/>
+   <u1:wrapIndent u1:val="1440"/>
+   <u1:intLim u1:val="subSup"/>
+   <u1:naryLim u1:val="undOvr"/>
+  </u1:mathPr>
+  <u2:mathPr>
+   <u2:mathFont u2:val="Cambria Math"/>
+   <u2:brkBin u2:val="before"/>
+   <u2:brkBinSub u2:val="--"/>
+   <u2:smallFrac u2:val="off"/>
+   <u2:dispDef/>
+   <u2:lMargin u2:val="0"/>
+   <u2:rMargin u2:val="0"/>
+   <u2:defJc u2:val="centerGroup"/>
+   <u2:wrapIndent u2:val="1440"/>
+   <u2:intLim u2:val="subSup"/>
+   <u2:naryLim u2:val="undOvr"/>
+  </u2:mathPr>
+  <u3:mathPr>
+   <u3:mathFont u3:val="Cambria Math"/>
+   <u3:brkBin u3:val="before"/>
+   <u3:brkBinSub u3:val="--"/>
+   <u3:smallFrac u3:val="off"/>
+   <u3:dispDef/>
+   <u3:lMargin u3:val="0"/>
+   <u3:rMargin u3:val="0"/>
+   <u3:defJc u3:val="centerGroup"/>
+   <u3:wrapIndent u3:val="1440"/>
+   <u3:intLim u3:val="subSup"/>
+   <u3:naryLim u3:val="undOvr"/>
+  </u3:mathPr>
+  <u4:mathPr>
+   <u4:mathFont u4:val="Cambria Math"/>
+   <u4:brkBin u4:val="before"/>
+   <u4:brkBinSub u4:val="--"/>
+   <u4:smallFrac u4:val="off"/>
+   <u4:dispDef/>
+   <u4:lMargin u4:val="0"/>
+   <u4:rMargin u4:val="0"/>
+   <u4:defJc u4:val="centerGroup"/>
+   <u4:wrapIndent u4:val="1440"/>
+   <u4:intLim u4:val="subSup"/>
+   <u4:naryLim u4:val="undOvr"/>
+  </u4:mathPr>
+  <u5:mathPr>
+   <u5:mathFont u5:val="Cambria Math"/>
+   <u5:brkBin u5:val="before"/>
+   <u5:brkBinSub u5:val="--"/>
+   <u5:smallFrac u5:val="off"/>
+   <u5:dispDef/>
+   <u5:lMargin u5:val="0"/>
+   <u5:rMargin u5:val="0"/>
+   <u5:defJc u5:val="centerGroup"/>
+   <u5:wrapIndent u5:val="1440"/>
+   <u5:intLim u5:val="subSup"/>
+   <u5:naryLim u5:val="undOvr"/>
+  </u5:mathPr>
+  <u6:mathPr>
+   <u6:mathFont u6:val="Cambria Math"/>
+   <u6:brkBin u6:val="before"/>
+   <u6:brkBinSub u6:val="--"/>
+   <u6:smallFrac u6:val="off"/>
+   <u6:dispDef/>
+   <u6:lMargin u6:val="0"/>
+   <u6:rMargin u6:val="0"/>
+   <u6:defJc u6:val="centerGroup"/>
+   <u6:wrapIndent u6:val="1440"/>
+   <u6:intLim u6:val="subSup"/>
+   <u6:naryLim u6:val="undOvr"/>
+  </u6:mathPr>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--p.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+li.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+div.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+h1
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;
+	mso-fareast-theme-font:minor-fareast;}
+p.MSOBODYTEXT
+	{mso-style-unhide:no;}
+li.MSOBODYTEXT
+	{mso-style-unhide:no;}
+div.MSOBODYTEXT
+	{mso-style-unhide:no;}
+p
+	{mso-style-unhide:no;}
+p.MSOACETATE
+	{mso-style-unhide:no;}
+li.MSOACETATE
+	{mso-style-unhide:no;}
+div.MSOACETATE
+	{mso-style-unhide:no;}
+span.BALK1CHAR
+	{mso-style-unhide:no;}
+span.GVDEMETN\0130CHAR
+	{mso-style-unhide:no;}
+span.BALONMETN\0130CHAR
+	{mso-style-unhide:no;}
+p.MSOPLANTEXT
+	{mso-style-unhide:no;}
+li.MSOPLANTEXT
+	{mso-style-unhide:no;}
+div.MSOPLANTEXT
+	{mso-style-unhide:no;}
+span.NORMAL1
+	{mso-style-unhide:no;}
+.MSOCHPDEFAULT
+	{mso-default-props:yes;}
+table.MSONORMALTABLE
+	{mso-style-priority:99;
+	mso-style-qformat:yes;}
+table.MSOTABLEGR\0130D
+	{mso-style-unhide:no;}
+
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-520077569 -1073717157 41 0 66047 0;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870145 1073743103 0 0 415 0;}
+@font-face
+	{font-family:"Palatino Linotype";
+	panose-1:2 4 5 2 5 5 5 3 3 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870265 1073741843 0 0 415 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+h1
+	{mso-style-link:"Başlık 1 Char";
+	mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0cm;
+	margin-bottom:3.0pt;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	font-size:16.0pt;
+	font-family:Arial;
+	mso-font-kerning:16.0pt;
+	font-weight:bold;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{mso-style-link:"Gövde Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p
+	{mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-noshow:yes;
+	mso-style-link:"Balon Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";}
+span.Balk1Char
+	{mso-style-name:"Başlık 1 Char";
+	mso-style-locked:yes;
+	mso-style-link:"Başlık 1";
+	mso-ansi-font-size:14.0pt;
+	mso-bidi-font-size:14.0pt;
+	font-family:Cambria;
+	mso-ascii-font-family:Cambria;
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:Cambria;
+	mso-bidi-font-family:"Times New Roman";
+	color:#365F91;
+	font-weight:bold;}
+span.GvdeMetniChar
+	{mso-style-name:"Gövde Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Gövde Metni";
+	mso-ansi-font-size:12.0pt;
+	mso-bidi-font-size:12.0pt;}
+span.BalonMetniChar
+	{mso-style-name:"Balon Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Balon Metni";
+	mso-ansi-font-size:8.0pt;
+	mso-bidi-font-size:8.0pt;
+	font-family:Tahoma;
+	mso-ascii-font-family:Tahoma;
+	mso-hansi-font-family:Tahoma;
+	mso-bidi-font-family:Tahoma;}
+p.msoplantext, li.msoplantext, div.msoplantext
+	{mso-style-name:msoplaıntext;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p.Balk11pt, li.Balk11pt, div.Balk11pt
+	{mso-style-name:"Başlık 11 pt";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	text-decoration:underline;
+	text-underline:single;}
+p.OrtaBalkBold, li.OrtaBalkBold, div.OrtaBalkBold
+	{mso-style-name:"Orta Başlık Bold";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+p.Metin, li.Metin, div.Metin
+	{mso-style-name:Metin;
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+span.Normal1
+	{mso-style-name:Normal1;
+	mso-style-parent:"";
+	mso-ansi-font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-ascii-font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-ansi-language:EN-GB;
+	mso-no-proof:no;}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+span.GramE
+	{mso-style-name:"";
+	mso-gram-e:yes;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Normal Tablo";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+table.MsoTableGrid
+	{mso-style-name:"Tablo Kılavuzu";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+<link rel=themeData href="Şablon_dosyalar/themedata.thmx">
+<link rel=colorSchemeMapping href="Şablon_dosyalar/colorschememapping.xml">
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="278530"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=TR style='tab-interval:35.4pt'>
+
+<div class=Section1>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div align=center>
+
+<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+ style='margin-left:5.4pt;border-collapse:collapse;mso-yfti-tbllook:480;
+ mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+  <td width=607 valign=top style='width:455.2pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <div align=center>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width=586
+   style='width:439.45pt;border-collapse:collapse;mso-yfti-tbllook:480;
+   mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:15.85pt'>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal style='line-height:12.0pt;mso-line-height-rule:exactly;
+    tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><span
+    style='font-size:8.0pt;font-family:Arial'>28 Kasım 2023 SALI<o:p></o:p></span></p>
+    </td>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal align=center style='text-align:center;line-height:12.0pt;
+    mso-line-height-rule:exactly;tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><b
+    style='mso-bidi-font-weight:normal'><span style='font-family:"Palatino Linotype";
+    color:maroon'>Resmî Gazete<o:p></o:p></span></b></p>
+    </td>
+    <td width=195 style='width:146.35pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p align=right style='text-align:right'><span class=GramE><span
+    style='font-size:8.0pt;font-family:Arial'>Sayı : 32383</span></span><span
+    style='font-size:8.0pt;font-family:Arial'><o:p></o:p></span></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:1;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'>TEBLİĞ<o:p></o:p></span></b></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p class=Balk11pt style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Ticaret Bakanlığından:<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>İTHALATTA HAKSIZ REKABETİN ÖNLENMESİNE<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>İLİŞKİN TEBLİĞ (TEBLİĞ NO: 2023/33)<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'><o:p>&nbsp;</o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Amaç ve
+    kapsam<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 1-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğin amacı, Akça Kontrplak Fabrikası San.
+    ve Tic. A.Ş<span class=GramE>.,</span> Aydın Kontrplak Orman Ürünleri San. <span
+    class=SpellE>Nakl</span>. İç ve Dış Tic. Ltd. Şti<span class=GramE>.,</span>
+    <span class=SpellE>Erapan</span> Orman Ürünleri Ltd. Şti., Petek Kontrplak
+    San. ve Tic. A.Ş<span class=GramE>.,</span> Dülger Ağaç San. A.Ş<span
+    class=GramE>.,</span> Sağlamlar Orman Tarım Ürünleri Tic. San. A.Ş. ve <span
+    class=SpellE>Epalsan</span> Orman Ürünleri <span class=SpellE>Nak</span>. San.
+    <span class=GramE>ve</span> Tic. Ltd. Şti. firmaları tarafından yapılan
+    başvuruya istinaden Malezya menşeli/çıkışlı 4412.10, 4412.31, 4412.33,
+    4412.34 ve 4412.39 gümrük tarife pozisyonları altında kayıtlı
+    “kontrplaklar” ithalatına yönelik önlemlerin etkisiz kılınmasına karşı soruşturma
+    açılması ve açılan soruşturmanın usul ve esaslarının belirlenmesidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Dayanak<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 2- </span></b><span
+    style='font-size:9.0pt'>(1) Bu Tebliğ, <span class=GramE>14/6/1989</span>
+    tarihli ve 3577 sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun,
+    20/10/1999 tarihli ve 99/13482 sayılı Bakanlar Kurulu Kararı ile yürürlüğe
+    konulan İthalatta Haksız Rekabetin Önlenmesi Hakkında Karar ve 30/10/1999
+    tarihli ve 23861 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesi Hakkında Yönetmeliğe dayanılarak hazırlanmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Tanımlar<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 3-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğde geçen;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Bakanlık: Ticaret Bakanlığını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Bulgaristan: Bulgaristan Cumhuriyeti’ni,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) ÇHC: Çin Halk Cumhuriyeti’ni,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Genel Müdürlük: İthalat Genel Müdürlüğünü,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) GTP: Gümrük tarife pozisyonunu,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Kanun: <span class=GramE>14/6/1989</span>
+    tarihli ve 3577 sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında
+    Kanunu,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>f) Karar: <span class=GramE>20/10/1999</span>
+    tarihli ve 99/13482 sayılı Bakanlar Kurulu Kararı ile yürürlüğe konulan
+    İthalatta Haksız Rekabetin Önlenmesi Hakkında Kararı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>g) KEP: Kayıtlı elektronik posta adresini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ğ) <span class=SpellE>Myanmar</span>: <span
+    class=SpellE>Myanmar</span> Birliği Cumhuriyeti’ni,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>h) TGTC: İstatistik Pozisyonlarına Bölünmüş Türk
+    Gümrük Tarife Cetvelini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ı) TÜİK: Türkiye İstatistik Kurumunu,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>i) Vietnam: Vietnam Sosyalist Cumhuriyeti’ni,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>j) Yönetmelik: <span class=GramE>30/10/1999</span>
+    tarihli ve 23861 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız
+    Rekabetin Önlenmesi Hakkında Yönetmeliği,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>ifade</span></span><span
+    style='font-size:9.0pt'> eder.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Soruşturma
+    konusu eşya<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 4-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma konusu eşya, 22/5/2018 tarihli ve
+    30428 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesine İlişkin Tebliğ (Tebliğ No:2018/18) uyarınca dampinge karşı
+    önleme tabi olan 4412.10, 4412.31, 4412.33, 4412.34 ve 4412.39 <span
+    class=SpellE>GTP’leri</span> altında yer alan “kontrplaklar” <span
+    class=GramE>dır</span>.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Önleme tabi ürünün <span class=SpellE>TGTC’de</span>
+    yer alan tarife pozisyonunda ve/veya eşya tanımında yapılacak değişiklikler
+    bu Tebliğ hükümlerinin uygulanmasına engel teşkil etmez.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Başvuru
+    ve mevcut durum<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 5-</span></b><span
+    style='font-size:9.0pt'> (1) ÇHC menşeli <span class=GramE>4412.13</span>,
+    4412.14 ve 4412.19 <span class=SpellE>GTP’leri</span> altında
+    sınıflandırılan “sadece ağaç levhalarından meydana gelen kontrplaklar (her
+    bir katının kalınlığı 6 <span class=SpellE>mm’yi</span> geçmeyenler)”
+    ithalatına yönelik olarak 20/10/2006 tarihli ve 26325 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2006/28) uyarınca 240 ABD doları/m³ tutarında dampinge karşı
+    önlem yürürlüğe konulmuştur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) <span class=GramE>10/3/2010</span> tarihli ve
+    27517 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesine İlişkin Tebliğ (Tebliğ No: 2010/6) uyarınca önleme konu ürünün
+    tarife pozisyonunda gerçekleşen değişiklikler önleme yansıtılmış olup söz
+    konusu önlemin 4412.10.00.00.00, 4412.31.10.00.00, 4412.31.90.00.00,
+    4412.32.10.00.00, 4412.32.90.00.00, 4412.39.00.00.00 gümrük tarife
+    istatistik pozisyonları için yürürlükte olduğu duyurulmuştur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) <span class=GramE>10/7/2012</span> tarihli ve
+    28349 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesine İlişkin Tebliğ (Tebliğ No: 2012/16) ile tamamlanan birinci NGGS
+    sonucunda, 4412.10, 4412.31, 4412.32 ve 4412.39 <span class=SpellE>GTP’leri</span>
+    altında sınıflandırılan “kontrplaklar” ürünü ithalatına yönelik mevcut
+    önlemin devamına karar verilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) İthalatta Haksız Rekabetin Önlenmesine İlişkin
+    Tebliğ (Tebliğ No: 2018/18) ile tamamlanan ikinci NGGS sonucunda, <span
+    class=GramE>4412.10</span>, 4412.31, 4412.33, 4412.34 ve 4412.39 <span
+    class=SpellE>GTP’leri</span> altında sınıflandırılan “kontrplaklar” ürünü
+    ithalatında yürürlükte bulunan dampinge karşı önlemin 140 ABD doları/m³
+    tutarında uygulanmaya devam edilmesine karar verilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) <span class=GramE>28/10/2016</span> tarihli ve
+    29871 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesine İlişkin Tebliğ (Tebliğ No:2016/45) çerçevesinde, ÇHC menşeli
+    “kontrplaklar” ithalatında uygulanmakta olan dampinge karşı önlem
+    Bulgaristan ve Vietnam menşeli/çıkışlı eşya ithalatına teşmil edilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(6) ÇHC menşeli bahse konu eşya ithalatında
+    uygulanan <span class=GramE>dampinge</span> karşı önlemin Malezya ve <span
+    class=SpellE>Myanmar</span> üzerinden yapılan ithalat ile etkisiz
+    kılındığına yönelik olarak Akça Kontrplak Fabrikası San. ve Tic. A.Ş<span
+    class=GramE>.,</span> Aydın Kontrplak Orman Ürünleri San. <span
+    class=SpellE>Nakl</span>. İç ve Dış Tic. Ltd. Şti<span class=GramE>.,</span>
+    <span class=SpellE>Erapan</span> Orman Ürünleri Ltd. Şti., Petek Kontrplak
+    San. ve Tic. A.Ş<span class=GramE>.,</span> Dülger Ağaç San. A.Ş<span
+    class=GramE>.,</span> Sağlamlar Orman Tarım Ürünleri Tic. San. A.Ş. ve <span
+    class=SpellE>Epalsan</span> Orman Ürünleri <span class=SpellE>Nak</span>.
+    San. <span class=GramE>ve</span> Tic. Ltd. Şti. firmalarınca yapılan
+    başvuru üzerine Bakanlık tarafından bir inceleme başlatılmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(7) Gerçekleştirilen incelemede, Malezya’nın, aynı
+    eşyada <span class=GramE>damping</span> önlemine tabi bir diğer ülke olan
+    Vietnam’dan kayda değer bir ithalatının bulunduğu ve söz konusu ithalatın
+    inceleme döneminde artma eğiliminde olduğu hususundan hareketle Malezya ve
+    Vietnam arasındaki inceleme konusu ürüne ilişkin ticaret de inceleme kapsamına
+    dahil edilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(8) Mezkûr önlemin etkisiz kılındığına ilişkin
+    bulgular Kanun, Karar ve Yönetmelik hükümleri çerçevesinde
+    değerlendirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Önlemlerin
+    etkisiz kılınmasına ilişkin bulgular<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 6-</span></b><span
+    style='font-size:9.0pt'> (1) Yapılan inceleme kapsamında TÜİK özel ticaret
+    sistemine göre açıklanan 2020-2023(1-9) dönemine ait ithalat verileri
+    kullanılmıştır. Soruşturma konusu eşyanın toplam ithalatı 2021 ve 2022
+    yıllarında sırasıyla 67 milyon ABD doları (55.302 ton), 102 milyon ABD
+    doları (78.442 ton) olarak gerçekleşmiştir. Söz konusu ithalat 2022(1-9) ve
+    2023(1-9) dönemlerinde ise sırasıyla 68 milyon ABD doları (49.122 ton) ve
+    136 milyon ABD doları (130.215 ton) seviyelerindedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Soruşturma konusu eşyanın genel ithalat birim
+    fiyatları 2021-2023(1-9) dönemi için sırasıyla 1,21-1,30 ve 1,05 ABD
+    doları/kg olarak gerçekleşmiştir. 2022 yılının ilk 9 aylık döneminde ise
+    birim fiyat 1,38 ABD doları/kg olmuştur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Söz konusu dönemde Malezya’dan gerçekleşen
+    soruşturma konusu eşya ithalatı 2021 ve 2022 yıllarında sırasıyla 261 bin
+    ABD doları (318 ton), 112 bin ABD doları (76 ton) olarak gerçekleşmiştir.
+    Anılan ithalat 2022(1-9) ve 2023(1-9) dönemlerinde ise 112 bin ABD doları
+    (76 ton) seviyesinden 7 milyon ABD doları (8.550 ton) seviyesine
+    yükselmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) 2021-2023(1-9) döneminde Malezya’dan yapılan
+    ithalat birim fiyatları sırasıyla 0,82-1,47 ve 0,83 ABD doları/kg olarak
+    gerçekleşmiştir. Söz konusu birim fiyat 2022 yılının ilk 9 ayında ise 1,47
+    ABD doları/kg seviyesindedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) Soruşturma konusu eşyanın toplam ithalatında
+    2022(1-9) dönemi ile 2023(1-9) dönemi arasında artış yaşanmakla birlikte
+    anılan dönemde Malezya’dan gerçekleşen ithalattaki artış çok daha dikkat
+    çekicidir. Söz konusu eşyadan bahse konu dönemde gerçekleşen miktar bazında
+    toplam ithalat 2,6 kat artarken Malezya’dan gerçekleşen kontrplak ithalatı
+    ise yaklaşık 113 kat artış göstermiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(6) Anılan dönemde Malezya’dan gerçekleşen
+    soruşturma konusu eşya ithalat miktarının toplam ithalat içindeki payında
+    ciddi bir artış meydana gelmiştir. 2021 yılı başında %0,6 olan söz konusu
+    oran 2023(1-9) döneminde %7 seviyesine yükselmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(7) 2021-2023(1-9) dönemi itibarıyla Malezya’dan
+    ithalatı gerçekleştirilen soruşturma konusu eşya ithalatı ortalama birim
+    fiyatlarının, <span class=GramE>4412.39</span> GTP kapsamı eşyanın 2022
+    yılı hariç olmak üzere, genel ithalat ortalama birim fiyatlarından düşük
+    olduğu görülmektedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(8) 2021 ve 2022 yıllarında <span class=SpellE>Myanmar’dan</span>
+    soruşturma konusu eşya ithalatı gerçekleşmemiştir. 2023(1-9) dönemi
+    itibarıyla <span class=SpellE>Myanmar</span> menşeli inceleme konusu eşya
+    ithalatı ise 826 bin ABD doları (1.283 ton) seviyesindedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(9) <span class=SpellE>Myanmar’dan</span>
+    gerçekleşen ithalatın, ithalatın gerçekleştiği <span class=SpellE>GTP’ler</span>
+    kapsamında, toplam ithalat içerisindeki payı anılan dönemde %1
+    seviyesindedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(10) 2023(1-9) dönemi itibarıyla <span
+    class=SpellE>Myanmar’dan</span> ithalatı gerçekleştirilen <span
+    class=GramE>4412.31</span>, 4412.33 ve 4412.34 <span class=SpellE>GTP’li</span>
+    eşyanın tamamında <span class=SpellE>Myanmar</span> ithalatının ortalama
+    birim fiyatlarının, genel ithalat ortalama birim fiyatlarından düşük olduğu
+    görülmektedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(11) Uluslararası ticaret verileri için
+    Uluslararası Ticaret Merkezi (ITC) Ticaret Atlası (<span class=SpellE>Trademap</span>)
+    istatistiklerinden yararlanılmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(12) Söz konusu veri tabanında Malezya verisi
+    miktar bazında m³ olarak; 2023 dönemine ilişkin veri ise beş aylık olacak
+    şekilde temin edilebilmiştir. İnceleme konusu dönem itibarıyla Malezya’nın
+    söz konusu eşyaya ilişkin ithalatı 2021 ve 2022 yıllarında sırasıyla 331
+    milyon ABD doları (998 bin m³) ve 350 milyon ABD doları (1,1 milyon m³)
+    olarak gerçekleşmiştir. Söz konusu ithalat 2023 yılının ilk beş ayında ise
+    126 milyon ABD doları (451 bin m³) seviyesindedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(13) Malezya’nın <span class=SpellE>ÇHC’den</span>
+    soruşturma konusu eşya ithalatı ise sırasıyla 68 milyon ABD doları, 54
+    milyon ABD doları ve 21 milyon ABD doları seviyelerindedir. Malezya’nın
+    anılan dönemde <span class=SpellE>ÇHC’den</span> gerçekleştirdiği soruşturma
+    konusu eşya ithalatının ortalama birim fiyatlarının gerilediği
+    görülmektedir. 2021 yılında 402 ABD doları/m³ olan birim fiyat 2022 yılı ve
+    2023(1-5) döneminde sırasıyla 257 ABD doları/m³ ve 292 ABD doları/m³
+    seviyelerinde gerçekleşmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(14) Malezya’nın anılan dönemde <span class=GramE>damping</span>
+    önlemine tabi diğer ülke olan Vietnam’dan soruşturma konusu eşya ithalatı
+    ise sırasıyla 123 milyon ABD doları (409 bin m³), 144 milyon ABD doları
+    (458 bin m³) ve 51 milyon ABD doları (186 bin m³) seviyelerindedir. Malezya’nın
+    2023 yılında Vietnam’dan gerçekleştirdiği inceleme konusu eşya ithalatının
+    ortalama birim fiyatlarının gerilediği görülmektedir. 2021 yılında 300 ABD
+    doları/m³ olan birim fiyat 2022 yılında 314 ABD doları/m³ ve 2023(1-5)
+    döneminde 278 ABD doları/m³ seviyelerinde gerçekleşmiştir. Anılan birim
+    fiyatların ithalat artışının gerçekleştiği 2023 yılında <span class=SpellE>ÇHC’den</span>
+    gerçekleşen ithal birim fiyatların altına düştüğü görülmektedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(15) Malezya’nın inceleme döneminde soruşturma
+    konusu eşyadan yüksek miktarda ithalatının bulunduğu ve bu ithalatın büyük
+    kısmının <span class=GramE>damping</span> önlemine tabi ülkelerden
+    gerçekleştiği tespit edilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(16) Malezya’nın inceleme döneminde soruşturma
+    konusu eşyadan yüksek miktarda ihracatının da bulunduğu ancak inceleme
+    dönemi itibarıyla Türkiye’ye ihracatının anılan eşyadaki genel ihracat
+    eğiliminden farklılaştığı görülmektedir. Malezya’nın soruşturma konusu
+    eşyanın bahse konu dönemdeki ihracatı genel itibarıyla düşme eğiliminde
+    iken Türkiye’ye ihracatı artış eğilimi göstermektedir. Soruşturma konusu
+    eşyada Türkiye’nin Malezya ihracatındaki miktar bazında payı 2021 yılında
+    %0,003 seviyesinden 2023(1-5) döneminde %1,3 seviyesine yükselmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(17) <span class=SpellE>Myanmar’ın</span>
+    soruşturma konusu eşya ithalatının daha sağlıklı değerlendirilebilmesini <span
+    class=SpellE>teminen</span> <span class=SpellE>ÇHC’nin</span> söz konusu
+    eşyadaki ihracatı irdelenmiştir. Söz konusu veri setinde <span
+    class=SpellE>ÇHC’nin</span> 2023 yılı ihracatına ilişkin herhangi bir veri
+    bulunmadığından değerlendirme 2021 ve 2022 yılları itibarıyla yapılmıştır.
+    Bu kapsamda, <span class=SpellE>ÇHC’nin</span> 2021 ve 2022 yıllarında <span
+    class=SpellE>Myanmar’a</span> soruşturma konusu eşya ihracatı sırasıyla 8
+    milyon ABD doları (11.255 ton) ve 11 milyon ABD doları (14.705 ton)
+    seviyelerindedir. Söz konusu ihracatın <span class=SpellE>ÇHC’nin</span>
+    soruşturma konusu eşyadaki toplam ihracatına oranı anılan yıllarda
+    sırasıyla %0,2 ve %0,3 olarak gerçekleşmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(18) <span class=SpellE>Myanmar’ın</span>
+    soruşturma konusu eşya ihracatı bulunduğu görülmektedir. 2021 yılında söz
+    konusu eşyadan gerçekleştirilen ihracat 33,5 milyon ABD doları (89.086 m³)
+    seviyesinden 2022 yılında 20 milyon ABD doları (29.463 m³) seviyesine gerilemiştir.
+    <span class=SpellE>Myanmar’ın</span> anılan eşyadan <span class=SpellE>ÇHC’ye</span>
+    de ihracatı bulunmakta olup <span class=SpellE>ÇHC’ye</span> yapılan
+    ihracat anılan yıllarda sırasıyla 8,2 milyon ABD doları (<span class=GramE>52.2723</span>
+    m³) ve 469 bin ABD doları (1.762 m³) olarak gerçekleşmiştir. <span
+    class=SpellE>Myanmar’ın</span> anılan eşya ihracatının içerisinde
+    Türkiye’ye yapılan ihracatın payı ise oldukça düşüktür.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Karar ve
+    işlemler<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 7-</span></b><span
+    style='font-size:9.0pt'> (1) Yapılan incelemeler sonucunda İthalatta Haksız
+    Rekabeti Değerlendirme Kurulunca Malezya menşeli/çıkışlı <span class=GramE>4412.10</span>,
+    4412.31, 4412.33, 4412.34 ve 4412.39 <span class=SpellE>GTP’leri</span>
+    altında yer alan “kontrplaklar” ithalatına ilişkin olarak Yönetmeliğin 38
+    inci maddesi çerçevesinde önlemlerin etkisiz kılınmasına karşı soruşturma
+    açılmasına; <span class=SpellE>Myanmar</span> için ise soruşturma
+    açılmasına gerek bulunmadığına karar verilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Soruşturma Genel Müdürlük tarafından
+    yürütülecektir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Soru
+    formları ve bilgilerin toplanması<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 8-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma için gerekli bilgilerin temini
+    amacıyla, söz konusu eşyanın bilinen ithalatçıları ile soruşturma kapsamına
+    giren bilinen yabancı üretici/ihracatçılarına ve soruşturma konusu ülkenin
+    Ankara’daki Büyükelçiliğine soruşturmanın açılışına ilişkin bildirimde
+    bulunulur. Bildirimde soruşturmanın açılış Tebliği, inceleme raporunun
+    gizli olmayan özeti ve soru formlarına erişim hususunda bilgiye yer
+    verilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bildirim gönderilemeyen veya kendilerine
+    bildirim ulaşmayan diğer ilgili taraflar, soruşturma ile ilgili bilgilere
+    Bakanlığın https://www.ticaret.gov.tr/ithalat uzantılı internet sitesinden
+    sırasıyla “İthalat”, “Ticaret Politikası Savunma Araçları”, “İzleme ve
+    Önlemlerin Etkisiz Kılınması”, “Yürüyen Soruşturmalar” sekmelerini takip
+    ederek erişebilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Soruşturmaya ilişkin yazılı ve sözlü iletişim
+    Türkçe yapılır. Soru formuna yanıtlar hariç olmak üzere, Türkçe dışında bir
+    dilde sunulan hiçbir bilgi, belge, görüş ve talep dikkate alınmaz.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Süreler<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 9-</span></b><span
+    style='font-size:9.0pt'> (1) Soru formunu cevaplandırma süresi, soruşturma
+    açılmasına dair bildirimin gönderildiği tarihten itibaren posta süresi
+    dâhil 37 gündür. 8 inci maddede belirtilen, bildirimin ve soru formlarının
+    gönderilmediği ilgili taraflar ise, bu Tebliğin yayımı tarihinden itibaren
+    işleyecek 37 günlük süre ile bağlıdır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Soru formunda istenilen bilgilerin haricinde,
+    soruşturmayla ilgili olduğu düşünülen diğer bilgi, belge ve görüşlerin
+    dikkate alınabilmesi için, söz konusu bilgi, belge ve görüşlerin, bu
+    Tebliğin yayımı tarihinden itibaren en geç 37 gün içinde Genel Müdürlüğe
+    yazılı olarak ulaştırılması gerekir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>(3) Soruşturmanın sonucundan
+    etkilenebileceklerini iddia eden yerli üreticiler, ithalatçılar, ilgili
+    meslek kuruluşları, tüketici dernekleri, üretim dalındaki işçi veya işveren
+    sendikaları gibi diğer ilgili tarafların da görüşleri ile konuya ilişkin
+    her türlü bilgi ve belgeyi bu Tebliğin yayımı tarihinden itibaren
+    soruşturmanın akışını etkilemeyecek şekilde soruşturma süreci içerisinde
+    yazılı olarak Genel Müdürlüğe bildirmeleri gerekir.</span></span><span
+    style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İş
+    birliğine gelinmemesi<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 10-</span></b><span
+    style='font-size:9.0pt'> (1) Yönetmeliğin 26 <span class=SpellE>ncı</span>
+    maddesinde belirtildiği üzere, taraflardan birinin belirtilen süreler
+    içinde gerekli bilgiyi sağlayamaması veya yanlış bilgi vermesi ya da bilgi
+    vermeyi reddetmesi veya soruşturmayı engellediğinin anlaşılması halinde
+    soruşturmaya ilişkin karar, olumlu veya olumsuz, mevcut verilere göre
+    alınır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Geçici
+    önlem, teminat, vergilerin geriye dönük uygulanması<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 11</span></b><span
+    style='font-size:9.0pt'>- (1) Kararın ilgili maddeleri uyarınca; soruşturma
+    süresince geçici önlem uygulanması kararlaştırılabilir, kesin önlem
+    soruşturmanın başlangıç tarihinden öncesine gitmemek ve geçici önlemlerin
+    alındığı tarihten itibaren geriye 90 gün ile sınırlı olmak kaydıyla geriye
+    dönük olarak uygulanabilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Kararın ilgili maddeleri uyarınca, soruşturma
+    konusu ithalat soruşturma süresince teminata bağlanabilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yetkili
+    merci ve adresi<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 12-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma ile ilgili bilgi ve belgeler ile
+    görüşlerin aşağıda belirtilen yetkili <span class=SpellE>merciye</span>
+    iletilmesi gerekir:<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>T.C. Ticaret Bakanlığı<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>İthalat Genel Müdürlüğü<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>İthalat Politikalarını İzleme ve Değerlendirme
+    Dairesi<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Adres: <span class=SpellE>Söğütözü</span> Mah.
+    2176. Sok. No:63 Çankaya/ANKARA<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Tel: +90 312 204 99 32, Faks: +90 312 212 87 65<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><u><span
+    style='font-size:9.0pt'>www.ticaret.gov.tr<o:p></o:p></span></u></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>KEP Adresi: <span class=SpellE><u>ticaretbakanligi</u></span><u>@hs01.kep.tr</u><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>E-posta Adresi: <span class=SpellE><u>oeksorusturma</u></span><u>@ticaret.gov.tr</u><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Soruşturmada “Türkiye’de yerleşik firma, kurum
+    ve kuruluşlardan ilgili taraf olmak isteyenler” soru formlarına cevapları
+    ile soruşturma ile ilgili görüşlerini, kendilerine ait KEP adreslerinden
+    Bakanlığın aşağıda yer alan KEP ve e-posta adreslerine gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Soruşturmada “yurt dışında yerleşik firma,
+    kurum ve kuruluşlardan ilgili taraf olmak isteyenler” soru formlarına
+    cevapları ile soruşturma ile ilgili görüşlerini Bakanlığın yukarıda
+    belirtilen posta ve e-posta adreslerine gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Soruşturmanın
+    başlangıç tarihi<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 13-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma, bu Tebliğin yayımı tarihinde
+    başlamış kabul edilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yürürlük<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 14-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yürütme<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 15-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğ hükümlerini Ticaret Bakanı yürütür.</span><span
+    class=Normal1><span style='font-size:9.0pt;mso-bidi-font-size:10.0pt;
+    mso-ansi-language:TR'><o:p></o:p></span></span></p>
+    <p align=center style='text-align:center'><span style='font-family:Arial;
+    color:navy'><o:p>&nbsp;</o:p></span></p>
+    </td>
+   </tr>
+  </table>
+  </div>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-size:10.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+</div>
+
+<p class=MsoNormal align=center style='text-align:center'><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

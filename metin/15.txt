@@ -1,0 +1,1313 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40"
+xmlns:ns0="http://schemas.microsoft.com/office/2004/12/omml">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=Windows-1254">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List href="20230128-1_dosyalar/filelist.xml">
+<title>28 Ocak 2023 CUMARTESİ</title>
+<!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>130</w:Zoom>
+  <w:ActiveWritingStyle Lang="EN-GB" VendorID="64" DLLVersion="131078"
+   NLCheck="1">1</w:ActiveWritingStyle>
+  <w:ActiveWritingStyle Lang="TR" VendorID="1" DLLVersion="512" NLCheck="0">1</w:ActiveWritingStyle>
+  <w:AutoHyphenation/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:DontVertAlignCellWithSp/>
+   <w:DontBreakConstrainedForcedTables/>
+   <w:DontVertAlignInTxbx/>
+   <w:Word11KerningPairs/>
+   <w:CachedColBalance/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+  <w:TrackMoves>false</w:TrackMoves>
+  <w:TrackFormatting/>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>TR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <m:mathPr>
+   <m:mathFont m:val="Cambria Math"/>
+   <m:brkBin m:val="before"/>
+   <m:brkBinSub m:val="--"/>
+   <m:smallFrac m:val="off"/>
+   <m:dispDef/>
+   <m:lMargin m:val="0"/>
+   <m:rMargin m:val="0"/>
+   <m:defJc m:val="centerGroup"/>
+   <m:wrapIndent m:val="1440"/>
+   <m:intLim m:val="subSup"/>
+   <m:naryLim m:val="undOvr"/>
+  </m:mathPr>
+  <u1:mathPr>
+   <u1:mathFont u1:val="Cambria Math"/>
+   <u1:brkBin u1:val="before"/>
+   <u1:brkBinSub u1:val="--"/>
+   <u1:smallFrac u1:val="off"/>
+   <u1:dispDef/>
+   <u1:lMargin u1:val="0"/>
+   <u1:rMargin u1:val="0"/>
+   <u1:defJc u1:val="centerGroup"/>
+   <u1:wrapIndent u1:val="1440"/>
+   <u1:intLim u1:val="subSup"/>
+   <u1:naryLim u1:val="undOvr"/>
+  </u1:mathPr>
+  <u2:mathPr>
+   <u2:mathFont u2:val="Cambria Math"/>
+   <u2:brkBin u2:val="before"/>
+   <u2:brkBinSub u2:val="--"/>
+   <u2:smallFrac u2:val="off"/>
+   <u2:dispDef/>
+   <u2:lMargin u2:val="0"/>
+   <u2:rMargin u2:val="0"/>
+   <u2:defJc u2:val="centerGroup"/>
+   <u2:wrapIndent u2:val="1440"/>
+   <u2:intLim u2:val="subSup"/>
+   <u2:naryLim u2:val="undOvr"/>
+  </u2:mathPr>
+  <u3:mathPr>
+   <u3:mathFont u3:val="Cambria Math"/>
+   <u3:brkBin u3:val="before"/>
+   <u3:brkBinSub u3:val="--"/>
+   <u3:smallFrac u3:val="off"/>
+   <u3:dispDef/>
+   <u3:lMargin u3:val="0"/>
+   <u3:rMargin u3:val="0"/>
+   <u3:defJc u3:val="centerGroup"/>
+   <u3:wrapIndent u3:val="1440"/>
+   <u3:intLim u3:val="subSup"/>
+   <u3:naryLim u3:val="undOvr"/>
+  </u3:mathPr>
+  <u4:mathPr>
+   <u4:mathFont u4:val="Cambria Math"/>
+   <u4:brkBin u4:val="before"/>
+   <u4:brkBinSub u4:val="--"/>
+   <u4:smallFrac u4:val="off"/>
+   <u4:dispDef/>
+   <u4:lMargin u4:val="0"/>
+   <u4:rMargin u4:val="0"/>
+   <u4:defJc u4:val="centerGroup"/>
+   <u4:wrapIndent u4:val="1440"/>
+   <u4:intLim u4:val="subSup"/>
+   <u4:naryLim u4:val="undOvr"/>
+  </u4:mathPr>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--p.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+li.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+div.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+h1
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;
+	mso-fareast-theme-font:minor-fareast;}
+p.MSOBODYTEXT
+	{mso-style-unhide:no;}
+li.MSOBODYTEXT
+	{mso-style-unhide:no;}
+div.MSOBODYTEXT
+	{mso-style-unhide:no;}
+p
+	{mso-style-unhide:no;}
+p.MSOACETATE
+	{mso-style-unhide:no;}
+li.MSOACETATE
+	{mso-style-unhide:no;}
+div.MSOACETATE
+	{mso-style-unhide:no;}
+span.BALK1CHAR
+	{mso-style-unhide:no;}
+span.GVDEMETN\0130CHAR
+	{mso-style-unhide:no;}
+span.BALONMETN\0130CHAR
+	{mso-style-unhide:no;}
+p.MSOPLANTEXT
+	{mso-style-unhide:no;}
+li.MSOPLANTEXT
+	{mso-style-unhide:no;}
+div.MSOPLANTEXT
+	{mso-style-unhide:no;}
+span.NORMAL1
+	{mso-style-unhide:no;}
+.MSOCHPDEFAULT
+	{mso-default-props:yes;}
+table.MSONORMALTABLE
+	{mso-style-priority:99;
+	mso-style-qformat:yes;}
+table.MSOTABLEGR\0130D
+	{mso-style-unhide:no;}
+
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-520077569 -1073717157 41 0 66047 0;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870145 1073743103 0 0 415 0;}
+@font-face
+	{font-family:"Palatino Linotype";
+	panose-1:2 4 5 2 5 5 5 3 3 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870265 1073741843 0 0 415 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+h1
+	{mso-style-link:"Başlık 1 Char";
+	mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0cm;
+	margin-bottom:3.0pt;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	font-size:16.0pt;
+	font-family:Arial;
+	mso-font-kerning:16.0pt;
+	font-weight:bold;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{mso-style-link:"Gövde Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+p
+	{mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-noshow:yes;
+	mso-style-link:"Balon Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";}
+span.Balk1Char
+	{mso-style-name:"Başlık 1 Char";
+	mso-style-locked:yes;
+	mso-style-link:"Başlık 1";
+	mso-ansi-font-size:14.0pt;
+	mso-bidi-font-size:14.0pt;
+	font-family:Cambria;
+	mso-ascii-font-family:Cambria;
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:Cambria;
+	mso-bidi-font-family:"Times New Roman";
+	color:#365F91;
+	font-weight:bold;}
+span.GvdeMetniChar
+	{mso-style-name:"Gövde Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Gövde Metni";
+	mso-ansi-font-size:12.0pt;
+	mso-bidi-font-size:12.0pt;}
+span.BalonMetniChar
+	{mso-style-name:"Balon Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Balon Metni";
+	mso-ansi-font-size:8.0pt;
+	mso-bidi-font-size:8.0pt;
+	font-family:Tahoma;
+	mso-ascii-font-family:Tahoma;
+	mso-hansi-font-family:Tahoma;
+	mso-bidi-font-family:Tahoma;}
+p.msoplantext, li.msoplantext, div.msoplantext
+	{mso-style-name:msoplaıntext;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+span.Normal1
+	{mso-style-name:Normal1;
+	mso-style-parent:"";
+	mso-ansi-font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-ascii-font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-ansi-language:EN-GB;
+	mso-no-proof:no;}
+p.Metin, li.Metin, div.Metin
+	{mso-style-name:Metin;
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.Balk11pt, li.Balk11pt, div.Balk11pt
+	{mso-style-name:"Başlık 11 pt";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	text-decoration:underline;
+	text-underline:single;}
+p.OrtaBalkBold, li.OrtaBalkBold, div.OrtaBalkBold
+	{mso-style-name:"Orta Başlık Bold";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Normal Tablo";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+table.MsoTableGrid
+	{mso-style-name:"Tablo Kılavuzu";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+<link rel=themeData href="Şablon_dosyalar/themedata.thmx">
+<link rel=colorSchemeMapping href="Şablon_dosyalar/colorschememapping.xml">
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2732034"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=TR link=blue vlink=purple style='tab-interval:35.4pt'>
+
+<div class=Section1>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div align=center>
+
+<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+ style='margin-left:5.4pt;border-collapse:collapse;mso-yfti-tbllook:480;
+ mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+  <td width=607 valign=top style='width:455.2pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <div align=center>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width=586
+   style='width:439.45pt;border-collapse:collapse;mso-yfti-tbllook:480;
+   mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:15.85pt'>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal style='line-height:12.0pt;mso-line-height-rule:exactly;
+    tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><span
+    style='font-size:8.0pt;font-family:Arial'>28 Ocak 2023 CUMARTESİ<o:p></o:p></span></p>
+    </td>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal align=center style='text-align:center;line-height:12.0pt;
+    mso-line-height-rule:exactly;tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><b
+    style='mso-bidi-font-weight:normal'><span style='font-family:"Palatino Linotype";
+    color:maroon'>Resmî Gazete<o:p></o:p></span></b></p>
+    </td>
+    <td width=195 style='width:146.35pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p align=right style='text-align:right'><span style='font-size:8.0pt;
+    font-family:Arial'>Sayı : 32087<o:p></o:p></span></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:1;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'>YÖNETMELİK<o:p></o:p></span></b></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p class=Balk11pt style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Çevre, Şehircilik ve İklim Değişikliği
+    Bakanlığından:<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-top:2.8pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>BAZI ZARARLI
+    KİMYASALLARIN İHRACATI VE İTHALATI <o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>HAKKINDA YÖNETMELİK<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'><o:p>&nbsp;</o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>BİRİNCİ BÖLÜM<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Başlangıç Hükümleri<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Amaç<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 1-
+    (</span></b><span style='font-size:9.0pt'>1) Bu Yönetmeliğin amacı;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Bazı Zararlı Kimyasalların ve Pestisitlerin
+    Uluslararası Ticaretinde Ön Bildirimli Kabul Usulüne Dair Rotterdam
+    Sözleşmesinin uygulanmasına,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Zararlı kimyasalların uluslararası dolaşımı
+    sırasında insan sağlığının ve çevrenin potansiyel zararlardan korunması
+    amacıyla ortak sorumluluk ve iş birliğine dayalı çabaların teşvik
+    edilmesine,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Zararlı kimyasalların çevreyle uyumlu bir
+    biçimde kullanılmasına,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Zararlı kimyasalların nitelikleri hakkında bilgi
+    paylaşımının kolaylaştırılmasına,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) Sözleşmeye taraf olanlar ile diğer ülkelerin,
+    ithalat ve ihracata dair ulusal karar verme süreçlerini tamamlamalarına
+    yardımcı olmak maksadıyla zararlı kimyasallarla ilgili alınan ulusal tedbir
+    kararları ile nihai düzenleyici eylemlerin uygun görülen şekilde bu
+    ülkelere dağıtılmasına,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ilişkin usul ve esasları düzenlemektir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Kapsam<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 2- </span></b><span
+    style='font-size:9.0pt'>(1) Bu Yönetmelik;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Bakanlık ve ilgili kurum tarafından mevzuat ile
+    yasaklanmış, büyük ölçüde kısıtlanmış ve Ek-1’de listelenen kimyasalları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Sözleşme kapsamında ön bildirimli kabul (ÖBK)
+    usulüne tabi ve<span style='mso-spacerun:yes'>  </span>Ek-2’de listelenen
+    kimyasalları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>kapsar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bu Yönetmelik; <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Radyoaktif maddeleri ve karışımları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Atıkları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Kimyasal silahların imalatında kullanılan
+    kimyasal maddeleri ve karışımları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Beşeri veya veterinerlik kullanımına yönelik
+    tıbbi ürünleri,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) Gıdaları ve gıda katkı maddelerini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Hayvan yemlerini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>f) Uyuşturucu ilaçlar ve psikotrop maddeleri, <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>g) Genetiği değiştirilmiş organizmaları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>kapsamaz.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Bu Yönetmelik, araştırma veya analiz amacıyla
+    insan sağlığını ve çevreyi etkilemesi beklenmeyen miktarlarda ihraç edilen
+    ve her bir ihracatçıdan her bir ithalat yapan ülkeye miktarı her takvim
+    yılı için 10 kg’ı aşmayan kimyasalları kapsamaz. Bununla birlikte,
+    ihracatçılar söz konusu ihracat hakkında araştırma veya analiz amacıyla
+    ihraç edileceğini belirterek e-ÖBK Sistemi üzerinden ihracat bildiriminde
+    bulunur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Dayanak<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 3-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Yönetmelik; 9/3/2017 tarihli ve 6988 sayılı
+    Bazı Tehlikeli Kimyasalların ve Pestisitlerin Uluslararası Ticaretinde Ön
+    Bildirimli Kabul Usulüne Dair Rotterdam Sözleşmesinin Onaylanmasının Uygun
+    Bulunduğuna Dair Kanun, 9/8/1983 tarihli ve 2872 sayılı Çevre Kanunu,
+    24/4/1930 tarihli ve 1593 sayılı Umumi Hıfzıssıhha Kanunu, 11/6/2010
+    tarihli ve 5996 sayılı Veteriner Hizmetleri, Bitki Sağlığı, Gıda ve Yem
+    Kanununa, 5/3/2020 tarihli ve 7223 sayılı Ürün Güvenliği ve Teknik
+    Düzenlemeler Kanunu ve 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında
+    Cumhurbaşkanlığı Kararnamesine dayanılarak hazırlanmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Tanımlar<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 4- </span></b><span
+    style='font-size:9.0pt'>(1) Bu Yönetmeliğin uygulanmasında; <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Bakanlık: Çevre, Şehircilik ve İklim Değişikliği
+    Bakanlığını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Bitki koruma ürünü: Kullanıcıya farklı formlarda
+    sunulan, bitki ve bitkisel ürünleri zararlı organizmalara karşı koruyan
+    veya bu organizmaların etkisini önleyen, bitki besleme amaçlı olanlar
+    dışında bitki gelişimini etkileyen, koruyuculara ilişkin özel bir düzenleme
+    kapsamında bulunmayan ancak bitkisel ürünleri koruyucu olarak kullanılan,
+    istenmeyen bitki veya bitki kısımlarını yok etmek, istenmeyen bitki
+    gelişimini kontrol etmek veya önlemek amacıyla kullanıcıya bir veya daha
+    fazla aktif madde içeren bir formülasyon halinde sunulan aktif madde ve
+    preparatları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Biyosidal ürün: Sadece fiziksel ya da mekanik
+    etkilerle değil, diğer başka yollarla herhangi bir zararlı organizmayı yok
+    etme, uzaklaştırma, zararsız hale getirme ya da zararlı organizmanın
+    etkisini önleme, üzerinde kontrol edici bir etki oluşturma amacıyla
+    kullanılacak ve kullanıcıya sunulduğu haliyle bir ya da daha fazla aktif
+    madde içeren, barındıran ya da bunların bileşiminden oluşturulan herhangi
+    bir madde ya da karışımı veya madde ya da karışımlardan yerinde üretilen
+    herhangi bir madde ya da karışımı veya ana işlevi biyosidal olan işlenmiş
+    eşyayı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Büyük ölçüde kısıtlı kimyasal; <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>1) Bakanlık veya ilgili kurum tarafından insan
+    sağlığı veya çevreyi korumak amacıyla, hemen hemen tüm kullanımları bir
+    veya birden fazla kategoride yasaklanmış bir kimyasalı, <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>2) Hemen hemen tüm kullanım alanları için onayı
+    reddedilen veya bildirim, kayıt, onay, izin ve ruhsat sürecinde ileri bir
+    değerlendirmeden veya piyasadan geri çekilen ve bu tür bir tedbirin insan
+    sağlığı veya çevreyi korumak amacıyla gerçekleştirildiğine ilişkin açık bir
+    kanıtın bulunduğu bir kimyasalı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) Ciddi ölçüde zararlı pestisit formülasyonu:
+    Bitki koruma ürünü veya biyosidal ürün olarak kullanılmak üzere formüle
+    edilmiş, kullanım koşulları altında tek veya çoklu maruziyetten sonra kısa
+    bir süre içinde insan sağlığı ve çevre üzerinde gözlenebilir ciddi etkilere
+    neden olan bir kimyasalı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Diğer ülke: Sözleşmeye taraf olmayan herhangi
+    bir ülkeyi,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>f) Elektronik Ön Bildirimli Kabul Sistemi (e-ÖBK):
+    Bu Yönetmelik kapsamındaki kimyasalların bildiriminin yapılmasını, ilgili
+    bilgilerin muhafaza edilmesini, güncellenmesini, sürdürülebilirliğini ve
+    gerektiğinde bu bilgilere hızlı bir şekilde erişimin sağlanmasını mümkün
+    kılmak amacıyla geliştirilen ve Bakanlık bilgi sistemi (e-ÇBS) üzerinden
+    kullanılabilen, internet üzerinden sorgulama yapabilen ve bilgiyi
+    işleyebilen sistemi,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>g) İhracat bildirimine tabi kimyasal: Bir veya
+    birden fazla kategoride yasaklanmış veya büyük ölçüde kısıtlanmış ve<span
+    style='mso-spacerun:yes'>  </span>Ek-1 ve Ek-2’de listelenen bir kimyasalı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ğ) İhracat: Bir malın, ilgili ihracat mevzuatı ile
+    gümrük mevzuatına uygun şekilde Türkiye Gümrük Bölgesi dışına veya serbest
+    bölgelere çıkarılmasını veyahut Ticaret Bakanlığınca ihracat olarak kabul
+    edilecek sair çıkış ve işlemleri,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>h) İhracatçı: İhraç edeceği mala göre ilgili
+    İhracatçı Birlikleri Genel Sekreterliğine üye olan, vergi numarasına sahip
+    gerçek veya tüzel kişiler ile tüzel kişilik statüsüne sahip olmamakla
+    birlikte ilgili mevzuat hükümlerine istinaden hukuki tasarrufta bulunma
+    yetkisi tanınan ortaklıkları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ı) İlgili kurum: Bu Yönetmelik hükümlerinin
+    yürütülmesinde, ilgili mevzuata dayalı olarak görev alanlarına giren
+    hususlarda; Sağlık Bakanlığını, Tarım ve Orman Bakanlığını, Ticaret
+    Bakanlığını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>i) İthalat: Eşyanın, yabancı bir ülkeden yabancı
+    bir ülkeye transit rejimine tabi tutularak Türkiye Gümrük Bölgesi içinde
+    taşınması hariç olmak üzere, bir gümrük rejimine tabi tutularak Türkiye
+    Gümrük Bölgesine fiziki girişini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>j) İthalatçı: İthalatta eşyanın alıcısı olan gerçek
+    veya tüzel kişiyi,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>k) Karışım: İki ya da daha fazla maddeden oluşan
+    bir karışımı veya çözeltiyi,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>l) Kimyasal: Kendi halinde ya da bir karışım içinde
+    imal edilmiş ya da doğal halde bulunan fakat canlı organizmaları içermeyen
+    karışım halindeki;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>1) Ciddi ölçüde zararlı pestisit formülasyonları
+    dâhil, bitki koruma ürünlerini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>2) Biyosidal ürünleri,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>3) Sanayi kimyasallarını, <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>m) Madde: Doğal halde bulunan veya bir üretim
+    sonucu elde edilen, içindeki, kararlılığını sağlamak üzere kullanılan katkı
+    maddeleri ile üretim işleminden kaynaklanan safsızlıklar dâhil, fakat yine
+    içindeki, kararlılığını ve yapısını etkilemeden uzaklaştırılabilen
+    çözücüler hariç, kimyasal elementleri ve bunların bileşiklerini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>n) Nihai düzenleyici eylem: Bakanlık veya ilgili
+    kurum tarafından insan sağlığı veya çevreyi korumak amacıyla bir kimyasalın
+    yasaklanması veya büyük ölçüde kısıtlanmasına ilişkin yasal tedbiri,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>o) ÖBK bildirimine tabi kimyasal:<span
+    style='mso-spacerun:yes'>  </span>Sekretaryaya bildirimi gerektiren, bir
+    veya birden fazla kategoride yasaklanmış veya büyük ölçüde kısıtlanmış
+    ve<span style='mso-spacerun:yes'>  </span>Ek-1’de listelenen bir kimyasalı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ö) ÖBK usulüne tabi kimyasal:<span
+    style='mso-spacerun:yes'>  </span>Ek-2’de ve Sözleşmenin Ek-3’ünde
+    listelenen ve ön bildirimli kabul usulüne konu olan bir kimyasalı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>p) Pestisit: Zirai mücadele araştırma ve
+    uygulamalarında kullanılan her türlü kimyasal madde ve preparatları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>r) Sanayi kimyasalı: Profesyonellerin ve/veya halkın
+    kullanımına sunulan kimyasalı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>s) Sekretarya: Sözleşme Sekretaryasını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ş) Sözleşme: Bazı Zararlı Kimyasalların ve
+    Pestisitlerin Uluslararası Ticaretinde Ön Bildirimli Kabul Usulüne Dair
+    Rotterdam Sözleşmesini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>t) Taraf: Sözleşme ile bağıtlı olmayı kabul etmiş
+    ve kendisi için Sözleşmenin yürürlükte olduğu bir devleti veya bölgesel
+    ekonomik entegrasyon teşkilatını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>u) Türkiye Gümrük Bölgesi: Türkiye topraklarını ve
+    aynı zamanda karasularını, ülke içi deniz sularını ve hava sahasını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ü) Yasaklı kimyasal: Bakanlık veya ilgili kurum
+    tarafından insan sağlığını veya çevreyi korumak amacıyla, tüm kullanımları
+    bir veya birden fazla kategoride yasaklanmış bir kimyasalı veya ilk kez
+    kullanım onayı reddedilen veya bildirim, kayıt, izin, onay veya ruhsat
+    sürecinde ileri bir değerlendirmeden geri çekilmiş ve bu tür bir tedbirin
+    insan sağlığı veya çevreyi korumak amacıyla gerçekleştirildiğine ilişkin
+    açık bir kanıtın bulunduğu bir kimyasalı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ifade eder.<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-top:2.8pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>İKİNCİ BÖLÜM<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-bottom:2.8pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>Ulusal Yetkili
+    Mercii, Bakanlığın Görevleri, İhracat ve İthalata İlişkin Hükümler<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Ulusal
+    yetkili mercii<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 5-</span></b><span
+    style='font-size:9.0pt'> (1) Ulusal yetkili mercii Bakanlıktır. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Ulusal yetkili mercii,<span
+    style='mso-spacerun:yes'>  </span>Sekretarya, Sözleşmenin tarafları ve
+    diğer ülkeler ile iletişimi sağlamak ve bu Yönetmeliğin gerektirdiği idari
+    işlevleri yürütmekle sorumludur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Bakanlığın
+    görevleri<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 6-</span></b><span
+    style='font-size:9.0pt'> (1) Bakanlık aşağıda belirtilen hususlardan
+    sorumludur:<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) 8 inci madde gereğince ihracat bildirimlerinin
+    Sözleşmenin taraflarına ve diğer ülkelere gönderilmesi.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) 11 inci madde gereğince yasaklanmış veya büyük
+    ölçüde kısıtlanmış kimyasallara ilişkin nihai düzenleyici eylemlere dair
+    bildirimlerin Sekretaryaya gönderilmesi.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) 12 nci maddesi gereğince ÖBK usulüne tabi
+    kimyasallara yönelik ithalat kararlarının Sekretaryaya iletilmesi.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Bu Yönetmeliğin etkin bir biçimde uygulanması
+    için gerekli rehber dokümanın hazırlanması.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İhracat
+    bildirimi ve ÖBK usulüne tabi kimyasallar<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 7-</span></b><span
+    style='font-size:9.0pt'> (1) 8 inci madde gereğince Ek-1 listesinde yer
+    verilen kimyasallar, Ek-3’te yer alan bilgileri içerecek şekilde ihracat
+    bildirimine tabidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) 11 inci madde gereğince Ek-1 listesinde yer
+    verilen kimyasallar, Ek-5’te yer alan bilgileri içerecek şekilde ÖBK bildirimine
+    tabidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) 8 inci ve 13 üncü maddeler gereğince Ek-2
+    listesinde yer verilen kimyasallar, kullanım kategorisi kapsamında ÖBK
+    usulüne tabidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) Bakanlık, Ek-1 ve Ek-2 listelerinde yer verilen
+    kimyasallara ilişkin bilgileri kamunun erişimine açık hale getirir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İhracat
+    bildirimi usulü<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 8-</span></b><span
+    style='font-size:9.0pt'> (1) Bir kimyasalın Ek-1 ve Ek-2’de listelenmesi
+    veya bu maddeyi içeren karışımın 11/12/2013 tarihli ve 28848 mükerrer
+    sayılı Resmî Gazete’de yayımlanan Maddelerin ve Karışımların
+    Sınıflandırılması, Etiketlenmesi ve Ambalajlanması Hakkında Yönetmelik
+    kapsamında etiketleme hükümlerine tabi olması durumunda ithalatçı tarafta
+    veya diğer ülkede amaçlanan kullanımına bakılmaksızın o kimyasal aşağıda
+    tanımlanan ihracat bildirimi usulüne tabidir:<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Bir ihracatçının, Sözleşmeye taraf olan veya
+    diğer ülkeye birinci fıkrada belirtilen bir kimyasalı ihraç etmek istemesi
+    durumunda, (d) bendinde yer alan hükümler saklı kalmak şartıyla ihracatçı
+    söz konusu ihracata ilişkin olarak planlanan ilk ihracat tarihinden en geç
+    35 gün öncesine kadar yılda 1 defa Bakanlığa bildirimde bulunur. Söz konusu
+    ihracatın devam etmesi durumunda bu bildirim her yıl tekrarlanır. Bildirim
+    Ek-3’te yer alan bilgileri kapsayacak şekilde e-ÖBK sistemi üzerinden
+    yapılır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Bakanlık ihracatçı tarafından gönderilen
+    bildirimin Ek-3<span style='mso-spacerun:yes'>  </span>ile uygunluğunu kontrol
+    eder ve bildirimin eksiksiz olması durumunda ithalatçı tarafın veya diğer
+    ülkenin yetkili merciine bu bildirimi gönderir. Bakanlık ithalatçı tarafın
+    veya diğer ülkenin yetkili merciinin kimyasalın planlanan ilk ihracatından
+    en geç 20 gün öncesine kadar bu bildirimi almalarını sağlamak amacıyla
+    gerekli tedbirleri alır. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Bakanlık, ihracat bildiriminin gönderilmesinden
+    itibaren 30 gün içinde Ek-4’te belirtilen formatta ithalatı yapan taraftan
+    veya diğer ülkenin yetkili merciinden bildirimin alındığına dair bir cevap
+    alamaması durumunda bildirimi yeniden gönderir. Bakanlık ithalatçı tarafın
+    veya diğer ülkenin yetkili merciinin yeniden gönderilen bildirimi
+    almalarını sağlamak amacıyla gerekli tedbirleri alır. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Bakanlık ihraç edilen her bir kimyasalın ve bu
+    kimyasalı ithal eden tarafların veya diğer ülkelerin isminin yer aldığı
+    yıllık bir liste oluşturur ve bu listeyi internet sayfasında kamunun
+    erişimine açık hale getirir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) İhraç edilmek istenen kimyasalın piyasaya arzı,
+    kullanımı veya etiketlenmesine ilişkin ilgili<span
+    style='mso-spacerun:yes'>  </span>mevzuatın değişmesine bağlı olarak söz
+    konusu kimyasalın sınıflandırmasının değişmesi durumunda, ihracatçı (a)
+    bendi gereğince yeni bir ihracat bildirimi hazırlayarak Bakanlığa gönderir.
+    Hazırlanan yeni ihracat bildiriminde, söz konusu bildirimin Ek-3’e uygun
+    şekilde hazırlandığı ve bir önceki bildirimin revizyonu olduğu bilgisine de
+    yer verilir. Bakanlık ihracatçı tarafından gönderilen bildirimin Ek-3 ile
+    uygunluğunu kontrol eder ve bildirimin eksiksiz olması durumunda ithalatçı
+    tarafın veya diğer ülkenin yetkili merciine bu bildirimi gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Bir kimyasalın ihracatının aciliyet taşıması
+    halinde ve ihracatın gecikmesinin ithalatı yapan tarafta veya diğer ülkede
+    kamu sağlığı veya çevre açısından tehlike arz etmesi durumunda (a), (b) ve
+    (c) bentlerinde belirtilen yükümlülükler çerçevesinde ihracatçının veya
+    ithalatı yapan tarafın veya diğer ülkenin gerekçeli talebine istinaden Bakanlık
+    tarafından tam veya kısmi şekilde muafiyet sağlanabilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>f) İthalatı yapan tarafın veya diğer ülkenin yetkili
+    merciinin söz konusu kimyasalın ihracatından önce bilgilendirilme
+    gerekliliğinden feragat etmesi ve bunu yazılı olarak Bakanlığa iletmesi
+    durumunda<span style='mso-spacerun:yes'>  </span>(b) ve (c) bentlerinde
+    belirtilen yükümlülükler uygulanmaz.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>g) (b) ve (c) bentlerinde belirtilen yükümlülükler,
+    Ek-1’de bitki koruma ürünü aktif maddesi olarak listelenen bir kimyasal
+    ihraç edilmek üzere ithal edildiğinde ve ithalatı yapan taraf veya diğer
+    ülkenin yetkili merciinin Tarım ve Orman Bakanlığına onay göndermesi
+    durumunda uygulanmaz. Tarım ve Orman Bakanlığı bu ihracata ilişkin olarak
+    Bakanlığı bilgilendirir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ğ) İhraç edilecek olan kimyasala ilişkin olarak
+    ithalat yapan tarafın veya diğer ülkenin ek bilgi talep etmesi durumunda
+    Bakanlık ilgili kurum ve kuruluşların görüşünü alarak bu bilgileri sağlar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Taraflardan
+    ve diğer ülkelerden alınan ihracat bildirimleri<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 9-</span></b><span
+    style='font-size:9.0pt'> (1) Bakanlık, Sözleşmeye taraf veya diğer ülke
+    tarafından üretimi, kullanımı, piyasaya arzı yasaklanmış veya büyük ölçüde
+    kısıtlanmış olan bir kimyasal için gönderilen ihracat bildirimini aldığına
+    dair cevabı karşı tarafa iletir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Kimyasalların
+    ihracat ve ithalatına ilişkin bilgi temini<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 10-</span></b><span
+    style='font-size:9.0pt'> (1) Ek-1 ve Ek-2’de listelenen maddelerin ve bu
+    maddeleri içeren Maddelerin ve Karışımların Sınıflandırılması,
+    Etiketlenmesi ve Ambalajlanması Hakkında Yönetmelik kapsamında etiketleme
+    hükümlerine tabi karışımların ihracatçıları veya ithalatçıları her yıl 31
+    Mart tarihine kadar bir önceki yıla ait ihraç veya ithal ettiği miktarı
+    Bakanlığa bildirir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Birinci fıkraya ek olarak ihracatçı, taraf veya
+    diğer ülkelerdeki ithalatı yapan herhangi bir gerçek veya tüzel kişinin
+    isim ve adreslerini de Bakanlığa bildirir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Bakanlığın talep etmesi halinde ihracatçı veya
+    ithalatçı, gerçekleştirilen ihracat ve ithalatla ilgili gerekli ek bilgiyi
+    sağlar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yasaklanmış
+    veya büyük ölçüde kısıtlanmış kimyasalların Sözleşme kapsamında
+    Sekretaryaya bildirimi (ÖBK bildirimi)<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 11-</span></b><span
+    style='font-size:9.0pt'> (1) Bakanlık, itibaren Ek-1’de listelenen
+    kimyasallar ile daha sonrasında Ek-1’e yeni eklenecek kimyasallara ilişkin
+    olarak Ek-5’te yer alan bilgileri sağlayacak biçimde Sekretaryaya
+    bildirimde bulunur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bu Yönetmeliğin yürürlüğe girdiği tarihten
+    sonra Ek-1’e yeni eklenen herhangi bir kimyasal için birinci fıkra
+    gereğince yapılacak bildirim o kimyasalın yasaklama veya büyük ölçüde
+    kısıtlama kararının yürürlüğe girmesinden itibaren en geç 90 gün içinde
+    Sekretaryaya iletilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Birinci fıkra gereğince yapılacak bildirimin
+    Ek-5’te yer alan bilgileri sağlamada yetersiz olması durumunda, Bakanlığın
+    talebi üzerine, söz konusu kimyasalın ihracatçısı ve/veya ithalatçısı
+    ilgili diğer uluslararası uygulamalar ve programlardan elde ettikleri
+    bilgileri talep tarihinden itibaren 60 gün içinde hazırlayarak Bakanlığa
+    iletir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) Bakanlık, birinci veya ikinci fıkra kapsamında
+    herhangi bir kimyasal için Sekretaryaya bildirilen yasaklama veya büyük
+    ölçüde kısıtlama kararında değişikliğin veya güncellemenin olması durumunda
+    değiştirilen veya güncellenen bu karara ilişkin olarak, söz konusu kararın
+    yürürlüğe girmesinden itibaren 60 gün içinde Ek-5’te yer alan bilgileri
+    sağlayacak biçimde Sekretaryaya bildirimde bulunur. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) Bakanlık, taraflardan birisinin veya
+    Sekretaryanın Ek-1’de listelenen kimyasala ve bu kimyasalı yasaklayan veya
+    büyük ölçüde kısıtlayan karara ilişkin ek bilgi talebi olması durumunda
+    ilgili kurumlarla iş birliği sağlayarak bu talebe cevap verir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Sözleşme
+    kapsamındaki kimyasallara ilişkin ithalat kararının Sekretaryaya bildirimi
+    (ÖBK usulü)<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 12-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Yönetmeliğin yürürlüğe girdiği tarihte ve
+    sonrasında Ek-2’de listelenen kimyasalların her birine ilişkin ithalat
+    kararını Bakanlık Sekretaryaya iletir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Ek-2’de listelenen herhangi bir kimyasal için
+    bu maddenin birinci fıkrası kapsamında gönderilecek olan ithalat kararı bu
+    Yönetmeliğin Ek-2’sinde yer alan tablonun beşinci sütununda bulunan söz
+    konusu kimyasal için belirlenen kategorilere istinaden hazırlanmalıdır. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Ek-2’de listelenen herhangi bir kimyasal için;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) İthalat kararında değişikliğin veya
+    güncellemenin olması durumunda Bakanlık değiştirilmiş veya güncellenmiş bu
+    ithalat kararını Sekretaryaya iletir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Birinci fıkra kapsamında gönderilecek olan
+    ithalat kararı bu kararın dayanağı olan yasal ve idari tedbire ilişkin
+    bilgiyi de içerecek şekilde Bakanlık tarafından Sekretaryaya iletilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Bakanlık birinci fıkra kapsamında gönderilen her
+    bir ithalat kararını kamunun erişimine açık hale getirir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Sözleşme
+    kapsamındaki kimyasalların ihracatına ilişkin yükümlülükler (Açık kabul
+    usulü)<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 13-</span></b><span
+    style='font-size:9.0pt'> (1) Bakanlık ÖBK usulüne tabi kimyasallara ilişkin
+    Sekretaryadan aldığı bilgileri ve ithalat yapan tarafların söz konusu
+    kimyasallara ilişkin aldıkları ithalat kararlarını kamunun erişimine açık
+    hale getirir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Ticaret Bakanlığı<span
+    style='mso-spacerun:yes'>  </span>Ek-1 ve Ek-2’de listelenen her bir
+    kimyasala yönelik Bakanlık tarafından sunulan bilgiler çerçevesinde, Gümrük
+    Tarife İstatistik Pozisyonunun belirlenmesine yönelik değerlendirme yapar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) İhracatçılar Sözleşme taraflarının aldıkları
+    ithalat kararlarına Sekretaryanın Bakanlığı bilgilendirdiği ilk tarihten
+    itibaren en geç 6 ay içinde uyum sağlamalıdır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) Ek-2’de listelenen kimyasallar;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) İhracatın gerçekleştirileceği Sözleşme tarafının
+    söz konusu kimyasala ilişkin ithalat kararını Sekretaryaya
+    iletmediği/iletemediği durumda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) İhracatın gerçekleştirileceği Sözleşme tarafının
+    söz konusu kimyasala ilişkin nihai karar için hâlihazırda değerlendirmenin
+    devam ettiğini Sekretaryaya ilettiği durumda, <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) İhracatın gerçekleştirileceği Sözleşme tarafının
+    söz konusu kimyasala ilişkin nihai karar için Sekretaryadan veya
+    Sözleşmenin diğer taraflarından talepte bulunduğu durumda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) İhracatın gerçekleştirileceği Sözleşme tarafının
+    söz konusu kimyasalın değerlendirilmesine ilişkin Sekretaryadan yardım
+    talebinde bulunduğu durumda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) Söz konusu kimyasalın ihraç edileceği diğer
+    ülkeden o kimyasala ilişkin açık kabul alınmadığı durumda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Sekretarya tarafından yayımlanan en son ÖBK
+    genelgesinde ithalatı yapacak Sözleşme tarafının söz konusu kimyasalın
+    ithalatına izin vermediğinin belirtilmesi durumunda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ihraç edilemez.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) Dördüncü fıkradaki hükümler saklı kalmak
+    şartıyla,<span style='mso-spacerun:yes'>  </span>Ek-2’de listelenen
+    kimyasallar;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Sekretarya tarafından yayımlanan en son ÖBK
+    genelgesinde ithalatı yapacak olan tarafın söz konusu kimyasalın ithalatına
+    izin verdiğinin belirtilmesi durumunda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) İhracatın gerçekleştirileceği taraf veya diğer
+    ülkede ithalat esnasında söz konusu kimyasalın lisanslı, tescilli, izinli
+    veya ruhsatlı olduğuna dair resmi kaynaklardan alınmış kanıtın bulunması
+    durumunda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c)<span style='mso-spacerun:yes'>  </span>İhracatın
+    gerçekleştirileceği taraf veya diğer ülkeden daha öncesinde söz konusu
+    kimyasalın ithal edildiğine veya kullanıldığına ilişkin kanıtın bulunması
+    durumunda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) İhracatın gerçekleştirileceği taraf veya diğer
+    ülkede daha öncesinde söz konusu kimyasalın yasaklanması veya büyük ölçüde
+    kısıtlanmasına ilişkin bir tedbirin alınmadığına dair kanıtın bulunması
+    durumunda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) Bakanlıkça ihracatın gerçekleştirileceği taraf
+    veya diğer ülkeden söz konusu kimyasalın ithalatı için açık kabulün
+    istendiği ve bu kabulün alındığı durumda, <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Ek-2’de listelenen ve bitki koruma ürünü (aktif
+    madde) kategorisinde yer alan kimyasallara ilişkin olarak, ihracatın
+    gerçekleştirileceği tarafın ulusal yetkili merciinin veya diğer ülkenin
+    yetkili merciinin önceden Tarım ve Orman Bakanlığına söz konusu kimyasalın
+    ithalatına izin verdiğini bildirmesi durumunda,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ihraç edilebilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(6) Tarım ve Orman Bakanlığı<span
+    style='mso-spacerun:yes'>  </span>beşinci fıkranın (e) bendi kapsamında
+    gerçekleştirilecek bir ihracattan önce Bakanlığı söz konusu ihracat
+    hakkında bilgilendirir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(7) Beşinci fıkranın (d) bendine istinaden açık
+    kabulün gerektiği durumlarda Bakanlık ihracatın gerçekleştirileceği taraf
+    veya diğer ülkeden bu talebe ilişkin başvuru tarihinden itibaren 30 gün
+    içinde bir cevap alamadığı durumda karşı tarafa bir hatırlatma yazısı
+    gönderir. Karşı tarafın söz konusu hatırlatma yazısına 30 gün içinde bir
+    cevap vermemesi durumunda Bakanlık gerektiği şekilde ikinci bir hatırlatma
+    yazısı gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(8) Yedinci fıkrada belirtilen bir olayın
+    gerçekleşmesi halinde ihracatçının talebi üzerine ve ihracatın gerçekleştirileceği
+    taraf veya diğer ülkece yasaklama veya büyük ölçüde kısıtlama kararının
+    alındığına ilişkin bir kanıtın bulunmaması halinde ve tüm makul çabanın
+    gösterilmesinden sonra açık kabul talebine başvuru tarihinden itibaren 60
+    gün içinde hala cevap alınamaması durumunda Bakanlık ilgili kurumların da
+    görüşünü alarak ihracatın gerçekleşip gerçekleşmeyeceğine karar verir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(9) Beşinci fıkranın (d) bendine istinaden
+    ihracatın gerçekleştirileceği taraf veya diğer ülkeden ihracatın gerçekleştirilebileceğine
+    ilişkin açık kabulün geçerlilik tarihine dair bir ibarenin bulunmaması
+    durumunda söz konusu açık kabul her durumda bu kabulün alındığı tarihten
+    itibaren en fazla 12 ay geçerli olur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(10) Kimyasalın doğası gereği özelliklerinin son
+    kullanma tarihini geçersiz kıldığı durumlar haricinde ihraç edileceği tarih
+    ile son kullanma tarihi arasındaki süre 6 aydan az olan bir kimyasal ihraç
+    edilemez. Özellikle bitki koruma ürünleri ve biyosidal ürünler söz konusu
+    olduğunda işe yaramayan stokların (atık) oluşma riskini en aza indirmek
+    üzere ihracatçılar kimyasalın konulduğu paketlerin boyutlarının ve
+    ambalajlarının en ideal düzeyde olmasını sağlar.<span
+    style='mso-spacerun:yes'>  </span><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(11) Bitki koruma ürünleri ve biyosidal ürünler
+    ihraç edilirken, ihracatçılar ihracatın gerçekleştirileceği taraf veya
+    diğer ülkedeki iklim koşulları doğrultusunda bu kimyasalların depolanma koşulları
+    ve kararlılığı konusuna ilişkin bilgilerin de etiket üzerinde bulunmasını
+    sağlar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İhracatı
+    yasak olan kimyasallar <o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 14-</span></b><span
+    style='font-size:9.0pt'> (1) Ek-6’da listelenen kimyasallar ihraç edilemez.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Transit
+    geçiş yükümlülükleri <o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 15-</span></b><span
+    style='font-size:9.0pt'> (1) Ek-2’de listelenen ve bu sebeple ÖBK usulüne
+    tabi olan kimyasalların ihracatı sırasında topraklarından transit geçişe
+    ilişkin bilgi talep eden taraflar Ek-7’de listelenir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) İhracatçı, Ek-2’de listelenen bir kimyasalın
+    Ek-7’de yer alan tarafın topraklarından transit geçişi durumunda, Bakanlığı
+    ilk transit geçişten önce en geç 30 gün sonrasında ise her transit geçiş
+    öncesi en geç 8 gün içinde bilgilendirmekle yükümlüdür.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Bakanlık ikinci fıkra kapsamında ihracatçıdan
+    aldığı bilgiyi ve mevcut diğer bilgileri ilk transit geçişten önce en geç
+    15 gün içinde ve sonrasında her bir geçiş öncesi ilgili tarafın ulusal
+    yetkili merciine gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İhraç
+    edilecek kimyasallar ile birlikte verilecek bilgiler<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 16-</span></b><span
+    style='font-size:9.0pt'> (1) İhracatı yapılması planlanan ve Ek-1 ve
+    Ek-2’de listelenen kimyasallar, Maddelerin ve Karışımların
+    Sınıflandırılması, Etiketlenmesi ve Ambalajlanması Hakkında Yönetmelik
+    gereğince etiketleme ve ambalajlama hükümlerine tabidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) İthalatı yapan taraf veya diğer ülkenin
+    herhangi bir özel gerekliliğinin olmaması durumunda söz konusu etiketleme
+    ve ambalajlama hükümlerine ilişkin<span style='mso-spacerun:yes'> 
+    </span>birinci fıkra geçerlidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Uygun olduğu takdirde Ek-1 ve Ek-2’de
+    listelenen kimyasalların farklı iklim koşullarındaki de dâhil olmak üzere
+    son kullanma ve üretim tarihleri etikette belirtilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) Ek-1 ve Ek-2’de listelenen herhangi bir
+    kimyasalın ihracatı sırasında 23/6/2017 tarihli ve 30105 mükerrer sayılı
+    Resmî Gazete’de yayımlanan Kimyasalların Kaydı, Değerlendirilmesi, İzni ve
+    Kısıtlanması Hakkında Yönetmelik kapsamında hazırlanmış olan bir güvenlik
+    bilgi formu söz konusu kimyasalla birlikte verilir. İhracatçı, söz konusu
+    kimyasalı taraf ülkeye veya diğer ülkeye ithal eden her gerçek veya tüzel
+    kişiye böyle bir güvenlik bilgi formu gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) Birinci fıkrada belirtilen etikette ve<span
+    style='mso-spacerun:yes'>  </span>dördüncü fıkrada belirtilen güvenlik
+    bilgi formunda yer alacak bilgiler uygulanabilir olduğu kadarıyla hedef
+    ülkenin veya bölgenin resmi dil veya dillerinde hazırlanmalıdır. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İhracatçıların
+    diğer yükümlülükleri<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 17-</span></b><span
+    style='font-size:9.0pt'> (1) 8 inci maddenin birinci fıkrasının (a) ve (d)
+    bentlerinde öngörülen yükümlülüklere tabi ihracatçılar, Bakanlıkça
+    düzenlenecek uygunluk yazısını ihracat beyannamesi ekinde gümrük idaresine
+    ibraz etmekle yükümlüdürler. 13 üncü maddenin dördüncü, beşinci ve onuncu
+    fıkralarının gümrük idarelerince uygulanmasında söz konusu uygunluk yazısı
+    esas alınır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bakanlığın zorunlu tuttuğu durumlarda
+    ihracatçılar 21 inci maddede öngörülen yazılım paketini kullanırlar.<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-top:2.8pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>ÜÇÜNCÜ BÖLÜM<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Bilgi Paylaşımı, Teknik Yardım, Yönetmelik
+    Eklerinin Güncellenmesi ile İhracat <o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-bottom:2.8pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>ve İthalat İçin
+    Kullanılacak Yazılıma İlişkin Hükümler<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Bilgi
+    paylaşımı<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 18-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Yönetmeliğin amacına uygun olarak ilgili
+    kurum desteği ile Bakanlık;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Toksikolojik, ekotoksikolojik ve güvenlik
+    bilgileri dâhil olmak üzere bu Yönetmelik kapsamındaki kimyasallara ilişkin
+    bilimsel, teknik, ekonomik ve yasal bilginin paylaşılmasını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b)<span style='mso-spacerun:yes'> 
+    </span>Sözleşmenin amaçları doğrultusunda insan sağlığı ve çevreyi korumak
+    amacıyla zararlı kimyasallara ilişkin alınan yasaklama veya büyük ölçüde
+    kısıtlamaya dair tedbirlerin kamunun erişimine açık hale getirilmesini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) İnsan sağlığı ve çevreyi korumak amacıyla
+    zararlı kimyasallara ilişkin alınan yasaklama veya büyük ölçüde kısıtlamaya
+    dair tedbirlerle ilgili bilgilerin taraf veya diğer ülkelere doğrudan ya da
+    Sekretarya vasıtasıyla iletilmesini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>sağlar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bakanlık gizliliğin gerektiği ve karşılıklı
+    mutabakatın sağlandığı durumlarda taraf veya diğer ülkelerden aldığı
+    bilgilerin gizliliğini korur.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Bu Yönetmeliğin amaçları doğrultusunda;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a)<span style='mso-spacerun:yes'>  </span>Ek-3’te
+    ve Ek-5’te belirtilen bilgiler,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) 16 ncı maddenin dördüncü fıkrasında belirtilen
+    güvenlik bilgi formlarındaki bilgiler,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Kimyasalların üretim ve son kullanma tarihi,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Kimyasallara dair zararlılık sınıflandırması,
+    riskin doğası ve ilgili güvenlik önerileri dâhil olmak üzere tedbir
+    önlemlerine ilişkin bilgi,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) Toksikolojik ve ekotoksikolojik testlerin özet
+    sonuçları,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Kimyasal içeriği boşaltılmış ambalajların
+    elleçlenmesine ilişkin bilgi,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>gizli olarak kabul edilmez.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Teknik
+    yardım<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 19-</span></b><span
+    style='font-size:9.0pt'> (1) Bakanlık kimyasalların yaşam döngüleri boyunca
+    etkin bir şekilde yönetilmeleri için gerekli kapasitenin, uzmanlığın ve
+    altyapının geliştirilmesine yönelik eğitimler dâhil olmak üzere teknik
+    yardımın desteklenmesi konusunda özellikle gelişmekte olan ve geçiş
+    ekonomisine sahip olan ülkeler ile iş birliği yapar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bakanlık özellikle gelişmekte olan ve geçiş
+    ekonomisine sahip olan ülkelerin Sözleşmeyi uygulamalarına olanak sağlamak
+    amacıyla kimyasallara ilişkin teknik bilginin sağlanması, uzman paylaşımının
+    desteklenmesi, ulusal yetkili mercilerin belirlenmesi veya sürekliliğinin
+    sağlanması ve zararlı pestisit formülasyonlarının belirlenmesi için teknik
+    uzmanlığın sağlanması ve Sekretaryaya gönderilecek bildirimlerin
+    hazırlanmasında destek verir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Bakanlık ve ilgili kurum özellikle gelişmekte
+    olan ve geçiş ekonomisine sahip olan ülkelerde kimyasalların yönetimini
+    geliştirmek amacıyla destekledikleri ve finanse ettikleri projelere ilişkin
+    bilgi sağlayarak kimyasalların yönetiminde kapasite geliştirme ile ilgili
+    uluslararası faaliyetlere aktif olarak katılım sağlar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yönetmelik
+    eklerinin güncellenmesi<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 20-</span></b><span
+    style='font-size:9.0pt'> (1) Bakanlık ilgili kurum desteği ile<span
+    style='mso-spacerun:yes'>  </span>Ek-1 ve Ek-2’de bulunan listeleri
+    Sözleşme kapsamındaki gelişmeleri ve zararlı kimyasallara ilişkin ülke içi
+    yasaklama veya büyük ölçüde kısıtlama tedbirlerini göz önünde bulundurarak
+    gözden geçirir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Herhangi bir kimyasalın insan sağlığı ve
+    çevreyi korumak amacıyla bitki koruma ürünü, biyosidal ürün veya sanayi
+    kimyasalı kategorilerden en az birinde ülke içinde yasaklanması veya büyük
+    ölçüde kısıtlanmasına ilişkin tedbir alınması durumunda o kimyasal
+    Ek-1’deki listeye dâhil edilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Herhangi bir kimyasalın insan sağlığı ve
+    çevreyi korumak amacıyla, Sözleşmenin ÖBK usulüne tabi kimyasallar
+    listesine eklenmesi durumunda, o kimyasal Ek-2’deki listeye dâhil edilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) Herhangi bir kimyasalın insan sağlığı ve
+    çevreyi korumak amacıyla Kalıcı Organik Kirleticilere İlişkin Stokholm
+    Sözleşmesinin yasaklamaya dair ekine dâhil edilmesi durumunda o kimyasal
+    ihracatı yasak olan kimyasalların bulunduğu Ek-6’daki listeye dâhil edilir.
+    <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İhracat
+    ve ithalat için kullanılacak yazılım<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 21-</span></b><span
+    style='font-size:9.0pt'> (1) Bakanlık Ek-1 ve Ek-2’de listelenen
+    kimyasalların ihracatı ve ithalatına ilişkin yazılım paketi belirler ve
+    bunu ücretsiz olarak bu Yönetmeliğe tabi olan ihracatçı ve ithalatçıların
+    kullanımına sunar.<span style='mso-spacerun:yes'>  </span><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bu Yönetmelik kapsamında yapılacak bildirimler
+    e-ÇBS içerisinde yer alan e-ÖBK sistemi üzerinden yapılır.<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>DÖRDÜNCÜ BÖLÜM<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Denetim ve İdari Yaptırım<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Denetim<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 22-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Yönetmelik hükümlerine ilişkin denetimler
+    Bakanlık tarafından 2872 sayılı<span style='mso-spacerun:yes'> 
+    </span>Kanun çerçevesinde gerçekleştirilir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İdari
+    yaptırım<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 23</span></b><span
+    style='font-size:9.0pt'>- (1) Bu Yönetmeliğe aykırı hareket edenler
+    hakkında 2872 sayılı Kanunun 13 üncü maddesi ve 20 nci maddesinin birinci
+    fıkrasının (y) bendinde öngörülen idari yaptırımlar uygulanır.<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>BEŞİNCİ BÖLÜM<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Çeşitli ve Son Hükümler<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Avrupa
+    birliği mevzuatına uyum<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 24-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Yönetmelik Zararlı Kimyasalların İhracatı
+    ve İthalatına İlişkin 27/7/2012 tarihli ve (AB) 649/2012 sayılı Avrupa
+    Parlamentosu ve Konsey Tüzüğü dikkate alınarak Avrupa Birliği mevzuatına
+    uyum çerçevesinde hazırlanmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yürürlük<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 25-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Yönetmelik yayımı tarihinden<span
+    style='mso-spacerun:yes'>  </span>6 ay sonra yürürlüğe girer.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yürütme<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 26-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Yönetmelik hükümlerini Çevre, Şehircilik ve
+    İklim Değişikliği Bakanı yürütür.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'><o:p>&nbsp;</o:p></span></p>
+    <p class=Metin style='text-indent:0cm;line-height:12.0pt;mso-line-height-rule:
+    exactly'><b style='mso-bidi-font-weight:normal'><span style='font-size:
+    9.0pt'><a href="20230128-1-1.pdf"><span style='text-decoration:none;
+    text-underline:none'>Ekleri için tıklayınız</span></a><o:p></o:p></span></b></p>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'><o:p>&nbsp;</o:p></span></b></p>
+    </td>
+   </tr>
+  </table>
+  </div>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-size:10.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+</div>
+
+<p class=MsoNormal align=center style='text-align:center'><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
