@@ -13,6 +13,7 @@ Yöntem
 """
 import json
 import re
+import sqlite3
 import time
 
 import numpy as np
@@ -84,24 +85,32 @@ def kaydet(gecmis, kategoriler, bugun, cek_fn=cek, bekle=3):
     return G[SUTUN], alinamayan
 
 
-def endeks(G, kategori):
-    """Zincirleme medyan endeks (ilk gün = 100). Index: tarih."""
+def endeks(G, kategori, min_ortak=5):
+    """Zincirleme medyan endeks (ilk gün = 100). Index: tarih.
+    Bir günün en son GEÇERLİ güne göre en az `min_ortak` ortak ürünü yoksa o gün NaN olur (veri kalitesi sorunu,
+    fiyat istikrarı sayılmaz) ve zincir bir sonraki yeterli günde son geçerli günden devam eder."""
     D = G[G["kategori"] == kategori]
     if D.empty:
         return pd.Series(dtype=float)
     P = D.pivot_table(index="tarih", columns="id", values="fiyat", aggfunc="min").sort_index()
     P.index = pd.to_datetime(P.index)
     L = np.log(P)
-    adim = [0.0]
+    deger = [100.0]
+    j = 0                                    # son geçerli gün
     for i in range(1, len(L)):
-        d = (L.iloc[i] - L.iloc[i - 1]).dropna()
-        adim.append(float(d.median()) if len(d) >= 5 else 0.0)   # 5'ten az ortak ürün: değişim yok say
-    return pd.Series(100 * np.exp(np.cumsum(adim)), index=L.index)
+        d = (L.iloc[i] - L.iloc[j]).dropna()
+        if len(d) >= min_ortak:
+            deger.append(deger[j] * float(np.exp(d.median())) if not np.isnan(deger[j]) else np.nan)
+            j = i
+        else:
+            deger.append(np.nan)
+    return pd.Series(deger, index=L.index)
 
 
 def degisim(seri, gun=30):
     """Son değer ile `gun` gün önceki (ya da öncesindeki en yakın) değer arasındaki % fark."""
-    if len(seri) < 2:
+    seri = seri.dropna() if seri is not None else seri
+    if seri is None or len(seri) < 2:
         return None
     son = seri.index[-1]
     once = seri[seri.index <= son - pd.Timedelta(days=gun)]
@@ -115,15 +124,17 @@ def gun_sayisi(seri):
     return 0 if seri.empty else int((seri.index[-1] - seri.index[0]).days)
 
 
-def durum(asama, raf_usd_30, gun, e):
-    """Zincir başı (aşama) ile raf hareketini birleştirir."""
+def durum(asama, raf_usd_30, gun, e, son_gecerli=True):
+    """Zincir başı (aşama) ile raf hareketini birleştirir. Bilinmeyen hareket istikrar sayılmaz."""
     if gun < e.get("raf_min_gun", 30):
         return "veri birikiyor"
+    if raf_usd_30 is None or not son_gecerli:
+        return "veri eksik"
     if asama not in ("GÜÇLÜ", "OLUŞUYOR"):
         if raf_usd_30 is not None and raf_usd_30 >= e.get("raf_fiyatlandi", 15):
             return "raf yükseliyor, baş sakin"
         return "sakin"
-    if raf_usd_30 is None or raf_usd_30 < e.get("raf_acik", 5):
+    if raf_usd_30 < e.get("raf_acik", 5):
         return "AÇIK"            # baş yükseliyor, raf henüz yerinde: stoklama penceresi
     if raf_usd_30 < e.get("raf_fiyatlandi", 15):
         return "BAŞLADI"         # raf yükselmeye başladı: pencere kapanıyor
@@ -148,30 +159,70 @@ def stok_puani(s):
     return p, et
 
 
-def karne_guncelle(K, raf_ozet, bugun, e):
+KARNE_SUTUN = ["acilis", "tema", "kategori", "giris", "son", "son_tarih", "brut_yuzde",
+               "mevduat_yuzde", "doviz_yuzde", "ekonomik_yuzde", "ekonomik_stres_yuzde"]
+
+
+def ekonomik_getiri(oran, iskonto_yuzde, mevduat_yuzde):
+    """Raf fiyatı oranı (son/giriş) → mevduata göre ekonomik getiri, %.
+    net_satis = guncel_raf × (1 − iskonto); ekonomik = net_satis − alis × (1 + mevduat)."""
+    return round((oran * (1 - iskonto_yuzde / 100) - (1 + mevduat_yuzde / 100)) * 100, 1)
+
+
+def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None):
     """Pencere AÇIK olduğu ilk gün kategori için sanal alım kaydı açar; açık kayıtların sonucunu günceller.
-    Sonuç, ikinci el satış kaybı düşülerek hesaplanır (gerçekçi olsun diye)."""
+    Karşılaştırma: aynı parayı net TL mevduatta (giriş günü faiziyle vadeli) ya da dolarda tutmak.
+    İki satış senaryosu: normal iskonto ve stres iskontosu (ikisi de varsayım, ölçülmüş maliyet değil)."""
     bugun = pd.Timestamp(bugun).strftime("%Y-%m-%d")
-    K = K.copy() if K is not None and not K.empty else pd.DataFrame(
-        columns=["acilis", "tema", "kategori", "giris", "son", "son_tarih", "brut_yuzde", "net_yuzde"])
-    kayip = e.get("satis_kaybi_yuzde", 12)
+    K = (K.copy() if K is not None and not K.empty else pd.DataFrame(columns=KARNE_SUTUN)).reindex(columns=KARNE_SUTUN)
+    for c in KARNE_SUTUN[3:]:
+        if c != "son_tarih":
+            K[c] = pd.to_numeric(K[c], errors="coerce").astype(float)
+    for c in ("acilis", "tema", "kategori", "son_tarih"):
+        K[c] = K[c].astype(object)
+    sure = e.get("karne_gun", 90)
     for r in raf_ozet:
-        if r["seri"] is None or r["seri"].empty:
+        s = r["seri"].dropna() if r["seri"] is not None else None
+        if s is None or s.empty:
             continue
         acik_var = ((K["kategori"] == r["kategori"]) &
-                    (pd.to_datetime(K["acilis"]) > pd.Timestamp(bugun) - pd.Timedelta(days=e.get("karne_gun", 90)))).any()
+                    (pd.to_datetime(K["acilis"]) > pd.Timestamp(bugun) - pd.Timedelta(days=sure))).any()
         if r["durum"] == "AÇIK" and not acik_var:
-            K.loc[len(K)] = [bugun, r["tema"], r["kategori"], float(r["seri"].iloc[-1]), float(r["seri"].iloc[-1]),
-                             bugun, 0.0, -float(kayip)]
+            K.loc[len(K)] = {"acilis": bugun, "tema": r["tema"], "kategori": r["kategori"], "giris": float(s.iloc[-1])}
+    for c in ("acilis", "tema", "kategori", "son_tarih"):
+        K[c] = K[c].astype(object)
     for i, row in K.iterrows():
         seri = next((r["seri"] for r in raf_ozet if r["kategori"] == row["kategori"]), None)
-        if seri is None or seri.empty:
+        if seri is None or seri.dropna().empty:
             continue
-        kapanis = pd.Timestamp(row["acilis"]) + pd.Timedelta(days=e.get("karne_gun", 90))
-        s = seri[seri.index <= kapanis]
+        ac = pd.Timestamp(row["acilis"])
+        s = seri.dropna()
+        s = s[(s.index >= ac) & (s.index <= ac + pd.Timedelta(days=sure))]
         if s.empty:
             continue
-        brut = (s.iloc[-1] / row["giris"] - 1) * 100
-        K.loc[i, ["son", "son_tarih", "brut_yuzde", "net_yuzde"]] = [
-            float(s.iloc[-1]), s.index[-1].strftime("%Y-%m-%d"), round(brut, 1), round(brut - kayip, 1)]
+        gun = (s.index[-1] - ac).days
+        oran = float(s.iloc[-1] / row["giris"])
+        dep = None if mevduat_yillik_net is None else round(mevduat_yillik_net * gun / 365, 2)
+        dov = None
+        if kur is not None and not kur.empty:
+            k0, k1 = kur[kur.index <= ac], kur[kur.index <= s.index[-1]]
+            if len(k0) and len(k1):
+                dov = round(float(k1.iloc[-1] / k0.iloc[-1] - 1) * 100, 1)
+        for c, deger in (("son", float(s.iloc[-1])), ("son_tarih", s.index[-1].strftime("%Y-%m-%d")),
+                         ("brut_yuzde", round((oran - 1) * 100, 1)), ("mevduat_yuzde", dep), ("doviz_yuzde", dov)):
+            K.at[i, c] = np.nan if deger is None else deger
+        if dep is not None:
+            K.loc[i, "ekonomik_yuzde"] = ekonomik_getiri(oran, e.get("satis_kaybi_yuzde", 12), dep)
+            K.loc[i, "ekonomik_stres_yuzde"] = ekonomik_getiri(oran, e.get("satis_kaybi_stres_yuzde", 20), dep)
     return K
+
+
+def mevduat_net_yillik(db_yolu, stopaj=0.175, seri="v245"):
+    """Ana sistemin veritabanından en son TL mevduat faizi (stopaj sonrası, yıllık %). Yoksa None."""
+    try:
+        con = sqlite3.connect(db_yolu)
+        r = con.execute("SELECT deger FROM gozlem WHERE seri=? ORDER BY tarih DESC LIMIT 1", (seri,)).fetchone()
+        con.close()
+        return None if r is None else round(float(r[0]) * (1 - stopaj), 2)
+    except sqlite3.Error:
+        return None

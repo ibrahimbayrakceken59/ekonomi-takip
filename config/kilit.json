@@ -1,0 +1,9 @@
+{
+ "parmak_izi": "6949373895dcaeb0a2bc841ca3ce0cb885077e1c26ad3ff38096fc8208e20e71",
+ "gecmis": [
+  {
+   "tarih": "2026-11-27",
+   "gerekce": "İlk kilit: Ocak 2027 saklı testi öncesi model parametreleri donduruldu (sinyal eşikleri, ağırlıklar, ufuklar, yayın gecikmeleri, maliyetler, teknik katman, radar ve raf eşikleri)."
+  }
+ ]
+}

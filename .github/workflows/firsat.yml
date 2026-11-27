@@ -38,6 +38,12 @@ jobs:
             git checkout origin/firsat-veri -- data/firsat || true
             git reset -q
           fi
+          # karnede mevduat karşılaştırması için ana sistemin veritabanı (salt okunur kullanılır)
+          if git ls-remote --exit-code --heads origin veri; then
+            git fetch origin veri --depth=1
+            git checkout origin/veri -- data/ekotakip.db || true
+            git reset -q
+          fi
       - name: Calistir
         run: |
           M="${{ github.event.inputs.mod }}"

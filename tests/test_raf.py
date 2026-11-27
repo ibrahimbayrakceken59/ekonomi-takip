@@ -44,20 +44,37 @@ def test_durum_mantigi():
     assert raf.durum("GÜÇLÜ", 9.0, 30, E) == "BAŞLADI"
     assert raf.durum("OLUŞUYOR", 25.0, 30, E) == "FİYATLANDI"
     assert raf.durum("GÜÇLÜ", 2.0, 5, E) == "veri birikiyor"
+    assert raf.durum("GÜÇLÜ", None, 40, E) == "veri eksik"          # bilinmeyen hareket istikrar sayılmaz
+    assert raf.durum("GÜÇLÜ", 2.0, 40, E, son_gecerli=False) == "veri eksik"
     assert raf.durum("SAKİN", 1.0, 30, E) == "sakin"
 
 
-def test_karne_satis_kaybini_duser():
+def test_karne_ekonomik_formul_ve_mevduat():
+    E2 = {**E, "satis_kaybi_stres_yuzde": 20}
     G = _gecmis(60, lambda g: 1 + 0.3 * g / 59)
     s = raf.endeks(G, "ram")
-    ilk = [{"tema": "bellek", "kategori": "ram", "durum": "AÇIK", "seri": s[s.index <= "2026-01-10"]}]
-    K = raf.karne_guncelle(None, ilk, "2026-01-10", E)
-    assert len(K) == 1 and K.iloc[0]["net_yuzde"] == -12
-    son = [{"tema": "bellek", "kategori": "ram", "durum": "AÇIK", "seri": s}]
-    K = raf.karne_guncelle(K, son, "2026-03-01", E)
+    K = raf.karne_guncelle(None, [{"tema": "bellek", "kategori": "ram", "durum": "AÇIK", "seri": s[s.index <= "2026-01-10"]}],
+                           "2026-01-10", E2, mevduat_yillik_net=36.5)
+    assert len(K) == 1
+    K = raf.karne_guncelle(K, [{"tema": "bellek", "kategori": "ram", "durum": "AÇIK", "seri": s}], "2026-03-01", E2, 36.5)
     assert len(K) == 1                                      # 90 gün dolmadan ikinci kayıt açılmaz
     r = K.iloc[0]
-    assert 15 < r["brut_yuzde"] < 30 and abs(r["net_yuzde"] - (r["brut_yuzde"] - 12)) < 0.01
+    oran = 1 + r["brut_yuzde"] / 100
+    assert abs(r["mevduat_yuzde"] - 36.5 * 50 / 365) < 0.01     # 10 Ocak → 1 Mart: 50 gün
+    assert abs(r["ekonomik_stres_yuzde"] - (oran * 0.8 - (1 + r["mevduat_yuzde"] / 100)) * 100) < 0.2
+
+
+def test_gpt_ornegi_nominal_kar_ekonomik_zarar():
+    # alış 10.000, raf 13.000, iskonto %20 → 10.400; mevduat %10 → 11.000: ekonomik %-6
+    assert raf.ekonomik_getiri(1.3, 20, 10) == -6.0
+
+
+def test_endeks_eksik_veriyi_istikrar_saymaz():
+    G = _gecmis(10, lambda g: 1 + 0.01 * g)
+    G = G[~((G["tarih"] == "2026-01-05") & (G["id"].astype(int) > 2))]   # o gün sadece 3 ürün geldi
+    s = raf.endeks(G, "ram")
+    assert pd.isna(s.loc["2026-01-05"])
+    assert abs(s.iloc[-1] / s.iloc[0] - 1.09) < 0.005       # zincir kopmadan son geçerli günden devam eder
 
 
 def test_stok_puani():

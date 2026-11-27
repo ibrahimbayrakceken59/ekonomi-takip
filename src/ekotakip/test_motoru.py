@@ -74,13 +74,15 @@ def calistir(sonuc, isinma_gun=500):
                     "medyan_getiri": float((np.sign(grp["skor"]) * grp["ham"]).median()),
                     "sigma": float(grp["sigma"].median()) if grp["sigma"].notna().any() else 0.0,
                     "max_dusus": dd}
-            yakalanan = buyuk["sinif"].isin(["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"]).mean() if len(buyuk) else np.nan
-            # öncü süre: büyük hareketten önceki son 20 günde ilk GÜÇLÜ+ sinyal kaç gün önce geldi
+            # yakalama: büyük hareket gününde GÜÇLÜ+ sinyal VAR ve YÖNÜ hareketle aynı (ters yönlü güçlü sinyal başarı değildir)
+            dogru_yon = np.sign(buyuk["skor"]) == np.sign(buyuk["ham"])
+            yakalanan = (buyuk["sinif"].isin(["GÜÇLÜ FIRSAT", "ÇOK GÜÇLÜ FIRSAT"]) & dogru_yon).mean() if len(buyuk) else np.nan
+            # öncü süre: büyük hareketten önceki son 20 günde hareketle AYNI YÖNDEKİ ilk GÜÇLÜ+ sinyal kaç gün önce geldi
             tam = S[v]
             sure = []
-            for t in buyuk["tarih"]:
+            for t, ham in zip(buyuk["tarih"], buyuk["ham"]):
                 pencere = tam.loc[:t].iloc[-21:-1]
-                guclu = pencere[pencere.abs() >= a["sinyal"]["guclu"]["skor"]]
+                guclu = pencere[(pencere.abs() >= a["sinyal"]["guclu"]["skor"]) & (np.sign(pencere) == np.sign(ham))]
                 if len(guclu):
                     sure.append(len(pencere) - list(pencere.index).index(guclu.index[0]))
             rapor.append({"varlik": v, "ufuk": ufuk, "toplam_gun": int(len(df)),

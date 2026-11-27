@@ -14,7 +14,9 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import CONFIG, DATA, RAPOR, SURUM, raf, skor, telegram, veri
+from . import CONFIG, DATA, KOK, RAPOR, SURUM, raf, skor, telegram, veri
+
+KOK_DB = KOK / "data" / "ekotakip.db"          # ana sistemin veritabanı (iş akışı veri dalından getirir)
 
 ISARET = {"GÜÇLÜ": "🟢🟢", "OLUŞUYOR": "🟢", "İZLEME": "🟡", "SAKİN": "⚪", "ZAYIFLIYOR": "🔵", "DÜŞÜŞ": "🔵🔵"}
 ANLAM = {
@@ -148,22 +150,29 @@ def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, b
         kats = []
         for k in rc.get("kategoriler", []):
             tl = raf.endeks(G, k)
-            usd = tl
+            usd = pd.Series(dtype=float)             # kur yoksa dolar endeksi YOK (TL'yi dolar diye göstermez)
             if not tl.empty and not kur.empty:
                 kk = kur.reindex(tl.index, method="ffill")
                 if kk.notna().all():
                     usd = tl / kk * float(kk.iloc[0])
             u30 = raf.degisim(usd, 30)
-            d = raf.durum(t["asama"], u30, raf.gun_sayisi(tl), e)
+            son_gecerli = bool(len(tl)) and pd.notna(tl.iloc[-1])
+            d = raf.durum(t["asama"], u30, raf.gun_sayisi(tl), e, son_gecerli)
             kats.append({"kategori": k, "gun": raf.gun_sayisi(tl), "urun": int((G["kategori"] == k).groupby(G["tarih"]).sum().iloc[-1]) if (G["kategori"] == k).any() else 0,
                          "tl_30": raf.degisim(tl, 30), "usd_30": u30, "durum": d})
             ozet.append({"tema": t["tema"], "kategori": k, "durum": d, "seri": tl})
-        sira = ["AÇIK", "BAŞLADI", "FİYATLANDI", "raf yükseliyor, baş sakin", "sakin", "veri birikiyor"]
+        sira = ["AÇIK", "BAŞLADI", "FİYATLANDI", "raf yükseliyor, baş sakin", "sakin", "veri eksik", "veri birikiyor"]
         t["raf"] = kats
         t["raf_durum"] = min((x["durum"] for x in kats), key=sira.index) if kats else None
         puan, etiket = raf.stok_puani(rc.get("stok"))
         t["stok"] = {**(rc.get("stok") or {}), "puan": puan, "etiket": etiket}
-    K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e)
+    stopaj = e.get("mevduat_stopaj", 0.175)
+    mev = raf.mevduat_net_yillik(KOK_DB, stopaj) if KOK_DB.exists() else None
+    if mev is None:
+        mev = e.get("mevduat_net_yillik_yedek")
+        print(f"UYARI: mevduat faizi ana veritabanından okunamadı; yedek değer: {mev}")
+    rapor["mevduat_net_yillik"] = mev
+    K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e, mev, kur)
     K.to_csv(DATA / "karne.csv", index=False)
     rapor["karne"] = K.to_dict("records")
     rapor["raf_alinamayan"] = alinamayan
@@ -202,10 +211,14 @@ def stok_satiri(t):
 def karne_metni(K):
     if not K:
         return None
-    s = ["📒 Stoklama karnesi (sanal alım, ikinci el satış kaybı düşülmüş)"]
+    s = ["📒 Stoklama karnesi (sanal alım; satış iskontosu ve mevduat getirisi düşülmüş)"]
     for r in K[-6:]:
         ad = KATEGORI_AD.get(r["kategori"], r["kategori"])
-        s.append(f"• {ad}, {r['acilis']} alım → {r['son_tarih']}: net %{float(r['net_yuzde']):+.0f}")
+        if pd.isna(r.get("ekonomik_yuzde")):
+            s.append(f"• {ad}, {r['acilis']} alım: raf %{float(r['brut_yuzde']):+.0f} (mevduat bilgisi yok)")
+            continue
+        s.append(f"• {ad}, {r['acilis']} → {r['son_tarih']}: mevduata göre %{float(r['ekonomik_yuzde']):+.0f}"
+                 f" (kötü senaryo %{float(r['ekonomik_stres_yuzde']):+.0f}; dolar tutmak %{float(r['doviz_yuzde'] or 0):+.0f})")
     return "\n".join(s)
 
 

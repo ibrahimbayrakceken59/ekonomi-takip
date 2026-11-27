@@ -158,5 +158,8 @@ esik:
   raf_min_gun: 30          # bundan az raf kaydı varsa durum "veri birikiyor" (30 günlük değişim için en az 30 gün)
   raf_acik: 5              # raf (dolar) son 30 günde bundan az yükseldiyse pencere AÇIK
   raf_fiyatlandi: 15       # bundan fazla yükseldiyse FİYATLANDI (geç kalındı)
-  satis_kaybi_yuzde: 12    # karne: ikinci el satışta kaybedilen pay (komisyon, fiyat kırma)
+  satis_kaybi_yuzde: 12    # karne: satışta güncel raf fiyatına göre iskonto (varsayım, ölçülmüş değil)
+  satis_kaybi_stres_yuzde: 20   # karne: stres senaryosu iskontosu (varsayım)
+  mevduat_stopaj: 0.175    # mevduat getirisi: ana sistemin faiz verisi (v245) × (1 − stopaj)
+  mevduat_net_yillik_yedek: null   # ana veritabanı okunamazsa kullanılacak değer (null: karne mevduat hesaplamaz)
   karne_gun: 90            # karne: sanal alımın tutulduğu süre       # haber sayısı son 8 haftanın medyanının bu katıysa haber teyidi var sayılır
