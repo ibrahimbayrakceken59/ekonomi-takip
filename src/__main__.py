@@ -1,0 +1,162 @@
+"""Tam Maliyet Tarayıcısı çalıştırıcı.
+
+  python -m ithalat tara    verileri çeker (önbellek varsa kullanır), kısa listeyi üretir, Telegram'a özet gönderir
+  python -m ithalat demo    internetsiz, sentetik veriyle uçtan uca deneme
+"""
+import json
+import os
+import sys
+from datetime import datetime
+
+import numpy as np
+import pandas as pd
+import requests
+import yaml
+
+from . import CONFIG, DATA, RAPOR, SURUM, analiz, comtrade
+
+ULKE = {"156": "Çin", "704": "Vietnam", "699": "Hindistan", "276": "Almanya", "380": "İtalya"}
+
+
+def _cfg():
+    with open(CONFIG / "ithalat.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def _gonder(metin):
+    RAPOR.mkdir(parents=True, exist_ok=True)
+    with open(RAPOR / "son_mesajlar.txt", "a", encoding="utf-8") as f:
+        f.write(metin + "\n\n" + "=" * 40 + "\n")
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not tok or not chat:
+        return
+    for parca in [metin[i:i + 3900] for i in range(0, len(metin), 3900)]:
+        try:
+            requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                          data={"chat_id": chat, "text": parca, "disable_web_page_preview": "true"}, timeout=20)
+        except requests.RequestException:
+            print("UYARI: Telegram gönderilemedi")
+
+
+def _onbellekli(ad, fn):
+    """Ay başına bir kez çeker; aynı ay içindeki tekrar çalıştırmalar önbellekten okur (günlük sorgu sınırını korur)."""
+    DATA.mkdir(parents=True, exist_ok=True)
+    p = DATA / f"{ad}__{datetime.now():%Y%m}.csv"
+    if p.exists():
+        df = pd.read_csv(p, dtype={"cmdCode": str})
+        if len(df):
+            return df
+    df = fn()
+    if len(df):
+        for eski in DATA.glob(f"{ad}__*.csv"):
+            eski.unlink()
+        df.to_csv(p, index=False)
+    return df
+
+
+def veri_topla(cfg, cek_fn=comtrade.cek):
+    tr = cfg["turkiye"]
+    yil, tr_dunya = None, pd.DataFrame()
+    for y in (pd.Timestamp.today().year - 1, pd.Timestamp.today().year - 2):
+        tr_dunya = _onbellekli(f"{y}_tr_dunya", lambda: cek_fn(tr, [0], "M", y))
+        if len(tr_dunya) > 1000:
+            yil = y
+            break
+    if yil is None:
+        return None, None, None, {}
+    tr_ortak = _onbellekli(f"{yil}_tr_ortak", lambda: cek_fn(tr, list(cfg["ithalat_ortaklari"]), "M", yil))
+    kaynak = {}
+    for kod in cfg["kaynaklar"]:
+        df = _onbellekli(f"{yil}_k{kod}", lambda: cek_fn(kod, [0], "X", yil))
+        if len(df) < 1000:   # kaynak ülke o yılı henüz bildirmediyse bir önceki yıl
+            df = _onbellekli(f"{yil - 1}_k{kod}", lambda: cek_fn(kod, [0], "X", yil - 1))
+        kaynak[int(kod)] = df
+    return yil, tr_dunya, tr_ortak, kaynak
+
+
+def _usd(x):
+    if x is None or pd.isna(x):
+        return "—"
+    return f"{x / 1e6:,.1f} milyon $" if abs(x) >= 1e6 else f"{x / 1e3:,.0f} bin $"
+
+
+def mesaj(yil, K, A, toplam_kod):
+    s = [f"🧾 TAM MALİYET TARAYICISI · {yil} dış ticaret verisi",
+         f"{toplam_kod} ürün kodu tarandı. Aşağıdakiler, Türkiye'nin ortalama ithalat fiyatı ile kaynak ülkenin dünyaya "
+         "satış fiyatı arasında vergi ve navluna yer bırakan en büyük farklar. Aday listesidir; kilo başı fiyat kalite farkını da içerir, "
+         "gerçek vergi ve tedarikçi teklifiyle doğrulanmalı.", ""]
+    for i, (kod, r) in enumerate(K.head(15).iterrows(), 1):
+        kay = ULKE.get(str(r["en_ucuz_kaynak"]), str(r["en_ucuz_kaynak"]))
+        s.append(f"{i}. {kod} · {str(r['aciklama'])[:70]}")
+        s.append(f"   Türkiye ort. {r['tr_bf']:.2f} $/kg · {kay} dünyaya {r['kaynak_bf']:.2f} $/kg · "
+                 f"kapıda (vergisiz) {r['inis']:.2f} $/kg")
+        s.append(f"   Vergiye kalan pay: %{r['vergi_payi'] * 100:.0f} · Türkiye ithalatı {_usd(r['tr_deger'])}"
+                 + (f" · Çin payı %{r['cin_payi'] * 100:.0f}" if pd.notna(r.get("cin_payi")) else ""))
+    if len(A):
+        s += ["", "Türkiye'nin Çin'den, Çin'in dünyaya ortalamasından belirgin pahalı aldığı kalemler (aracı ya da ürün karışımı farkı olabilir):"]
+        for kod, r in A.head(8).iterrows():
+            s.append(f" • {kod} {str(r['aciklama'])[:55]}: {r['araci_orani']:.1f} kat · Çin'den ithalat {_usd(r['tr156_deger'])}")
+    s += ["", "Sıradaki adım: kısa listedeki kodlar için gerçek gümrük vergisi (müşavir), tedarikçi teklifi ve Türkiye satış fiyatı kontrolü."]
+    return "\n".join(s)
+
+
+def calistir(cek_fn=comtrade.cek, bildir=True):
+    cfg = _cfg()
+    try:
+        yil, tr_dunya, tr_ortak, kaynak = veri_topla(cfg, cek_fn)
+    except comtrade.AnahtarYok as e:
+        _gonder(f"🧾 TAM MALİYET TARAYICISI çalışmadı: {e}. GitHub'da COMTRADE_KEY gizli değerini kontrol et.")
+        raise SystemExit(1)
+    if yil is None:
+        _gonder("🧾 TAM MALİYET TARAYICISI: Türkiye'nin son iki yıl için ithalat verisi alınamadı.")
+        raise SystemExit(1)
+    T = analiz.tablo(tr_dunya, tr_ortak, kaynak, cfg)
+    K = analiz.kisa_liste(T, cfg)
+    A = analiz.araci_listesi(T)
+    RAPOR.mkdir(parents=True, exist_ok=True)
+    T.sort_values("potansiyel_fark_usd", ascending=False).to_csv(RAPOR / "tum_kodlar.csv", encoding="utf-8-sig")
+    K.to_csv(RAPOR / "kisa_liste.csv", encoding="utf-8-sig")
+    kolon = ["aciklama", "tr_deger", "tr_bf", "en_ucuz_kaynak", "kaynak_bf", "inis", "vergi_payi", "potansiyel_fark_usd",
+             "cin_payi", "araci_orani", "irak_payi"]
+    rapor = {"zaman": datetime.now().strftime("%Y-%m-%d %H:%M"), "surum": SURUM, "veri_yili": yil, "taranan_kod": int(len(T)),
+             "kisa_liste": json.loads(K.reindex(columns=kolon).round(3).to_json(orient="index", force_ascii=False)),
+             "araci_listesi": json.loads(A.reindex(columns=kolon + ["fazla_odeme_usd"]).round(3).to_json(orient="index", force_ascii=False))}
+    (RAPOR / "ithalat_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
+    m = mesaj(yil, K, A, len(T))
+    if bildir:
+        _gonder(m)
+    return rapor, m
+
+
+def _demo_cek(reporter, partners, flow, yil):
+    """Sentetik Comtrade cevabı: 3000 kod; bazı kodlarda Türkiye pahalı alıyor."""
+    if yil != pd.Timestamp.today().year - 1:
+        return pd.DataFrame(columns=comtrade.SUTUNLAR)
+    rng = np.random.default_rng(int(reporter) + (7 if flow == "X" else 0))
+    kodlar = [f"{i:06d}" for i in range(100000, 103000)]
+    temel = np.random.default_rng(1).lognormal(1.5, 1.0, len(kodlar))
+    satir = []
+    for p in partners:
+        carpan = {"X": 0.9, "M": 1.3}[flow] * (0.7 if int(reporter) == 156 else 1.0)
+        bf = temel * carpan * rng.lognormal(0, 0.15, len(kodlar))
+        if flow == "M":
+            bf[:40] *= 3.0                          # Türkiye'nin pahalı aldığı 40 kod
+        kg = rng.lognormal(13, 1.5, len(kodlar)) * (1 if int(p) == 0 else 0.2)
+        for k, b, w in zip(kodlar, bf, kg):
+            satir.append({"reporterCode": reporter, "partnerCode": p, "flowCode": flow, "cmdCode": k,
+                          "cmdDesc": f"Ürün grubu {k}", "primaryValue": b * w, "netWgt": w, "qty": w,
+                          "qtyUnitAbbr": "kg", "period": yil})
+    return pd.DataFrame(satir)
+
+
+def main():
+    mod = sys.argv[1] if len(sys.argv) > 1 else "tara"
+    if mod == "demo":
+        _, m = calistir(_demo_cek, bildir=False)
+    else:
+        _, m = calistir()
+    print(m)
+
+
+if __name__ == "__main__":
+    main()
