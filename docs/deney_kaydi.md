@@ -6,6 +6,28 @@ Başarısız ve başarılı bütün deneyler burada tutulur. Silinmez. Amaç: ay
 - **Üretim:** `src/ekotakip`, `src/firsat`, `src/ithalat`. Kilitli parametreler, değişmez kayıtlar.
 - **Araştırma:** `arastirma/`. Prototipler, keşifsel analizler. Buradaki olumlu sonuç üretime **otomatik taşınmaz.** Önce ön kayıt, sonra bağımsız (ileriye dönük ya da görülmemiş) veriyle doğrulama gerekir.
 
+**Mekanizma aileleri:**
+- **A1.** Önceden açıklanan ekonomik değişiklikler.
+- **A2.** Gerçekleşmiş fiyat ve maliyet uyumsuzlukları.
+- **A3.** Arz kıtlığı ve ürün yaşam döngüsü.
+- **A4.** Doğrulanabilir talep ve tedarik eşleştirmesi.
+- **A5.** Finansal piyasa araştırmaları.
+
+**Kod yazılmadan önce zorunlu dört soru** (cevapsız fikrin kodu yazılmaz):
+1. Ekonomik kazanç nereden geliyor?
+2. Neden henüz başkaları tarafından ortadan kaldırılmamış?
+3. Hangi somut işlemle gerçekleştirilir?
+4. En ucuz yanlışlama yolu ne?
+
+**Fırsat kaydı ayrımı:** Bir ürün için birden fazla mekanizma aynı anda işaret verebilir (örneğin Y1, Y5, Y8, Y10). Bunlar bağımsız kanıt gibi toplanmaz ve puanlanmaz; tek bir kayıtta ilişkilendirilir. Kayıtta şu başlıklar ayrı tutulur:
+- Doğrudan gözlenen gerçekler
+- Mekanizma
+- Doğrulanmamış beklentiler
+- Alış koşulları
+- Başabaş satış koşulları
+- Engelleyiciler
+- Ortak şok kimliği
+
 ---
 
 ## D1. Trend katmanı (Sürüm 3, Kasım 2026)
@@ -105,3 +127,35 @@ Başarısız ve başarılı bütün deneyler burada tutulur. Silinmez. Amaç: ay
 - **Eşit maksimum düşüş teşhisi** (USD/TRY ve altın): Düşüş, 20–27 Aralık 2021 haftasındaki kur sert dönüşü (Kur Korumalı Mevduat açıklaması). Zirve ve dip tarihleri iki stratejide aynı; D5 bu dönemde %100 varlıkta, pozisyon değişimi 0. Hata yok.
 - **Maliyet etkisi (bileşik):** CAGR'den 0,2–1,9 puan. Altında 1,9 puan, çünkü tek yön maliyet %1.
 - **Kapanış:** D5 deneyi kapatıldı. Momentum varyantı aranmayacak. Ekonomik gerekçesi farklı teknik analiz hipotezleri ileride bağımsız olarak değerlendirilebilir.
+
+
+## D6. Y5 alım anomalisi (ÖN KAYIT: 2026-11-27; sinyal üretimi ancak 30 günlük geçmiş dolunca başlar)
+
+- **Aile:** A2. Kazanç alım anındaki fiyattan gelir; gelecekteki fiyat artışı gerekmez.
+- **Dört soru:**
+  1. **Kazanç:** Geçici satıcı indirimi veya stok eritme.
+  2. **Neden kalıcı değil:** Küçük ve kısa süreli, profesyonel alıcı için ölçeği yetersiz.
+  3. **İşlem:** Anomali gününde sepetteki ürünü almak, normal fiyata dönünce satmak ya da kendi ihtiyacı için kullanmak.
+  4. **Yanlışlama:** 90 gün içinde fiyat eski medyana dönmüyorsa mekanizma yok demektir; ucuzlama kalıcı değer kaybıdır.
+- **Veri:** Sabit sepet (`sepet.csv`). Gözlem `en_dusuk` (kargo dahil en ucuz teklif).
+- **İki ayrı sinyal** (aynı ürün ve gün için ikisi birden tetiklenirse tek olay sayılır):
+  - **Y5-A (TL alım anomalisi):** bugünkü TL fiyatı / önceki 30 takvim gününün TL medyanı − 1 ≤ −%10.
+  - **Y5-B (dolar fiyat ayrışması):** aynı oran dolar cinsinden ≤ −%10. **Kampanya olarak etiketlenmez.** Kur katkısı ayrıca raporlanır: dolar değişimi − TL değişimi. Y5-B tek başına tetiklenirse olay Y1 (kur geçişi) ailesine yazılır.
+- **Medyan hesabı:** Bugün dahil edilmez. Önceki 30 takvim günü kullanılır.
+- **Geçerlilik koşulları** (başlangıç veri kalitesi kuralı, optimize edilmemiş):
+  - O 30 günde en az 25 geçerli gözlem (`ayristirma = tamam` ve `en_dusuk` dolu).
+  - Aynı Akakçe kimliği.
+  - Bugünkü gözlemin HTTP durumu 200.
+  - En ucuz teklifin stok metni "Stokta" içeriyor.
+- **Tek satıcı kontrolü:** En ucuz satıcı, stok ve teslim bilgisi ile ikinci en ucuz teklif kaydedilir. İkinci en ucuz teklif de eşiğin altında değilse olay "tek satıcı, doğrulama gereken aday" olarak işaretlenir. Bu bir sinyal şartı değildir.
+- **Olay tekilleştirme:**
+  - Olay ilk eşik geçişinde açılır; sonraki günlerde aynı olay güncellenir.
+  - Yeni olay açılması için fiyatın önce eşik bölgesinden çıkıp sonra yeniden girmesi gerekir.
+  - Aynı gün tetiklenen ve aynı kur hareketine bağlı olaylar, ortak bir şok kimliği altında gruplanır: o gün USD/TRY'nin 5 günlük değişimi ≥ +%3 ise kimlik `kur-<tarih>`, değilse `yok`.
+- **Ölçüm:**
+  - **Birincil:** 90. gün.
+  - **Ara gözlem:** 30. ve 60. gün.
+  - **Mekanizma:** O günkü fiyat, olay öncesi medyanın en az %95'ine dönmüş mü?
+  - **Ekonomik:** Alış fiyatı ve mevduat (giriş günü faiziyle) üzerinden azami satış iskontosu (başabaş) hesaplanır. Dönem içindeki en yüksek fiyat seçilmez. Gelecekteki medyanın başabaşı aşması da gerçekleşmiş satış sayılmaz.
+- **Eşik:** %10. Başka eşik denenmeyecek, sonuç ne olursa olsun kaydedilecek.
+- **Bilinen yanlış alarm kaynakları:** Kalıcı ucuzlama (yeni nesil ürün çıkışı, Y6), yanlış fiyat girişi, farklı varyant, stoksuz teklif.

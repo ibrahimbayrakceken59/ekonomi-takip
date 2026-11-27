@@ -104,13 +104,8 @@ def gunluk_ozet(rapor):
         for u in diger[:2]:
             s.append(_uyari_sade(u))
 
-    haftalik = {x["varlik"]: x for x in r["sinyaller"] if x["ufuk"] == "haftalik"}
-    if haftalik:
-        s += ["", "1–4 hafta görünümü"]
-        for v in ("usdtry", "gramaltin", "xu100", "xbank", "tlmevduat"):
-            if v in haftalik:
-                em, ad = VARLIK[v]
-                s.append(f"{em} {ad}: {_gorunum(haftalik[v])}")
+    # Varlık yön görünümü (al/sat) bültenden kaldırıldı: makro yön modeli doğrulanmadı (docs/on_kayit_2027_01.md).
+    # Sinyaller arka planda ileriye dönük kayıt için üretilmeye devam ediyor.
 
     th = r.get("toplama", {})
     kes = [d for d in r.get("saglik", []) if d["kesinti"] and d.get("kaynak") != "gdelt"]

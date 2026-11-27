@@ -100,7 +100,7 @@ def uret(r):
 
     kpi = f"""
 <div class="kpi"><div class="kl">Piyasa rejimi</div><div class="kv">{e(rejim_ad)}</div>
-  <div class="ks">skor %{rp.get(r.get('rejim'), 0)*100:.0f} · kalibre edilmemiş</div></div>
+  <div class="ks">baskın rejim · olasılık değil, kalibre edilmemiş skor sıralaması</div></div>
 <div class="kpi"><div class="kl">Sinyaller</div><div class="kv">{say.get('RİSK UYARISI', 0)} risk · {say.get('GÜÇLÜ FIRSAT', 0) + say.get('ÇOK GÜÇLÜ FIRSAT', 0)} fırsat</div>
   <div class="ks">{say.get('İZLEME', 0)} izleme · 5 varlık × 2 ufuk</div></div>
 <div class="kpi"><div class="kl">Veri sağlığı</div><div class="kv">{len(saglik) - len(kes)}/{len(saglik)} güncel</div>
@@ -108,8 +108,9 @@ def uret(r):
 <div class="kpi"><div class="kl">Kapsam</div><div class="kv">{kat.get('aktif', '—')}/{kat.get('toplam', 500)} değişken</div>
   <div class="ks">model sürümü {e(r.get('surum', '1'))} · {r.get('revizyon_sayisi', 0)} veri revizyonu kayıtlı</div></div>"""
 
-    rejim = "".join(f"<div class='rj'><span>{e(REJIMLER[k])}</span><div class='pb'><span style='width:{v*100:.0f}%'></span></div><b>%{v*100:.0f}</b></div>"
-                    for k, v in rp.items())
+    # yüzde gösterilmez (softmax skoru olasılık değil); yalnızca sıra
+    rejim = "".join(f"<div class='rj'><span>{e(REJIMLER[k])}</span><b>{i}.</b></div>"
+                    for i, (k, v) in enumerate(sorted(rp.items(), key=lambda kv: -kv[1]), 1))
     fak = "".join(f"<div class='fk'><span class='fn'>{e(FAKTORLER[k])}</span>{_cubuk(v)}<span class='fv'>{'—' if v is None else f'{v:+.2f}'}</span>"
                   f"<span class='mut fu'>{r.get('faktor_uye', {}).get(k, 0)} üye</span></div>" for k, v in r.get("faktorler", {}).items())
     uy = "".join(f"<li><b>[{e(u['durum'])}]</b> {e(u['baslik'])}: {e(u['aciklama'])}</li>" for u in r.get("uyarilar", [])) \

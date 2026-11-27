@@ -9,4 +9,4 @@ RAPOR = KOK / "rapor"
 for _k in (DATA, RAPOR):
     _k.mkdir(parents=True, exist_ok=True)
 
-SURUM = "3.6"   # model/veri tanımı sürümü: değişince geçmiş test yeniden hesaplanır
+SURUM = "3.7"   # model/veri tanımı sürümü: değişince geçmiş test yeniden hesaplanır
