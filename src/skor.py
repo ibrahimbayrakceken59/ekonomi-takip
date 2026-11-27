@@ -9,11 +9,11 @@ def zincir_z(f, kiyas=None, pencere=63, gecmis=756):
     """Son `pencere` günlük getirinin, kendi son `gecmis` günlük dağılımına göre z-skoru.
     Kıyas verilirse getiri ona göre ölçülür (TL hisselerde enflasyonu ayıklar). Sadece geçmiş veri kullanılır."""
     f = f.dropna()
-    f = f[f > 0]
+    f = f[(f > 0) & ~f.index.duplicated(keep="last")].sort_index()
     r = np.log(f / f.shift(pencere))
     if kiyas is not None and not kiyas.empty:
         k = kiyas.dropna()
-        k = k[k > 0].reindex(f.index, method="ffill")
+        k = k[(k > 0) & ~k.index.duplicated(keep="last")].sort_index().reindex(f.index, method="ffill")
         r = r - np.log(k / k.shift(pencere))
     ort = r.shift(1).rolling(gecmis, min_periods=252).mean()
     sd = r.shift(1).rolling(gecmis, min_periods=252).std()

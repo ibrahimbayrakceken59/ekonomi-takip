@@ -23,6 +23,7 @@ def fiyat_cek(sembol, baslangic=BASLANGIC):
     if isinstance(c, pd.DataFrame):
         c = c.iloc[:, 0]
     c.index = pd.to_datetime(c.index).tz_localize(None)
+    c = c[~c.index.duplicated(keep="last")].sort_index()
     return c.dropna().astype(float)
 
 

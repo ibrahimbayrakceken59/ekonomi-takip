@@ -71,18 +71,22 @@ def analiz(cfg, fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bugun=None):
     for kod, t in cfg["temalar"].items():
         zler, semboller = {}, []
         for y in t["yukari"]:
-            s = f(y["sembol"])
-            if s.empty:
-                continue
-            k = f(y["kiyas"]) if y.get("kiyas") else None
-            z = skor.zincir_z(s, k, e["pencere_gun"], e["gecmis_gun"])
-            z = z[z.index <= bugun]
-            if z.dropna().empty:
-                continue
-            zler[y["sembol"]] = z
-            semboller.append({"sembol": y["sembol"], "z": round(float(z.dropna().iloc[-1]), 2),
-                              "getiri_3ay": round(float((s[s.index <= bugun].iloc[-1] / s[s.index <= bugun - pd.Timedelta(days=91)].iloc[-1] - 1) * 100), 1)
-                              if len(s[s.index <= bugun - pd.Timedelta(days=91)]) else None})
+            try:
+                s = f(y["sembol"])
+                if s.empty:
+                    continue
+                k = f(y["kiyas"]) if y.get("kiyas") else None
+                z = skor.zincir_z(s, k, e["pencere_gun"], e["gecmis_gun"])
+                z = z[z.index <= bugun]
+                if z.dropna().empty:
+                    continue
+                zler[y["sembol"]] = z
+                once = s[s.index <= bugun - pd.Timedelta(days=91)]
+                semboller.append({"sembol": y["sembol"], "z": round(float(z.dropna().iloc[-1]), 2),
+                                  "getiri_3ay": round(float((s[s.index <= bugun].iloc[-1] / once.iloc[-1] - 1) * 100), 1) if len(once) else None})
+            except Exception as hata:                     # tek sembolün hatası radarı durdurmaz
+                print(f"UYARI: {y['sembol']} işlenemedi: {type(hata).__name__}: {hata}")
+                eksik.append(y["sembol"])
         T = skor.tema_serisi(zler)
         T = T[T.index <= bugun]
         son = T.iloc[-1] if len(T) else None
@@ -120,7 +124,8 @@ def analiz(cfg, fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bugun=None):
 
 
 def tema_metni(t):
-    s = [f"{ISARET[t['asama']]} {t['ad']}: {t['asama']} (skor {t['skor']:+.2f}" +
+    sk = "veri yok" if t["skor"] is None else f"{t['skor']:+.2f}"
+    s = [f"{ISARET[t['asama']]} {t['ad']}: {t['asama']} (skor {sk}" +
          (f", 1 ay önce {t['skor_1ay_once']:+.2f}" if t.get("skor_1ay_once") is not None else "") + ")",
          f"   {t['anlam']}"]
     ust = ", ".join(f"{x['sembol']} z{x['z']:+.1f}" + (f" ({x['getiri_3ay']:+.0f}% 3 ay)" if x["getiri_3ay"] is not None else "")
