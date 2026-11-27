@@ -1,0 +1,28 @@
+name: Kaynak sondasi
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/sonda.py", ".github/workflows/sonda.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python scripts/sonda.py
+      - name: Sonucu sonda-sonuc dalina yaz
+        run: |
+          cp sonda/sonuc.txt /tmp/sonuc.txt
+          git config user.name "sonda-bot"; git config user.email "sonda-bot@users.noreply.github.com"
+          git checkout --orphan sonda-yeni
+          git rm -rq --cached . && git clean -fdq
+          cp /tmp/sonuc.txt sonuc.txt
+          git add -f sonuc.txt && git commit -qm "Sonda $(date -u +%FT%H:%MZ)"
+          git push -f origin sonda-yeni:sonda-sonuc

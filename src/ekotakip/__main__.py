@@ -69,8 +69,8 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
             guvenilir = s.get("gecmis_isabet") is not None and s["gecmis_isabet"] >= esik
             if not guvenilir:
                 bastirilan.append(f"{s['varlik_adi']} ({s['ufuk']}) {s['sinif']}: {s['tarihsel_olasilik']}")
-            elif bildir and anahtar not in onceki:
-                bildirim.gonder(metin.sinyal_metni(s))
+            # tekil sinyaller artık Telegram'a gitmez; haftalık bültende özetlenir
+
     depo.durum_yaz("son_onemli", [list(x) for x in simdi])
     rapor["bastirilan"] = bastirilan
     (RAPOR / "son_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
@@ -91,7 +91,8 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
         adlar = {d["no"]: d["degisken"] for d in rapor["saglik"]}
         bildirim.gonder(metin.kesinti_metni([adlar.get(n, str(n)) for n in yeni_kes]))
     depo.durum_yaz("son_kesinti", kes)
-    if bildir:
+    # günlük özet kapatıldı: Telegram'a sadece haftalık bülten + acil alarmlar (veri şoku, kesinti) gider
+    if bildir and mod == "haftalik":
         bildirim.gonder(metin.gunluk_ozet(rapor))
         bildirim.dosya_gonder(yol, "Kontrol paneli (tarayıcıda açın)")
     return rapor
