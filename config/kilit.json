@@ -1,9 +1,15 @@
 {
- "parmak_izi": "6949373895dcaeb0a2bc841ca3ce0cb885077e1c26ad3ff38096fc8208e20e71",
+ "parmak_izi": "13dc3b3388a3aa3daf00f153ff32bffaf415c488381ff8f620af4a6f4fa88056",
  "gecmis": [
   {
    "tarih": "2026-11-27",
-   "gerekce": "İlk kilit: Ocak 2027 saklı testi öncesi model parametreleri donduruldu (sinyal eşikleri, ağırlıklar, ufuklar, yayın gecikmeleri, maliyetler, teknik katman, radar ve raf eşikleri)."
+   "gerekce": "İlk kilit: Ocak 2027 saklı testi öncesi model parametreleri donduruldu (sinyal eşikleri, ağırlıklar, ufuklar, yayın gecikmeleri, maliyetler, teknik katman, radar ve raf eşikleri).",
+   "parmak_izi": "6949373895dcaeb0a2bc841ca3ce0cb885077e1c26ad3ff38096fc8208e20e71"
+  },
+  {
+   "tarih": "2026-11-27",
+   "parmak_izi": "13dc3b3388a3aa3daf00f153ff32bffaf415c488381ff8f620af4a6f4fa88056",
+   "gerekce": "GPT tur 3 denetimi: kilit kapsamına karar/ölçüm kaynak dosyaları eklendi; test_motoru ham/fazla getiri ayrımı, canlı sınıfla öncülük, saklı dönemin hesaplanmaması; karnede giriş faizi kilidi ve tamamlanan kaydın dondurulması. Model parametreleri (eşik, ağırlık, ufuk) DEĞİŞMEDİ."
   }
  ]
 }

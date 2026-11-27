@@ -33,7 +33,11 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
     bt = depo.durum_al("backtest_rapor", [])
     from . import SURUM
     if mod == "haftalik" or istat is None or depo.durum_al("model_surum") != SURUM:
-        istat, bt = test_motoru.calistir(sonuc)
+        islemler = []
+        istat, bt = test_motoru.calistir(sonuc, islemler=islemler)
+        if islemler:                                   # işlem düzeyi kayıtlar: ön kayıtlı test ve bağımsız denetim için
+            RAPOR.mkdir(exist_ok=True)
+            pd.DataFrame(islemler).to_csv(RAPOR / "backtest_islemler.csv", index=False)
         depo.durum_yaz("backtest_istat", istat); depo.durum_yaz("backtest_rapor", bt)
         depo.durum_yaz("teknik_test", teknik.karsilastir(sonuc)); depo.durum_yaz("model_surum", SURUM)
     S = sinyal.sinyaller(sonuc, istat)

@@ -159,8 +159,11 @@ def stok_puani(s):
     return p, et
 
 
-KARNE_SUTUN = ["acilis", "tema", "kategori", "giris", "son", "son_tarih", "brut_yuzde",
-               "mevduat_yuzde", "doviz_yuzde", "ekonomik_yuzde", "ekonomik_stres_yuzde"]
+KARNE_SUTUN = ["acilis", "kapanis_plan", "durum", "tema", "kategori", "model_surumu",
+               "giris", "giris_mevduat_yillik_net", "iskonto_normal", "iskonto_stres",
+               "son", "son_tarih", "brut_yuzde", "mevduat_yuzde", "doviz_yuzde",
+               "ekonomik_yuzde", "ekonomik_stres_yuzde"]
+METIN = ("acilis", "kapanis_plan", "durum", "tema", "kategori", "model_surumu", "son_tarih")
 
 
 def ekonomik_getiri(oran, iskonto_yuzde, mevduat_yuzde):
@@ -169,51 +172,64 @@ def ekonomik_getiri(oran, iskonto_yuzde, mevduat_yuzde):
     return round((oran * (1 - iskonto_yuzde / 100) - (1 + mevduat_yuzde / 100)) * 100, 1)
 
 
-def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None):
-    """Pencere AÇIK olduğu ilk gün kategori için sanal alım kaydı açar; açık kayıtların sonucunu günceller.
-    Karşılaştırma: aynı parayı net TL mevduatta (giriş günü faiziyle vadeli) ya da dolarda tutmak.
-    İki satış senaryosu: normal iskonto ve stres iskontosu (ikisi de varsayım, ölçülmüş maliyet değil)."""
-    bugun = pd.Timestamp(bugun).strftime("%Y-%m-%d")
+def _bos_karne(K):
     K = (K.copy() if K is not None and not K.empty else pd.DataFrame(columns=KARNE_SUTUN)).reindex(columns=KARNE_SUTUN)
-    for c in KARNE_SUTUN[3:]:
-        if c != "son_tarih":
-            K[c] = pd.to_numeric(K[c], errors="coerce").astype(float)
-    for c in ("acilis", "tema", "kategori", "son_tarih"):
-        K[c] = K[c].astype(object)
+    for c in KARNE_SUTUN:
+        K[c] = K[c].astype(object) if c in METIN else pd.to_numeric(K[c], errors="coerce").astype(float)
+    return K
+
+
+def karne_guncelle(K, raf_ozet, bugun, e, mevduat_yillik_net=None, kur=None, model_surumu=""):
+    """Sanal alım karnesi.
+    - Pencere AÇIK olduğu ilk gün kategori için kayıt açılır. Giriş günü varsayımları KAYDA YAZILIR ve sonra
+      değişmez: net mevduat faizi (vadeli mevduat açılışta kilitlenir), iskonto varsayımları, model sürümü.
+      Giriş faizi bilinmiyorsa ekonomik sonuç hesaplanmaz (geriye dönük doldurulmaz).
+    - Kayıt `karne_gun` dolunca TAMAMLANDI olur ve bir daha yeniden hesaplanmaz. Dönem sonunda yakın tarihli
+      raf verisi yoksa VERİ YETERSİZ olarak kapanır.
+    - Karşılaştırma: aynı parayı net TL mevduatta ya da dolarda tutmak. İskontolar varsayımdır, ölçülmüş değildir."""
+    bugun_t = pd.Timestamp(bugun).normalize()
+    bugun = bugun_t.strftime("%Y-%m-%d")
+    K = _bos_karne(K)
     sure = e.get("karne_gun", 90)
     for r in raf_ozet:
         s = r["seri"].dropna() if r["seri"] is not None else None
         if s is None or s.empty:
             continue
-        acik_var = ((K["kategori"] == r["kategori"]) &
-                    (pd.to_datetime(K["acilis"]) > pd.Timestamp(bugun) - pd.Timedelta(days=sure))).any()
+        acik_var = ((K["kategori"] == r["kategori"]) & (K["durum"] == "AÇIK")).any()
         if r["durum"] == "AÇIK" and not acik_var:
-            K.loc[len(K)] = {"acilis": bugun, "tema": r["tema"], "kategori": r["kategori"], "giris": float(s.iloc[-1])}
-    for c in ("acilis", "tema", "kategori", "son_tarih"):
-        K[c] = K[c].astype(object)
+            K.loc[len(K)] = {"acilis": bugun, "kapanis_plan": (bugun_t + pd.Timedelta(days=sure)).strftime("%Y-%m-%d"),
+                             "durum": "AÇIK", "tema": r["tema"], "kategori": r["kategori"], "model_surumu": model_surumu,
+                             "giris": float(s.iloc[-1]),
+                             "giris_mevduat_yillik_net": np.nan if mevduat_yillik_net is None else float(mevduat_yillik_net),
+                             "iskonto_normal": float(e.get("satis_kaybi_yuzde", 12)),
+                             "iskonto_stres": float(e.get("satis_kaybi_stres_yuzde", 20))}
+            K = _bos_karne(K)
     for i, row in K.iterrows():
+        if row["durum"] != "AÇIK":
+            continue                                           # tamamlanmış kayıt değişmez
         seri = next((r["seri"] for r in raf_ozet if r["kategori"] == row["kategori"]), None)
         if seri is None or seri.dropna().empty:
             continue
-        ac = pd.Timestamp(row["acilis"])
+        ac, kap = pd.Timestamp(row["acilis"]), pd.Timestamp(row["kapanis_plan"])
         s = seri.dropna()
-        s = s[(s.index >= ac) & (s.index <= ac + pd.Timedelta(days=sure))]
+        s = s[(s.index >= ac) & (s.index <= kap)]
         if s.empty:
             continue
         gun = (s.index[-1] - ac).days
         oran = float(s.iloc[-1] / row["giris"])
-        dep = None if mevduat_yillik_net is None else round(mevduat_yillik_net * gun / 365, 2)
+        dep = None if pd.isna(row["giris_mevduat_yillik_net"]) else round(float(row["giris_mevduat_yillik_net"]) * gun / 365, 2)
         dov = None
         if kur is not None and not kur.empty:
             k0, k1 = kur[kur.index <= ac], kur[kur.index <= s.index[-1]]
             if len(k0) and len(k1):
                 dov = round(float(k1.iloc[-1] / k0.iloc[-1] - 1) * 100, 1)
         for c, deger in (("son", float(s.iloc[-1])), ("son_tarih", s.index[-1].strftime("%Y-%m-%d")),
-                         ("brut_yuzde", round((oran - 1) * 100, 1)), ("mevduat_yuzde", dep), ("doviz_yuzde", dov)):
+                         ("brut_yuzde", round((oran - 1) * 100, 1)), ("mevduat_yuzde", dep), ("doviz_yuzde", dov),
+                         ("ekonomik_yuzde", None if dep is None else ekonomik_getiri(oran, row["iskonto_normal"], dep)),
+                         ("ekonomik_stres_yuzde", None if dep is None else ekonomik_getiri(oran, row["iskonto_stres"], dep))):
             K.at[i, c] = np.nan if deger is None else deger
-        if dep is not None:
-            K.loc[i, "ekonomik_yuzde"] = ekonomik_getiri(oran, e.get("satis_kaybi_yuzde", 12), dep)
-            K.loc[i, "ekonomik_stres_yuzde"] = ekonomik_getiri(oran, e.get("satis_kaybi_stres_yuzde", 20), dep)
+        if bugun_t >= kap:                                     # dönem doldu: kapat ve dondur
+            K.at[i, "durum"] = "TAMAMLANDI" if s.index[-1] >= kap - pd.Timedelta(days=7) else "VERİ YETERSİZ"
     return K
 
 

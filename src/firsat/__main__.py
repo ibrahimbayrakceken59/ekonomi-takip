@@ -172,7 +172,7 @@ def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, b
         mev = e.get("mevduat_net_yillik_yedek")
         print(f"UYARI: mevduat faizi ana veritabanından okunamadı; yedek değer: {mev}")
     rapor["mevduat_net_yillik"] = mev
-    K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e, mev, kur)
+    K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e, mev, kur, model_surumu=SURUM)
     K.to_csv(DATA / "karne.csv", index=False)
     rapor["karne"] = K.to_dict("records")
     rapor["raf_alinamayan"] = alinamayan
@@ -218,7 +218,7 @@ def karne_metni(K):
             s.append(f"• {ad}, {r['acilis']} alım: raf %{float(r['brut_yuzde']):+.0f} (mevduat bilgisi yok)")
             continue
         s.append(f"• {ad}, {r['acilis']} → {r['son_tarih']}: mevduata göre %{float(r['ekonomik_yuzde']):+.0f}"
-                 f" (kötü senaryo %{float(r['ekonomik_stres_yuzde']):+.0f}; dolar tutmak %{float(r['doviz_yuzde'] or 0):+.0f})")
+                 f" (kötü senaryo %{float(r['ekonomik_stres_yuzde']):+.0f}; dolar tutmak {'%' + format(float(r['doviz_yuzde']), '+.0f') if pd.notna(r.get('doviz_yuzde')) else 'bilinmiyor'})")
     return "\n".join(s)
 
 

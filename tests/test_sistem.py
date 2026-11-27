@@ -70,3 +70,15 @@ def test_uyari_ve_iliski(sonuc):
     assert isinstance(uyari.erken_uyarilar(s), list)
     il = uyari.iliski_analizi(s)
     assert len(il) == len(uyari.ILISKILER)
+
+
+def test_backtest_sakli_donemi_hesaplamaz_ve_islem_kaydi_verir(sonuc):
+    d, s = sonuc
+    L = []
+    test_motoru.calistir(s, islemler=L)
+    assert L, "işlem düzeyi kayıt üretilmeli"
+    assert all(x["donem"] == "gelistirme" and x["tarih"] < pd.Timestamp("2022-01-01") for x in L)
+    x = L[0]
+    for alan in ("ham_getiri", "mevduat", "fazla_getiri", "maliyet", "net", "yon", "sinif"):
+        assert alan in x
+    assert abs(x["fazla_getiri"] - (x["ham_getiri"] - x["mevduat"])) < 1e-9

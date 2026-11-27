@@ -57,11 +57,35 @@ def test_karne_ekonomik_formul_ve_mevduat():
                            "2026-01-10", E2, mevduat_yillik_net=36.5)
     assert len(K) == 1
     K = raf.karne_guncelle(K, [{"tema": "bellek", "kategori": "ram", "durum": "AÇIK", "seri": s}], "2026-03-01", E2, 36.5)
-    assert len(K) == 1                                      # 90 gün dolmadan ikinci kayıt açılmaz
+    assert len(K) == 1                                      # dönem dolmadan ikinci kayıt açılmaz
     r = K.iloc[0]
     oran = 1 + r["brut_yuzde"] / 100
     assert abs(r["mevduat_yuzde"] - 36.5 * 50 / 365) < 0.01     # 10 Ocak → 1 Mart: 50 gün
     assert abs(r["ekonomik_stres_yuzde"] - (oran * 0.8 - (1 + r["mevduat_yuzde"] / 100)) * 100) < 0.2
+
+
+def test_karne_giris_faizi_kilitli_ve_tamamlanan_degismez():
+    # GPT yanlışlama testi: %40 ile aç; 30 gün sonra güncel faiz %20, 60 gün sonra %50; hep %40 kullanılmalı
+    G = _gecmis(200, lambda g: 1 + 0.001 * g)
+    s = raf.endeks(G, "ram")
+    oz = lambda son: [{"tema": "bellek", "kategori": "ram", "durum": "AÇIK", "seri": s[s.index <= son]}]
+    K = raf.karne_guncelle(None, oz("2026-01-10"), "2026-01-10", E, mevduat_yillik_net=40)
+    K = raf.karne_guncelle(K, oz("2026-02-09"), "2026-02-09", E, mevduat_yillik_net=20)
+    assert abs(K.iloc[0]["mevduat_yuzde"] - 40 * 30 / 365) < 0.01
+    K = raf.karne_guncelle(K, oz("2026-03-11"), "2026-03-11", E, mevduat_yillik_net=50)
+    assert abs(K.iloc[0]["mevduat_yuzde"] - 40 * 60 / 365) < 0.01
+    K = raf.karne_guncelle(K, oz("2026-04-10"), "2026-04-10", E, mevduat_yillik_net=50)
+    assert K.iloc[0]["durum"] == "TAMAMLANDI"
+    donmus = K.iloc[0].copy()
+    K2 = raf.karne_guncelle(K, oz("2026-06-01"), "2026-06-01", E, mevduat_yillik_net=10)
+    assert K2.iloc[0].equals(donmus) or K2.iloc[0].to_dict() == donmus.to_dict()
+
+
+def test_karne_giris_faizi_yoksa_ekonomik_hesaplanmaz():
+    G = _gecmis(40, lambda g: 1.0)
+    s = raf.endeks(G, "ram")
+    K = raf.karne_guncelle(None, [{"tema": "b", "kategori": "ram", "durum": "AÇIK", "seri": s}], "2026-02-09", E, None)
+    assert pd.isna(K.iloc[0]["ekonomik_yuzde"])
 
 
 def test_gpt_ornegi_nominal_kar_ekonomik_zarar():
