@@ -1,0 +1,175 @@
+"""RAF FİYATI: zincirin SONU. Türkiye'deki mağaza fiyatlarını (Akakçe kategori sayfaları) her gün kaydeder.
+
+Neden: radar zincirin başını (üretici hisseleri) izliyor. Stoklama kararı için asıl soru şu:
+"Baş yükselmiş ama Türkiye'de raf henüz yükselmemiş mi?" Raf zaten yükselmişse fırsat kaçmıştır.
+
+Yöntem
+- Her kategori sayfasındaki popüler ~32 ürünün en düşük fiyatı (sayfadaki schema.org verisi) kaydedilir.
+- Kategori endeksi zincirleme hesaplanır: iki ardışık kayıtta ikisinde de bulunan ürünlerin
+  fiyat değişiminin medyanı alınır ve toplanır. Popüler listesi değişse bile aynı ürün aynı ürünle kıyaslanır.
+- Endeks hem TL hem dolar cinsinden tutulur. Dolar endeksi kur etkisini ayıklar: TL'deki artış
+  sadece kurdan mı, yoksa malın kendisi mi pahalanıyor?
+- Geçmiş yok: kayıt ilk çalıştırmadan itibaren birikir. 14 günden az veride durum "veri birikiyor" olur.
+"""
+import json
+import re
+import time
+
+import numpy as np
+import pandas as pd
+import requests
+
+KAYNAK = "https://www.akakce.com/{kat}.html"
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/131.0 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9"}
+SUTUN = ["tarih", "kategori", "id", "ad", "fiyat"]
+
+
+def ayikla(html):
+    """Kategori sayfasındaki schema.org ItemList'ten (id, ad, fiyat) listesi."""
+    out = []
+    for blok in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try:
+            d = json.loads(blok)
+        except ValueError:
+            continue
+        for g in d.get("@graph", [d]) if isinstance(d, dict) else []:
+            if g.get("@type") != "ItemList":
+                continue
+            for x in g.get("itemListElement", []):
+                it = x.get("item") or {}
+                of = it.get("offers") or {}
+                fiyat = of.get("price") or of.get("lowPrice")
+                m = re.search(r",(\d+)\.html", it.get("url", ""))
+                if not (fiyat and m):
+                    continue
+                try:
+                    out.append({"id": m.group(1), "ad": it.get("name", "")[:120], "fiyat": float(fiyat)})
+                except ValueError:
+                    pass
+    return out
+
+
+def cek(kategori):
+    """Bir kategori sayfası. Alınamazsa boş liste (radar durmaz)."""
+    try:
+        r = requests.get(KAYNAK.format(kat=kategori), headers=UA, timeout=30)
+        if r.status_code != 200:
+            print(f"UYARI: raf {kategori}: HTTP {r.status_code}")
+            return []
+        return ayikla(r.text)
+    except requests.RequestException as e:
+        print(f"UYARI: raf {kategori}: {type(e).__name__}")
+        return []
+
+
+def kaydet(gecmis, kategoriler, bugun, cek_fn=cek, bekle=3):
+    """Bugünün fiyatlarını geçmişe ekler (aynı gün tekrar çalışırsa üzerine yazar)."""
+    bugun = pd.Timestamp(bugun).strftime("%Y-%m-%d")
+    yeni, alinamayan = [], []
+    for i, k in enumerate(kategoriler):
+        if i and bekle:
+            time.sleep(bekle)
+        L = cek_fn(k)
+        if not L:
+            alinamayan.append(k)
+        yeni += [{"tarih": bugun, "kategori": k, **x} for x in L]
+    G = gecmis if gecmis is not None and not gecmis.empty else pd.DataFrame(columns=SUTUN)
+    if yeni:
+        Y = pd.DataFrame(yeni)
+        G = G[~((G["tarih"] == bugun) & G["kategori"].isin(Y["kategori"].unique()))]
+        G = pd.concat([G, Y], ignore_index=True)
+    G["id"] = G["id"].astype(str)
+    G["fiyat"] = pd.to_numeric(G["fiyat"], errors="coerce")
+    return G[SUTUN], alinamayan
+
+
+def endeks(G, kategori):
+    """Zincirleme medyan endeks (ilk gün = 100). Index: tarih."""
+    D = G[G["kategori"] == kategori]
+    if D.empty:
+        return pd.Series(dtype=float)
+    P = D.pivot_table(index="tarih", columns="id", values="fiyat", aggfunc="min").sort_index()
+    P.index = pd.to_datetime(P.index)
+    L = np.log(P)
+    adim = [0.0]
+    for i in range(1, len(L)):
+        d = (L.iloc[i] - L.iloc[i - 1]).dropna()
+        adim.append(float(d.median()) if len(d) >= 5 else 0.0)   # 5'ten az ortak ürün: değişim yok say
+    return pd.Series(100 * np.exp(np.cumsum(adim)), index=L.index)
+
+
+def degisim(seri, gun=30):
+    """Son değer ile `gun` gün önceki (ya da öncesindeki en yakın) değer arasındaki % fark."""
+    if len(seri) < 2:
+        return None
+    son = seri.index[-1]
+    once = seri[seri.index <= son - pd.Timedelta(days=gun)]
+    ilk = once.iloc[-1] if len(once) else seri.iloc[0]
+    return round(float((seri.iloc[-1] / ilk - 1) * 100), 1)
+
+
+def gun_sayisi(seri):
+    return 0 if seri.empty else int((seri.index[-1] - seri.index[0]).days)
+
+
+def durum(asama, raf_usd_30, gun, e):
+    """Zincir başı (aşama) ile raf hareketini birleştirir."""
+    if gun < e.get("raf_min_gun", 14):
+        return "veri birikiyor"
+    if asama not in ("GÜÇLÜ", "OLUŞUYOR"):
+        if raf_usd_30 is not None and raf_usd_30 >= e.get("raf_fiyatlandi", 15):
+            return "raf yükseliyor, baş sakin"
+        return "sakin"
+    if raf_usd_30 is None or raf_usd_30 < e.get("raf_acik", 5):
+        return "AÇIK"            # baş yükseliyor, raf henüz yerinde: stoklama penceresi
+    if raf_usd_30 < e.get("raf_fiyatlandi", 15):
+        return "BAŞLADI"         # raf yükselmeye başladı: pencere kapanıyor
+    return "FİYATLANDI"          # raf zaten yükselmiş: geç kalındı
+
+
+DURUM_METNI = {
+    "AÇIK": "Raf fiyatı henüz yükselmedi. Stoklama penceresi açık.",
+    "BAŞLADI": "Raf fiyatı yükselmeye başladı. Pencere kapanıyor.",
+    "FİYATLANDI": "Raf fiyatı zaten yükseldi. Bu turu kaçırdık, yeni alım için geç.",
+    "raf yükseliyor, baş sakin": "Rafta yükseliş var ama üretici tarafı sakin; kalıcı olmayabilir.",
+}
+
+
+def stok_puani(s):
+    """Stoklanabilirlik: bozulma, satış kolaylığı, eskime hızı, birim sermaye. 0–8 arası; etiketle döner."""
+    if not s:
+        return None, ""
+    p = (0 if s.get("bozulur") else 2) + {"yuksek": 2, "orta": 1}.get(s.get("likidite"), 0) \
+        + {"yavas": 2, "orta": 1}.get(s.get("eskime"), 0) + {"dusuk": 2, "orta": 1}.get(s.get("birim_sermaye"), 0)
+    et = "iyi" if p >= 6 else "orta" if p >= 4 else "zayıf"
+    return p, et
+
+
+def karne_guncelle(K, raf_ozet, bugun, e):
+    """Pencere AÇIK olduğu ilk gün kategori için sanal alım kaydı açar; açık kayıtların sonucunu günceller.
+    Sonuç, ikinci el satış kaybı düşülerek hesaplanır (gerçekçi olsun diye)."""
+    bugun = pd.Timestamp(bugun).strftime("%Y-%m-%d")
+    K = K.copy() if K is not None and not K.empty else pd.DataFrame(
+        columns=["acilis", "tema", "kategori", "giris", "son", "son_tarih", "brut_yuzde", "net_yuzde"])
+    kayip = e.get("satis_kaybi_yuzde", 12)
+    for r in raf_ozet:
+        if r["seri"] is None or r["seri"].empty:
+            continue
+        acik_var = ((K["kategori"] == r["kategori"]) &
+                    (pd.to_datetime(K["acilis"]) > pd.Timestamp(bugun) - pd.Timedelta(days=e.get("karne_gun", 90)))).any()
+        if r["durum"] == "AÇIK" and not acik_var:
+            K.loc[len(K)] = [bugun, r["tema"], r["kategori"], float(r["seri"].iloc[-1]), float(r["seri"].iloc[-1]),
+                             bugun, 0.0, -float(kayip)]
+    for i, row in K.iterrows():
+        seri = next((r["seri"] for r in raf_ozet if r["kategori"] == row["kategori"]), None)
+        if seri is None or seri.empty:
+            continue
+        kapanis = pd.Timestamp(row["acilis"]) + pd.Timedelta(days=e.get("karne_gun", 90))
+        s = seri[seri.index <= kapanis]
+        if s.empty:
+            continue
+        brut = (s.iloc[-1] / row["giris"] - 1) * 100
+        K.loc[i, ["son", "son_tarih", "brut_yuzde", "net_yuzde"]] = [
+            float(s.iloc[-1]), s.index[-1].strftime("%Y-%m-%d"), round(brut, 1), round(brut - kayip, 1)]
+    return K

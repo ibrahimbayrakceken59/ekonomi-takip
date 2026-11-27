@@ -24,6 +24,10 @@ temalar:
     vaka:
       - {ad: "Yapay zekâ bellek krizi", perakende_baslangic: "2025-10-15"}
     senin_icin: "Bilgisayar, telefon, ofis donanımı; ileride akıllı bina ve otomasyon ekipmanı maliyeti."
+    raf:                     # Türkiye mağaza fiyatı (Akakçe kategori sayfası adları)
+      kategoriler: [ram, ssd]
+      stok: {bozulur: false, likidite: yuksek, eskime: orta, birim_sermaye: dusuk, tutma: "2–4 ay",
+             risk: "Üreticiler kapasite artırınca fiyat hızla geri döner; yeni nesil (ör. DDR6) eski stoğu ucuzlatır."}
 
   ekran_karti:
     ad: "Ekran kartı (GPU)"
@@ -38,6 +42,10 @@ temalar:
       - {ad: "Pandemi ve kripto ekran kartı kıtlığı", perakende_baslangic: "2021-01-01"}
       - {ad: "Bellek kaynaklı ekran kartı zamları", perakende_baslangic: "2025-12-15"}
     senin_icin: "Bilgisayar parçası alım zamanlaması."
+    raf:
+      kategoriler: [ekran-karti]
+      stok: {bozulur: false, likidite: yuksek, eskime: hizli, birim_sermaye: orta, tutma: "1–3 ay",
+             risk: "Yeni nesil kart duyurusunda eski modeller hızla değer kaybeder; tutma süresini kısa tut."}
 
   bakir_kablo:
     ad: "Bakır ve kablo"
@@ -145,4 +153,10 @@ esik:
   olusuyor: 1.5            # medyan z bu seviyeyi aşarsa "OLUŞUYOR"
   guclu: 2.0               # medyan z bu seviyeyi aşarsa ve sembollerin çoğu aynı yöndeyse "GÜÇLÜ"
   genislik: 0.6            # GÜÇLÜ için sembollerin en az bu oranı z > 1 olmalı
-  haber_sicrama: 2.0       # haber sayısı son 8 haftanın medyanının bu katıysa haber teyidi var sayılır
+  haber_sicrama: 2.0
+  # raf fiyatı (zincirin sonu) ve stoklama karnesi
+  raf_min_gun: 14          # bundan az raf kaydı varsa durum "veri birikiyor"
+  raf_acik: 5              # raf (dolar) son 30 günde bundan az yükseldiyse pencere AÇIK
+  raf_fiyatlandi: 15       # bundan fazla yükseldiyse FİYATLANDI (geç kalındı)
+  satis_kaybi_yuzde: 12    # karne: ikinci el satışta kaybedilen pay (komisyon, fiyat kırma)
+  karne_gun: 90            # karne: sanal alımın tutulduğu süre       # haber sayısı son 8 haftanın medyanının bu katıysa haber teyidi var sayılır

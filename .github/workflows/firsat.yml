@@ -1,8 +1,11 @@
 name: Firsat radari
 on:
   schedule:
-    - cron: "30 17 * * 1-5"   # hafta içi 20:30 TSİ: günlük kontrol (sadece yeni tema sinyali varsa mesaj gelir)
+    - cron: "30 17 * * *"     # her gün 20:30 TSİ: günlük kontrol + raf fiyatı kaydı (mesaj sadece yeni sinyal / pencere açılırsa)
     - cron: "0 16 * * 0"      # pazar 19:00 TSİ: haftalık özet
+  push:                       # radar kodu değişince bir kez günlük kontrol çalışır (yeni kod hemen sınanır)
+    branches: [main]
+    paths: ["src/firsat/**", "config/firsat_temalar.yaml", ".github/workflows/firsat.yml"]
   workflow_dispatch:
     inputs:
       mod:

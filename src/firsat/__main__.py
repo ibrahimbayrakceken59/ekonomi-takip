@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import CONFIG, DATA, RAPOR, SURUM, skor, telegram, veri
+from . import CONFIG, DATA, RAPOR, SURUM, raf, skor, telegram, veri
 
 ISARET = {"GÜÇLÜ": "🟢🟢", "OLUŞUYOR": "🟢", "İZLEME": "🟡", "SAKİN": "⚪", "ZAYIFLIYOR": "🔵", "DÜŞÜŞ": "🔵🔵"}
 ANLAM = {
@@ -124,6 +124,91 @@ def analiz(cfg, fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bugun=None):
             "temalar": sonuc, "alinamayan_semboller": sorted(set(eksik))}, HG
 
 
+def _csv_oku(ad):
+    p = DATA / ad
+    return pd.read_csv(p, dtype={"id": str}) if p.exists() else None
+
+
+def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, bekle=3):
+    """Zincirin sonu: Türkiye raf fiyatlarını kaydeder, endeksler, temaya 'raf' bilgisi ve karne ekler."""
+    e = cfg["esik"]
+    bugun = pd.Timestamp(bugun or pd.Timestamp.today().normalize())
+    kat = [k for t in cfg["temalar"].values() for k in (t.get("raf") or {}).get("kategoriler", [])]
+    if not kat:
+        return rapor
+    G, alinamayan = raf.kaydet(_csv_oku("raf.csv"), kat, bugun, raf_fn, bekle)
+    DATA.mkdir(parents=True, exist_ok=True)
+    G.to_csv(DATA / "raf.csv", index=False)
+    kur = fiyat_fn("TRY=X")
+    ozet = []
+    for t in rapor["temalar"]:
+        rc = cfg["temalar"][t["tema"]].get("raf") or {}
+        if not rc:
+            continue
+        kats = []
+        for k in rc.get("kategoriler", []):
+            tl = raf.endeks(G, k)
+            usd = tl
+            if not tl.empty and not kur.empty:
+                kk = kur.reindex(tl.index, method="ffill")
+                if kk.notna().all():
+                    usd = tl / kk * float(kk.iloc[0])
+            u30 = raf.degisim(usd, 30)
+            d = raf.durum(t["asama"], u30, raf.gun_sayisi(tl), e)
+            kats.append({"kategori": k, "gun": raf.gun_sayisi(tl), "urun": int((G["kategori"] == k).groupby(G["tarih"]).sum().iloc[-1]) if (G["kategori"] == k).any() else 0,
+                         "tl_30": raf.degisim(tl, 30), "usd_30": u30, "durum": d})
+            ozet.append({"tema": t["tema"], "kategori": k, "durum": d, "seri": tl})
+        sira = ["AÇIK", "BAŞLADI", "FİYATLANDI", "raf yükseliyor, baş sakin", "sakin", "veri birikiyor"]
+        t["raf"] = kats
+        t["raf_durum"] = min((x["durum"] for x in kats), key=sira.index) if kats else None
+        puan, etiket = raf.stok_puani(rc.get("stok"))
+        t["stok"] = {**(rc.get("stok") or {}), "puan": puan, "etiket": etiket}
+    K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e)
+    K.to_csv(DATA / "karne.csv", index=False)
+    rapor["karne"] = K.to_dict("records")
+    rapor["raf_alinamayan"] = alinamayan
+    return rapor
+
+
+KATEGORI_AD = {"ram": "RAM", "ssd": "SSD", "ekran-karti": "Ekran kartı"}
+
+
+def raf_satiri(t, onek="Türkiye raf fiyatı: "):
+    if not t.get("raf"):
+        return None
+    parca = []
+    for k in t["raf"]:
+        ad = KATEGORI_AD.get(k["kategori"], k["kategori"])
+        if k["gun"] < 14:
+            parca.append(f"{ad}: kayıt birikiyor ({k['gun']} gün)")
+        else:
+            parca.append(f"{ad} 30 günde TL %{k['tl_30']:+.0f}, dolar %{k['usd_30']:+.0f}")
+    s = onek + "; ".join(parca) + "."
+    if t.get("raf_durum") in raf.DURUM_METNI:
+        s += "\n" + raf.DURUM_METNI[t["raf_durum"]]
+    return s
+
+
+def stok_satiri(t):
+    st = t.get("stok") or {}
+    if not st.get("etiket"):
+        return None
+    s = f"Stoklanabilirlik: {st['etiket']}. Tutma süresi: {st.get('tutma', '?')}."
+    if st.get("risk"):
+        s += f"\nRisk: {st['risk']}"
+    return s
+
+
+def karne_metni(K):
+    if not K:
+        return None
+    s = ["📒 Stoklama karnesi (sanal alım, ikinci el satış kaybı düşülmüş)"]
+    for r in K[-6:]:
+        ad = KATEGORI_AD.get(r["kategori"], r["kategori"])
+        s.append(f"• {ad}, {r['acilis']} alım → {r['son_tarih']}: net %{float(r['net_yuzde']):+.0f}")
+    return "\n".join(s)
+
+
 KISA_ANLAM = {
     "GÜÇLÜ": "Zincirin başında güçlü ve yaygın yükseliş var. Geçmişte bu tür hareket mağaza zamlarından önce geldi.",
     "OLUŞUYOR": "Zincirin başında yükseliş başladı, henüz yaygın değil.",
@@ -146,8 +231,9 @@ def tema_metni(t):
         s.append(f"Üretici ve ham madde fiyatları 3 ayda ortalama %{g:+.0f}.")
     if t.get("haber_teyidi"):
         s.append("Haberlerde de konu belirgin şekilde sıklaştı.")
-    if t.get("senin_icin"):
-        s.append(f"Senin için: {t['senin_icin']}")
+    for ek in (raf_satiri(t), stok_satiri(t) if t.get("raf_durum") in ("AÇIK", "BAŞLADI") else None):
+        if ek:
+            s.append(ek)
     return "\n".join(s)
 
 
@@ -164,6 +250,12 @@ def ozet_metni(r):
         s += ["", "İzlemede: " + ", ".join(izle)]
     if sakin:
         s += ["", "Sakin: " + ", ".join(sakin)]
+    rafli = [t for t in r["temalar"] if t.get("raf") and t not in one]
+    if rafli:
+        s += ["", "Raf takibi: " + " ".join(raf_satiri(t, "") for t in rafli)]
+    km = karne_metni(r.get("karne"))
+    if km:
+        s += ["", km]
     vk = [v for t in r["temalar"] for v in t["vaka_testi"] if v["sonuc"] in ("yakalandı", "kaçırıldı")]
     yak = [v for v in vk if v["sonuc"] == "yakalandı"]
     if vk:
@@ -174,27 +266,39 @@ def ozet_metni(r):
     return "\n".join(s)
 
 
-def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bildir=True, bugun=None):
+def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bildir=True, bugun=None,
+             raf_fn=raf.cek, bekle=3):
     cfg = _temalar()
     rapor, HG = analiz(cfg, fiyat_fn, haber_fn, bugun)
     _haber_kaydet(HG)
+    try:
+        rapor = raf_adimi(cfg, rapor, fiyat_fn, raf_fn, bugun, bekle)
+    except Exception as hata:                              # raf adımı radarı durdurmaz
+        print(f"UYARI: raf adımı çalışmadı: {type(hata).__name__}: {hata}")
+        rapor["raf_hata"] = f"{type(hata).__name__}: {hata}"
     durum = _durum_oku()
     onceki = durum.get("asama", {})
     yukselen = [t for t in rapor["temalar"]
                 if skor.ASAMA_SIRA[t["asama"]] >= 2 and skor.ASAMA_SIRA[t["asama"]] > skor.ASAMA_SIRA.get(onceki.get(t["tema"], "SAKİN"), 0)]
     dusen = [t for t in rapor["temalar"] if t["asama"] == "DÜŞÜŞ" and onceki.get(t["tema"]) != "DÜŞÜŞ"]
+    onceki_raf = durum.get("raf", {})
+    pencere = [t for t in rapor["temalar"] if t.get("raf_durum") == "AÇIK" and onceki_raf.get(t["tema"]) != "AÇIK"
+               and t not in yukselen]
     if bildir:
         for t in yukselen:
             telegram.gonder("🔭 Fırsat Radarı · yeni sinyal\n\n" + tema_metni(t) +
                             "\n\nBu, zincirin başında hareket olduğunu söyler; fiyatın mutlaka artacağı anlamına gelmez.")
+        for t in pencere:
+            telegram.gonder("📦 Stoklama penceresi açıldı\n\n" + tema_metni(t))
         for t in dusen:
             telegram.gonder("🔭 Fırsat Radarı · bolluk işareti\n\n" + tema_metni(t))
         if mod == "haftalik":
             telegram.gonder(ozet_metni(rapor))
     durum["asama"] = {t["tema"]: t["asama"] for t in rapor["temalar"]}
+    durum["raf"] = {t["tema"]: t.get("raf_durum") for t in rapor["temalar"] if t.get("raf_durum")}
     durum["son_calisma"] = rapor["zaman"]
     _durum_yaz(durum)
-    rapor["yeni_bildirim"] = [t["tema"] for t in yukselen + dusen]
+    rapor["yeni_bildirim"] = [t["tema"] for t in yukselen + dusen + pencere]
     RAPOR.mkdir(parents=True, exist_ok=True)
     (RAPOR / "firsat_rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return rapor
@@ -210,10 +314,19 @@ def _demo_fiyat(sembol):
     return pd.Series(100 * np.exp(np.cumsum(r)), index=idx)
 
 
+def _demo_raf(kat):
+    rng = np.random.default_rng(len(kat))
+    return [{"id": str(i), "ad": f"{kat} ürün {i}", "fiyat": float(1000 + 100 * i + rng.normal(0, 5))} for i in range(20)]
+
+
 def main():
     mod = sys.argv[1] if len(sys.argv) > 1 else "gunluk"
     if mod == "demo":
-        r = calistir("haftalik", _demo_fiyat, lambda q, d: 10, bildir=True)
+        import tempfile
+        global DATA, RAPOR
+        gecici = tempfile.mkdtemp()
+        DATA = RAPOR = __import__("pathlib").Path(gecici)
+        r = calistir("haftalik", _demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=_demo_raf, bekle=0)
         print(ozet_metni(r))
         return
     r = calistir(mod)
