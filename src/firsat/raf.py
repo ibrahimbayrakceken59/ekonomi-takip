@@ -45,7 +45,8 @@ def ayikla(html):
                 if not (fiyat and m):
                     continue
                 try:
-                    out.append({"id": m.group(1), "ad": it.get("name", "")[:120], "fiyat": float(fiyat)})
+                    out.append({"id": m.group(1), "ad": it.get("name", "")[:120], "fiyat": float(fiyat),
+                                "url": it.get("url", "")})
                 except ValueError:
                     pass
     return out
@@ -68,12 +69,14 @@ def kaydet(gecmis, kategoriler, bugun, cek_fn=cek, bekle=3):
     """Bugünün fiyatlarını geçmişe ekler (aynı gün tekrar çalışırsa üzerine yazar)."""
     bugun = pd.Timestamp(bugun).strftime("%Y-%m-%d")
     yeni, alinamayan = [], []
+    kaydet.son_populer = {}
     for i, k in enumerate(kategoriler):
         if i and bekle:
             time.sleep(bekle)
         L = cek_fn(k)
         if not L:
             alinamayan.append(k)
+        kaydet.son_populer[k] = L                      # sabit sepet seçimi/yenilemesi için (sıralı popüler liste)
         yeni += [{"tarih": bugun, "kategori": k, **x} for x in L]
     G = gecmis if gecmis is not None and not gecmis.empty else pd.DataFrame(columns=SUTUN)
     if yeni:

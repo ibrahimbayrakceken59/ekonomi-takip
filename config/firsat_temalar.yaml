@@ -169,4 +169,8 @@ esik:
   satis_kaybi_stres_yuzde: 20   # karne: stres senaryosu iskontosu (varsayım)
   mevduat_stopaj: 0.175    # mevduat getirisi: ana sistemin faiz verisi (v245) × (1 − stopaj)
   mevduat_net_yillik_yedek: null   # ana veritabanı okunamazsa kullanılacak değer (null: karne mevduat hesaplamaz)
-  karne_gun: 90            # karne: sanal alımın tutulduğu süre       # haber sayısı son 8 haftanın medyanının bu katıysa haber teyidi var sayılır
+  karne_gun: 90            # karne: sanal alımın tutulduğu süre
+  # sabit ürün sepeti (yalnızca kayıt)
+  sepet_kategoriler: [ram, ssd, ekran-karti]
+  sepet_urun_sayisi: 10    # ilk kurulumda popüler listenin ilk N ürünü; sonra sabit
+  sepet_pasif_gun: 14      # bu kadar gün üst üste alınamayan/teklifsiz ürün pasif olur, yerine yeni ürün (ayrı seri)       # haber sayısı son 8 haftanın medyanının bu katıysa haber teyidi var sayılır

@@ -1,5 +1,5 @@
 {
- "parmak_izi": "d77901eb3cd5eb6a2bc96ad94746995888b7c56318ebbf3907256ed9eb2762e4",
+ "parmak_izi": "86a13424e961af9d4fe43b28b1cc4cfe8a2d68949a46cbcc996f20c011d21b44",
  "gecmis": [
   {
    "tarih": "2026-11-27",
@@ -25,6 +25,11 @@
    "tarih": "2026-11-27",
    "parmak_izi": "d77901eb3cd5eb6a2bc96ad94746995888b7c56318ebbf3907256ed9eb2762e4",
    "gerekce": "Karneye başabaş alanları (azami_iskonto_mevduat, azami_iskonto_doviz) eklendi; bültende kesin kâr yerine başabaş gösterilir. Eşik ve parametre değişmedi."
+  },
+  {
+   "tarih": "2026-11-27",
+   "parmak_izi": "86a13424e961af9d4fe43b28b1cc4cfe8a2d68949a46cbcc996f20c011d21b44",
+   "gerekce": "raf.ayikla ürün url alanını da döndürüyor ve kaydet popüler listeyi sabit sepete aktarıyor (raf.csv şeması ve endeks hesabı değişmedi). Eşik/parametre değişmedi."
   }
  ]
 }

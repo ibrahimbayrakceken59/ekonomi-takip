@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import CONFIG, DATA, KOK, RAPOR, SURUM, raf, skor, telegram, veri
+from . import CONFIG, DATA, KOK, RAPOR, SURUM, raf, sepet, skor, telegram, veri
 
 KOK_DB = KOK / "data" / "ekotakip.db"          # ana sistemin veritabanı (iş akışı veri dalından getirir)
 
@@ -131,7 +131,8 @@ def _csv_oku(ad):
     return pd.read_csv(p, dtype={"id": str}) if p.exists() else None
 
 
-def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, bekle=3, onceki_kat=None):
+def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, bekle=3, onceki_kat=None,
+              sepet_fn=sepet.cek_urun):
     """Zincirin sonu: Türkiye raf fiyatlarını kaydeder, endeksler, temaya 'raf' bilgisi ve karne ekler."""
     e = cfg["esik"]
     bugun = pd.Timestamp(bugun or pd.Timestamp.today().normalize())
@@ -142,6 +143,20 @@ def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, b
     G, alinamayan = raf.kaydet(_csv_oku("raf.csv"), kat, bugun, raf_fn, bekle)
     DATA.mkdir(parents=True, exist_ok=True)
     G.to_csv(DATA / "raf.csv", index=False)
+    # sabit ürün sepeti (yalnızca kayıt; bildirim üretmez)
+    try:
+        sk = e.get("sepet_kategoriler", [])
+        pop = {k: v for k, v in getattr(raf.kaydet, "son_populer", {}).items() if k in sk}
+        U, Gz = sepet.gunluk(_csv_oku("sepet_urunler.csv"), _csv_oku("sepet.csv"), pop,
+                             bugun.strftime("%Y-%m-%d"), e, sepet_fn, bekle)
+        U.to_csv(DATA / "sepet_urunler.csv", index=False)
+        Gz.to_csv(DATA / "sepet.csv", index=False)
+        bg = Gz[Gz["tarih"] == bugun.strftime("%Y-%m-%d")]
+        rapor["sepet"] = {"aktif_urun": int((U["durum"] == "aktif").sum()), "bugun_gozlem": int(len(bg)),
+                          "bugun_tamam": int((bg["ayristirma"] == "tamam").sum())}
+    except Exception as hata:
+        print(f"UYARI: sepet adımı çalışmadı: {type(hata).__name__}: {hata}")
+        rapor["sepet_hata"] = f"{type(hata).__name__}: {hata}"
     kur = fiyat_fn("TRY=X")
     ozet = []
     for t in rapor["temalar"]:
@@ -301,12 +316,12 @@ def ozet_metni(r):
 
 
 def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bildir=True, bugun=None,
-             raf_fn=raf.cek, bekle=3):
+             raf_fn=raf.cek, bekle=3, sepet_fn=sepet.cek_urun):
     cfg = _temalar()
     rapor, HG = analiz(cfg, fiyat_fn, haber_fn, bugun)
     _haber_kaydet(HG)
     try:
-        rapor = raf_adimi(cfg, rapor, fiyat_fn, raf_fn, bugun, bekle, _durum_oku().get("raf_kategori", {}))
+        rapor = raf_adimi(cfg, rapor, fiyat_fn, raf_fn, bugun, bekle, _durum_oku().get("raf_kategori", {}), sepet_fn)
     except Exception as hata:                              # raf adımı radarı durdurmaz
         print(f"UYARI: raf adımı çalışmadı: {type(hata).__name__}: {hata}")
         rapor["raf_hata"] = f"{type(hata).__name__}: {hata}"
@@ -351,7 +366,8 @@ def _demo_fiyat(sembol):
 
 def _demo_raf(kat):
     rng = np.random.default_rng(len(kat))
-    return [{"id": str(i), "ad": f"{kat} ürün {i}", "fiyat": float(1000 + 100 * i + rng.normal(0, 5))} for i in range(20)]
+    return [{"id": str(i), "ad": f"{kat} ürün {i}", "fiyat": float(1000 + 100 * i + rng.normal(0, 5)),
+             "url": f"https://ornek/{kat}/{i}"} for i in range(20)]
 
 
 def main():
@@ -361,7 +377,8 @@ def main():
         global DATA, RAPOR
         gecici = tempfile.mkdtemp()
         DATA = RAPOR = __import__("pathlib").Path(gecici)
-        r = calistir("haftalik", _demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=_demo_raf, bekle=0)
+        r = calistir("haftalik", _demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=_demo_raf, bekle=0,
+                     sepet_fn=lambda url: (200, ""))
         print(ozet_metni(r))
         return
     r = calistir(mod)

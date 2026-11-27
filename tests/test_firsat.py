@@ -66,9 +66,9 @@ def test_uctan_uca_demo(tmp_path, monkeypatch):
     import firsat, firsat.__main__ as m
     monkeypatch.setattr(m, "DATA", tmp_path / "d"); monkeypatch.setattr(m, "RAPOR", tmp_path / "r")
     monkeypatch.setattr(firsat.telegram, "RAPOR", tmp_path / "r")
-    r = m.calistir("haftalik", m._demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=m._demo_raf, bekle=0)
+    r = m.calistir("haftalik", m._demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=m._demo_raf, bekle=0, sepet_fn=lambda url: (200, ""))
     bellek = next(t for t in r["temalar"] if t["tema"] == "bellek")
     assert bellek["asama"] in ("OLUŞUYOR", "GÜÇLÜ")
     assert "bellek" in r["yeni_bildirim"]
-    r2 = m.calistir("gunluk", m._demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=m._demo_raf, bekle=0)
+    r2 = m.calistir("gunluk", m._demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=m._demo_raf, bekle=0, sepet_fn=lambda url: (200, ""))
     assert "bellek" not in r2["yeni_bildirim"]              # aynı aşama ikinci kez bildirilmez

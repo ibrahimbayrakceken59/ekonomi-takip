@@ -17,7 +17,8 @@ def _sayfa(urunler):
 
 def test_ayikla_schema_listesi():
     L = raf.ayikla(_sayfa([("11", "RAM A", 16299.0), ("22", "RAM B", 7199.5)]))
-    assert L == [{"id": "11", "ad": "RAM A", "fiyat": 16299.0}, {"id": "22", "ad": "RAM B", "fiyat": 7199.5}]
+    assert [{k: x[k] for k in ("id", "ad", "fiyat")} for x in L] == [{"id": "11", "ad": "RAM A", "fiyat": 16299.0}, {"id": "22", "ad": "RAM B", "fiyat": 7199.5}]
+    assert L[0]["url"].endswith(",11.html")
 
 
 def _gecmis(gunler, carpan, kayan=False):
