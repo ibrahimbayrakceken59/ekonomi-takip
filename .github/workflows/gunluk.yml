@@ -4,6 +4,9 @@ on:
     - cron: "30 16 * * 1-5"   # hafta içi 19:30 TSİ: günlük rapor (Borsa İstanbul kapanışından sonra)
     - cron: "0 15 * * 0"      # pazar 18:00 TSİ: haftalık rapor + tam geriye dönük test
     - cron: "0 6 * * *"       # her gün 09:00 TSİ: sadece veri sağlığı kontrolü
+  push:                       # ekotakip kodu değişince bir kez günlük mod çalışır (yeni kod canlı veride hemen sınanır)
+    branches: [main]
+    paths: ["src/ekotakip/**", "config/settings.yaml", "config/variables.csv", ".github/workflows/gunluk.yml"]
   workflow_dispatch:
     inputs:
       mod:
