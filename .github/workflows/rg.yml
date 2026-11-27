@@ -1,0 +1,28 @@
+name: Resmi Gazete fihrist
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/rg_fihrist.py", ".github/workflows/rg.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python scripts/rg_fihrist.py 2023-01-01
+      - name: rg-veri dalina yaz
+        run: |
+          cp rg_fihrist.csv /tmp/
+          git config user.name "rg-bot"; git config user.email "rg-bot@users.noreply.github.com"
+          git checkout --orphan rg-yeni
+          git rm -rq --cached . && git clean -fdq
+          cp /tmp/rg_fihrist.csv .
+          git add -f rg_fihrist.csv && git commit -qm "RG fihrist $(date -u +%F)"
+          git push -f origin rg-yeni:rg-veri
