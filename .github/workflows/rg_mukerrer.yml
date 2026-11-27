@@ -1,0 +1,34 @@
+name: Resmi Gazete mukerrer
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/rg_mukerrer.py", ".github/workflows/rg_mukerrer.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        parca: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: timeout 80m python scripts/rg_mukerrer.py scripts/rg_tum_gunler.txt ${{ matrix.parca }} 6 || echo "yarim kaldi"
+      - name: dala yaz
+        if: always()
+        run: |
+          cp rg_mukerrer.csv rg_mukerrer_durum.csv /tmp/ || exit 0
+          git config user.name "rg-bot"; git config user.email "rg-bot@users.noreply.github.com"
+          git checkout --orphan rg-yeni
+          git rm -rq --cached . && git clean -fdq
+          cp /tmp/rg_mukerrer.csv /tmp/rg_mukerrer_durum.csv .
+          git add -f . && git commit -qm "RG mukerrer parca ${{ matrix.parca }}"
+          git push -f origin rg-yeni:rg-mukerrer-${{ matrix.parca }}
