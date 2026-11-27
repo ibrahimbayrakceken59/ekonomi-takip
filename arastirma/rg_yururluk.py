@@ -17,7 +17,10 @@ def gecikmeler(metin, yayim):
         c = m.group(1).strip()
         g = None
         dt = re.findall(AY, c)
-        if re.search(r"yayım[ıi] tarihinde|yayımlandığı tarihte|yayımı tarihinden geçerli", c, re.I) and not dt:
+        if re.search(r"yayım[ıi] tarihinde yürürlüğe|yayımlandığı tarihte yürürlüğe", c, re.I) and not re.search(
+                r"\d+\s*(?:inci|ıncı|üncü|uncu|nci|ncı|ncü|ncu)?\s*madde\w*\s+\d{1,2}/\d{1,2}/\d{4}", c, re.I):
+            g = 0                                   # "X tarihinden geçerli olmak üzere yayımı tarihinde": yürürlük 0, etki geriye
+        elif re.search(r"yayım[ıi] tarihinde|yayımlandığı tarihte|yayımı tarihinden geçerli", c, re.I) and not dt:
             g = 0
         elif re.search(r"yayım(?:ını|ı tarihini) (?:izleyen|takip eden) gün", c, re.I):
             g = 1
@@ -52,7 +55,17 @@ def sinif(g):
     return next(s for a, b, s in SINIF if a <= g <= b)
 
 
-def main(adaylar, klasor, durum_glob, cikti):
+def maddeler(metin):
+    """Metni MADDE bloklarına böler: [(madde_etiketi, metin)]."""
+    t = re.sub(r"[ \t]+", " ", metin)
+    parca = re.split(r"\n?\s*((?:GEÇİCİ |Geçici )?MADDE\s*\d+\s*[-–—])", t)
+    out = []
+    for i in range(1, len(parca) - 1, 2):
+        out.append((re.sub(r"\s+", " ", parca[i]).strip(" -–—"), re.sub(r"\s+", " ", parca[i + 1]).strip()[:1500]))
+    return out
+
+
+def main(adaylar, klasor, durum_glob, cikti, ocr_klasor=None, madde_cikti=None):
     A = pd.read_csv(adaylar)
     D = pd.concat([pd.read_csv(f) for f in glob.glob(durum_glob)]).set_index("no")
     satir = []
@@ -64,12 +77,26 @@ def main(adaylar, klasor, durum_glob, cikti):
             metin = ""
         if no in D.index and D.loc[no, "tur"] == "htm":
             metin = re.sub(r"<[^>]+>", " ", metin)
+        kaynak = "metin"
+        if ocr_klasor and len(metin) < 1000:
+            try:
+                metin = open(f"{ocr_klasor}/{no}.txt", encoding="utf-8").read(); kaynak = "ocr"
+            except FileNotFoundError:
+                kaynak = "ocr_basarisiz" if glob.glob(f"{ocr_klasor}/{no}.hata") else "metin_yok"
         yayim = pd.Timestamp(a["tarih"])
         gk = gecikmeler(metin, yayim)
         gs = [g for _, g in gk if g is not None]
         karar = re.search(r"Karar Sayısı\s*:?\s*(\d+)", a["baslik"] + " " + metin[:3000])
         teblig = re.search(r"Tebliğ\s*\(?\s*(?:Tebliğ )?No\s*:?\s*([\w/\-\.]+)", a["baslik"] + " " + metin[:3000])
-        satir.append({"no": no, "yayim": a["tarih"], "baslik": a["baslik"], "url": a["url"],
+        md = maddeler(metin)
+        yur = [m for m in md if re.search(r"yürürlüğe gir", m[1], re.I)]
+        if madde_cikti is not None:
+            madde_cikti.append({"no": no, "yayim": a["tarih"], "baslik": a["baslik"], "kaynak": kaynak,
+                                "yururluk_maddeleri": [f"{e}: {m}" for e, m in yur],
+                                "maddeler": [{"madde": e, "metin": m} for e, m in md]})
+        satir.append({"no": no, "yayim": a["tarih"], "baslik": a["baslik"], "url": a["url"], "metin_kaynagi": kaynak,
+                      "geriye_etkili": bool(re.search(r"tarihinden geçerli olmak üzere", metin)),
+                      "madde_sayisi": len(md),
                       "tur": D.loc[no, "tur"] if no in D.index else None, "karakter": len(metin),
                       "karar_no": karar.group(1) if karar else "", "teblig_no": teblig.group(1) if teblig else "",
                       "gtip_sayisi": len(set(re.findall(r"\b\d{4}\.\d{2}(?:\.\d{2}){0,3}\b", metin))),
@@ -84,4 +111,10 @@ def main(adaylar, klasor, durum_glob, cikti):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    import json
+    M = []
+    main(*sys.argv[1:5], ocr_klasor=sys.argv[5] if len(sys.argv) > 5 else None, madde_cikti=M)
+    if len(sys.argv) > 6:
+        with open(sys.argv[6], "w", encoding="utf-8") as f:
+            for m in M:
+                f.write(json.dumps(m, ensure_ascii=False) + "\n")
