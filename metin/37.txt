@@ -1,0 +1,866 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40"
+xmlns:ns0="http://schemas.microsoft.com/office/2004/12/omml">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=Windows-1254">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List href="20230401-5_dosyalar/filelist.xml">
+<!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>130</w:Zoom>
+  <w:ActiveWritingStyle Lang="EN-GB" VendorID="64" DLLVersion="131078"
+   NLCheck="1">1</w:ActiveWritingStyle>
+  <w:ActiveWritingStyle Lang="TR" VendorID="1" DLLVersion="512" NLCheck="0">1</w:ActiveWritingStyle>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:AutoHyphenation/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:DontVertAlignCellWithSp/>
+   <w:DontBreakConstrainedForcedTables/>
+   <w:DontVertAlignInTxbx/>
+   <w:Word11KerningPairs/>
+   <w:CachedColBalance/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+  <w:TrackMoves/>
+  <w:TrackFormatting/>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>TR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <m:mathPr>
+   <m:mathFont m:val="Cambria Math"/>
+   <m:brkBin m:val="before"/>
+   <m:brkBinSub m:val="--"/>
+   <m:smallFrac m:val="off"/>
+   <m:dispDef/>
+   <m:lMargin m:val="0"/>
+   <m:rMargin m:val="0"/>
+   <m:defJc m:val="centerGroup"/>
+   <m:wrapIndent m:val="1440"/>
+   <m:intLim m:val="subSup"/>
+   <m:naryLim m:val="undOvr"/>
+  </m:mathPr>
+  <u1:mathPr>
+   <u1:mathFont u1:val="Cambria Math"/>
+   <u1:brkBin u1:val="before"/>
+   <u1:brkBinSub u1:val="--"/>
+   <u1:smallFrac u1:val="off"/>
+   <u1:dispDef/>
+   <u1:lMargin u1:val="0"/>
+   <u1:rMargin u1:val="0"/>
+   <u1:defJc u1:val="centerGroup"/>
+   <u1:wrapIndent u1:val="1440"/>
+   <u1:intLim u1:val="subSup"/>
+   <u1:naryLim u1:val="undOvr"/>
+  </u1:mathPr>
+  <u2:mathPr>
+   <u2:mathFont u2:val="Cambria Math"/>
+   <u2:brkBin u2:val="before"/>
+   <u2:brkBinSub u2:val="--"/>
+   <u2:smallFrac u2:val="off"/>
+   <u2:dispDef/>
+   <u2:lMargin u2:val="0"/>
+   <u2:rMargin u2:val="0"/>
+   <u2:defJc u2:val="centerGroup"/>
+   <u2:wrapIndent u2:val="1440"/>
+   <u2:intLim u2:val="subSup"/>
+   <u2:naryLim u2:val="undOvr"/>
+  </u2:mathPr>
+  <u3:mathPr>
+   <u3:mathFont u3:val="Cambria Math"/>
+   <u3:brkBin u3:val="before"/>
+   <u3:brkBinSub u3:val="--"/>
+   <u3:smallFrac u3:val="off"/>
+   <u3:dispDef/>
+   <u3:lMargin u3:val="0"/>
+   <u3:rMargin u3:val="0"/>
+   <u3:defJc u3:val="centerGroup"/>
+   <u3:wrapIndent u3:val="1440"/>
+   <u3:intLim u3:val="subSup"/>
+   <u3:naryLim u3:val="undOvr"/>
+  </u3:mathPr>
+  <u4:mathPr>
+   <u4:mathFont u4:val="Cambria Math"/>
+   <u4:brkBin u4:val="before"/>
+   <u4:brkBinSub u4:val="--"/>
+   <u4:smallFrac u4:val="off"/>
+   <u4:dispDef/>
+   <u4:lMargin u4:val="0"/>
+   <u4:rMargin u4:val="0"/>
+   <u4:defJc u4:val="centerGroup"/>
+   <u4:wrapIndent u4:val="1440"/>
+   <u4:intLim u4:val="subSup"/>
+   <u4:naryLim u4:val="undOvr"/>
+  </u4:mathPr>
+  <u5:mathPr>
+   <u5:mathFont u5:val="Cambria Math"/>
+   <u5:brkBin u5:val="before"/>
+   <u5:brkBinSub u5:val="--"/>
+   <u5:smallFrac u5:val="off"/>
+   <u5:dispDef/>
+   <u5:lMargin u5:val="0"/>
+   <u5:rMargin u5:val="0"/>
+   <u5:defJc u5:val="centerGroup"/>
+   <u5:wrapIndent u5:val="1440"/>
+   <u5:intLim u5:val="subSup"/>
+   <u5:naryLim u5:val="undOvr"/>
+  </u5:mathPr>
+  <u6:mathPr>
+   <u6:mathFont u6:val="Cambria Math"/>
+   <u6:brkBin u6:val="before"/>
+   <u6:brkBinSub u6:val="--"/>
+   <u6:smallFrac u6:val="off"/>
+   <u6:dispDef/>
+   <u6:lMargin u6:val="0"/>
+   <u6:rMargin u6:val="0"/>
+   <u6:defJc u6:val="centerGroup"/>
+   <u6:wrapIndent u6:val="1440"/>
+   <u6:intLim u6:val="subSup"/>
+   <u6:naryLim u6:val="undOvr"/>
+  </u6:mathPr>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--p.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+li.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+div.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+h1
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;
+	mso-fareast-theme-font:minor-fareast;}
+p.MSOBODYTEXT
+	{mso-style-unhide:no;}
+li.MSOBODYTEXT
+	{mso-style-unhide:no;}
+div.MSOBODYTEXT
+	{mso-style-unhide:no;}
+p
+	{mso-style-unhide:no;}
+p.MSOACETATE
+	{mso-style-unhide:no;}
+li.MSOACETATE
+	{mso-style-unhide:no;}
+div.MSOACETATE
+	{mso-style-unhide:no;}
+span.BALK1CHAR
+	{mso-style-unhide:no;}
+span.GVDEMETN\0130CHAR
+	{mso-style-unhide:no;}
+span.BALONMETN\0130CHAR
+	{mso-style-unhide:no;}
+p.MSOPLANTEXT
+	{mso-style-unhide:no;}
+li.MSOPLANTEXT
+	{mso-style-unhide:no;}
+div.MSOPLANTEXT
+	{mso-style-unhide:no;}
+span.NORMAL1
+	{mso-style-unhide:no;}
+.MSOCHPDEFAULT
+	{mso-default-props:yes;}
+table.MSONORMALTABLE
+	{mso-style-priority:99;
+	mso-style-qformat:yes;}
+table.MSOTABLEGR\0130D
+	{mso-style-unhide:no;}
+
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-520077569 -1073717157 41 0 66047 0;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870145 1073743103 0 0 415 0;}
+@font-face
+	{font-family:"Palatino Linotype";
+	panose-1:2 4 5 2 5 5 5 3 3 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870265 1073741843 0 0 415 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+h1
+	{mso-style-link:"Başlık 1 Char";
+	mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0cm;
+	margin-bottom:3.0pt;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	font-size:16.0pt;
+	font-family:Arial;
+	mso-font-kerning:16.0pt;
+	font-weight:bold;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{mso-style-link:"Gövde Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p
+	{mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-noshow:yes;
+	mso-style-link:"Balon Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";}
+span.Balk1Char
+	{mso-style-name:"Başlık 1 Char";
+	mso-style-locked:yes;
+	mso-style-link:"Başlık 1";
+	mso-ansi-font-size:14.0pt;
+	mso-bidi-font-size:14.0pt;
+	font-family:Cambria;
+	mso-ascii-font-family:Cambria;
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:Cambria;
+	mso-bidi-font-family:"Times New Roman";
+	color:#365F91;
+	font-weight:bold;}
+span.GvdeMetniChar
+	{mso-style-name:"Gövde Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Gövde Metni";
+	mso-ansi-font-size:12.0pt;
+	mso-bidi-font-size:12.0pt;}
+span.BalonMetniChar
+	{mso-style-name:"Balon Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Balon Metni";
+	mso-ansi-font-size:8.0pt;
+	mso-bidi-font-size:8.0pt;
+	font-family:Tahoma;
+	mso-ascii-font-family:Tahoma;
+	mso-hansi-font-family:Tahoma;
+	mso-bidi-font-family:Tahoma;}
+p.msoplantext, li.msoplantext, div.msoplantext
+	{mso-style-name:msoplaıntext;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p.Balk11pt, li.Balk11pt, div.Balk11pt
+	{mso-style-name:"Başlık 11 pt";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	text-decoration:underline;
+	text-underline:single;}
+p.OrtaBalkBold, li.OrtaBalkBold, div.OrtaBalkBold
+	{mso-style-name:"Orta Başlık Bold";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+p.Metin, li.Metin, div.Metin
+	{mso-style-name:Metin;
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+span.Normal1
+	{mso-style-name:Normal1;
+	mso-style-parent:"";
+	mso-ansi-font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-ascii-font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-ansi-language:EN-GB;
+	mso-no-proof:no;}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+span.GramE
+	{mso-style-name:"";
+	mso-gram-e:yes;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Normal Tablo";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+table.MsoTableGrid
+	{mso-style-name:"Tablo Kılavuzu";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+<link rel=themeData href="Şablon_dosyalar/themedata.thmx">
+<link rel=colorSchemeMapping href="Şablon_dosyalar/colorschememapping.xml">
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="40962"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=TR style='tab-interval:35.4pt'>
+
+<div class=Section1>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div align=center>
+
+<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+ style='margin-left:5.4pt;border-collapse:collapse;mso-yfti-tbllook:480;
+ mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+  <td width=607 valign=top style='width:455.2pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <div align=center>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width=586
+   style='width:439.45pt;border-collapse:collapse;mso-yfti-tbllook:480;
+   mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:15.85pt'>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal style='line-height:12.0pt;mso-line-height-rule:exactly;
+    tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><span
+    style='font-size:8.0pt;font-family:Arial'>1 Nisan 2023 CUMARTESİ<o:p></o:p></span></p>
+    </td>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal align=center style='text-align:center;line-height:12.0pt;
+    mso-line-height-rule:exactly;tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><b
+    style='mso-bidi-font-weight:normal'><span style='font-family:"Palatino Linotype";
+    color:maroon'>Resmî Gazete<o:p></o:p></span></b></p>
+    </td>
+    <td width=195 style='width:146.35pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p align=right style='text-align:right'><span style='font-size:8.0pt;
+    font-family:Arial'>Sayı : 32150<o:p></o:p></span></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:1;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'>TEBLİĞ<o:p></o:p></span></b></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p class=Balk11pt style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Hazine ve Maliye Bakanlığı (Gelir İdaresi
+    Başkanlığı)’<span class=SpellE>ndan</span>:<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>KATMA DEĞER VERGİSİ GENEL UYGULAMA TEBLİĞİNDE <o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>DEĞİŞİKLİK YAPILMASINA DAİR TEBLİĞ<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(SERİ NO: 46)<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'><o:p>&nbsp;</o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 1-</span></b><span
+    style='font-size:9.0pt'> <span class=GramE>26/4/2014</span> tarihli ve
+    28983 sayılı Resmî Gazete’de yayımlanan Katma Değer Vergisi Genel Uygulama
+    Tebliğinin (I/C-2.1.3.1.) bölümünün son paragrafının son cümlesi
+    yürürlükten kaldırılmış ve aynı paragrafa aşağıdaki cümleler eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='text-indent:0cm;line-height:12.0pt;mso-line-height-rule:
+    exactly'><span style='font-size:9.0pt'>“Alıcı mükelleflerin mücbir sebep
+    halinden çıkmak istemeleri ve buna ilişkin İdareye yaptıkları başvuru
+    neticesinde mücbir sebep halinin sona erdirilmesi durumunda da mücbir sebep
+    halinin ortadan kalktığı tarihten itibaren genel hükümler çerçevesinde <span
+    class=SpellE>tevkifat</span> uygulanır. Öte yandan, işleme taraf olan
+    satıcı mükellef ile alıcı mükellefin her ikisinin de mücbir sebep
+    kapsamında bulunması halinde, söz konusu alımlarda genel hükümler
+    çerçevesinde <span class=SpellE>tevkifat</span> uygulamasına devam olunur.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 2-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (I/C-2.1.3.2.5.2.) bölümünün sonuna
+    aşağıdaki paragraf eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“PTT A.Ş.<span class=SpellE>nin</span> posta
+    işlerinin yerine getirilmesine yönelik olarak; gönderilerin toplanması,
+    yüklenmesi, ayrımı, sevki ve işlenmesi, gönderilerin adresten kabulü,
+    ambalajlanması, ölçüm, tartım ve kayıt işlemleri, dağıtılacak tüm
+    kayıtlı/kayıtsız gönderilerin grup/cihet ayrımı, dağıtım araçlarına
+    yüklenmesi ve boşaltılması, gönderilerin dağıtım ve teslimi, <span
+    class=GramE>tahsilatlı</span> gönderilerin ücretlerinin tahsili, tahsil
+    edilen ücretlerin İdareye teslimi, teslim edilen veya edilemeyen
+    gönderilerin dağıtım alanında veya işyerinde düşüm işlemleri ve benzeri
+    şekillerdeki hizmet alımları bu bölüm kapsamında <span class=SpellE>tevkifata</span>
+    tabi tutulur.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 3-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (I/C-2.1.5.2.1.) bölümünün sekizinci
+    paragrafından sonra gelmek üzere aşağıdaki paragraf eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“Şu kadar ki mükellefin iade hakkı doğuran işlemi
+    yaptığı yılda süresinde düzenlenmiş tam tasdik sözleşmesinin bulunması
+    halinde, mahsuben iade talepleri YMM raporu ile yerine getirilebilir.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 4-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (I/C-2.1.5.2.2.) bölümünün üçüncü
+    paragrafından sonra gelmek üzere aşağıdaki paragraf eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“Şu kadar ki mükellefin iade hakkı doğuran işlemi
+    yaptığı yılda süresinde düzenlenmiş tam tasdik sözleşmesinin bulunması
+    halinde, nakden iade talepleri YMM raporu ile yerine getirilebilir veya
+    iade talebinin tamamı kadar verilmiş teminat, YMM raporu ile çözülebilir.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><b style='mso-bidi-font-weight:normal'><span style='font-size:
+    9.0pt'>MADDE 5-</span></b><span style='font-size:9.0pt'> Aynı Tebliğin
+    (II/E-10.) bölümünün başlığında yer alan “2019 UEFA Süper Kupa ve 2021 UEFA
+    Şampiyonlar Ligi Finali Müsabakaları” ibaresi “2023 UEFA Şampiyonlar Ligi
+    Finali Müsabakası” olarak, aynı bölümün birinci paragrafında yer alan “2019
+    Avrupa Futbol Federasyonları Birliği (UEFA) Süper Kupa Finali ve 2021 UEFA
+    Şampiyonlar Ligi Finali müsabakalarına” ibaresi “2023 Avrupa Futbol
+    Federasyonları Birliği (UEFA) Şampiyonlar Ligi Finali müsabakasına” olarak
+    değiştirilmiştir.</span></span><span style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 6-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (IV/A-<span class=GramE>1.6</span>.)
+    bölümünden sonra gelmek üzere başlığıyla birlikte aşağıdaki bölüm eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“<b style='mso-bidi-font-weight:normal'>1.7. İade
+    Talebinde Bulunulabilecek Asgari Tutar</b><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>27/1/2023</span></span><span
+    style='font-size:9.0pt'> tarihli ve 6775 sayılı Cumhurbaşkanı Kararı ile
+    1/2/2023 tarihinden itibaren yapılan işlemlere uygulanmak üzere
+    mükelleflerin iade hakkı doğuran işlemlerine ilişkin olarak iade talebinde
+    bulunabilecekleri asgari tutar 2.000 TL olarak belirlenmiştir. Belirlenen
+    bu tutarın mükelleflerin iade talep ettiği tutardan düşülmesi söz konusu
+    değildir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Bu kapsamda, mükellefler iade hakkı doğuran
+    işlemlerden kaynaklanan iade talep tutarları 2.000 TL’nin altında olan
+    vergilendirme dönemleri de <span class=GramE>dahil</span> olmak üzere
+    ilgili dönem beyannamelerinde iade beyan edecek ve bu tutarlar için iade
+    talebinde bulunacaktır. Ancak vergi dairelerince 2.000 TL’nin altındaki
+    iade talepleri bu vergilendirme döneminde değerlendirmeye alınmaksızın
+    sonraki vergilendirme dönemlerindeki iade talepleri ile birlikte
+    değerlendirilecektir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Mükelleflerin aynı vergilendirme döneminde farklı
+    iade hakkı doğuran işlemlerden kaynaklanan iade talepleri bulunması halinde
+    iade talebinde bulunulabilecek tutarın tespitinde bu dönemdeki iade tutarları
+    birlikte dikkate alınır. Toplam iade talep tutarının asgari iade tutarı
+    olan 2.000 TL’yi aşması halinde mükellefin bu dönemdeki iade talebi
+    değerlendirilir. Toplam iade talep tutarının asgari iade tutarının altında
+    kalması halinde mükellefin bu dönemdeki iade talebinin değerlendirilmesi
+    mümkün olmayıp, bu iade talep tutarının izleyen dönemlerdeki iade talep
+    tutarları ile birlikte dikkate alınarak iade talebinin değerlendirilmesi
+    mümkündür. Bu durumda izleyen vergilendirme dönemindeki iade talep tutarı <span
+    class=GramE>dahil</span> toplam iade tutarının asgari iade tutarı olan
+    2.000 TL’yi aşması gerektiği tabiidir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Örnek 1:</span></b><span
+    style='font-size:9.0pt'> Mükellef (A)’<span class=SpellE>nın</span>
+    2023/Mayıs vergilendirme döneminde kısmi <span class=SpellE>tevkifat</span>
+    uygulaması kapsamında işgücü temin hizmeti nedeniyle 1.200 TL, yatırım
+    teşvik belgesi kapsamındaki teslimleri nedeniyle 1.500 TL olmak üzere
+    toplam KDV iade talep tutarı (1.200+1.500)= 2.700 TL <span class=SpellE>dir</span>.
+    Mükellef (A)’<span class=SpellE>nın</span> 2023/Mayıs vergilendirme dönemindeki
+    2.700 TL iade talep tutarı asgari iade tutarı olan 2.000 TL’yi aştığından
+    mükellefin ilgili iade talepleri vergi dairesince değerlendirilerek iade
+    edilebilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Örnek 2:</span></b><span
+    style='font-size:9.0pt'> Mükellef (A)’<span class=SpellE>nın</span> kısmi <span
+    class=SpellE>tevkifat</span> uygulaması kapsamında işgücü temin hizmetinden
+    kaynaklı iade talep tutarları 2023/Mart, Nisan, Mayıs ve Haziran
+    vergilendirme dönemleri için sırasıyla 700 TL, 1.000 TL, 200 TL ve 500 TL
+    olup bu dönemlerde iade hakkı doğuran başka işlemi bulunmamaktadır.
+    2023/Mart, Nisan ve Mayıs vergilendirme dönemlerindeki iade talep tutarları
+    2.000 TL olan asgari tutarın altında kaldığı için mükellefin bu dönemlerdeki
+    iade talepleri vergi dairesince değerlendirilmeyecektir. Mükellefin
+    2023/Haziran vergilendirme dönemindeki iade talebi sonrasında toplam iade
+    talep tutarı olan 2.400 TL vergi dairesince değerlendirilerek iade
+    edilebilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>3065 sayılı Kanunun 11/1-b maddesine
+    göre, Türkiye'de ikametgâhı, işyeri, kanuni ve iş merkezi bulunmayanların
+    taşımacılık faaliyetlerine ilişkin olarak satın alacakları mal ve hizmetler
+    ile fuar, panayır ve sergilere katılımları dolayısıyla satın alacakları mal
+    ve hizmetler nedeniyle ödedikleri KDV’nin karşılıklı olmak kaydıyla
+    iadesinde, Türkiye'de ikametgâhı, işyeri, kanuni ve iş merkezi bulunmayan
+    yabancı yapımcılara sinematografik eserlerin yapımına ilişkin olarak
+    verilen çekim izin süresi içinde satın alacakları veya ithal edecekleri mal
+    ve hizmetler için ödedikleri KDV’nin iadesinde,</span></span><span
+    style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>3065 sayılı Kanunun 15 inci maddesine göre,
+    karşılıklı olmak şartıyla Türkiye’deki diplomatik <span class=GramE>misyonlar</span>
+    ve konsolosluklar ile uluslararası kuruluşların vergi muafiyetine sahip
+    mensuplarının ödedikleri KDV’nin iadesinde,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>3065 sayılı Kanunun geçici 26 <span class=SpellE>ncı</span>
+    maddesine göre, uluslararası kuruluşlar ile bu kuruluşlara bağlı program,
+    fon, temsilcilik ve özel ihtisas kuruluşlarının yönetici kadrolarında görev
+    yapan mensuplarının ödedikleri KDV’nin iadesinde,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>istisnadan</span></span><span
+    style='font-size:9.0pt'> yararlananların KDV mükellefiyeti bulunmadığından,
+    bunlar tarafından asgari iade tutarına bakılmaksızın iade talebinde
+    bulunulabilir.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 7-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (IV/E-<span class=GramE>3.5</span>.)
+    bölümünün beşinci paragrafından sonra gelmek üzere aşağıdaki paragraf eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“Sahte belge kullanılmasına yönelik olumsuz tespit
+    bulunan dönemi kapsayan takvim yılında süresinde düzenlenmiş tam tasdik
+    sözleşmesi bulunan mükelleflerin, sahte olduğu tespit edilen belgelerde yer
+    alan alım tutarının, aynı dönemdeki toplam alımlarının %5’ini geçmemesi
+    halinde, bu mükellefler sahte belge kullanma tespiti gerekçesiyle özel
+    esaslar kapsamına alınmazlar. Şu kadar ki, bu durumun 213 sayılı Kanunun
+    370 inci maddesinin (b) fıkrası kapsamındaki ön tespitler için yapılacak
+    izaha davet ve buna bağlı olarak uygulanacak özel esaslar uygulamasına
+    etkisi yoktur.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 8-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (IV/E-<span class=GramE>4.5</span>.)
+    bölümünün birinci paragrafından sonra gelmek üzere aşağıdaki paragraf
+    eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“Muhteviyatı itibarıyla yanıltıcı belge
+    kullanılmasına yönelik olumsuz tespit bulunan dönemi kapsayan takvim
+    yılında süresinde düzenlenmiş tam tasdik sözleşmesi bulunan mükelleflerin,
+    yanıltıcı olduğu tespit edilen belgelerde yer alan alım tutarının, aynı
+    dönemdeki toplam alımlarının %5’ini geçmemesi halinde, bu mükellefler
+    muhteviyatı itibarıyla yanıltıcı belge kullanma tespiti gerekçesiyle özel
+    esaslar kapsamına alınmazlar. Şu kadar ki, bu durumun 213 sayılı Kanunun
+    370 inci maddesinin (b) fıkrası kapsamındaki ön tespitler için yapılacak
+    izaha davet ve buna bağlı olarak uygulanacak özel esaslar uygulamasına
+    etkisi yoktur.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 9-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (IV/E-15.) bölümünden sonra gelmek
+    üzere başlığıyla birlikte aşağıdaki bölüm eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“<b style='mso-bidi-font-weight:normal'>16. <span
+    class=GramE>9/3/2023</span> Tarihli ve 7440 Sayılı Bazı Alacakların Yeniden
+    Yapılandırılması ile Bazı Kanunlarda Değişiklik Yapılmasına İlişkin Kanun
+    Kapsamında KDV Artırımında Bulunanların Özel Esaslar Karşısındaki Durumu</b><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Aralık/2022 ve öncesi vergilendirme dönemlerine
+    ilişkin olarak haklarında bu Tebliğ kapsamında;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>- Sahte belge veya muhteviyatı itibarıyla yanıltıcı
+    belge kullanma olumsuz raporu ile <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>- Sahte belge veya muhteviyatı itibarıyla yanıltıcı
+    belge kullanma,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>- Beyanname vermeme,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>- Adresinde bulunamama,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>- Defter ve belge ibraz etmeme,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>olumsuz</span></span><span
+    style='font-size:9.0pt'> tespitleri bulunan ve bu nedenle özel esaslara tabi
+    olan mükelleflerden 2018, 2019, 2020, 2021 ve 2022 takvim yıllarında
+    faaliyette bulundukları dönemlerin tamamına ilişkin olarak 7440 sayılı
+    Kanunun 5 inci ve geçici 1 inci maddeleri kapsamında KDV artırımında
+    bulunanlar (Bu yıllardan herhangi birinde faaliyete başlanması halinde
+    faaliyete başlanan yıl ve sonraki yıllar için; faaliyetin terk edilmesi
+    halinde ise faaliyetin terk edildiği yıl ve önceki yıllar için artırımda
+    bulunulması gerekir.), artırım tutarlarının tamamını ödedikleri tarihten
+    itibaren özel esaslar kapsamından çıkarılır. <span class=GramE>Ayrıca,
+    taksit uygulamasından faydalanan mükelleflerin hesaplanan tutarların tamamı
+    ile bir taksite ait tutarın %10’u kadar banka teminat mektubu (herhangi bir
+    kısıtlayıcı şart taşımaması gerekmektedir), sigorta şirketi kefalet senedi
+    (herhangi bir kısıtlayıcı şart taşımaması gerekmektedir), devlet tahvili
+    veya hazine bonosu cinsinden teminat göstermeleri halinde taksitlerin
+    tamamının ödenmesi beklenmeksizin genel esaslara dönüşleri sağlanır. </span>Bu
+    şekilde teminat gösteren mükelleflerin mezkûr Kanuna göre taksitleri
+    ödememeleri halinde, ödenmemiş taksitler muaccel hale gelir ve kalan borcun
+    tamamı teminatın paraya dönüştürülmesi yoluyla tahsil edilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>7326 sayılı Kanun kapsamında 2018, 2019 ve 2020
+    yılları için (Bu yıllardan herhangi birinde faaliyete başlanması halinde
+    faaliyete başlanan yıl ve sonraki yıl için) artırımdan yararlanmış
+    olanların genel esaslara dönüşünde, yararlanma koşullarının ihlal edilmemiş
+    olması koşuluyla bu yıllar için yeniden artırımda bulunulması şartı
+    aranmaz.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>2018, 2019, 2020, 2021 ve 2022 takvim yıllarında
+    faaliyette bulundukları dönemlerin tamamına ilişkin olarak 7440 sayılı
+    Kanunun 5 inci ve geçici 1 inci maddeleri doğrultusunda KDV artırımında
+    bulunarak özel esaslar kapsamından çıkarılan mükellefler, artırımda
+    bulunulan yıllar için yukarıda belirtilen olumsuzluklar kapsamında tekrar
+    özel esaslara alınmazlar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Özel esaslar kapsamında olmadığı halde KDV
+    artırımında bulunmuş olan mükellefler, artırımda bulundukları yıllarda alım
+    yaptıkları mükelleflerle ilgili olumsuzluklar için yapılacak tespitler
+    dolayısıyla özel esaslar kapsamına alınmazlar. Ancak, bu mükellefler
+    hakkında, artırımda bulunulan yıllar için sahte belge kullanma olumsuz
+    tespiti yapılması halinde, Tebliğin (IV/E-5) bölümünde yer alan hükümler
+    saklı kalmak kaydıyla, sonraki döneme devreden KDV’ye ilişkin düzeltme
+    işlemi neticesinde artırımda bulunulmayan bir yılda tarhiyat yapılması
+    gerekiyorsa, mükellef özel esaslara alınmasa dahi düzeltme işlemi
+    yapılacaktır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Yukarıda belirtilenler dışındaki sebepler
+    dolayısıyla haklarında özel esaslar uygulananların KDV artırımında
+    bulunmaları ise bunların genel esaslara dönüşlerini sağlamaz. Aynı şekilde
+    yukarıda belirtilenler dışındaki sebepler dolayısıyla haklarında özel
+    esaslar uygulanması gerekenlerin KDV artırımında bulunmaları bunların özel
+    esaslara tabi tutulmasını engellemez.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>7440 sayılı Kanunun 5 inci ve geçici 1 inci
+    maddeleri kapsamında KDV artırımında bulunmasına bağlı olarak özel esaslar
+    kapsamından çıkarılan veya özel esaslar kapsamına alınmayan mükelleflerin
+    iade taleplerinde, haklarında olumsuzluk bulunan mükelleflerden alımlarının
+    bulunduğunun tespiti halinde, Tebliğin (IV/E-11) bölümünde belirtilen
+    hükümlerin uygulanacağı tabiidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>7440 sayılı Kanunun 5 inci
+    maddesinin dokuzuncu fıkrasının (b) bendi uyarınca, mezkûr maddenin
+    yürürlüğe girdiği tarih itibarıyla haklarında, 213 sayılı Kanunun 359 uncu
+    maddesinin (b) fıkrasında yer alan defter, kayıt ve belgeleri yok etme veya
+    defter sahifelerini yok ederek yerine başka yapraklar koyma veya hiç yaprak
+    koymama veya belgelerin asıl veya suretlerini tamamen veya kısmen sahte
+    olarak düzenleme fiillerinden ya da (ç) fıkrasında yer alan fiillerden
+    hareketle yapılan vergi incelemesi devam edenlerin mezkûr Kanunda
+    belirtilen süre ve öngörülen şekilde KDV artırımında bulunmaları durumunda,
+    söz konusu vergi incelemesinin tamamlanmasına kadar Kanunun kapsadığı
+    dönemlerin tamamı için yapılan artırımlara ilişkin olarak tahakkuk
+    işlemlerinin bekletilmesi gerekmektedir. </span></span><span
+    style='font-size:9.0pt'>Bu durumda olan ve 2018, 2019, 2020, 2021 ve 2022
+    takvim yıllarında faaliyette bulundukları dönemlerin tamamına ilişkin KDV
+    artırımında bulunmuş olan mükelleflerin genel esaslara dönüşleri, vergi
+    incelemesinin ilgili maddede belirtilen sürede sonuçlandırılamaması veya
+    yapılan vergi incelemesinde bu fiillerin varlığının tespit edilmemesi ve
+    maddede öngörülen diğer şartların sağlanması durumunda, vergi artırımı
+    sonucunda hesaplanan vergilerin ödenmesi veya taksit <span class=GramE>imkanından</span>
+    faydalanılacaksa yukarıda belirtildiği şekilde teminat gösterilmesi halinde
+    yerine getirilir.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 10-</span></b><span
+    style='font-size:9.0pt'> Aynı Tebliğin (V/A-<span class=GramE>2.5</span>.)
+    bölümünün;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Birinci paragrafından sonra gelmek üzere
+    aşağıdaki paragraf eklenmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“Öte yandan, <span class=GramE>27/1/2023</span>
+    tarihli ve 6775 sayılı Cumhurbaşkanı Kararı ile 6/2/2019 tarihli ve 718
+    sayılı Cumhurbaşkanı Kararında yapılan değişiklik ile şehir içi yolcu
+    taşımacılığı faaliyetinde bulunan ve bu faaliyetlerinden kaynaklanan
+    hasılatlarının tamamını elektronik ücret toplama sistemleri aracılığıyla
+    elde eden dolmuş işletmelerinin (belediyeler ile doğrudan veya dolaylı
+    olarak sermayesinin %51 veya daha fazlası belediyelere ait şirketler
+    hariç), münhasıran il sınırları içinde yapmış oldukları toplu taşıma
+    faaliyetlerine ilişkin 3065 sayılı Kanunun 38 inci maddesinde yer alan
+    hasılat esaslı vergilendirme usulüne göre hasılatlarına uygulayacakları
+    vergi oranı %1,5 olarak belirlenmiş olup bu düzenleme 1/2/2023 tarihi
+    itibarıyla yürürlüğe girmiştir.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Mevcut ikinci paragrafında yer alan “otobüs
+    işletmeleri” ibaresinden sonra gelmek üzere “ ile şehir içi yolcu taşımacılığı
+    faaliyetinde bulunan ve bu faaliyetlerinden kaynaklanan hasılatlarının
+    tamamını elektronik ücret toplama sistemleri aracılığıyla elde eden dolmuş
+    işletmeleri (minibüs, midibüs ve benzeri taşıtlarla belirlenmiş
+    güzergahlarda şehir içi ve banliyö yolcu taşımacılığı faaliyetinde bulunan
+    mükellefler <span class=GramE>dahil</span>)” ibaresi ve “otobüsle toplu
+    taşıma faaliyeti” ibaresinden sonra gelmek üzere “veya dolmuşla şehir içi
+    yolcu taşımacılığı faaliyeti” ibaresi eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Mevcut dördüncü paragrafında yer alan “otobüs”
+    ibaresi “otobüs ve/veya dolmuş” şeklinde değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) Mevcut beşinci paragrafı yürürlükten
+    kaldırılmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) Mevcut altıncı paragrafında yer alan “otobüsle
+    toplu taşıma” ibaresi “otobüsle toplu taşıma faaliyeti veya dolmuşla şehir
+    içi yolcu taşımacılığı” şeklinde ve “faaliyetin” ibaresi “faaliyetlerin”
+    şeklinde değiştirilmiş ve aynı paragrafa birinci cümlesinden sonra gelmek
+    üzere aşağıdaki cümle eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='text-indent:0cm;line-height:12.0pt;mso-line-height-rule:
+    exactly'><span style='font-size:9.0pt'>“Kapsama giren faaliyetlerin
+    birlikte yapılması <span class=GramE>hasılat</span> esaslı vergilendirme
+    usulüne göre vergilendirmeye engel teşkil etmez.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Mevcut dokuzuncu paragrafında yer alan “özel
+    halk otobüsü işletmeciliği” ibaresinden sonra gelmek üzere “ve/veya dolmuş
+    işletmeciliği” ibaresi eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 11-</span></b><span
+    style='font-size:9.0pt'> Bu Tebliğ yayımı tarihinde yürürlüğe girer.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 12-</span></b><span
+    style='font-size:9.0pt'> Bu Tebliğ hükümlerini Hazine ve Maliye Bakanı
+    yürütür.<o:p></o:p></span></p>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'><o:p>&nbsp;</o:p></span></b></p>
+    </td>
+   </tr>
+  </table>
+  </div>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-size:10.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+</div>
+
+<p class=MsoNormal align=center style='text-align:center'><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

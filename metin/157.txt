@@ -1,0 +1,866 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40"
+xmlns:ns0="http://schemas.microsoft.com/office/2004/12/omml">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=Windows-1254">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List href="20240210-5_dosyalar/filelist.xml">
+<title>10 Şubat 2024 CUMARTESİ</title>
+<!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>130</w:Zoom>
+  <w:ActiveWritingStyle Lang="EN-GB" VendorID="64" DLLVersion="131078"
+   NLCheck="1">1</w:ActiveWritingStyle>
+  <w:ActiveWritingStyle Lang="TR" VendorID="1" DLLVersion="512" NLCheck="0">1</w:ActiveWritingStyle>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:AutoHyphenation/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:DontVertAlignCellWithSp/>
+   <w:DontBreakConstrainedForcedTables/>
+   <w:DontVertAlignInTxbx/>
+   <w:Word11KerningPairs/>
+   <w:CachedColBalance/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+  <w:TrackMoves/>
+  <w:TrackFormatting/>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>TR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <m:mathPr>
+   <m:mathFont m:val="Cambria Math"/>
+   <m:brkBin m:val="before"/>
+   <m:brkBinSub m:val="--"/>
+   <m:smallFrac m:val="off"/>
+   <m:dispDef/>
+   <m:lMargin m:val="0"/>
+   <m:rMargin m:val="0"/>
+   <m:defJc m:val="centerGroup"/>
+   <m:wrapIndent m:val="1440"/>
+   <m:intLim m:val="subSup"/>
+   <m:naryLim m:val="undOvr"/>
+  </m:mathPr>
+  <u1:mathPr>
+   <u1:mathFont u1:val="Cambria Math"/>
+   <u1:brkBin u1:val="before"/>
+   <u1:brkBinSub u1:val="--"/>
+   <u1:smallFrac u1:val="off"/>
+   <u1:dispDef/>
+   <u1:lMargin u1:val="0"/>
+   <u1:rMargin u1:val="0"/>
+   <u1:defJc u1:val="centerGroup"/>
+   <u1:wrapIndent u1:val="1440"/>
+   <u1:intLim u1:val="subSup"/>
+   <u1:naryLim u1:val="undOvr"/>
+  </u1:mathPr>
+  <u2:mathPr>
+   <u2:mathFont u2:val="Cambria Math"/>
+   <u2:brkBin u2:val="before"/>
+   <u2:brkBinSub u2:val="--"/>
+   <u2:smallFrac u2:val="off"/>
+   <u2:dispDef/>
+   <u2:lMargin u2:val="0"/>
+   <u2:rMargin u2:val="0"/>
+   <u2:defJc u2:val="centerGroup"/>
+   <u2:wrapIndent u2:val="1440"/>
+   <u2:intLim u2:val="subSup"/>
+   <u2:naryLim u2:val="undOvr"/>
+  </u2:mathPr>
+  <u3:mathPr>
+   <u3:mathFont u3:val="Cambria Math"/>
+   <u3:brkBin u3:val="before"/>
+   <u3:brkBinSub u3:val="--"/>
+   <u3:smallFrac u3:val="off"/>
+   <u3:dispDef/>
+   <u3:lMargin u3:val="0"/>
+   <u3:rMargin u3:val="0"/>
+   <u3:defJc u3:val="centerGroup"/>
+   <u3:wrapIndent u3:val="1440"/>
+   <u3:intLim u3:val="subSup"/>
+   <u3:naryLim u3:val="undOvr"/>
+  </u3:mathPr>
+  <u4:mathPr>
+   <u4:mathFont u4:val="Cambria Math"/>
+   <u4:brkBin u4:val="before"/>
+   <u4:brkBinSub u4:val="--"/>
+   <u4:smallFrac u4:val="off"/>
+   <u4:dispDef/>
+   <u4:lMargin u4:val="0"/>
+   <u4:rMargin u4:val="0"/>
+   <u4:defJc u4:val="centerGroup"/>
+   <u4:wrapIndent u4:val="1440"/>
+   <u4:intLim u4:val="subSup"/>
+   <u4:naryLim u4:val="undOvr"/>
+  </u4:mathPr>
+  <u5:mathPr>
+   <u5:mathFont u5:val="Cambria Math"/>
+   <u5:brkBin u5:val="before"/>
+   <u5:brkBinSub u5:val="--"/>
+   <u5:smallFrac u5:val="off"/>
+   <u5:dispDef/>
+   <u5:lMargin u5:val="0"/>
+   <u5:rMargin u5:val="0"/>
+   <u5:defJc u5:val="centerGroup"/>
+   <u5:wrapIndent u5:val="1440"/>
+   <u5:intLim u5:val="subSup"/>
+   <u5:naryLim u5:val="undOvr"/>
+  </u5:mathPr>
+  <u6:mathPr>
+   <u6:mathFont u6:val="Cambria Math"/>
+   <u6:brkBin u6:val="before"/>
+   <u6:brkBinSub u6:val="--"/>
+   <u6:smallFrac u6:val="off"/>
+   <u6:dispDef/>
+   <u6:lMargin u6:val="0"/>
+   <u6:rMargin u6:val="0"/>
+   <u6:defJc u6:val="centerGroup"/>
+   <u6:wrapIndent u6:val="1440"/>
+   <u6:intLim u6:val="subSup"/>
+   <u6:naryLim u6:val="undOvr"/>
+  </u6:mathPr>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--p.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+li.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+div.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+h1
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;
+	mso-fareast-theme-font:minor-fareast;}
+p.MSOBODYTEXT
+	{mso-style-unhide:no;}
+li.MSOBODYTEXT
+	{mso-style-unhide:no;}
+div.MSOBODYTEXT
+	{mso-style-unhide:no;}
+p
+	{mso-style-unhide:no;}
+p.MSOACETATE
+	{mso-style-unhide:no;}
+li.MSOACETATE
+	{mso-style-unhide:no;}
+div.MSOACETATE
+	{mso-style-unhide:no;}
+span.BALK1CHAR
+	{mso-style-unhide:no;}
+span.GVDEMETN\0130CHAR
+	{mso-style-unhide:no;}
+span.BALONMETN\0130CHAR
+	{mso-style-unhide:no;}
+p.MSOPLANTEXT
+	{mso-style-unhide:no;}
+li.MSOPLANTEXT
+	{mso-style-unhide:no;}
+div.MSOPLANTEXT
+	{mso-style-unhide:no;}
+span.NORMAL1
+	{mso-style-unhide:no;}
+.MSOCHPDEFAULT
+	{mso-default-props:yes;}
+table.MSONORMALTABLE
+	{mso-style-priority:99;
+	mso-style-qformat:yes;}
+table.MSOTABLEGR\0130D
+	{mso-style-unhide:no;}
+
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-520077569 -1073717157 41 0 66047 0;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870145 1073743103 0 0 415 0;}
+@font-face
+	{font-family:"Palatino Linotype";
+	panose-1:2 4 5 2 5 5 5 3 3 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870265 1073741843 0 0 415 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+h1
+	{mso-style-link:"Başlık 1 Char";
+	mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0cm;
+	margin-bottom:3.0pt;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	font-size:16.0pt;
+	font-family:Arial;
+	mso-font-kerning:16.0pt;
+	font-weight:bold;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{mso-style-link:"Gövde Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p
+	{mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-noshow:yes;
+	mso-style-link:"Balon Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";}
+span.Balk1Char
+	{mso-style-name:"Başlık 1 Char";
+	mso-style-locked:yes;
+	mso-style-link:"Başlık 1";
+	mso-ansi-font-size:14.0pt;
+	mso-bidi-font-size:14.0pt;
+	font-family:Cambria;
+	mso-ascii-font-family:Cambria;
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:Cambria;
+	mso-bidi-font-family:"Times New Roman";
+	color:#365F91;
+	font-weight:bold;}
+span.GvdeMetniChar
+	{mso-style-name:"Gövde Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Gövde Metni";
+	mso-ansi-font-size:12.0pt;
+	mso-bidi-font-size:12.0pt;}
+span.BalonMetniChar
+	{mso-style-name:"Balon Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Balon Metni";
+	mso-ansi-font-size:8.0pt;
+	mso-bidi-font-size:8.0pt;
+	font-family:Tahoma;
+	mso-ascii-font-family:Tahoma;
+	mso-hansi-font-family:Tahoma;
+	mso-bidi-font-family:Tahoma;}
+p.msoplantext, li.msoplantext, div.msoplantext
+	{mso-style-name:msoplaıntext;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p.Balk11pt, li.Balk11pt, div.Balk11pt
+	{mso-style-name:"Başlık 11 pt";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	text-decoration:underline;
+	text-underline:single;}
+p.OrtaBalkBold, li.OrtaBalkBold, div.OrtaBalkBold
+	{mso-style-name:"Orta Başlık Bold";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+p.Metin, li.Metin, div.Metin
+	{mso-style-name:Metin;
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+span.Normal1
+	{mso-style-name:Normal1;
+	mso-style-parent:"";
+	mso-ansi-font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-ascii-font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-ansi-language:EN-GB;
+	mso-no-proof:no;}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+span.GramE
+	{mso-style-name:"";
+	mso-gram-e:yes;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Normal Tablo";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+table.MsoTableGrid
+	{mso-style-name:"Tablo Kılavuzu";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+<link rel=themeData href="Şablon_dosyalar/themedata.thmx">
+<link rel=colorSchemeMapping href="Şablon_dosyalar/colorschememapping.xml">
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="353282"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=TR style='tab-interval:35.4pt'>
+
+<div class=Section1>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div align=center>
+
+<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+ style='margin-left:5.4pt;border-collapse:collapse;mso-yfti-tbllook:480;
+ mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+  <td width=607 valign=top style='width:455.2pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <div align=center>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width=586
+   style='width:439.45pt;border-collapse:collapse;mso-yfti-tbllook:480;
+   mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:15.85pt'>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal style='line-height:12.0pt;mso-line-height-rule:exactly;
+    tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><span
+    style='font-size:8.0pt;font-family:Arial'>10 Şubat 2024 CUMARTESİ<o:p></o:p></span></p>
+    </td>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal align=center style='text-align:center;line-height:12.0pt;
+    mso-line-height-rule:exactly;tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><b
+    style='mso-bidi-font-weight:normal'><span style='font-family:"Palatino Linotype";
+    color:maroon'>Resmî Gazete<o:p></o:p></span></b></p>
+    </td>
+    <td width=195 style='width:146.35pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p align=right style='text-align:right'><span class=GramE><span
+    style='font-size:8.0pt;font-family:Arial'>Sayı : 32456</span></span><span
+    style='font-size:8.0pt;font-family:Arial'><o:p></o:p></span></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:1;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'>TEBLİĞ<o:p></o:p></span></b></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p class=Balk11pt style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Hazine ve Maliye Bakanlığı (Gelir İdaresi
+    Başkanlığı)’<span class=SpellE>ndan</span>:<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-top:2.8pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>KATMA DEĞER
+    VERGİSİ GENEL UYGULAMA TEBLİĞİNDE<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>DEĞİŞİKLİK YAPILMASINA DAİR TEBLİĞ<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-bottom:5.0pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>(SERİ NO: 50)<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 1- </span></b><span
+    class=GramE><span style='font-size:9.0pt'>26/4/2014</span></span><span
+    style='font-size:9.0pt'> tarihli ve 28983 sayılı Resmî Gazete’de yayımlanan
+    Katma Değer Vergisi Genel Uygulama Tebliğinin (I/C-2.1.1.2.) bölümünün
+    ikinci ve üçüncü paragrafları ile Örnek yürürlükten kaldırılmış ve birinci
+    paragraftan sonra gelmek üzere aşağıdaki paragraf eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“<span class=SpellE>Tevkifata</span> tabi tutulan
+    KDV’nin indirimi konusunda, Tebliğin (III/C-<span class=GramE>1.1</span>.)
+    bölümündeki açıklamalar dikkate alınır.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 2- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (I/C-2.1.3.2.13.) bölümünde yer alan
+    “Cumhurbaşkanlığı Kararnamesiyle kurulan kamu kurum ve kuruluşları,”
+    ibaresinden sonra gelmek üzere “kamu iktisadi teşebbüsleri (kamu iktisadi
+    kuruluşları, iktisadi devlet teşekkülleri),” ibaresi eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 3- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (I/C-2.1.3.4.1.) bölümünün üçüncü
+    paragrafında yer alan “2.000 TL’yi” ibaresi “işlemin yapıldığı yıla ilişkin
+    olarak 213 sayılı Vergi Usul Kanununun 232 <span class=SpellE>nci</span>
+    maddesine göre belirlenen fatura düzenleme sınırını” olarak
+    değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 4- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (I/C-2.1.4.1.) bölümünde yer alan
+    Örnek aşağıdaki şekilde değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>“<b
+    style='mso-bidi-font-weight:normal'>Örnek: </b>Pamuk toptancısı (A), <span
+    class=GramE>14/4/2024</span> tarihinde tekstil firması (B)'ye 500.000 TL
+    karşılığında pamuk teslim etmiş, hesaplanan (500.000 x 0,10 =)50.000 TL
+    KDV’nin (50.000 x 0,10 =)5.000 TL’lik kısmı (A)’ya ödenmiş ve onun
+    tarafından beyan edilmiş, (50.000 x 0,90 =) 45.000 TL’lik kısmı ise (B)
+    tarafından <span class=SpellE>tevkifata</span> tabi tutulmuş ve Nisan/2024
+    dönemi beyannamesi ile sorumlu sıfatıyla beyan edilip ödenmiştir.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>İşleme
+    ilişkin fatura (B) tarafından <span class=GramE>21/4/2024</span> tarihinde
+    yasal kayıtlara alınmıştır. (B), (A)’ya ödediği 5.000 TL ile sorumlu
+    sıfatıyla beyan edip <span class=GramE>23/5/2024</span> tarihinde ödediği
+    45.000 TL’yi Nisan/2024 dönemine ait 1 No.lu KDV Beyannamesinde indirim
+    konusu yapmıştır.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Söz konusu
+    pamuğun (1/5)’i <span class=GramE>10/6/2024</span> tarihinde (A)’ya iade
+    edilmiştir.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Bu durumda
+    (B), (A)’dan 101.000 TL geri alacak, mal iadesinin gerçekleştiği dönemde, 1.000
+    TL’yi 1 No.lu KDV Beyannamesi ile beyan edecektir.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>(A) ise,
+    aynı dönemde 1.000 TL’yi 1 No.lu KDV Beyannamesinde indirim konusu
+    yapacaktır.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Bu
+    işlemler nedeniyle defter kayıtlarında KDV’nin sadece <span class=SpellE>tevkifata</span>
+    tabi tutulmayan 1.000 TL’lik kısmı için düzeltme işlemi yapılacak, <span
+    class=SpellE>tevkifata</span> tabi tutularak sorumlu sıfatıyla beyan edilip
+    ödenmiş ve indirim konusu yapılmış olan tutar için düzeltme işlemi
+    yapılmayacaktır.”</span></i><span style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 5- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (I/C-2.1.4.2.) bölümünde yer alan
+    Örnek aşağıdaki şekilde değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><i style='mso-bidi-font-style:normal'><span style='font-size:
+    9.0pt'>“<b style='mso-bidi-font-weight:normal'>Örnek: </b>Satıcı (A)
+    Firması, (7/10) oranında <span class=SpellE>tevkifata</span> tabi bir işlem
+    için alıcı (B) Firmasına, 2024/Nisan döneminde bu işle ilgili olarak
+    1.000.000 TL’lik fatura düzenlemiş, faturada gösterilen (1.000.000 x 0,20
+    =) 200.000 TL KDV’nin (200.000 x 0,30=) 60.000 TL’si (A)’ya ödenmiş,
+    (200.000 x 0,70=) 140.000 TL’lik kısmı ise (B) tarafından <span
+    class=SpellE>tevkifata</span> tabi tutularak sorumlu sıfatıyla beyan edilip
+    ödenmiştir.</span></i></span><i style='mso-bidi-font-style:normal'><span
+    style='font-size:9.0pt'><o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Satıcı
+    (A), bu işin bir kısmını tamamlayamadığından bedelde 200.000 TL’lik bir
+    azalma meydana gelmiştir.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>2024/Mayıs
+    döneminde ortaya çıkan bu değişiklik nedeniyle tarafların karşılıklı
+    düzeltme yapması gerekmektedir.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><i style='mso-bidi-font-style:normal'><span style='font-size:
+    9.0pt'>Buna göre satıcı (A), alıcı (B)’ye 200.000 TL ile birlikte bu tutara
+    ait (200.000 x 0,20=) 40.000 TL KDV’nin <span class=SpellE>tevkifata</span>
+    tabi tutulmayan (40.000 x 0,30=) 12.000 TL’sini (toplam 212.000 TL) iade
+    edecek, 2024/Nisan döneminde beyan ettiği 12.000 TL’yi 2024/Mayıs dönemine
+    ait 1 No.lu KDV Beyannamesinde indirim konusu yapacaktır.</span></i></span><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'><o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Alıcı (B)
+    ise 2024/Nisan döneminde indirim konusu yaptığı 12.000 TL’yi, 2024/Mayıs
+    döneminde 1 No.lu KDV Beyannamesi ile beyan edecektir.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Alıcı (B)’<span
+    class=SpellE>nin</span> bu işlem nedeniyle <span class=SpellE>tevkifata</span>
+    tabi tutarak beyan edip ödediği verginin, 200.000 TL’ye isabet eden kısmı
+    olan (40.000 x 0,70=) 28.000 TL’si aynı zamanda indirim konusu yapılmış
+    olduğundan, bir düzeltme işlemine konu olmayacaktır.”</span></i><span
+    style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 6- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (I/C-2.1.5.1.) bölümünün son
+    paragrafı yürürlükten kaldırılmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 7- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (I/C-2.1.5.2.1.) bölümünün ikinci ve
+    üçüncü paragrafları ile altıncı paragrafının ilk cümlesinde yer alan “belge
+    ya da” ibaresi yürürlükten kaldırılmış ve altıncı paragrafın son cümlesi
+    aşağıdaki şekilde değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='text-indent:0cm;line-height:12.0pt;mso-line-height-rule:
+    exactly'><span style='font-size:9.0pt'>“30 günlük ek süreden sonra
+    eksiklikleri gideren mükelleflerin mahsup talepleri ise eksikliklerin
+    giderildiği tarih itibarıyla yerine getirilir ve eksiklik yazısının
+    mükellefe tebliğ edildiği tarih ile mükellefin eksiklikleri giderdiği tarih
+    arasında geçen süre için gecikme zammı uygulanır. Bu talebe ilişkin vergi
+    dairelerinde yapılan işlemler sırasında geçen süreler için ise gecikme
+    zammı uygulanmaz.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 8- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (II/B-<span class=GramE>11.6</span>.)
+    bölümünün dördüncü paragrafında yer alan “beyan edilen bu vergi, aynı
+    döneme ait” ibaresi “beyan edilerek ödenen bu vergi,” olarak
+    değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 9- </span></b><span
+    style='font-size:9.0pt'>Aynı Tebliğin (II/E-3.) bölümünün birinci
+    paragrafında ve (II/E-3.1.1.) bölümünün ikinci paragrafında yer alan “<span
+    class=GramE>31/12/2023</span>” ibareleri “31/12/2028” olarak
+    değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 10-
+    </span></b><span style='font-size:9.0pt'>Aynı Tebliğin (II/G-2.) bölümünün
+    ikinci paragrafında yer alan “<span class=GramE>31/12/2023</span>” ibaresi
+    “31/12/2028” olarak değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 11-
+    </span></b><span style='font-size:9.0pt'>Aynı Tebliğin (II/G-6.) bölümünde
+    yer alan “<span class=GramE>31/12/2023</span>” ibareleri “31/12/2028”
+    olarak değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 12-
+    </span></b><span style='font-size:9.0pt'>Aynı Tebliğin (II/G-7.) bölümünde
+    yer alan “<span class=GramE>31/12/2023</span>” ibareleri “31/12/2028” olarak
+    değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><b style='mso-bidi-font-weight:normal'><span style='font-size:
+    9.0pt'>MADDE 13- </span></b><span style='font-size:9.0pt'>Aynı Tebliğin
+    (III/C-1.) bölümünün birinci paragrafında yer alan “veyahut” ibaresi “veya”
+    olarak değiştirilmiş, “ithal ettikleri mal ve hizmetler dolayısıyla
+    ödedikleri KDV’yi” ibaresinden sonra gelmek üzere “veyahut vergi kesintisi
+    yapmakla sorumlu tutulanlar tarafından sorumlu sıfatıyla beyan edilerek
+    ödenen KDV’yi” ibaresi eklenmiş, ikinci paragrafında yer alan “yaptırdığı
+    hizmetler dolayısıyla hesaplanan” ibaresinden sonra gelmek üzere “vergi ile
+    sorumlu sıfatıyla beyan ederek ödediği” ibaresi eklenmiş ve aynı bölümün
+    sonuna başlığı ile birlikte aşağıdaki bölüm eklenmiştir.</span></span><span
+    style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>“<b style='mso-bidi-font-weight:normal'>1.1.
+    Sorumlu Sıfatıyla Beyan Edilerek Ödenen KDV’nin İndirimi</b><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>28/12/2023</span></span><span
+    style='font-size:9.0pt'> tarihli ve 32413 sayılı Resmî Gazete’de yayımlanan
+    27/12/2023 tarihli ve 7491 sayılı Kanun ile 3065 sayılı Kanunun (29/1)
+    maddesinde değişiklik yapılarak vergi kesintisi yapmakla sorumlu tutulanlar
+    tarafından sorumlu sıfatıyla beyan edilerek ödenen KDV’nin indirim konusu
+    yapılabileceği hüküm altına alınmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Buna göre, Ocak/2024 vergilendirme döneminden
+    itibaren vergi kesintisi yapmakla sorumlu tutulanlar tarafından tevkif
+    edilen ve 2 No.lu KDV Beyannamesiyle beyan edilen KDV’nin, ödendiği
+    vergilendirme dönemine ilişkin 1 No.lu KDV Beyannamesinde indirim konusu
+    yapılması gerekmektedir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>Ancak, 3065 sayılı Kanunun (29/5)
+    maddesinde Bakanlığımıza verilen yetki çerçevesinde, vergi kesintisi
+    yapmakla sorumlu tutulanlar tarafından tevkif edilen ve <span class=SpellE>tevkifatın</span>
+    yapıldığı döneme ait 1 No.lu KDV Beyannamesinden önce verilen aynı döneme
+    ait 2 No.lu KDV Beyannamesiyle süresinde beyan edilerek süresinde ödenen
+    KDV’nin, 2 No.lu KDV Beyannamesinin ait olduğu dönemin 1 No.lu KDV
+    Beyannamesinde indirim konusu yapılması uygun bulunmuştur.</span></span><span
+    style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Vergi kesintisi yapmakla sorumlu tutulanlar
+    tarafından tevkif edilerek beyan edilen ancak kısmen ödenen KDV’nin
+    ödendiği kısım itibarıyla indirim konusu yapılması mümkündür.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Ayrıca kısmi <span class=SpellE>tevkifata</span>
+    tabi işlemlerde, işlem bedeli üzerinden hesaplanan KDV’nin satıcı
+    tarafından beyan edilecek kısmı, alıcı tarafından takvim yılını takip eden
+    takvim yılı aşılmamak şartıyla işleme ait fatura veya benzeri belgenin
+    defterlere kaydedildiği döneme ilişkin olarak verilmesi gereken 1 No.lu KDV
+    Beyannamesinde indirim konusu yapılır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><i style='mso-bidi-font-style:normal'><span
+    style='font-size:9.0pt'>Örnek 1:</span></i></b><i style='mso-bidi-font-style:
+    normal'><span style='font-size:9.0pt'> (D) A.Ş. <span class=GramE>8/1/2024</span>
+    tarihinde 100.000 TL karşılığında ağaç ve orman ürünleri teslim almıştır.
+    Şirket tarafından bu alımla ilgili olarak tevkif edilen 10.000 TL KDV’nin 2
+    No.lu KDV Beyannamesiyle süresinde beyan edilmesi ve tahakkuk eden 10.000
+    TL KDV’nin <span class=GramE>23/2/2024</span> tarihine kadar ödenmesi
+    halinde, bu tutar mükellef tarafından Ocak/2024 dönemine ilişkin 1 No.lu
+    KDV Beyannamesinde indirim konusu yapılacaktır.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><i style='mso-bidi-font-style:normal'><span
+    style='font-size:9.0pt'>Örnek 2: </span></i></b><i style='mso-bidi-font-style:
+    normal'><span style='font-size:9.0pt'>(S) Ltd. Şti. (G) güvenlik
+    şirketinden Temmuz/2024 ayı içerisinde özel güvenlik hizmeti satın
+    almıştır. Bu hizmet alımı ile ilgili vergi (S) Ltd. Şti. tarafından sorumlu
+    sıfatıyla 2 No.lu KDV Beyannamesiyle süresinde beyan edilmiş ve tahakkuk
+    eden 50.000 TL KDV <span class=GramE>28/8/2024</span> tarihinde ödenmiştir.
+    (S) Ltd. Şti. tarafından süresinden sonra ödenen KDV, ödemenin yapıldığı
+    tarihi kapsayan dönem olan Ağustos/2024 dönemi 1 No.lu KDV Beyannamesinde
+    indirim konusu yapılacaktır.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><i style='mso-bidi-font-style:normal'><span
+    style='font-size:9.0pt'>Örnek 3: </span></i></b><i style='mso-bidi-font-style:
+    normal'><span style='font-size:9.0pt'>(D) Yapı İnşaat A.Ş. <span
+    class=GramE>24/4/2024</span> tarihindeki inşaat demiri alımı nedeniyle
+    tevkif ettiği vergiye ilişkin 2 No.lu KDV Beyannamesini süresinden sonra
+    20/6/2024 tarihinde vermiş ve tahakkuk eden 125.000 TL KDV’nin 25.000
+    TL’sini 21/6/2024 tarihinde, kalan 100.000 TL’lik kısmını 2/7/2024
+    tarihinde ödemiştir. (D) Yapı İnşaat A.Ş. tarafından ödenen KDV’nin 25.000
+    TL’si Haziran/2024 dönemine ilişkin 1 No.lu KDV Beyannamesinde, 100.000
+    TL’si de Temmuz/2024 dönemine ilişkin 1 No.lu KDV Beyannamesinde indirim
+    konusu yapılacaktır.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Ayrıca 2 No.lu KDV Beyannamesiyle beyan edilen ve
+    tahakkuk eden KDV’nin mükellefin iade alacağından mahsubu suretiyle
+    ödenmesi mümkündür. Bu durumda iade talebine ilişkin standart iade talep
+    dilekçesi ve iade için aranan belgelerin eksiksiz ve tam olarak verilmiş
+    (mahsuben iade talepleri YMM Raporu sonucuna göre yerine getirilen
+    iadelerde YMM Raporu <span class=GramE>dahil</span>) ve hangi vergilendirme
+    dönemine ilişkin tahakkuk eden 2 No.lu KDV Beyannamesinden kaynaklanan
+    borca mahsubunun talep edildiğinin belirtilmiş olması gerekir. Söz konusu
+    mahsup talebinin bu şekilde yapılmış olması halinde, mahsuba konu edilen
+    KDV tutarının 1 No.lu KDV Beyannamesinde indirim konusu yapılacağı dönem
+    yukarıda yapılan açıklamalar çerçevesinde tespit edilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><i style='mso-bidi-font-style:normal'><span
+    style='font-size:9.0pt'>Örnek 4: </span></i></b><i style='mso-bidi-font-style:
+    normal'><span style='font-size:9.0pt'>Demir-çelik alım satımı ile iştigal
+    eden (Ö) A.Ş. <span class=GramE>5/4/2024</span> tarihinde 200.000 TL
+    karşılığında demir-çelik ürünleri teslim almıştır. Şirket, bu alımla ilgili
+    olarak tevkif ettiği 20.000 TL KDV’yi 2 No.lu KDV Beyannamesiyle süresinde
+    beyan etmiş ve tahakkuk eden KDV’nin önceki dönemlerde gerçekleşen ihracat
+    teslimlerinden doğan KDV iade alacağından mahsubunu <span class=GramE>23/5/2024</span>
+    tarihinde talep etmiştir. Mükellefin standart iade talep dilekçesi ve iade
+    için aranan belgeleri eksiksiz ve tam olarak vermiş olması halinde, mahsuba
+    konu edilen 20.000 TL KDV mükellef tarafından Nisan/2024 dönemine ilişkin 1
+    No.lu KDV Beyannamesinde indirim konusu yapılacaktır.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><i style='mso-bidi-font-style:normal'><span
+    style='font-size:9.0pt'>Örnek 5: </span></i></b><i style='mso-bidi-font-style:
+    normal'><span style='font-size:9.0pt'>Demir-çelik alım satımı ile iştigal
+    eden (G) A.Ş. <span class=GramE>10/4/2024</span> tarihinde 1.000.000 TL
+    karşılığında demir-çelik ürünü satmış olup alıcı tarafından 100.000 TL <span
+    class=SpellE>tevkifat</span> uygulanmıştır. Mükellefin Nisan/2024 dönemine
+    ilişkin indirilecek KDV tutarı ise 500.000 TL olup mükellef bu döneme
+    ilişkin 1 No.lu KDV Beyannamesinde toplam 120.000 TL iade beyan etmiştir.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Aynı
+    mükellef <span class=GramE>5/5/2024</span> tarihinde 2.000.000 TL
+    karşılığında demir-çelik ürünleri satın almıştır. Mükellef, bu alımla
+    ilgili olarak tevkif ettiği 200.000 TL KDV’yi 2 No.lu KDV Beyannamesiyle
+    süresinde beyan etmiş ve tahakkuk eden 200.000 TL KDV’nin 50.000 TL’sini <span
+    class=GramE>23/6/2024</span> tarihinde nakden ödemiştir. Mükellef
+    tarafından ödenen 50.000 TL Mayıs/2024 dönemine ilişkin 1 No.lu KDV
+    Beyannamesinde indirim konusu yapılacaktır.<o:p></o:p></span></i></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><i
+    style='mso-bidi-font-style:normal'><span style='font-size:9.0pt'>Ayrıca
+    mükellef tarafından Nisan/2024 dönemine ilişkin 1 No.lu KDV Beyannamesinde
+    yer alan iade beyanına yönelik standart iade talep dilekçesi ve iade için
+    aranan belgeler eksiksiz ve tam olarak <span class=GramE>5/9/2024</span>
+    tarihinde vergi dairesine verilmiş ve Mayıs/2024 dönemi 2 No.lu KDV
+    Beyannamesinde tahakkuk eden KDV borcuyla gecikme zammına mahsubu talep
+    edilmiştir. Mükellef tarafından sorumlu sıfatıyla beyan edilen ve mahsuba
+    konu edilen 100.000 TL KDV, mükellefin Eylül/2024 dönemine ilişkin 1 No.lu
+    KDV Beyannamesinde indirim konusu yapılacaktır. Mükellef, geri kalan 50.000
+    TL KDV borcunu ise <span class=GramE>28/10/2024</span> tarihinde nakden
+    ödemiştir. Mükellef tarafından nakden ödenen 50.000 TL Ekim/2024 dönemine
+    ilişkin 1 No.lu KDV Beyannamesinde indirim konusu yapılacaktır.”</span></i><span
+    style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 14-
+    </span></b><span style='font-size:9.0pt'>Aynı Tebliğin (IV/A-2.1.2.)
+    bölümünün dördüncü paragrafının ilk cümlesinde yer alan “belge ya da”
+    ibaresi yürürlükten kaldırılmış ve aynı paragrafın sonuna aşağıdaki
+    cümleler eklenmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='text-indent:0cm;line-height:12.0pt;mso-line-height-rule:
+    exactly'><span style='font-size:9.0pt'>“30 günlük ek süreden sonra
+    eksiklikleri gideren mükelleflerin mahsup talepleri ise eksikliklerin
+    giderildiği tarih itibarıyla yerine getirilir ve eksiklik yazısının
+    mükellefe tebliğ edildiği tarih ile mükellefin eksiklikleri giderdiği tarih
+    arasında geçen süre için gecikme zammı uygulanır. Bu talebe ilişkin vergi
+    dairelerinde yapılan işlemler sırasında geçen süreler için ise gecikme
+    zammı uygulanmaz.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><b style='mso-bidi-font-weight:normal'><span style='font-size:
+    9.0pt'>MADDE 15- </span></b><span style='font-size:9.0pt'>Aynı Tebliğin
+    (V/B-3.) bölümünün birinci paragrafında yer alan “KDV mükellefleriyle; Kanunun
+    9 uncu maddesinde belirtilen, KDV kesintisi yapmakla sorumlu tutulanlar,”
+    ibaresi “KDV mükellefleri” olarak değiştirilmiş, aynı paragrafın sonuna
+    aşağıdaki cümle eklenmiş ve aynı bölümde yer alan Örnek 2’deki “15 Ocak
+    2012” ibaresi “15 Şubat 2024” olarak, “24 Şubat 2012” ibaresi “21 Mart
+    2024” olarak değiştirilmiştir.</span></span><span style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='text-indent:0cm;line-height:12.0pt;mso-line-height-rule:
+    exactly'><span style='font-size:9.0pt'>“Vergi kesintisi yapmakla sorumlu
+    tutulanlar ise 2 No.lu KDV beyannamelerini, vergilendirme dönemini izleyen
+    ayın 21 inci günü akşamına kadar ilgili vergi dairesine vermekle
+    yükümlüdür.”<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 16-
+    </span></b><span style='font-size:9.0pt'>Aynı Tebliğin (V/D) bölümünün
+    ikinci paragrafında yer alan “24 üncü” ibaresi “21 inci” olarak, “26 <span
+    class=SpellE>ncı</span>” ibaresi “23 üncü” olarak değiştirilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 17-
+    </span></b><span style='font-size:9.0pt'>Bu Tebliğin;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) 2 <span class=SpellE>nci</span> ve 3 üncü
+    maddeleri yayımını izleyen ayın başında,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) Diğer maddeleri ise yayımı tarihinde,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    class=GramE><span style='font-size:9.0pt'>yürürlüğe</span></span><span
+    style='font-size:9.0pt'> girer.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 18-
+    </span></b><span style='font-size:9.0pt'>Bu Tebliğ hükümlerini Hazine ve
+    Maliye Bakanı yürütür.<o:p></o:p></span></p>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'><o:p>&nbsp;</o:p></span></b></p>
+    </td>
+   </tr>
+  </table>
+  </div>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-size:10.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+</div>
+
+<p class=MsoNormal align=center style='text-align:center'><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
