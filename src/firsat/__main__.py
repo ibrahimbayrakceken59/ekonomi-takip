@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import CONFIG, DATA, KOK, RAPOR, SURUM, raf, sepet, skor, telegram, veri
+from . import CONFIG, DATA, KOK, RAPOR, SURUM, mevzuat, raf, sepet, skor, telegram, veri
 
 KOK_DB = KOK / "data" / "ekotakip.db"          # ana sistemin veritabanı (iş akışı veri dalından getirir)
 
@@ -316,10 +316,17 @@ def ozet_metni(r):
 
 
 def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bildir=True, bugun=None,
-             raf_fn=raf.cek, bekle=3, sepet_fn=sepet.cek_urun):
+             raf_fn=raf.cek, bekle=3, sepet_fn=sepet.cek_urun, rg_fn=mevzuat.gunluk):
     cfg = _temalar()
     rapor, HG = analiz(cfg, fiyat_fn, haber_fn, bugun)
     _haber_kaydet(HG)
+    if rg_fn is not None:
+        try:                                               # günlük Resmî Gazete kaydı (bildirim yok)
+            MG, rapor["mevzuat"] = rg_fn(_csv_oku("rg_gunluk.csv"), bugun or pd.Timestamp.today())
+            DATA.mkdir(parents=True, exist_ok=True)
+            MG.to_csv(DATA / "rg_gunluk.csv", index=False)
+        except Exception as hata:
+            rapor["mevzuat"] = {"durum": f"hata: {type(hata).__name__}"}
     try:
         rapor = raf_adimi(cfg, rapor, fiyat_fn, raf_fn, bugun, bekle, _durum_oku().get("raf_kategori", {}), sepet_fn)
     except Exception as hata:                              # raf adımı radarı durdurmaz
@@ -378,7 +385,7 @@ def main():
         gecici = tempfile.mkdtemp()
         DATA = RAPOR = __import__("pathlib").Path(gecici)
         r = calistir("haftalik", _demo_fiyat, lambda q, d: 10, bildir=True, raf_fn=_demo_raf, bekle=0,
-                     sepet_fn=lambda url: (200, ""))
+                     sepet_fn=lambda url: (200, ""), rg_fn=None)
         print(ozet_metni(r))
         return
     r = calistir(mod)

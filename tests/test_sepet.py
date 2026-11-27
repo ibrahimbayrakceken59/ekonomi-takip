@@ -64,3 +64,18 @@ def test_teklifsiz_urun_takipten_cikmaz_haftalik_izlenir_404_pasif_olur():
     assert (G["akakce_id"] == "1").sum() == n1                    # 7 gün dolmadan tekrar çekilmez
     U, G = sepet.gunluk(U, G, {"ram": _pop("ram", [1, 2, 3, 4])}, "2026-01-09", E, f, 0)
     assert (G["akakce_id"] == "1").sum() == n1 + 1                # haftalık izleme
+
+
+def test_mevzuat_gunluk_ilgili_basliklar_ve_mukerrer():
+    from types import SimpleNamespace
+    from firsat import mevzuat
+    asil = ('<a href="20261128-3.htm">–– 4760 Sayılı Özel Tüketim Vergisi Kanununa Ekli Listede Değişiklik (Karar Sayısı: 1)</a>'
+            '<a href="20261128-4.htm">–– Üniversite Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik</a>'
+            '<a href="http://x/ilanlar/eskiilanlar/2026/11/20261128-1.htm">YARGI İLANLARI ve diğer ilanlar burada</a>'
+            '<a href="http://www.resmigazete.gov.tr/eskiler/2026/11/20261128M1.htm">Mükerrer</a>')
+    muk = '<a href="20261128M1-1.pdf">–– İthalatta İlave Gümrük Vergisi Uygulanmasına İlişkin Kararda Değişiklik</a>'
+    def getir(u):
+        icerik = muk if "M1.htm" in u else asil
+        return SimpleNamespace(status_code=200, content=icerik.encode("windows-1254"))
+    G, ozet = mevzuat.gunluk(None, "2026-11-28", getir)
+    assert len(G) == 2 and set(G["sayi"]) == {"asil", "20261128M1"} and ozet["toplam_baslik"] == 4

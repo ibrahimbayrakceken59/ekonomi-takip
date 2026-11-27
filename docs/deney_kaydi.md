@@ -159,3 +159,24 @@ Başarısız ve başarılı bütün deneyler burada tutulur. Silinmez. Amaç: ay
   - **Ekonomik:** Alış fiyatı ve mevduat (giriş günü faiziyle) üzerinden azami satış iskontosu (başabaş) hesaplanır. Dönem içindeki en yüksek fiyat seçilmez. Gelecekteki medyanın başabaşı aşması da gerçekleşmiş satış sayılmaz.
 - **Eşik:** %10. Başka eşik denenmeyecek, sonuç ne olursa olsun kaydedilecek.
 - **Bilinen yanlış alarm kaynakları:** Kalıcı ucuzlama (yeni nesil ürün çıkışı, Y6), yanlış fiyat girişi, farklı varyant, stoksuz teklif.
+
+## D7. Y2: önceden ilan edilen vergi değişiklikleri (2026-11-28, G1 / G16)
+
+- **Veri:**
+  - Resmî Gazete fihristi, 2023-01-01 → 2026-11-26 (1.426/1.426 gün; mükerrer sayılar ayrıca çekildi).
+  - 514 aday belgenin tam metni: 387 doğrudan metin, 109 OCR, 18 OCR başarısız.
+  - Madde düzeyinde yürürlük çıkarımı: `arastirma/rg_yururluk.py`.
+- **Ölçüm:** Metni okunan 18 doğrudan vergi kararında (ÖTV, KDV oranı, maktu harç, MTV) yayımdan yürürlüğe geçen süre:
+  - 0 gün: 12 karar
+  - 1 gün: 4 karar
+  - 3 gün: 1 karar (7346, KDV %18 → %20)
+  - 4 gün: 1 karar (8001)
+  - 7 gün ve üzeri pencere: 0. Okunamayan 6 karar en iyimser varsayımla bile oranı en fazla %25'e çıkarabilir.
+- **Statüler (GPT ile uzlaşılan):**
+  - En az 7 günlük önceden ilana dayanan sistematik ticari fırsat: **OLUMSUZ KANIT.**
+  - Y16-A (önceden ilan edilen matrah değişikliği): 6885 ve 7803 yayım gününde yürürlüğe girdi → olumsuz.
+  - Kısa süreli kişisel maliyetten kaçınma (ör. 3 günlük KDV penceresi): **açık hipotez.** Ticari kâr sayılmaz.
+  - Vergi sonrası raf gecikmesi: **ölçülmemiş.** İleriye dönük ölçülecek. Birincil birim sabit sepet ürünü; ölçüm noktaları T0 (yayım), T1 (yürürlük), sistemin kararı ilk gördüğü an, +1/3/7/14 gün; geçiş oranı = gözlenen / teorik ((1+yeni)/(1+eski) − 1); kontrol grubu varsa kullanılacak, yoksa sonuç betimleyici kalacak.
+  - İthalat önlemlerinin (İGV, korunma, kontenjan, gözetim) gecikmeli perakende etkisi: **ölçülmemiş.** Bu önlemlerde yürürlük gecikmesi çoğunlukla 30 gün. İncelenen 11 belgenin hiçbiri sepetteki ürünlerle eşleşmiyor.
+- **Ekonomik not:** Vergi artışı tam doğru tahmin edilse bile (ör. %1,69), satış iskontosu %5 olduğunda stoklama zarar eder. Kişisel tasarruf ticari kâr olarak kaydedilmez.
+- **Üretim kararı:** `src/firsat/mevzuat.py` her gün Resmî Gazete'yi (mükerrer dahil) kaydeder; yalnızca kayıt, bildirim yok. Günde yaklaşık 2 istek.

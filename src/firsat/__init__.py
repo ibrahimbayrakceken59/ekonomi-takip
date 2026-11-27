@@ -6,7 +6,7 @@ henüz hareket etmemişken haber verir. Alım-satım önerisi değildir; zamanla
 """
 from pathlib import Path
 
-SURUM = "1.6"
+SURUM = "1.7"
 KOK = Path(__file__).resolve().parents[2]
 CONFIG = KOK / "config"
 DATA = KOK / "data" / "firsat"
