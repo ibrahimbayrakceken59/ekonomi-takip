@@ -1,0 +1,57 @@
+name: Firsat radari
+on:
+  schedule:
+    - cron: "30 17 * * 1-5"   # hafta içi 20:30 TSİ: günlük kontrol (sadece yeni tema sinyali varsa mesaj gelir)
+    - cron: "0 16 * * 0"      # pazar 19:00 TSİ: haftalık özet
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "gunluk ya da haftalik"
+        default: "haftalik"
+permissions:
+  contents: write
+concurrency:
+  group: firsat
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Onceki kayitlari getir
+        run: |
+          if git ls-remote --exit-code --heads origin firsat-veri; then
+            git fetch origin firsat-veri --depth=1
+            git checkout origin/firsat-veri -- data/firsat || true
+            git reset -q
+          fi
+      - name: Calistir
+        run: |
+          M="${{ github.event.inputs.mod }}"
+          if [ -z "$M" ]; then
+            if [ "${{ github.event.schedule }}" = "0 16 * * 0" ]; then M=haftalik; else M=gunluk; fi
+          fi
+          python -m firsat "$M"
+      - name: Kayitlari firsat-veri dalina yaz
+        if: always()
+        run: |
+          mkdir -p /tmp/f/data /tmp/f/rapor
+          cp -r data/firsat /tmp/f/data/ 2>/dev/null || true
+          cp -r rapor/firsat /tmp/f/rapor/ 2>/dev/null || true
+          git config user.name "firsat-bot"; git config user.email "firsat-bot@users.noreply.github.com"
+          git checkout --orphan firsat-yeni
+          git rm -rq --cached . && git clean -fdq
+          cp -r /tmp/f/data /tmp/f/rapor . 2>/dev/null || true
+          git add -f data rapor
+          git commit -qm "Firsat $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push -f origin firsat-yeni:firsat-veri
