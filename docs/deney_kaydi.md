@@ -79,3 +79,17 @@ Başarısız ve başarılı bütün deneyler burada tutulur. Silinmez. Amaç: ay
   - Olumsuzsa parametre araması yapılmaz.
   - Olumluysa yalnızca ileriye dönük gözleme alınır.
   - Her iki durumda da doğrulanmış yatırım avantajı iddiası yoktur.
+
+### D5 sonuç (2026-11-27, `arastirma/d5_momentum.py`, `arastirma/d5_sonuc.csv`)
+
+| | USD/TRY | BIST 100 | XBANK | Gram altın |
+|---|---|---|---|---|
+| CAGR D5 / al-tut / mevduat | %13,6 / %15,3 / %10,4 | %12,9 / %16,4 / %12,6 | %14,4 / %13,7 / %12,6 | %16,7 / %24,8 / %10,4 |
+| Maks. düşüş D5 / al-tut | −%34,9 / −%34,9 | −%33,1 / −%63,4 | −%38,0 / −%67,3 | −%34,4 / −%34,4 |
+| En kötü yıl D5 / al-tut | −%3,8 / −%17,5 | −%16,7 / −%51,6 | −%14,5 / −%53,3 | −%13,8 / −%14,9 |
+| Pozisyon değişimi / varlıkta geçen süre | 21 / %57 | 27 / %56 | 30 / %47 | 25 / %75 |
+| Ön kayıtlı ölçüt | ✗ | ✗ | ✓ | ✗ |
+
+- **Hüküm:** Ölçüt dört varlığın yalnızca birinde (XBANK) sağlandı. Bu sonradan seçilmemeli: dört denemeden birinin tutması şansla uyumlu. **D5 bütün olarak olumsuz ya da kararsız.**
+- **Betimleyici gözlem:** Hisse endekslerinde maksimum düşüş yarıya iniyor, getiri kaybı 0–3,5 puan. Döviz ve altında düşüşü azaltmıyor; altında ciddi getiri kaybı var (CAGR farkı 8 puan).
+- **Karar:** Üretime girmez. Parametre araması yapılmaz. XBANK tek başına ileriye dönük gözleme alınmaz (sonradan seçim olur).
