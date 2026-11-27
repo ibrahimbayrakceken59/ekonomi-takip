@@ -1,0 +1,899 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40"
+xmlns:ns0="http://schemas.microsoft.com/office/2004/12/omml">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=Windows-1254">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List href="20230124-5_dosyalar/filelist.xml">
+<title>24 Ocak 2023 SALI</title>
+<!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>130</w:Zoom>
+  <w:ActiveWritingStyle Lang="EN-GB" VendorID="64" DLLVersion="131078"
+   NLCheck="1">1</w:ActiveWritingStyle>
+  <w:ActiveWritingStyle Lang="TR" VendorID="1" DLLVersion="512" NLCheck="0">1</w:ActiveWritingStyle>
+  <w:AutoHyphenation/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:DontVertAlignCellWithSp/>
+   <w:DontBreakConstrainedForcedTables/>
+   <w:DontVertAlignInTxbx/>
+   <w:Word11KerningPairs/>
+   <w:CachedColBalance/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+  <w:TrackMoves>false</w:TrackMoves>
+  <w:TrackFormatting/>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>TR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <m:mathPr>
+   <m:mathFont m:val="Cambria Math"/>
+   <m:brkBin m:val="before"/>
+   <m:brkBinSub m:val="--"/>
+   <m:smallFrac m:val="off"/>
+   <m:dispDef/>
+   <m:lMargin m:val="0"/>
+   <m:rMargin m:val="0"/>
+   <m:defJc m:val="centerGroup"/>
+   <m:wrapIndent m:val="1440"/>
+   <m:intLim m:val="subSup"/>
+   <m:naryLim m:val="undOvr"/>
+  </m:mathPr>
+  <u1:mathPr>
+   <u1:mathFont u1:val="Cambria Math"/>
+   <u1:brkBin u1:val="before"/>
+   <u1:brkBinSub u1:val="--"/>
+   <u1:smallFrac u1:val="off"/>
+   <u1:dispDef/>
+   <u1:lMargin u1:val="0"/>
+   <u1:rMargin u1:val="0"/>
+   <u1:defJc u1:val="centerGroup"/>
+   <u1:wrapIndent u1:val="1440"/>
+   <u1:intLim u1:val="subSup"/>
+   <u1:naryLim u1:val="undOvr"/>
+  </u1:mathPr>
+  <u2:mathPr>
+   <u2:mathFont u2:val="Cambria Math"/>
+   <u2:brkBin u2:val="before"/>
+   <u2:brkBinSub u2:val="--"/>
+   <u2:smallFrac u2:val="off"/>
+   <u2:dispDef/>
+   <u2:lMargin u2:val="0"/>
+   <u2:rMargin u2:val="0"/>
+   <u2:defJc u2:val="centerGroup"/>
+   <u2:wrapIndent u2:val="1440"/>
+   <u2:intLim u2:val="subSup"/>
+   <u2:naryLim u2:val="undOvr"/>
+  </u2:mathPr>
+  <u3:mathPr>
+   <u3:mathFont u3:val="Cambria Math"/>
+   <u3:brkBin u3:val="before"/>
+   <u3:brkBinSub u3:val="--"/>
+   <u3:smallFrac u3:val="off"/>
+   <u3:dispDef/>
+   <u3:lMargin u3:val="0"/>
+   <u3:rMargin u3:val="0"/>
+   <u3:defJc u3:val="centerGroup"/>
+   <u3:wrapIndent u3:val="1440"/>
+   <u3:intLim u3:val="subSup"/>
+   <u3:naryLim u3:val="undOvr"/>
+  </u3:mathPr>
+  <u4:mathPr>
+   <u4:mathFont u4:val="Cambria Math"/>
+   <u4:brkBin u4:val="before"/>
+   <u4:brkBinSub u4:val="--"/>
+   <u4:smallFrac u4:val="off"/>
+   <u4:dispDef/>
+   <u4:lMargin u4:val="0"/>
+   <u4:rMargin u4:val="0"/>
+   <u4:defJc u4:val="centerGroup"/>
+   <u4:wrapIndent u4:val="1440"/>
+   <u4:intLim u4:val="subSup"/>
+   <u4:naryLim u4:val="undOvr"/>
+  </u4:mathPr>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--p.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+li.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+div.MSONORMAL
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;}
+h1
+	{mso-style-unhide:no;
+	mso-style-qformat:yes;
+	mso-fareast-theme-font:minor-fareast;}
+p.MSOBODYTEXT
+	{mso-style-unhide:no;}
+li.MSOBODYTEXT
+	{mso-style-unhide:no;}
+div.MSOBODYTEXT
+	{mso-style-unhide:no;}
+p
+	{mso-style-unhide:no;}
+p.MSOACETATE
+	{mso-style-unhide:no;}
+li.MSOACETATE
+	{mso-style-unhide:no;}
+div.MSOACETATE
+	{mso-style-unhide:no;}
+span.BALK1CHAR
+	{mso-style-unhide:no;}
+span.GVDEMETN\0130CHAR
+	{mso-style-unhide:no;}
+span.BALONMETN\0130CHAR
+	{mso-style-unhide:no;}
+p.MSOPLANTEXT
+	{mso-style-unhide:no;}
+li.MSOPLANTEXT
+	{mso-style-unhide:no;}
+div.MSOPLANTEXT
+	{mso-style-unhide:no;}
+span.NORMAL1
+	{mso-style-unhide:no;}
+.MSOCHPDEFAULT
+	{mso-default-props:yes;}
+table.MSONORMALTABLE
+	{mso-style-priority:99;
+	mso-style-qformat:yes;}
+table.MSOTABLEGR\0130D
+	{mso-style-unhide:no;}
+
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:-520077569 -1073717157 41 0 66047 0;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870145 1073743103 0 0 415 0;}
+@font-face
+	{font-family:"Palatino Linotype";
+	panose-1:2 4 5 2 5 5 5 3 3 4;
+	mso-font-charset:162;
+	mso-generic-font-family:roman;
+	mso-font-pitch:variable;
+	mso-font-signature:-536870265 1073741843 0 0 415 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+h1
+	{mso-style-link:"Başlık 1 Char";
+	mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0cm;
+	margin-bottom:3.0pt;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	font-size:16.0pt;
+	font-family:Arial;
+	mso-font-kerning:16.0pt;
+	font-weight:bold;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{mso-style-link:"Gövde Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	mso-pagination:widow-orphan;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+p
+	{mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-noshow:yes;
+	mso-style-link:"Balon Metni Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	font-family:Tahoma;
+	mso-fareast-font-family:"Times New Roman";}
+span.Balk1Char
+	{mso-style-name:"Başlık 1 Char";
+	mso-style-locked:yes;
+	mso-style-link:"Başlık 1";
+	mso-ansi-font-size:14.0pt;
+	mso-bidi-font-size:14.0pt;
+	font-family:Cambria;
+	mso-ascii-font-family:Cambria;
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:Cambria;
+	mso-bidi-font-family:"Times New Roman";
+	color:#365F91;
+	font-weight:bold;}
+span.GvdeMetniChar
+	{mso-style-name:"Gövde Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Gövde Metni";
+	mso-ansi-font-size:12.0pt;
+	mso-bidi-font-size:12.0pt;}
+span.BalonMetniChar
+	{mso-style-name:"Balon Metni Char";
+	mso-style-locked:yes;
+	mso-style-link:"Balon Metni";
+	mso-ansi-font-size:8.0pt;
+	mso-bidi-font-size:8.0pt;
+	font-family:Tahoma;
+	mso-ascii-font-family:Tahoma;
+	mso-hansi-font-family:Tahoma;
+	mso-bidi-font-family:Tahoma;}
+p.msoplantext, li.msoplantext, div.msoplantext
+	{mso-style-name:msoplaıntext;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p.Metin, li.Metin, div.Metin
+	{mso-style-name:Metin;
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.Balk11pt, li.Balk11pt, div.Balk11pt
+	{mso-style-name:"Başlık 11 pt";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:28.3pt;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:11.0pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	text-decoration:underline;
+	text-underline:single;}
+p.OrtaBalkBold, li.OrtaBalkBold, div.OrtaBalkBold
+	{mso-style-name:"Orta Başlık Bold";
+	mso-style-parent:"";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	mso-pagination:widow-orphan;
+	tab-stops:28.3pt;
+	font-size:9.5pt;
+	mso-bidi-font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+span.Normal1
+	{mso-style-name:Normal1;
+	mso-style-parent:"";
+	mso-ansi-font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-ascii-font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-hansi-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	mso-ansi-language:EN-GB;
+	mso-no-proof:no;}
+@page Section1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;
+	mso-header-margin:35.4pt;
+	mso-footer-margin:35.4pt;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Normal Tablo";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+table.MsoTableGrid
+	{mso-style-name:"Tablo Kılavuzu";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]-->
+<link rel=themeData href="Şablon_dosyalar/themedata.thmx">
+<link rel=colorSchemeMapping href="Şablon_dosyalar/colorschememapping.xml">
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2728962"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=TR link=blue vlink=purple style='tab-interval:35.4pt'>
+
+<div class=Section1>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div align=center>
+
+<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+ style='margin-left:5.4pt;border-collapse:collapse;mso-yfti-tbllook:480;
+ mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes'>
+  <td width=607 valign=top style='width:455.2pt;padding:0cm 5.4pt 0cm 5.4pt'>
+  <div align=center>
+  <table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0 width=586
+   style='width:439.45pt;border-collapse:collapse;mso-yfti-tbllook:480;
+   mso-padding-alt:0cm 5.4pt 0cm 5.4pt'>
+   <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:15.85pt'>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal style='line-height:12.0pt;mso-line-height-rule:exactly;
+    tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><span
+    style='font-size:8.0pt;font-family:Arial'>24 Ocak 2023 SALI<o:p></o:p></span></p>
+    </td>
+    <td width=195 style='width:146.55pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p class=MsoNormal align=center style='text-align:center;line-height:12.0pt;
+    mso-line-height-rule:exactly;tab-stops:1.0cm center 49.7pt 177.15pt right 326.0pt'><b
+    style='mso-bidi-font-weight:normal'><span style='font-family:"Palatino Linotype";
+    color:maroon'>Resmî Gazete<o:p></o:p></span></b></p>
+    </td>
+    <td width=195 style='width:146.35pt;border:none;border-bottom:solid #660066 1.0pt;
+    mso-border-bottom-alt:solid #660066 .5pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:15.85pt'>
+    <p align=right style='text-align:right'><span style='font-size:8.0pt;
+    font-family:Arial'>Sayı : 32083<o:p></o:p></span></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:1;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'>TEBLİĞ<o:p></o:p></span></b></p>
+    </td>
+   </tr>
+   <tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes;height:24.0pt'>
+    <td width=586 colspan=3 style='width:439.45pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:24.0pt'>
+    <p class=Balk11pt style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Ticaret Bakanlığından:<o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-top:2.8pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>İTHALATTA
+    HAKSIZ REKABETİN ÖNLENMESİNE İLİŞKİN TEBLİĞ <o:p></o:p></span></p>
+    <p class=OrtaBalkBold style='margin-bottom:8.5pt;line-height:12.0pt;
+    mso-line-height-rule:exactly'><span style='font-size:9.0pt'>(TEBLİĞ NO:
+    2023/2)<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Amaç ve
+    kapsam<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 1-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğin amacı, Kuzey Makedonya Cumhuriyeti
+    ve Bosna Hersek menşeli/çıkışlı 54.07 gümrük tarife pozisyonu altında
+    sınıflandırılan ve EK’te gümrük tarife istatistik pozisyonları belirtilen
+    “sentetik filament iplikten dokunmuş mensucat (giyim için olanlar)” ithalatına
+    yönelik olarak başvuru üzerine ve Kuzey Makedonya Cumhuriyeti
+    menşeli/çıkışlı 55.13, 55.14, 55.15, 55.16 gümrük tarife pozisyonları
+    altında sınıflandırılan “sentetik veya suni devamsız liflerden dokunmuş
+    mensucat” ithalatına yönelik olarak re’sen yapılan incelemeler sonucunda
+    önlemlerin etkisiz kılınmasına karşı soruşturma açılması ve açılan
+    soruşturmanın usul ve esaslarının belirlenmesidir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Dayanak<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 2-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğ, 14/6/1989 tarihli ve 3577 sayılı
+    İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun, 20/10/1999 tarihli ve
+    99/13482 sayılı Bakanlar Kurulu Kararı ile yürürlüğe konulan İthalatta
+    Haksız Rekabetin Önlenmesi Hakkında Karar ve 30/10/1999 tarihli ve 23861
+    sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesi
+    Hakkında Yönetmeliğe dayanılarak hazırlanmıştır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Tanımlar<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 3- </span></b><span
+    style='font-size:9.0pt'>(1) Bu Tebliğde geçen;<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>a) Bakanlık: Ticaret Bakanlığını,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>b) ÇHC: Çin Halk Cumhuriyeti’ni,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>c) Genel Müdürlük: İthalat Genel Müdürlüğünü,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ç) GTP: Gümrük tarife pozisyonunu,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>d) GTİP: Gümrük tarife istatistik pozisyonunu,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>e) Kanun: 14/6/1989 tarihli ve 3577 sayılı
+    İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanunu,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>f) Karar: 20/10/1999 tarihli ve 99/13482 sayılı
+    Bakanlar Kurulu Kararı ile yürürlüğe konulan İthalatta Haksız Rekabetin
+    Önlenmesi Hakkında Kararı,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>g) KEP: Kayıtlı elektronik posta adresini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ğ) Kuzey Makedonya: Kuzey Makedonya Cumhuriyeti’ni,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>h) TGTC: İstatistik Pozisyonlarına Bölünmüş Türk
+    Gümrük Tarife Cetvelini,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ı) Yönetmelik: 30/10/1999 tarihli ve 23861 sayılı
+    Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesi Hakkında
+    Yönetmeliği,<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>ifade eder.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Soruşturma
+    konusu eşya<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 4-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma konusu eşya, 28/1/2021 tarihli ve
+    31378 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesine İlişkin Tebliğ (Tebliğ No: 2021/3) uyarınca dampinge karşı
+    önleme tabi olan ve EK’te yer alan listede GTİP’lerine yer verilen 54.07
+    GTP altında sınıflandırılan “sentetik filament iplikten dokunmuş mensucat”
+    ve 31/12/2018 tarihli ve 30642 (4. Mükerrer) sayılı Resmî Gazete’de
+    yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ (Tebliğ
+    No: 2019/4) uyarınca dampinge karşı önleme tabi olan 55.13, 55.14, 55.15 ve
+    55.16 GTP’leri altında sınıflandırılan “sentetik veya suni devamsız
+    liflerden dokunmuş mensucat” tanımlı ürünlerdir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Önleme tabi ürünün TGTC’de yer alan tarife
+    pozisyonunda ve/veya eşya tanımında yapılacak değişiklikler bu Tebliğ
+    hükümlerinin uygulanmasına engel teşkil etmez.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Başvuru
+    ve mevcut durum<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 5-</span></b><span
+    style='font-size:9.0pt'> (1) 54.07 GTP altında tanımlı soruşturma konusu
+    “sentetik filament iplikten dokunmuş mensucat” ithalatında uygulanan
+    dampinge karşı önlemlerin Kuzey Makedonya ve Bosna Hersek menşeli/çıkışlı
+    olarak yapılan ithalat aracılığıyla etkisiz kılındığına ilişkin R.B. Karesi
+    İthalat İhracat Tekstil San. ve Tic. A.Ş. firmasının başvurusu üzerine
+    Genel Müdürlük tarafından bir inceleme başlatılmıştır. Ayrıca, 55.13,
+    55.14, 55.15 ve 55.16 GTP’leri altında yer alan “sentetik veya suni
+    devamsız liflerden dokunmuş mensucat” ithalatında uygulanan dampinge karşı
+    önlemlerin Kuzey Makedonya menşeli/çıkışlı olarak yapılan ithalat ile
+    etkisiz kılındığına yönelik şüphe üzerine Genel Müdürlük tarafından re’sen
+    bir inceleme başlatılmıştır. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Kore Cumhuriyeti, ÇHC, Tayland Krallığı, Malezya
+    ve Çin Tayvanı menşeli 54.07 GTP altında yer alan “sentetik filament
+    iplikten dokunmuş mensucat”ın ithalatında, 13/2/2002 tarihli ve 24670
+    sayılı Resmî Gazete'de yayımlanan İthalatta Haksız Rekabetin Önlenmesine
+    İlişkin Tebliğ (Tebliğ No: 2002/2) kapsamında ülke ve firma bazında değişen
+    oranlarda dampinge karşı önlem yürürlüğe konmuştur. 28/1/2021 tarihli ve
+    31378 sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesine İlişkin Tebliğ (Tebliğ No: 2021/3) ile tamamlanan son nihai
+    gözden geçirme soruşturması kapsamında dampinge karşı önlem oranı, ÇHC
+    menşeli eşyada, 110 gr/m² ağırlığının üstünde olanlar için CIF bedelin
+    %42,44’ü, 110 gr/m² ağırlığı ve altında olanlar için CIF bedelin %21,13’ü
+    olarak tespit edilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) 18/11/2006 tarihli ve 26350 sayılı Resmî
+    Gazete'de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2006/30) ile ÇHC menşeli 54.07 GTP altında yer alan eşya için
+    uygulanan dampinge karşı önlem Filipinler menşeli/çıkışlı ithalata teşmil
+    edilmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) 22/8/2015 tarihli ve 29453 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2015/41) çerçevesinde, ÇHC menşeli 54.07 GTP altında yer alan
+    eşya için uygulanan dampinge karşı önlem Bulgaristan Cumhuriyeti
+    menşeli/çıkışlı ithalata teşmil edilmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) 7/5/2019 tarihli ve 30767 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2019/15) çerçevesinde, ÇHC menşeli 54.07 GTP altında yer alan
+    eşya için uygulanan dampinge karşı önlem Yunanistan menşeli/çıkışlı eşya
+    ithalata teşmil edilmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(6) 31/12/2020 tarihli ve 31351 (5. mükerrer)
+    sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine
+    İlişkin Tebliğ (Tebliğ No: 2021/2) çerçevesinde, ÇHC menşeli 54.07 GTP
+    altında yer alan eşya için uygulanan dampinge karşı önlem Malezya
+    menşeli/çıkışlı ithalata teşmil edilmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(7) 26/8/2021 tarihli ve 31580 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2021/41) çerçevesinde, ÇHC menşeli 54.07 GTP altında yer alan
+    eşya için uygulanan dampinge karşı önlem İspanya Krallığı, İtalyan
+    Cumhuriyeti, Almanya Federal Cumhuriyeti menşeli/çıkışlı olan ve Tebliğde
+    belirtilen firmalardan yapılan ithalata teşmil edilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(8) ÇHC menşeli 55.13, 55.14, 55.15 ve 55.16
+    GTP’lerinde tanımlı eşya ithalatında, 15/2/2001 tarihli ve 24319 sayılı
+    Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin
+    Tebliğ (Tebliğ No: 2001/2) kapsamında dampinge karşı önlem yürürlüğe
+    konulmuştur. 31/12/2018 tarihli ve 30642 (4. Mükerrer) sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2019/4) ile tamamlanan son nihai gözden geçirme soruşturması
+    sonucunda önlem oranı CIF bedelin %44’ü olarak tespit edilerek önlemin
+    devamına karar verilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(9) 22/8/2015 tarihli ve 29453 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2015/40) çerçevesinde, ÇHC menşeli 55.13, 55.14, 55.15 ve 55.16
+    GTP’lerinde tanımlı eşya için uygulanan dampinge karşı önlem Bulgaristan
+    Cumhuriyeti ve Polonya Cumhuriyeti menşeli/çıkışlı ithalata teşmil
+    edilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(10) 7/5/2019 tarihli ve 30767 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2019/15) çerçevesinde, ÇHC menşeli 55.13, 55.14, 55.15 ve 55.16
+    GTP’lerinde tanımlı eşya için uygulanan dampinge karşı önlem Yunanistan
+    menşeli/çıkışlı ithalata teşmil edilmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(11) 26/8/2021 tarihli ve 31580 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ
+    (Tebliğ No: 2021/41) çerçevesinde, ÇHC menşeli 55.13, 55.14, 55.15 ve 55.16
+    GTP’lerinde tanımlı eşya için uygulanan dampinge karşı önlem İspanya
+    Krallığı, İtalyan Cumhuriyeti, Almanya Federal Cumhuriyeti menşeli/çıkışlı
+    olan ve Tebliğde belirtilen firmalardan yapılan ithalata teşmil edilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(12) 25/12/2020 tarihli ve 31345 sayılı Resmî
+    Gazete’de yayımlanan İthalatta Gözetim Uygulamasına İlişkin Tebliğ (Tebliğ
+    No: 2020/9) hükümleri çerçevesinde soruşturma konusu eşyanın ithalatı kayda
+    alınmak suretiyle ileriye yönelik olarak gözetime tabi tutulmaktadır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Önlemlerin
+    etkisiz kılınmasına ilişkin bulgular<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 6-</span></b><span
+    style='font-size:9.0pt'> (1) 54.07 GTP altında sınıflandırılan soruşturma
+    konusu eşyanın toplam ithalatı 2019 yılında 70.910 ton (431 milyon dolar),
+    2020 yılında 70.375 ton (384 milyon dolar), 2021 yılında 74.705 ton (391
+    milyon dolar), 2022 yılının ilk 9 ayında ise 97.206 (535 milyon dolar)
+    olarak gerçekleşmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) 54.07 GTP kapsamı soruşturma konusu eşyanın
+    Kuzey Makedonya’dan ithalatı 2019 yılında 292 ton, 2020 yılında 660 ton ve
+    2021 yılında yaklaşık 3.712 ton olarak gerçekleşmiştir. 2022 yılının ilk 9
+    ayında ise bahse konu ithalat 2.575 ton olmuştur. Belirtilen dönemde Kuzey Makedonya’dan
+    gerçekleştirilen ithalat değer bazında 2019 yılı için 1,9 milyon dolar
+    iken, 2020 yılı için 4,3 milyon dolar ve 2021 yılı için 22 milyon dolar
+    olmuştur. 2022 yılının ilk 9 ayı itibarıyla ise bahse konu ithalat 15
+    milyon dolar olarak gerçekleşmiştir. 2019-2022 döneminde Kuzey Makedonya’dan
+    yapılan ithalat birim fiyatları yaklaşık 6,5 dolar/kg seviyesinden 5,9
+    dolar/kg seviyesine gerilemiştir. Kuzey Makedonya’dan söz konusu eşya
+    ithalatı 2019 yılından 2021 yılına miktar bazında 13 katına, değer bazında
+    ise yaklaşık 11 katına çıkmıştır. Bu kapsamda, Kuzey Makedonya’nın 54.07
+    pozisyonunda tanımlı soruşturma konusu eşyanın toplam ithalatında 2019 yılı
+    itibarıyla miktar bazında yaklaşık %0,4 oranında olan payı 2021 yılı
+    sonunda yaklaşık %2,6 oranına yükselmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) ÇHC menşeli 54.07 GTP altında yer alan eşya
+    için uygulanan dampinge karşı önlemin 2021 yılında İspanya Krallığı,
+    İtalyan Cumhuriyeti, Almanya Federal Cumhuriyeti menşeli/çıkışlı olan ve
+    ilgili Tebliğde belirtilen firmalardan eşya ithalatına teşmil edilmesiyle
+    birlikte anılan ülkelerden ithalat azalırken, söz konusu eşyanın 2021
+    yılında Kuzey Makedonya’dan ithalatında, 2022 yılında Bosna Hersek’ten
+    ithalatında artış yaşandığı görülmektedir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) Bosna Hersek menşeli 54.07 GTP altında sınıflandırılan
+    soruşturma konusu ithalat sırasıyla 2019 yılında 599 ton, 2020 yılında
+    1.269 ton, 2021 yılında 621 ton ve 2022 yılının ilk 9 ayında 1.482 ton
+    olarak gerçekleşmiştir. Anılan dönemde Bosna Hersek’ten yapılan ithalat
+    değer bazında 2019 yılı için 2,7 milyon, 2020 yılı içi 6,2 milyon, 2021 yıl
+    için 3,1 milyon ve 2022 yılının ilk 9 ayı itibarıyla 7,9 milyon dolar
+    olmuştur. Bosna Hersek’ten söz konusu eşya ithalatı 2019 yılından 2020
+    yılına miktar bazında %112, değer bazında ise %79 artış göstermiş, 2022
+    yılının ilk 9 ayında ise 2021 yılının aynı dönemine kıyasla miktar bazında
+    %377, değer bazında ise %474 artmıştır. Diğer taraftan, Bosna Hersek’in
+    54.07 pozisyonunda tanımlı soruşturma konusu eşya toplam ithalatı
+    içerisindeki miktar bazında payı 2019 yılında yaklaşık %0,8 oranından 2022
+    yılının Eylül ayı itibarıyla yaklaşık %1,5 oranına yükselmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) 55.13, 55.14, 55.15 ve 55.16 GTP’lerinde
+    tanımlı eşya toplam ithalatı 2019 yılında 22.817 ton (164 milyon dolar),
+    2020 yılında 15.121 ton (104 milyon dolar), 2021 yılında 15.153 ton (110
+    milyon dolar) ve 2022 yılının ilk 9 ayında 15.359 ton (128 milyon dolar)
+    olarak gerçekleşmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'><span style='mso-spacerun:yes'> </span>(6) 55.13,
+    55.14, 55.15 ve 55.16 GTP’lerinde tanımlı eşyanın Kuzey Makedonya’dan
+    ithalatı yıllar itibarıyla artış göstermiş olup, bu kapsamda söz konusu
+    ithalat 2019 yılı itibarıyla 430 ton, 2020 yılında 209 ton, 2021 yılında
+    1.112 ton ve 2022 yılının ilk 9 ayı itibarıyla 2.168 ton olarak
+    gerçekleşmiştir. Tutar bazında bahse konu ithalat ise 2019-2022 döneminde
+    sırasıyla 3,5 milyon, 1,5 milyon, 6,6 milyon ve 13 milyon dolar olarak
+    gerçekleşmiştir. Söz konusu ithalat 2021 yılında 2020 yılına kıyasla miktar
+    bazında %434 değer bazında %352 artmış, 2022 yılının ilk 9 aylık döneminde
+    ise 2021 yılının aynı dönemine kıyasla miktar bazında %280 değer bazında
+    %271 artış göstermiştir. 2019-2022 döneminde 55.13, 55.14, 55.15 ve 55.16
+    GTP’lerinde tanımlı eşyanın toplam ithalatı içerisinde Kuzey Makedonya’nın
+    payı miktar bazında yaklaşık %1,8’den %14,1 oranına yükselmiştir. Ayrıca,
+    anılan dönemde Kuzey Makedonya menşeli bahse konu ithalat birim
+    fiyatlarının 8 dolar/kg tutarından 5,8 dolar/kg tutarına gerilediği görülmektedir.
+    <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(7) ÇHC menşeli 55.13, 55.14, 55.15 ve 55.16
+    GTP’lerinde tanımlı eşya için uygulanan dampinge karşı önlemin 2021 yılında
+    İspanya Krallığı, İtalyan Cumhuriyeti, Almanya Federal Cumhuriyeti
+    menşeli/çıkışlı olan ve ilgili Tebliğde belirtilen firmalardan eşya
+    ithalatına teşmil edilmesiyle birlikte anılan ülkelerden ithalat azalırken,
+    2021 yılında söz konusu eşyanın Kuzey Makedonya’dan ithalatında artış
+    yaşandığı görülmektedir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Karar ve
+    işlemler<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 7-</span></b><span
+    style='font-size:9.0pt'> (1) Yapılan incelemeler sonucunda İthalatta Haksız
+    Rekabeti Değerlendirme Kurulunca, Kuzey Makedonya ve Bosna Hersek
+    menşeli/çıkışlı 54.07 GTP altında sınıflandırılan soruşturma konusu
+    “sentetik filament iplikten dokunmuş mensucat” tanımlı eşyanın ithalatına
+    ilişkin olarak Yönetmeliğin 38 inci maddesi çerçevesinde önlemlerin etkisiz
+    kılınmasına karşı soruşturma açılmasına karar verilmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) İthalatta Haksız Rekabeti Değerlendirme
+    Kurulunca, Kuzey Makedonya menşeli/çıkışlı ve 55.13, 55.14, 55.15, 55.16
+    GTP’leri altında sınıflandırılan “sentetik veya suni devamsız liflerden
+    dokunmuş mensucat” tanımlı eşyanın ithalatına ilişkin olarak Yönetmeliğin
+    38 inci maddesi çerçevesinde önlemlerin etkisiz kılınmasına karşı soruşturma
+    açılmasına karar verilmiştir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) İthalatta Haksız Rekabeti Değerlendirme
+    Kurulunca, Kararın 11 inci maddesi çerçevesinde, Kuzey Makedonya ve Bosna
+    Hersek menşeli/çıkışlı 54.07 GTP altında sınıflandırılan soruşturma konusu
+    eşya ithalatının soruşturma süresi boyunca 28/1/2021 tarihli ve 31378
+    sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin Önlenmesine
+    İlişkin Tebliğ (Tebliğ No: 2021/3) hükümleri çerçevesinde, ÇHC menşeli
+    ithalatta uygulanmakta olan dampinge karşı önlem tutarında teminata
+    bağlanmasına karar verilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(4) İthalatta Haksız Rekabeti Değerlendirme
+    Kurulunca, Kararın 11 inci maddesi çerçevesinde, Kuzey Makedonya
+    menşeli/çıkışlı 55.13, 55.14, 55.15, 55.16 GTP’leri altında sınıflandırılan
+    eşya ithalatının soruşturma süresi boyunca 31/12/2018 tarihli ve 30642 (4.
+    Mükerrer) sayılı Resmî Gazete’de yayımlanan İthalatta Haksız Rekabetin
+    Önlenmesine İlişkin Tebliğ (Tebliğ No: 2019/4)<span
+    style='mso-spacerun:yes'>  </span>hükümleri çerçevesinde ÇHC menşeli
+    ithalatta uygulanmakta olan dampinge karşı önlem tutarında teminata
+    bağlanmasına karar verilmiştir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(5) Soruşturma, Genel Müdürlük tarafından
+    yürütülecektir. <o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Soru
+    formları ve bilgilerin toplanması<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 8-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma için gerekli bilgilerin temini
+    amacıyla, söz konusu eşyanın bilinen ithalatçıları ile soruşturma kapsamına
+    giren bilinen yabancı üretici/ihracatçılarına ve soruşturmaya konu
+    ülkelerin Ankara’daki Büyükelçiliklerine soruşturmanın açılışına ilişkin
+    bildirimde bulunulur. Bildirimde soruşturmanın açılış tebliği, gizli olmayan
+    rapor özeti ve soru formlarına erişim hususunda bilgiye yer verilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Bildirim gönderilemeyen veya kendilerine
+    bildirim ulaşmayan diğer ilgili taraflar, soruşturma ile ilgili bilgilere
+    Bakanlığın <u>https://www.ticaret.gov.tr/ithalat</u> uzantılı internet
+    sitesinden sırasıyla “Ticaret Politikası Savunma Araçları”, “İzleme ve
+    Önlemlerin Etkisiz Kılınması”, “Yürüyen Soruşturmalar” sekmelerini takip
+    ederek erişebilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Soruşturmaya ilişkin yazılı ve sözlü iletişim
+    Türkçe yapılır. Soru formuna yanıtlar hariç olmak üzere, Türkçe dışında bir
+    dilde sunulan hiçbir bilgi, belge, görüş ve talep dikkate alınmaz.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Süreler<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 9-</span></b><span
+    style='font-size:9.0pt'> (1) Soru formunu cevaplandırma süresi, soruşturma
+    açılmasına dair bildirimin gönderildiği tarihten itibaren posta süresi
+    dahil 37 gündür. 8 inci maddede belirtilen, bildirimin ve soru formlarının
+    gönderilmediği ilgili taraflar ise, bu Tebliğin yayımı tarihinden itibaren
+    işleyecek 37 günlük süre ile bağlıdırlar.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Soru formunda istenilen bilgilerin haricinde,
+    soruşturmayla ilgili olduğu düşünülen diğer bilgi, belge ve görüşlerin
+    dikkate alınabilmesi için, bu Tebliğin yayımı tarihinden itibaren en geç 37
+    gün içinde Genel Müdürlüğe yazılı olarak ulaştırılması gerekir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Soruşturmanın sonucundan etkilenebileceklerini
+    iddia eden diğer ilgili tarafların da (yerli üreticiler, ithalatçılar,
+    ilgili meslek kuruluşları, tüketici dernekleri, üretim dalındaki işçi veya
+    işveren sendikaları ve benzeri) görüşleri ile konuya ilişkin her türlü
+    bilgi ve belgeyi bu Tebliğin yayımı tarihinden itibaren soruşturmanın
+    akışını etkilemeyecek şekilde soruşturma süreci içerisinde yazılı olarak
+    Genel Müdürlüğe bildirmeleri gerekir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>İş
+    birliğine gelinmemesi<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 10-</span></b><span
+    style='font-size:9.0pt'> (1) Yönetmeliğin 26 ncı maddesinde belirtildiği
+    üzere, taraflardan birinin belirtilen süreler içinde gerekli bilgiyi
+    sağlayamaması veya yanlış bilgi vermesi ya da bilgi vermeyi reddetmesi veya
+    soruşturmayı engellediğinin anlaşılması halinde soruşturmaya ilişkin karar,
+    olumlu veya olumsuz, mevcut verilere göre alınır.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yetkili
+    merci ve adresi<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 11-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma ile ilgili bilgi ve belgeler ile
+    görüşlerin aşağıda belirtilen yetkili merciye iletilmesi gerekir:<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>T.C. Ticaret Bakanlığı<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>İthalat Genel Müdürlüğü<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>İthalat Politikalarını İzleme ve Değerlendirme
+    Dairesi<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Adres: Söğütözü Mah. 2176. Sok. No:63
+    Çankaya/ANKARA<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>Tel: +90 312 204 95 83, Faks: +90 312 212 87 65<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><u><span
+    style='font-size:9.0pt'>www.ticaret.gov.tr</span></u><span
+    style='font-size:9.0pt'><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(2) Soruşturmada “Türkiye’de yerleşik firma, kurum
+    ve kuruluşlardan ilgili taraf olmak isteyenler” soru formlarına cevapları
+    ile soruşturma ile ilgili görüşlerini, kendilerine ait KEP adreslerinden
+    Bakanlığın aşağıda yer alan KEP ve e-posta adreslerine gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>KEP Adresi: <u>ticaretbakanligi@hs01.kep.tr</u><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>E-posta Adresi: <u>oeksorusturma14810@ticaret.gov.tr</u><o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'>(3) Soruşturmada “yurt dışında yerleşik firma,
+    kurum ve kuruluşlardan ilgili taraf olmak isteyenler” soru formlarına
+    cevapları ile soruşturma ile ilgili görüşlerini Bakanlığın yukarıda
+    belirtilen posta ve e-posta adreslerine gönderir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Soruşturmanın
+    başlangıç tarihi <o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 12-</span></b><span
+    style='font-size:9.0pt'> (1) Soruşturma, bu Tebliğin yayımı tarihinde
+    başlamış kabul edilir.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yürürlük<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 13-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>Yürütme<o:p></o:p></span></b></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><b
+    style='mso-bidi-font-weight:normal'><span style='font-size:9.0pt'>MADDE 14-</span></b><span
+    style='font-size:9.0pt'> (1) Bu Tebliğ hükümlerini Ticaret Bakanı yürütür.<o:p></o:p></span></p>
+    <p class=Metin style='line-height:12.0pt;mso-line-height-rule:exactly'><span
+    style='font-size:9.0pt'><o:p>&nbsp;</o:p></span></p>
+    <p class=Metin style='text-indent:0cm;line-height:12.0pt;mso-line-height-rule:
+    exactly'><b style='mso-bidi-font-weight:normal'><span style='font-size:
+    9.0pt'><a href="20230124-5-1.pdf"><span style='text-decoration:none;
+    text-underline:none'>Eki için tıklayınız</span></a><o:p></o:p></span></b></p>
+    <p align=center style='text-align:center'><b style='mso-bidi-font-weight:
+    normal'><span style='font-size:9.0pt;font-family:Arial;color:navy'><o:p>&nbsp;</o:p></span></b></p>
+    </td>
+   </tr>
+  </table>
+  </div>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-size:10.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+</div>
+
+<p class=MsoNormal align=center style='text-align:center'><o:p>&nbsp;</o:p></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
