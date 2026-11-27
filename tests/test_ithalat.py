@@ -71,3 +71,28 @@ def test_uctan_uca_demo(tmp_path, monkeypatch):
     rapor, mesaj = m.calistir(m._demo_cek, bildir=False)
     assert rapor["taranan_kod"] > 1000 and len(rapor["kisa_liste"]) > 0
     assert "İthalat Fırsatları" in mesaj
+
+
+def test_ayni_kaynak_adet_karsilastirmasi():
+    """Türkiye aynı Çin malına adet başı Avrupa'nın 2 katını ödüyorsa listede çıkmalı; adet verisi kiloya tercih edilir."""
+    tr = _df([("850760", 50_000_000, 1_000_000)])
+    ortak = _df([("850760", 20_000_000, 400_000)], partner=156)
+    ortak["qty"] = 100_000; ortak["qtyUnitAbbr"] = "u"                                       # 200 $/adet
+    cin = _df([("850760", 500_000_000, 50_000_000)], flow="X")
+    cin_ortak = pd.concat([_df([("850760", 30_000_000, 3_000_000)], partner=276, flow="X"),
+                           _df([("850760", 10_000_000, 1_000_000)], partner=380, flow="X")])
+    cin_ortak["qty"] = 200_000; cin_ortak["qtyUnitAbbr"] = "u"                                # 2 satır x 200 bin adet, 40 milyon $: 100 $/adet
+    T = analiz.tablo(tr, ortak, {156: cin}, CFG, cin_ortak)
+    assert T.loc["850760", "avrupa_birim"] == "adet"
+    assert T.loc["850760", "avrupa_farki"] == pytest.approx(2.0)
+    assert "850760" in analiz.avrupa_listesi(T).index
+
+
+def test_yerli_uretim_guclu_elenir():
+    tr = _df([("853669", 10_000_000, 1_000_000)])
+    ortak = _df([("853669", 2_000_000, 200_000)], partner=156)
+    cin = _df([("853669", 50_000_000, 10_000_000)], flow="X")
+    ihr = _df([("853669", 12_000_000, 1_500_000)], flow="X")            # Türkiye ithalatından fazla ihraç ediyor
+    T = analiz.tablo(tr, ortak, {156: cin}, CFG, None, ihr)
+    assert bool(T.loc["853669", "yerli_guclu"])
+    assert analiz.kisa_liste(T, CFG).empty
