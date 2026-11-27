@@ -1,0 +1,148 @@
+# FIRSAT RADARI — tema haritası
+# Her tema bir fiyat zinciridir: zincirin BAŞI (üretici hisseleri, ham madde vadelileri) önce hareket eder,
+# SONU (mağaza / bayi fiyatı) aylar sonra. Radar başı izler, sonu henüz hareket etmemişken haber verir.
+#
+# yukari: zincirin başındaki semboller (Yahoo). "kiyas" verilirse getirisi o sembole göre ölçülür
+#         (Borsa İstanbul hisselerinde enflasyonu ayıklamak için XU100.IS kullanılır).
+# haber:  haftalık haber sayısı izlenecek aramalar (Google News). "tr" Türkiye tarafını, "en" dünyayı ölçer.
+# vaka:   geçmişte yaşanmış dönemler. Radarın o dönemde perakende fiyat artışından ÖNCE uyarı verip
+#         vermeyeceği her çalışmada yeniden test edilir. Tarihler yaklaşık perakende sıçrama başlangıcıdır.
+# senin_icin: bu temanın İFA İnşaat ya da günlük hayat açısından anlamı.
+
+temalar:
+  bellek:
+    ad: "Bellek çipleri (RAM, SSD)"
+    yukari:
+      - {sembol: MU}
+      - {sembol: "000660.KS"}
+      - {sembol: "005930.KS"}
+      - {sembol: WDC}
+      - {sembol: STX}
+    haber:
+      en: ["DRAM price increase", "memory chip shortage", "NAND price hike"]
+      tr: ["RAM fiyatları zam", "SSD fiyatları"]
+    vaka:
+      - {ad: "Yapay zekâ bellek krizi", perakende_baslangic: "2025-10-15"}
+    senin_icin: "Bilgisayar, telefon, ofis donanımı; ileride akıllı bina ve otomasyon ekipmanı maliyeti."
+
+  ekran_karti:
+    ad: "Ekran kartı (GPU)"
+    yukari:
+      - {sembol: NVDA}
+      - {sembol: AMD}
+      - {sembol: TSM}
+    haber:
+      en: ["GPU price increase", "graphics card shortage"]
+      tr: ["ekran kartı zam", "ekran kartı fiyatları"]
+    vaka:
+      - {ad: "Pandemi ve kripto ekran kartı kıtlığı", perakende_baslangic: "2021-01-01"}
+      - {ad: "Bellek kaynaklı ekran kartı zamları", perakende_baslangic: "2025-12-15"}
+    senin_icin: "Bilgisayar parçası alım zamanlaması."
+
+  bakir_kablo:
+    ad: "Bakır ve kablo"
+    yukari:
+      - {sembol: "HG=F"}
+      - {sembol: FCX}
+      - {sembol: SCCO}
+    haber:
+      en: ["copper price surge", "copper shortage"]
+      tr: ["kablo zam", "bakır fiyatı"]
+    vaka: []
+    senin_icin: "Elektrik tesisatı, kablo, topraklama: inşaatta doğrudan maliyet kalemi."
+
+  celik:
+    ad: "Çelik ve inşaat demiri"
+    yukari:
+      - {sembol: "HRC=F"}
+      - {sembol: "EREGL.IS", kiyas: "XU100.IS"}
+      - {sembol: "KRDMD.IS", kiyas: "XU100.IS"}
+      - {sembol: NUE}
+    haber:
+      en: ["steel price increase", "scrap steel prices"]
+      tr: ["inşaat demiri zam", "hurda fiyatları", "demir fiyatları"]
+    vaka: []
+    senin_icin: "Kaba inşaatın en büyük malzeme kalemi; sözleşmedeki fiyat farkı maddesi için kritik."
+
+  cimento:
+    ad: "Çimento ve beton"
+    yukari:
+      - {sembol: "CIMSA.IS", kiyas: "XU100.IS"}
+      - {sembol: "AKCNS.IS", kiyas: "XU100.IS"}
+      - {sembol: "OYAKC.IS", kiyas: "XU100.IS"}
+    haber:
+      en: []
+      tr: ["çimento zam", "hazır beton fiyatı"]
+    vaka: []
+    senin_icin: "Kaba inşaat maliyeti; enerji fiyatına çok duyarlı."
+
+  plastik:
+    ad: "Plastik, PVC, yalıtım (petrokimya)"
+    yukari:
+      - {sembol: "PETKM.IS", kiyas: "XU100.IS"}
+      - {sembol: LYB}
+      - {sembol: DOW}
+      - {sembol: "BZ=F"}
+    haber:
+      en: ["PVC price increase", "polymer prices rise"]
+      tr: ["PVC zam", "plastik hammadde zam"]
+    vaka: []
+    senin_icin: "PVC doğrama, boru, yalıtım, boya: ince işler maliyeti."
+
+  enerji:
+    ad: "Petrol ve enerji"
+    yukari:
+      - {sembol: "BZ=F"}
+      - {sembol: "NG=F"}
+      - {sembol: XLE}
+    haber:
+      en: ["oil supply disruption", "Strait of Hormuz"]
+      tr: ["akaryakıt zam", "doğalgaz zam"]
+    vaka: []
+    senin_icin: "Nakliye, şantiye yakıtı ve tüm malzemelerin üretim maliyeti."
+
+  gida:
+    ad: "Tahıl ve gıda"
+    yukari:
+      - {sembol: "ZW=F"}
+      - {sembol: "ZC=F"}
+      - {sembol: "ZS=F"}
+    haber:
+      en: ["grain prices rise", "food prices shortage"]
+      tr: ["buğday fiyatı", "gıda zam"]
+    vaka: []
+    senin_icin: "Hane bütçesi ve enflasyon beklentisi (TCMB faiz kararlarını da etkiler)."
+
+  elektrik_ekipmani:
+    ad: "Trafo ve elektrik ekipmanı (veri merkezi talebi)"
+    yukari:
+      - {sembol: ETN}
+      - {sembol: GEV}
+      - {sembol: HUBB}
+    haber:
+      en: ["transformer shortage", "electrical equipment lead times"]
+      tr: ["trafo fiyatları"]
+    vaka: []
+    senin_icin: "Bina trafosu, pano, jeneratör teslim süreleri ve fiyatları."
+
+  navlun:
+    ad: "Konteyner navlunu ve lojistik"
+    yukari:
+      - {sembol: ZIM}
+      - {sembol: "MAERSK-B.CO"}
+      - {sembol: "HLAG.DE"}
+    haber:
+      en: ["container freight rates surge", "shipping rates rise"]
+      tr: ["navlun fiyatları"]
+    vaka:
+      - {ad: "Pandemi navlun krizi", perakende_baslangic: "2021-03-01"}
+    senin_icin: "İthal malzeme (armatür, vitrifiye, elektronik) fiyatı ve teslim süresi."
+
+# Eşikler önceden sabitlenmiştir; geçmiş vakalara bakılarak DEĞİŞTİRİLMEZ.
+esik:
+  pencere_gun: 63          # zincir başı hareketi: son 3 aylık getiri
+  gecmis_gun: 756          # karşılaştırma: kendi son 3 yıllık 3-aylık getirileri
+  olusuyor: 1.5            # medyan z bu seviyeyi aşarsa "OLUŞUYOR"
+  guclu: 2.0               # medyan z bu seviyeyi aşarsa ve sembollerin çoğu aynı yöndeyse "GÜÇLÜ"
+  genislik: 0.6            # GÜÇLÜ için sembollerin en az bu oranı z > 1 olmalı
+  haber_sicrama: 2.0       # haber sayısı son 8 haftanın medyanının bu katıysa haber teyidi var sayılır
