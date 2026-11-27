@@ -29,7 +29,7 @@ GOZLEM_SUTUN = ["tarih", "zaman", "kategori", "akakce_id", "http", "ayristirma",
 
 def model_kodu(ad):
     """Ürün adındaki model kodu (harf+rakam içeren, en az 6 karakterlik büyük harfli parça). Bulunamazsa boş."""
-    aday = [p for p in re.split(r"[\s/(),]+", ad or "") if len(p) >= 6 and re.search(r"\d", p)
+    aday = [p for p in re.split(r"[\s(),]+", ad or "") if len(p) >= 6 and re.search(r"\d", p)
             and re.search(r"[A-Z]", p) and p.upper() == p and not re.fullmatch(r"\d+(GB|TB|MHZ|MHz)", p)]
     return aday[0] if aday else ""
 
@@ -111,6 +111,8 @@ def gunluk(U, Gz, populer_haritasi, bugun, e, cek_fn=cek_urun, bekle=3):
     for k, pop in populer_haritasi.items():
         U = sepet_kur(U, pop, k, bugun, n)
     U["akakce_id"] = U["akakce_id"].astype(str)
+    bos = U["model_kodu"].isna() | (U["model_kodu"].astype(str).str.strip() == "")
+    U.loc[bos, "model_kodu"] = U.loc[bos, "ad"].map(model_kodu)     # yalnızca boş kimlik alanı tamamlanır
     Gz = Gz if Gz is not None and not Gz.empty else pd.DataFrame(columns=GOZLEM_SUTUN)
     Gz = Gz[Gz["tarih"] != bugun]                    # aynı gün tekrar çalışırsa üzerine yaz
     satir = []
