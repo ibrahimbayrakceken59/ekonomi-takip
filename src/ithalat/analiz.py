@@ -12,6 +12,10 @@ Uyarı: kilo başı fiyat, aynı kod içindeki kalite farkını da içerir. List
 import numpy as np
 import pandas as pd
 
+from . import adlar
+
+DAMPING_RISKI = {"40", "54", "55", "64", "69", "72", "73"}  # Türkiye'nin Çin mallarına sık damping uyguladığı fasıllar
+
 
 def _birim(df, ad):
     if df is None or df.empty:
@@ -72,17 +76,26 @@ def tablo(tr_dunya, tr_ortak, kaynak_ihr, cfg):
     if "tr368_deger" in T:
         T["irak_payi"] = T["tr368_deger"] / T["tr_deger"]
 
+    # en ucuz kaynaktan Türkiye'nin halihazırda aldığı pay (Türkiye o kaynaktan neredeyse almıyorsa fark kalite/teknik özellik farkı olabilir)
+    T["kaynak_payi"] = [T.at[i, f"tr{k}_deger"] / T.at[i, "tr_deger"] if isinstance(k, str) and f"tr{k}_deger" in T and pd.notna(T.at[i, f"tr{k}_deger"])
+                        else np.nan for i, k in zip(T.index, T["en_ucuz_kaynak"])]
+    T["ad"] = [adlar.ad(i, a) for i, a in zip(T.index, T["aciklama"])]
+    T["sepet"] = [adlar.sepet(a) for a in T["aciklama"]]
+    T["insaat"] = [adlar.insaat(i) for i in T.index]
+    T["damping_riski"] = [i[:2] in DAMPING_RISKI for i in T.index]
     fasil = cfg.get("duzenlemeye_tabi_fasillar", {})
     kodlar = cfg.get("duzenlemeye_tabi_kodlar", {})
     T["duzenleme"] = [kodlar.get(i) or fasil.get(i[:2]) for i in T.index]
     return T.replace([np.inf, -np.inf], np.nan)
 
 
-def kisa_liste(T, cfg, en_az_vergi_payi=0.30):
-    """Vergi ve navlundan önce en az %30 pay bırakan, düzenlemeye tabi olmayan kategoriler; fark büyüklüğüne göre."""
+def kisa_liste(T, cfg, en_az_vergi_payi=0.30, en_az_kaynak_payi=0.05):
+    """Vergi ve navlundan önce en az %30 pay bırakan, düzenlemeye tabi olmayan, sepet olmayan ve Türkiye'nin
+    o kaynaktan zaten en az %5 aldığı (yani kaynağın malı kabul görmüş) kategoriler; fark büyüklüğüne göre."""
     if T.empty:
         return T
-    K = T[(T["vergi_payi"] >= en_az_vergi_payi) & T["duzenleme"].isna() & T["inis"].notna()]
+    K = T[(T["vergi_payi"] >= en_az_vergi_payi) & T["duzenleme"].isna() & T["inis"].notna() & ~T["sepet"]
+          & (T["kaynak_payi"].fillna(0) >= en_az_kaynak_payi)]
     return K.sort_values("potansiyel_fark_usd", ascending=False).head(cfg["filtre"]["kisa_liste"])
 
 
@@ -90,6 +103,6 @@ def araci_listesi(T, n=15):
     """Türkiye'nin Çin'den, Çin'in dünyaya ortalama fiyatından belirgin pahalı aldığı kategoriler."""
     if T.empty or "araci_orani" not in T:
         return T.iloc[0:0]
-    A = T[(T["araci_orani"] >= 1.5) & (T.get("tr156_deger", 0) >= 1_000_000) & T["duzenleme"].isna()]
+    A = T[(T["araci_orani"] >= 1.5) & (T.get("tr156_deger", 0) >= 1_000_000) & T["duzenleme"].isna() & ~T["sepet"]]
     return A.assign(fazla_odeme_usd=A["tr156_deger"] * (1 - 1 / A["araci_orani"])) \
             .sort_values("fazla_odeme_usd", ascending=False).head(n)

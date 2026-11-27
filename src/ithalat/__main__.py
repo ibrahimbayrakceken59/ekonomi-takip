@@ -80,23 +80,29 @@ def _usd(x):
     return f"{x / 1e6:,.1f} milyon $" if abs(x) >= 1e6 else f"{x / 1e3:,.0f} bin $"
 
 
+def _tr(x, n=0):
+    return f"{x:,.{n}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 def mesaj(yil, K, A, toplam_kod):
-    s = [f"🧾 TAM MALİYET TARAYICISI · {yil} dış ticaret verisi",
-         f"{toplam_kod} ürün kodu tarandı. Aşağıdakiler, Türkiye'nin ortalama ithalat fiyatı ile kaynak ülkenin dünyaya "
-         "satış fiyatı arasında vergi ve navluna yer bırakan en büyük farklar. Aday listesidir; kilo başı fiyat kalite farkını da içerir, "
-         "gerçek vergi ve tedarikçi teklifiyle doğrulanmalı.", ""]
-    for i, (kod, r) in enumerate(K.head(15).iterrows(), 1):
+    ay = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][datetime.now().month - 1]
+    s = [f"🧾 İthalat Fırsatları · {ay}", "",
+         f"Türkiye'nin pahalıya aldığı, daha ucuza gelebilecek {min(len(K), 8)} ürün grubu ({yil} verisi, {_tr(toplam_kod)} kod tarandı):"]
+    for i, (kod, r) in enumerate(K.head(8).iterrows(), 1):
         kay = ULKE.get(str(r["en_ucuz_kaynak"]), str(r["en_ucuz_kaynak"]))
-        s.append(f"{i}. {kod} · {str(r['aciklama'])[:70]}")
-        s.append(f"   Türkiye ort. {r['tr_bf']:.2f} $/kg · {kay} dünyaya {r['kaynak_bf']:.2f} $/kg · "
-                 f"kapıda (vergisiz) {r['inis']:.2f} $/kg")
-        s.append(f"   Vergiye kalan pay: %{r['vergi_payi'] * 100:.0f} · Türkiye ithalatı {_usd(r['tr_deger'])}"
-                 + (f" · Çin payı %{r['cin_payi'] * 100:.0f}" if pd.notna(r.get("cin_payi")) else ""))
+        s += ["", f"{i}) {'🏗 ' if r.get('insaat') else ''}{r['ad']}",
+              f"   Türkiye ortalaması {_tr(r['tr_bf'], 1 if r['tr_bf'] < 10 else 0)} $/kg · {kay} {_tr(r['kaynak_bf'], 1 if r['kaynak_bf'] < 10 else 0)} $/kg"]
+        if r.get("damping_riski"):
+            s.append("   Kontrol edilecek: damping vergisi olabilir")
+        elif pd.notna(r.get("kaynak_payi")) and r["kaynak_payi"] >= 0.4:
+            s.append(f"   Türkiye bunun büyük kısmını zaten {kay}'dan alıyor")
+        else:
+            s.append("   Kontrol edilecek: gümrük vergisi")
     if len(A):
-        s += ["", "Türkiye'nin Çin'den, Çin'in dünyaya ortalamasından belirgin pahalı aldığı kalemler (aracı ya da ürün karışımı farkı olabilir):"]
-        for kod, r in A.head(8).iterrows():
-            s.append(f" • {kod} {str(r['aciklama'])[:55]}: {r['araci_orani']:.1f} kat · Çin'den ithalat {_usd(r['tr156_deger'])}")
-    s += ["", "Sıradaki adım: kısa listedeki kodlar için gerçek gümrük vergisi (müşavir), tedarikçi teklifi ve Türkiye satış fiyatı kontrolü."]
+        s += ["", "Çin'den, Çin'in dünya ortalamasından pahalıya alınanlar:"]
+        for kod, r in A.head(4).iterrows():
+            s.append(f"• {'🏗 ' if r.get('insaat') else ''}{r['ad']}: {_tr(r['araci_orani'], 1)} katı")
+    s += ["", "Bunlar aday; vergi ve tedarikçi teklifiyle doğrulanmalı. Tam liste rapor dosyasında."]
     return "\n".join(s)
 
 
@@ -116,7 +122,7 @@ def calistir(cek_fn=comtrade.cek, bildir=True):
     RAPOR.mkdir(parents=True, exist_ok=True)
     T.sort_values("potansiyel_fark_usd", ascending=False).to_csv(RAPOR / "tum_kodlar.csv", encoding="utf-8-sig")
     K.to_csv(RAPOR / "kisa_liste.csv", encoding="utf-8-sig")
-    kolon = ["aciklama", "tr_deger", "tr_bf", "en_ucuz_kaynak", "kaynak_bf", "inis", "vergi_payi", "potansiyel_fark_usd",
+    kolon = ["ad", "insaat", "damping_riski", "kaynak_payi", "aciklama", "tr_deger", "tr_bf", "en_ucuz_kaynak", "kaynak_bf", "inis", "vergi_payi", "potansiyel_fark_usd",
              "cin_payi", "araci_orani", "irak_payi"]
     rapor = {"zaman": datetime.now().strftime("%Y-%m-%d %H:%M"), "surum": SURUM, "veri_yili": yil, "taranan_kod": int(len(T)),
              "kisa_liste": json.loads(K.reindex(columns=kolon).round(3).to_json(orient="index", force_ascii=False)),
