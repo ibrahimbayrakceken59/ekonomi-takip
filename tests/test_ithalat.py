@@ -20,13 +20,28 @@ def test_vergi_payi_ve_en_ucuz_kaynak():
     tr = _df([("392690", 10_000_000, 1_000_000), ("870899", 10_000_000, 1_000_000)])          # TR 10 $/kg
     cin = _df([("392690", 50_000_000, 10_000_000), ("870899", 50_000_000, 10_000_000)], flow="X")  # Çin 5 $/kg
     alm = _df([("392690", 90_000_000, 10_000_000)], flow="X")                                 # Almanya 9 $/kg
-    T = analiz.tablo(tr, pd.DataFrame(), {156: cin, 276: alm}, CFG)
+    ortak = _df([("392690", 2_000_000, 200_000), ("870899", 2_000_000, 200_000)], partner=156)   # Türkiye Çin'den %20 alıyor
+    T = analiz.tablo(tr, ortak, {156: cin, 276: alm}, CFG)
     r = T.loc["392690"]
     assert r["en_ucuz_kaynak"] == "156"
     assert r["inis"] == pytest.approx(5.3)
     assert r["vergi_payi"] == pytest.approx(10 / 5.3 - 1)
     K = analiz.kisa_liste(T, CFG)
-    assert "392690" in K.index and "870899" not in K.index        # 87: düzenlemeye tabi, listeye girmez
+    assert "392690" in K.index and "870899" not in K.index        # 87: düzenlemeye tabi
+
+
+
+def test_kisa_liste_filtreleri():
+    tr = _df([("853669", 10_000_000, 1_000_000), ("870899", 10_000_000, 1_000_000), ("392690", 10_000_000, 1_000_000),
+              ("848180", 10_000_000, 1_000_000)])
+    tr.loc[tr.cmdCode == "392690", "cmdDesc"] = "Plastics; other articles n.e.c. in chapter 39"
+    ortak = _df([("853669", 2_000_000, 200_000), ("870899", 2_000_000, 200_000), ("392690", 2_000_000, 200_000),
+                 ("848180", 100_000, 10_000)], partner=156)                                   # 848180: Çin payı %1
+    cin = _df([(k, 50_000_000, 10_000_000) for k in ("853669", "870899", "392690", "848180")], flow="X")
+    T = analiz.tablo(tr, ortak, {156: cin}, CFG)
+    K = analiz.kisa_liste(T, CFG)
+    assert list(K.index) == ["853669"]          # 87 düzenlemeye tabi, 392690 sepet kod, 848180 Çin payı düşük
+    assert T.loc["853669", "ad"] == "Priz ve fişler" and bool(T.loc["853669", "insaat"])
 
 
 def test_kucuk_pazar_elenir():
@@ -55,4 +70,4 @@ def test_uctan_uca_demo(tmp_path, monkeypatch):
     monkeypatch.setattr(m, "DATA", tmp_path / "d"); monkeypatch.setattr(m, "RAPOR", tmp_path / "r")
     rapor, mesaj = m.calistir(m._demo_cek, bildir=False)
     assert rapor["taranan_kod"] > 1000 and len(rapor["kisa_liste"]) > 0
-    assert "TAM MALİYET" in mesaj
+    assert "İthalat Fırsatları" in mesaj
