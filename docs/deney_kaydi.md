@@ -49,3 +49,33 @@ Başarısız ve başarılı bütün deneyler burada tutulur. Silinmez. Amaç: ay
 - **Erişim açık:** Akakçe kategori sayfaları; 27 kategoride, kategori başına 32 ürün.
 - **403 veya erişim yok:** Cimri, Hepsiburada, Trendyol, n11, Vatan, itopya, incehesap, epey, PCPartPicker, camelcamelcamel, sahibinden, dolap, pazarama, MediaMarkt, Teknosa, Amazon TR (503). Letgo yalnızca bir JS kabuğu döndürüyor.
 - **Sonuç:** İkinci el (Y7) ve çok mağazalı karşılaştırma (Y5) için otomatik veri yok.
+
+## D5. Yalnızca alış yönlü 12 aylık momentum (ÖN KAYIT: 2026-11-27, çalıştırmadan önce yazıldı)
+
+- **Etiket:** Keşifsel. Literatürden (12 aylık zaman serisi momentumu) esinlenen yerel uyarlama; literatürün tekrarı değildir. Aynı geliştirme verisi D1'de kullanıldı (r252 o bileşiğin parçasıydı).
+- **Kural:**
+  - Her ayın son işlem gününde sinyal: geçmiş 252 iş günü varlık getirisi > aynı 252 günün bileşik net mevduat getirisi (günlük faiz × (1 − stopaj) / 252) → varlık; değilse → TL mevduat.
+  - Uygulama ertesi işlem günü kapanışında. Pozisyon bir sonraki yeniden dengelemeye kadar tutulur.
+- **Maliyet:** Yalnızca pozisyon değişince, `maliyet_yuzde` tek yön. Varlığa girişte ve varlıktan çıkışta ayrı ayrı uygulanır.
+- **Varlıklar:** USD/TRY (dolar tutmak; dolar faizi yok sayılır, aleyhte bir varsayım), BIST 100, XBANK, gram altın.
+  - Endeks performansı gerçekleştirilebilir yatırım performansı değildir: temettü, fon gideri, takip hatası ve tarihsel erişim farkları var.
+- **Dönem:** Her varlığın ilk 252 günlük ısınmasından 2021-12-31'e kadar (geliştirme dönemi). Saklı döneme dokunulmaz.
+- **Karşılaştırma:**
+  - Sürekli TL mevduat.
+  - Sürekli varlık (al-tut).
+  - Aynı başlangıç, aynı maliyet.
+- **Metrikler:**
+  - Bileşik toplam ve yıllıklandırılmış getiri (CAGR).
+  - Mevduata göre bileşik fazla getiri.
+  - Maksimum düşüş (bileşik, nominal TL).
+  - En kötü takvim yılı.
+  - Pozisyon değişimi sayısı.
+  - Varlıkta geçen süre oranı.
+  - Toplam maliyet etkisi.
+- **Önceden yazılan değerlendirme ölçütü:** D5 bir varlıkta **"değer katar"** sayılır, şu iki koşuldan biri sağlanırsa:
+  - (a) CAGR(D5) > CAGR(al-tut) ve CAGR(D5) > CAGR(mevduat).
+  - (b) CAGR(D5) ≥ CAGR(al-tut) − 1 puan ve MaksDüşüş(D5) ≤ 0,7 × MaksDüşüş(al-tut) ve CAGR(D5) > CAGR(mevduat).
+- **Sonuçlara göre:**
+  - Olumsuzsa parametre araması yapılmaz.
+  - Olumluysa yalnızca ileriye dönük gözleme alınır.
+  - Her iki durumda da doğrulanmış yatırım avantajı iddiası yoktur.
