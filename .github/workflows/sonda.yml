@@ -19,10 +19,10 @@ jobs:
       - run: python scripts/sonda.py
       - name: Sonucu sonda-sonuc dalina yaz
         run: |
-          cp sonda/sonuc.txt /tmp/sonuc.txt
+          cp -r sonda /tmp/sonda
           git config user.name "sonda-bot"; git config user.email "sonda-bot@users.noreply.github.com"
           git checkout --orphan sonda-yeni
           git rm -rq --cached . && git clean -fdq
-          cp /tmp/sonuc.txt sonuc.txt
-          git add -f sonuc.txt && git commit -qm "Sonda $(date -u +%FT%H:%MZ)"
+          cp /tmp/sonda/* .
+          git add -f . && git commit -qm "Sonda $(date -u +%FT%H:%MZ)"
           git push -f origin sonda-yeni:sonda-sonuc
