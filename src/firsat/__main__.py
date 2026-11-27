@@ -6,6 +6,7 @@
 """
 import csv
 import json
+import re
 import sys
 from datetime import datetime
 
@@ -123,44 +124,53 @@ def analiz(cfg, fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bugun=None):
             "temalar": sonuc, "alinamayan_semboller": sorted(set(eksik))}, HG
 
 
+KISA_ANLAM = {
+    "GÜÇLÜ": "Zincirin başında güçlü ve yaygın yükseliş var. Geçmişte bu tür hareket mağaza zamlarından önce geldi.",
+    "OLUŞUYOR": "Zincirin başında yükseliş başladı, henüz yaygın değil.",
+    "DÜŞÜŞ": "Zincirin başında yaygın düşüş var; fiyatlar gevşeyebilir, alımı ertelemek lehte olabilir.",
+    "ZAYIFLIYOR": "Zincirin başı geriliyor; fiyat baskısı azalıyor olabilir.",
+}
+
+
+def _ort_getiri(t):
+    g = [x["getiri_3ay"] for x in t["semboller"] if x.get("getiri_3ay") is not None]
+    return sum(g) / len(g) if g else None
+
+
 def tema_metni(t):
-    sk = "veri yok" if t["skor"] is None else f"{t['skor']:+.2f}"
-    s = [f"{ISARET[t['asama']]} {t['ad']}: {t['asama']} (skor {sk}" +
-         (f", 1 ay önce {t['skor_1ay_once']:+.2f}" if t.get("skor_1ay_once") is not None else "") + ")",
-         f"   {t['anlam']}"]
-    ust = ", ".join(f"{x['sembol']} z{x['z']:+.1f}" + (f" ({x['getiri_3ay']:+.0f}% 3 ay)" if x["getiri_3ay"] is not None else "")
-                    for x in t["semboller"][:4])
-    if ust:
-        s.append(f"   Zincir başı: {ust}")
-    if t["haber_orani"] is not None:
-        s.append(f"   Haber: bu hafta {t['haber_bu_hafta']} (normalin {t['haber_orani']:.1f} katı)" + (" ✔ teyit" if t["haber_teyidi"] else ""))
-    elif t["haber_bu_hafta"] is not None:
-        s.append(f"   Haber: bu hafta {t['haber_bu_hafta']} (karşılaştırma için birkaç hafta veri birikmeli)")
-    if t["senin_icin"]:
-        s.append(f"   Senin için: {t['senin_icin']}")
+    s = [f"{ISARET[t['asama']]} {t['ad']}: {t['asama']}"]
+    if t["asama"] in KISA_ANLAM:
+        s.append(KISA_ANLAM[t["asama"]])
+    g = _ort_getiri(t)
+    if g is not None:
+        s.append(f"Üretici ve ham madde fiyatları 3 ayda ortalama %{g:+.0f}.")
+    if t.get("haber_teyidi"):
+        s.append("Haberlerde de konu belirgin şekilde sıklaştı.")
+    if t.get("senin_icin"):
+        s.append(f"Senin için: {t['senin_icin']}")
     return "\n".join(s)
 
 
 def ozet_metni(r):
-    s = [f"🔭 FIRSAT RADARI · haftalık özet · {r['zaman']}",
-         "Zincirin başında (üretici hisseleri, ham madde) olağan dışı hareket olan temalar. İşlem önerisi değildir.", ""]
-    hareketli = [t for t in r["temalar"] if t["asama"] != "SAKİN"]
-    for t in hareketli:
-        s += [tema_metni(t), ""]
-    sakin = [t["ad"] for t in r["temalar"] if t["asama"] == "SAKİN"]
+    one = [t for t in r["temalar"] if t["asama"] in ("GÜÇLÜ", "OLUŞUYOR", "DÜŞÜŞ")]
+    kisa = lambda ad: re.sub(r"\s*\(.*?\)", "", ad)
+    izle = [kisa(t["ad"]) for t in r["temalar"] if t["asama"] in ("İZLEME", "ZAYIFLIYOR")]
+    sakin = [kisa(t["ad"]) for t in r["temalar"] if t["asama"] == "SAKİN"]
+    s = ["🔭 Fırsat Radarı · Haftalık", ""]
+    s.append(f"Bu hafta {len(one)} konu öne çıkıyor." if one else "Bu hafta öne çıkan bir konu yok.")
+    for t in one:
+        s += ["", tema_metni(t)]
+    if izle:
+        s += ["", "İzlemede: " + ", ".join(izle)]
     if sakin:
-        s.append("Sakin: " + ", ".join(sakin))
-    vk = [(t["ad"], v) for t in r["temalar"] for v in t["vaka_testi"]]
+        s += ["", "Sakin: " + ", ".join(sakin)]
+    vk = [v for t in r["temalar"] for v in t["vaka_testi"] if v["sonuc"] in ("yakalandı", "kaçırıldı")]
+    yak = [v for v in vk if v["sonuc"] == "yakalandı"]
     if vk:
-        s += ["", "Radar geçmiş vakalarda ne yapardı (aynı kurallarla):"]
-        for ad, v in vk:
-            if v["sonuc"] == "yakalandı":
-                s.append(f" • {v['vaka']}: perakende sıçramadan {v['olusuyor_onculuk_gun']} gün önce uyarı" +
-                         (f", {v['guclu_onculuk_gun']} gün önce GÜÇLÜ" if v.get("guclu_onculuk_gun") is not None else ""))
-            else:
-                s.append(f" • {v['vaka']}: {v['sonuc']}")
-    if r["alinamayan_semboller"]:
-        s += ["", "Alınamayan semboller: " + ", ".join(r["alinamayan_semboller"])]
+        ort = round(sum(v["olusuyor_onculuk_gun"] for v in yak) / len(yak)) if yak else None
+        s += ["", f"Geçmiş sınama: {len(vk)} krizin {len(yak)} tanesi mağaza zammından" +
+              (f" ortalama {ort} gün önce yakalanırdı." if ort else " önce yakalanamazdı.")]
+    s += ["", "İşlem önerisi değildir."]
     return "\n".join(s)
 
 
@@ -175,10 +185,10 @@ def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bil
     dusen = [t for t in rapor["temalar"] if t["asama"] == "DÜŞÜŞ" and onceki.get(t["tema"]) != "DÜŞÜŞ"]
     if bildir:
         for t in yukselen:
-            telegram.gonder("🔭 FIRSAT RADARI · yeni tema sinyali\n" + tema_metni(t) +
-                            "\n\nNot: Bu, zincirin başında hareket olduğunu söyler; fiyatın mutlaka artacağı anlamına gelmez.")
+            telegram.gonder("🔭 Fırsat Radarı · yeni sinyal\n\n" + tema_metni(t) +
+                            "\n\nBu, zincirin başında hareket olduğunu söyler; fiyatın mutlaka artacağı anlamına gelmez.")
         for t in dusen:
-            telegram.gonder("🔭 FIRSAT RADARI · bolluk işareti\n" + tema_metni(t))
+            telegram.gonder("🔭 Fırsat Radarı · bolluk işareti\n\n" + tema_metni(t))
         if mod == "haftalik":
             telegram.gonder(ozet_metni(rapor))
     durum["asama"] = {t["tema"]: t["asama"] for t in rapor["temalar"]}
