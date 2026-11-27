@@ -136,6 +136,7 @@ def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, b
     e = cfg["esik"]
     bugun = pd.Timestamp(bugun or pd.Timestamp.today().normalize())
     kat = [k for t in cfg["temalar"].values() for k in (t.get("raf") or {}).get("kategoriler", [])]
+    kat += [k for k in cfg.get("raf_izleme", []) if k not in kat]
     if not kat:
         return rapor
     G, alinamayan = raf.kaydet(_csv_oku("raf.csv"), kat, bugun, raf_fn, bekle)
@@ -175,6 +176,16 @@ def raf_adimi(cfg, rapor, fiyat_fn=veri.fiyat_cek, raf_fn=raf.cek, bugun=None, b
     K = raf.karne_guncelle(_csv_oku("karne.csv"), ozet, bugun, e, mev, kur, model_surumu=SURUM)
     K.to_csv(DATA / "karne.csv", index=False)
     rapor["karne"] = K.to_dict("records")
+    rapor["raf_izleme"] = []
+    for k in cfg.get("raf_izleme", []):
+        tl = raf.endeks(G, k)
+        usd = pd.Series(dtype=float)
+        if not tl.empty and not kur.empty:
+            kk = kur.reindex(tl.index, method="ffill")
+            if kk.notna().all():
+                usd = tl / kk * float(kk.iloc[0])
+        rapor["raf_izleme"].append({"kategori": k, "gun": raf.gun_sayisi(tl),
+                                    "tl_30": raf.degisim(tl, 30), "usd_30": raf.degisim(usd, 30)})
     rapor["raf_alinamayan"] = alinamayan
     return rapor
 

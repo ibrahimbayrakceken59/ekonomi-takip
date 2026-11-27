@@ -1,5 +1,5 @@
 {
- "parmak_izi": "13dc3b3388a3aa3daf00f153ff32bffaf415c488381ff8f620af4a6f4fa88056",
+ "parmak_izi": "31e0234e344eaff96fb0424f2113069edb8d6f6b1394350059e6c88c1796733c",
  "gecmis": [
   {
    "tarih": "2026-11-27",
@@ -10,6 +10,11 @@
    "tarih": "2026-11-27",
    "parmak_izi": "13dc3b3388a3aa3daf00f153ff32bffaf415c488381ff8f620af4a6f4fa88056",
    "gerekce": "GPT tur 3 denetimi: kilit kapsamına karar/ölçüm kaynak dosyaları eklendi; test_motoru ham/fazla getiri ayrımı, canlı sınıfla öncülük, saklı dönemin hesaplanmaması; karnede giriş faizi kilidi ve tamamlanan kaydın dondurulması. Model parametreleri (eşik, ağırlık, ufuk) DEĞİŞMEDİ."
+  },
+  {
+   "tarih": "2026-11-27",
+   "parmak_izi": "31e0234e344eaff96fb0424f2113069edb8d6f6b1394350059e6c88c1796733c",
+   "gerekce": "Ön kayıt belgesi (docs/on_kayit_2027_01.md) kilit kapsamına alındı; GPT tur 4 düzeltmeleri işlendi. Model parametreleri değişmedi."
   }
  ]
 }

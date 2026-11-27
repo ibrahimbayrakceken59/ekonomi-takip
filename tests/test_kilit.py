@@ -9,7 +9,7 @@ import yaml
 
 KOK = Path(__file__).resolve().parents[1]
 KAYNAKLAR = ["src/ekotakip/sinyal.py", "src/ekotakip/test_motoru.py", "src/ekotakip/analiz.py",
-             "src/ekotakip/teknik.py", "src/firsat/skor.py", "src/firsat/raf.py"]
+             "src/ekotakip/teknik.py", "src/firsat/skor.py", "src/firsat/raf.py", "docs/on_kayit_2027_01.md"]
 
 
 def parmak_izi():

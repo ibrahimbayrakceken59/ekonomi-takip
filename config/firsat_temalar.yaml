@@ -146,6 +146,13 @@ temalar:
       - {ad: "Pandemi navlun krizi", perakende_baslangic: "2021-03-01"}
     senin_icin: "İthal malzeme (armatür, vitrifiye, elektronik) fiyatı ve teslim süresi."
 
+# Sadece KAYIT için izlenen raf kategorileri (temaya bağlı değil, bildirim üretmez).
+# Amaç: geçmiş veri birikimi. Kur geçişi (Y1), önceden ilan edilen vergi/harç adımları (Y2) ve mevsimsellik (Y9)
+# hipotezleri geçmiş raf verisi olmadan sınanamaz; veri bugünden birikmezse ileride sınamak mümkün olmaz.
+raf_izleme: [cep-telefonu, laptop-notebook, tablet, televizyon, monitor, islemci, anakart, power-supply,
+             usb-bellek, akilli-saat, klima, kombi, buzdolabi, camasir-makinesi, bulasik-makinesi,
+             elektrikli-supurge, lastik, aku, gunes-paneli, jenerator, matkap, bisiklet, zeytinyagi, bebek-mamasi]
+
 # Eşikler önceden sabitlenmiştir; geçmiş vakalara bakılarak DEĞİŞTİRİLMEZ.
 esik:
   pencere_gun: 63          # zincir başı hareketi: son 3 aylık getiri
