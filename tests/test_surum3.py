@@ -80,3 +80,16 @@ def test_veri_soku_normalde_sessiz():
     s = pd.Series(60000 + rng.normal(0, 800, 200).cumsum(), index=idx)
     s.iloc[-1] = s.iloc[-2] + 100
     assert uyari.veri_soklari({"ham": {167: s}}) == []
+
+
+def test_ileri_kayit_gelecege_bakar_geriye_uydurmaz():
+    from ekotakip import teknik
+    idx = pd.bdate_range("2026-01-01", periods=60)
+    f = pd.Series(np.linspace(100, 130, 60), index=idx)
+    a = [{"varlik": "bist100", "tarih": "2026-01-01", "fiyat": 100.0, "trend_skor": 1.2, "makro_skor": -1.5, "birlesik": "al"}]
+    K = teknik.ileri_kayit([], a, {"bist100": f[:10]})
+    assert K[0]["getiri"] is None                          # ufuk dolmadı
+    K = teknik.ileri_kayit(K, a, {"bist100": f})            # aynı gün ikinci kez eklenmez
+    assert len(K) == 1 and K[0]["getiri"] > 0
+    o = teknik.ileri_ozet(K)
+    assert o["trend"]["isabet"] == 1.0 and o["makro"]["isabet"] == 0.0

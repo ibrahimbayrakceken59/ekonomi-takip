@@ -38,6 +38,10 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
         depo.durum_yaz("teknik_test", teknik.karsilastir(sonuc)); depo.durum_yaz("model_surum", SURUM)
     S = sinyal.sinyaller(sonuc, istat)
     R = sonuc["R"]; F = sonuc["F"]
+    tk = teknik.analiz(sonuc)
+    ileri = teknik.ileri_kayit(depo.durum_al("teknik_ileri", []), tk,
+                               {v: sonuc["fiyat"][fk] for v, fk in teknik.FIYAT.items() if fk in sonuc["fiyat"]})
+    depo.durum_yaz("teknik_ileri", ileri)
     rapor = {
         "zaman": pd.Timestamp.now(tz="Europe/Istanbul").strftime("%Y-%m-%d %H:%M"), "mod": mod,
         "rejim": R.iloc[-1].idxmax() if len(R) else "R1",
@@ -50,7 +54,7 @@ def akis(depo, mod="gunluk", topla_=True, bildir=True):
         "son_degerler": _son_degerler(depo),
         "surum": SURUM, "veri_tespitleri": {str(k): v for k, v in sonuc.get("tespit", {}).items()},
         "katalog": {"toplam": len(degiskenler()), "aktif": sum(1 for v in degiskenler() if v["durum"] in ("aktif", "aktif-kod-kesfi"))},
-        "teknik": teknik.analiz(sonuc), "teknik_test": depo.durum_al("teknik_test", []),
+        "teknik": tk, "teknik_test": depo.durum_al("teknik_test", []), "teknik_ileri": teknik.ileri_ozet(ileri),
         "revizyon_sayisi": int(depo.con.execute("SELECT COUNT(*) FROM revizyon").fetchone()[0]),
     }
     RAPOR.mkdir(exist_ok=True)

@@ -152,3 +152,40 @@ def karsilastir(sonuc):
                               "baslangic": str(gd.min().date()) if len(gd) else None,
                               "bitis": str(gd.max().date()) if len(gd) else None})
     return rapor
+
+
+def ileri_kayit(kayit, analiz_cikti, fiyatlar, ufuk_gun=28):
+    """İLERİYE DÖNÜK TEST: geçmiş veride denenmiş ve elenmiş trend katmanına ikinci şans, ama dürüst biçimde.
+    Her çalışmada o günkü trend, makro ve birleşik kararı (veri tarihiyle) kaydeder; ufuk dolunca gerçekleşen
+    getiriyi yazar. Parametreler değiştirilmez; yalnızca gelecekte ne olduğuna bakılır (geçmişe uydurma yok).
+    kayit: önceki liste; analiz_cikti: analiz() çıktısı; fiyatlar: {varlik: pd.Series}."""
+    K = {(k["varlik"], k["tarih"]): k for k in (kayit or [])}
+    for a in analiz_cikti:
+        anahtar = (a["varlik"], a["tarih"])
+        if anahtar not in K:
+            K[anahtar] = {"varlik": a["varlik"], "tarih": a["tarih"], "fiyat": a["fiyat"],
+                          "trend": int(np.sign(a["trend_skor"])) if abs(a["trend_skor"]) >= _ayar()["trend_esik"] else 0,
+                          "makro": None if a["makro_skor"] is None else int(np.sign(a["makro_skor"])),
+                          "birlesik": a["birlesik"], "getiri": None}
+    for k in K.values():
+        if k["getiri"] is not None:
+            continue
+        f = fiyatlar.get(k["varlik"])
+        if f is None or f.empty:
+            continue
+        sonra = f[f.index >= pd.Timestamp(k["tarih"]) + pd.Timedelta(days=ufuk_gun)]
+        if len(sonra):
+            k["getiri"] = round(float((sonra.iloc[0] / k["fiyat"] - 1) * 100), 2)
+            k["bitis"] = str(sonra.index[0].date())
+    return sorted(K.values(), key=lambda k: (k["tarih"], k["varlik"]))
+
+
+def ileri_ozet(kayit):
+    """Ufku dolmuş kayıtlarda trend ve makro yönünün isabeti (yön doğru mu)."""
+    biten = [k for k in kayit if k.get("getiri") is not None]
+    out = {"kayit": len(kayit), "biten": len(biten)}
+    for ad in ("trend", "makro"):
+        L = [k for k in biten if k.get(ad)]
+        if L:
+            out[ad] = {"n": len(L), "isabet": round(sum(np.sign(k["getiri"]) == k[ad] for k in L) / len(L), 2)}
+    return out
