@@ -79,3 +79,10 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - Kalibrasyonda seçilim yanlılığına karşı dört grup izlenir: B'nin yüksek puan verdikleri, eşiğe yakınlar, reddettikleri ve basit bir kuralın seçtiği referans adaylar. İşlem gerektirmeyen sonuçlar sonraki piyasa gözlemiyle izlenir.
 - B başarısı ayrıca: alternatiflere göre karar üstünlüğü, kaçırılan fırsat, yanlış aday, insan zamanı, araştırma maliyeti, gerçekleşebilir net değer.
 - G3 notu: yapay zekânın düşürdüğü eşleştirme maliyeti herkese açıksa avantaj kalıcı değildir; kalıcı avantaj ticarileşmemiş bir girdiden gelmeli (veri erişimi, dil, yerel bilgi, güven).
+
+## Gemini değerlendirmesi (29 Kasım)
+- Gemini, sonuçlarımızı görmeden önerdiği 5 mekanizmanın 4'ünde bizim denediğimiz aileye düştü; ikinci aşamada da kendi ifadesiyle "çerçevenize yaklaştı". Model yakınsamasına dair ilk veri noktası; nedeni (eğitim kalıbı / gerçek uygunluk / normatif dar alan) henüz ayrılamadı.
+- Eklenen kapı **G0 — Talep sinyali:** ürün veya veri hazırlanmadan önce hedef alıcıdan somut bir ödeme ya da ihtiyaç sinyali gerekir.
+- R6 ve R7 düşük öncelikte; veri birikmeden başlatılmaz.
+- Türkiye D4 için yeni ipucu: stok farkından satış tahmini. Emparator ve benzeri araçlar Trendyol, Hepsiburada, N11 ve Amazon TR için bu yöntemle tahmini satış gösteriyor (tahmin, kayıt değil). Sistem Akakçe sepetinde zaten `stok_adet_alt_sinir` ve `en_dusuk_stok` topluyor; ancak satıcı bazında değil ve "100+" gibi sansürlü değerler var. 28 Aralık sonrası R1'de: satıcı bazında günlük stok kaydının değeri değerlendirilir (yeniden stoklama farkı karıştırır).
+- Gemini öngörüsü (5 Aralık): 0 satış %85, 1 satış %12, ≥2 satış %3.
