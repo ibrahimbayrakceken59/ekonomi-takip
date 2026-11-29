@@ -96,3 +96,26 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - **28 Aralık sonrası tek pilot:** İbrahim'in zaten vereceği gerçek bir satın alma kararında, sistemin zamanlama önerisi kayda geçirilir ve sonuçla karşılaştırılır. Yeni veri toplama ya da hesap açma gerektirmez.
 - Tartışma bu turla kapatıldı. Yeni turu ancak yeni gözlem (5 Aralık Gumroad kaydı, 28 Aralık verisi) açar.
 - Kapanış notları (GPT): gelir ve tasarruf ayrı başarı ölçütleridir; tek başarılı satın alma kararı genel üstünlüğü kanıtlamaz; kişisel pilot küresel araştırmadan vazgeçmek değildir; hızlı kapanan fırsatlar değersiz değil, yalnızca operasyonel kapasite nedeniyle dışarıda. Her bileşen ekonomik katkısıyla değerlendirilir; karmaşıklık kendi başına gerekçe değildir. Üçlü mutabakat bilimsel doğrulama değil, neyin nasıl sınanacağına dair anlaşmadır.
+
+## 30 Kasım 2026 — ABD D4 kaynakları: erişim sondası ve Reverb kalibrasyonu
+
+İbrahim'in sorusu: "ABD'de gerçekleşmiş işlem verisi varsa neden kullanmıyoruz?" Sunucudan (GitHub Actions) ölçülen sonuç:
+
+| Kaynak | Sonuç | Not |
+|---|---|---|
+| eBay satılmış ilanlar (HTML) | 403 | Satış geçmişi API'si (Marketplace Insights) sınırlı sürüm, yalnızca onaylı ortaklar |
+| BrickLink satış rehberi (HTML) | 202, boş gövde (bot kontrolü) | API'si hesap + kayıtlı sabit IP ister; Actions IP'leri değişken |
+| Keepa | denenmedi | API ücretli, giriş planı €49/ay; ücretsiz katman yok |
+| Discogs | pazar istatistiği ve sürüm detayı anahtarsız 200 (ilan sayısı, en düşük fiyat, have/want) | satış geçmişi sayfası 403 |
+| **Reverb** | **anahtarsız 200; `show_only_sold=true` satılmış ilanları ve toplamını veriyor; ilan detayında live/sold durumu** | satış tarihi alanı yok → günlük gözlemle bulunur |
+| Census perakende | FRED zaten bağlı (anahtarlı API) | toplam düzey, ürün düzeyi değil |
+
+Karar: Reverb, "stok/ilan düşüşü → satış" vekilinin doğrulanabildiği ilk ücretsiz pazar. Akakçe'de stok düşüşünün satış mı ilan kaldırma mı olduğu ayrılamıyor; Reverb ikisini ayrı gösteriyor.
+
+Kurulum (30 Kasım): `scripts/reverb_kalibrasyon.py`, `.github/workflows/reverb.yml` (günlük 09:10 TSİ), veri `reverb-veri` dalında. 10 sorgu (pedal, gitar, mikrofon, ses kartı, davul makinesi), 500 ilanlık kohort.
+- vekil = canlı ilan toplamının günlük değişimi
+- gerçek = satılmış toplamının günlük artışı + kohortta kaybolan ilanların sold/ended/silindi ayrımı
+
+Ön kayıtlı soru (30 gün veri sonrası, ~1 Ocak 2027): Kohortta kaybolan ilanların yüzde kaçı gerçekten "sold"? Canlı ilan değişimi ile günlük satış artışı arasındaki ilişki sorgu bazında ne kadar güçlü? Oran düşükse (çoğu kayıp satış değilse) Akakçe stok vekili ham haliyle satış ölçüsü sayılamaz; düzeltme katsayısı gerekir.
+
+Kapsam notu: 28 Aralık duraklaması kilitli makro/raf modülleri için geçerli kalır; bu toplayıcı ayrı ve salt okuma. İbrahim'in açık talebiyle başlatıldı.
