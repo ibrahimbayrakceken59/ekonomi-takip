@@ -24,6 +24,7 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - **R1** Veri kalitesi ve gözlem kapsamı denetimi (kaynak başına: gözlenen/gözlenmeyen değişkenler, seçilim, gecikme, eksik veri).
 - **R2** Yapay olay enjeksiyonu: ani sıçrama, kademeli artış, kampanya, kur şoku, en ucuz satıcının çekilmesi, stok kaybı, eksik veri, hatalı eşleştirme. Ölçüt: yakalama, yanlış alarm, gecikme, en küçük saptanabilir etki, eksik veriye dayanıklılık.
 - **R3** Mevcut raf verisinde kaçırılmış olayların keşifsel analizi. Olay tanımı (aday: 30 günde ≥%15, aynı SKU, satın alınabilir fiyat, örtüşen hareketler tek sayılır, kur/ürün kaynaklı ayrımı, ortak şok bağımsız sayılmaz, alarm olaydan önce mi sonra mı) analizden **önce** kaydedilir. Sonuç keşifsel etiketlidir.
+  - R3 ön adımı (29 Kasım ekleme): tek bir sondayla Akakçe'nin sepet ürünleri için geçmiş fiyat serisi verip vermediği kontrol edilir. Veriyorsa R3 yıllık geçmişte E1 düzeyinde yapılabilir (yalnızca bugün listelenen ürünler, satıcı ve stok bilgisi yok, hayatta kalan yanlılığı belirtilir). Vermiyorsa R3 toplanan veriyle sınırlı kalır.
 - **R4** Gerçek alışveriş kayıtları (oluşursa): yalnızca işlem doğrulaması (ödenebilir fiyat, bulunabilirlik, teslimat). Model doğrulaması ya da karşıolgusal kazanç olarak sunulmaz. Veri için alışveriş yapılmaz.
 - **R5** Farklı gözlem kanalı kullanan ikinci dedektör pilotu; birincinin sinyallerini görmeden çalışır. Amacı doğrulamak değil, yanlışlamak.
 - **R6** Varsayımlar savunulabilirse sınırlı olay evreninde yakalama oranı tahmini (yakala-tekrar yakala; küçük örneklemde Chapman: N̂ = (n1+1)(n2+1)/(m+1) − 1). Ortak olay sayısı sıfır ya da çok düşükse toplam tahmini üretilmez. Heterojen görünürlük ve dedektör bağımlılığı belirtilir. Üç ya da daha fazla dedektör de görünürlük yanlılığını kendiliğinden çözmez; R6 koşullu kalır.
@@ -36,3 +37,9 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 ## Kayıtlı öngörüler (kontrol: 5 Aralık 2026 23:59 TSİ, Gumroad kayıtları)
 - Claude: veri seti ürünü 0 satış (%90). Ek: ≥30 görüntülenme olur ve satış 0 kalırsa darboğaz yalnızca erişim değildir.
 - GPT-P01: 0 satış (%95), yeni tanıtım/fiyat değişikliği/müşteri teması yapılmaması koşuluyla.
+
+## Tarihsel yeniden oynatma değerlendirmesi (29 Kasım)
+- Makro ve Resmî Gazete için kronolojik yeniden oynatma zaten yapıldı (test_motoru: ısınma, t anındaki bilgi, saklı dönem sınırı; D1, D2, D5/D5.1, D7). Yeni bir simülatör kurulmaz.
+- Bilinen eksik: makro yeniden oynatma bugünkü revize edilmiş verilerle yapıldı; revizyon tablosu yalnızca toplamanın başladığı günden itibaren kayıt tutuyor.
+- Raf modülü için geçmiş satıcı, stok ve teslimat koşulları yeniden kurulamaz; yeniden oynatma en fazla E1 düzeyinde olabilir.
+- Ekonomik üstünlük, karar kalitesi, E3 ve işlem doğrulaması için ileriye dönük veri zorunluluğu kalkmaz.
