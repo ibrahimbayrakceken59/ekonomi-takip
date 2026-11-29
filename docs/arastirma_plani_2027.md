@@ -19,12 +19,14 @@ Bu belge kilit kapsamında değildir; üretim sistemini, sepeti, eşikleri ve ö
 E1 yakalama oranı E3 başarısı olarak sunulmaz. Gözlem başarısı ile erken uyarı başarısı ayrı ölçülür.
 
 ## Sıra (her adım bir öncekinin yeterli sonucuna bağlı)
+R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan önce beklenen bilgi değeri ve veri yeterliliği yeniden değerlendirilir.
+
 - **R1** Veri kalitesi ve gözlem kapsamı denetimi (kaynak başına: gözlenen/gözlenmeyen değişkenler, seçilim, gecikme, eksik veri).
 - **R2** Yapay olay enjeksiyonu: ani sıçrama, kademeli artış, kampanya, kur şoku, en ucuz satıcının çekilmesi, stok kaybı, eksik veri, hatalı eşleştirme. Ölçüt: yakalama, yanlış alarm, gecikme, en küçük saptanabilir etki, eksik veriye dayanıklılık.
 - **R3** Mevcut raf verisinde kaçırılmış olayların keşifsel analizi. Olay tanımı (aday: 30 günde ≥%15, aynı SKU, satın alınabilir fiyat, örtüşen hareketler tek sayılır, kur/ürün kaynaklı ayrımı, ortak şok bağımsız sayılmaz, alarm olaydan önce mi sonra mı) analizden **önce** kaydedilir. Sonuç keşifsel etiketlidir.
 - **R4** Gerçek alışveriş kayıtları (oluşursa): yalnızca işlem doğrulaması (ödenebilir fiyat, bulunabilirlik, teslimat). Model doğrulaması ya da karşıolgusal kazanç olarak sunulmaz. Veri için alışveriş yapılmaz.
 - **R5** Farklı gözlem kanalı kullanan ikinci dedektör pilotu; birincinin sinyallerini görmeden çalışır. Amacı doğrulamak değil, yanlışlamak.
-- **R6** Varsayımlar savunulabilirse sınırlı olay evreninde yakalama oranı tahmini (yakala-tekrar yakala; küçük örneklemde Chapman: N̂ = (n1+1)(n2+1)/(m+1) − 1). Ortak olay sayısı sıfır ya da çok düşükse toplam tahmini üretilmez. Heterojen görünürlük ve dedektör bağımlılığı belirtilir.
+- **R6** Varsayımlar savunulabilirse sınırlı olay evreninde yakalama oranı tahmini (yakala-tekrar yakala; küçük örneklemde Chapman: N̂ = (n1+1)(n2+1)/(m+1) − 1). Ortak olay sayısı sıfır ya da çok düşükse toplam tahmini üretilmez. Heterojen görünürlük ve dedektör bağımlılığı belirtilir. Üç ya da daha fazla dedektör de görünürlük yanlılığını kendiliğinden çözmez; R6 koşullu kalır.
 - **R7** Yeterli ileriye dönük sonuç varsa: tahmin hatalarının yapısından aday değişken. Karşılaştırma: A mevcut model, B rastgele değişken, C teoriye göre seçilmiş değişken, D hata yapısından seçilmiş değişken. D'nin seçim verisi doğrulamada kullanılmaz. Başarı ölçütü tahmin değil, karar kalitesi (karne, başabaş iskonto, mevduat).
 
 ## Sessiz radar için olası sonuçlar
