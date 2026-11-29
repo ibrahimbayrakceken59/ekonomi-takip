@@ -51,6 +51,11 @@ def pricecharting():
     fiyat, satis = [], []
     for q in PC_SEPET:
         r = get("https://www.pricecharting.com/search-products", {"q": q, "type": "prices"}); time.sleep(4)
+        if r is not None and r.ok and "VGPC.chart_data" not in r.text:
+            m0 = re.search(r'href="((?:https://www\.pricecharting\.com)?/game/[^"#?]+)"', r.text)
+            if m0:
+                u0 = m0.group(1); u0 = u0 if u0.startswith("http") else "https://www.pricecharting.com" + u0
+                r = get(u0); time.sleep(4)
         if r is None or not r.ok or "VGPC.chart_data" not in r.text: fiyat.append([BUGUN, q, "", "", "", "", "", "", "BULUNAMADI"]); continue
         t = r.text; url = r.url.split("?")[0]
         m = re.search(r"VGPC\.chart_data\s*=\s*(\{.*?\});", t, re.S)
@@ -86,7 +91,7 @@ def tahmin_piyasasi():
         r = get("https://api.elections.kalshi.com/trade-api/v2/markets", p, BOT); time.sleep(1)
         if r is None or not r.ok: break
         j = r.json()
-        for x in j.get("markets", []): ks += float(x.get("volume_24h") or 0); kn += 1
+        for x in j.get("markets", []): ks += float(x.get("volume_24h_fp") or x.get("volume_24h") or 0); kn += 1
         cur = j.get("cursor")
         if not cur: break
     ekle("tahmin_piyasasi", ["tarih", "polymarket_ilk500_24s_usd", "polymarket_n", "kalshi_24s_kontrat", "kalshi_n"], [[BUGUN, round(pm), n, round(ks), kn]])
@@ -144,22 +149,23 @@ def makro():
     n = len(sat)
     # NY Fed küresel tedarik zinciri baskı endeksi
     try:
-        import openpyxl
+        import pandas as pd
         r = get("https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx", None, BOT)
-        wb = openpyxl.load_workbook(io.BytesIO(r.content), read_only=True, data_only=True)
-        ws = wb[wb.sheetnames[-1]] if "GSCPI Monthly Data" not in wb.sheetnames else wb["GSCPI Monthly Data"]
-        rows = [x for x in ws.iter_rows(values_only=True) if x and isinstance(x[1], (int, float))]
-        if rows:
-            d0, v0 = rows[-1][0], rows[-1][1]
-            ekle("makro", ["kayit", "kaynak", "seri", "donem", "deger"], [[BUGUN, "NYFED", "GSCPI", str(d0)[:10], v0]]); n += 1
+        xl = pd.read_excel(io.BytesIO(r.content), sheet_name=None, header=None)
+        ad = next((k for k in xl if "Monthly" in k), list(xl)[-1]); df = xl[ad]
+        df = df[pd.to_numeric(df.iloc[:, 1], errors="coerce").notna()]
+        d0, v0 = df.iloc[-1, 0], float(df.iloc[-1, 1])
+        ekle("makro", ["kayit", "kaynak", "seri", "donem", "deger"], [[BUGUN, "NYFED", "GSCPI", str(d0)[:10], round(v0, 3)]]); n += 1
     except Exception as e:
         log.append(f"  gscpi: {type(e).__name__} {e}")
     # IMF WEO tahmin anlık görüntüsü (pazartesi) — revizyonlar izlenir
+    IMF_ULKE = {"TUR", "USA", "CHN", "DEU", "JPN", "GBR", "IND", "BRA", "RUS", "SAU"}
     if NOW.weekday() == 0 or not (D / "imf_weo.csv").exists():
         im = []
         for gost in ["NGDP_RPCH", "PCPIPCH"]:
             r = get(f"https://www.imf.org/external/datamapper/api/v1/{gost}/TUR/USA/CHN/DEU/JPN/GBR/IND/BRA/RUS/SAU", None, BOT)
             for c, seri in r.json().get("values", {}).get(gost, {}).items():
+                if c not in IMF_ULKE: continue
                 for yil in [str(NOW.year - 1), str(NOW.year), str(NOW.year + 1), str(NOW.year + 2)]:
                     if yil in seri: im.append([BUGUN, gost, c, yil, seri[yil]])
         ekle("imf_weo", ["anlik", "gosterge", "ulke", "yil", "deger"], im); n += len(im)
