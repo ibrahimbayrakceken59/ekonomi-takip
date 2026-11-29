@@ -53,3 +53,18 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
   - Yurt dışı veri üç ayrı hipotez için kullanılır: H1 küresel şok perakendeye gecikmeli yansır; H2 Türkiye gecikmesi farklıdır; H3 Türkiye gecikmesi bireysel kazanç sağlar (yerel işlem koşulu gerekir).
   - Sistemli toplama öncesi Cimri/Akakçe kullanım koşulları kontrol edilir; tarayıcı yolu kullanıcının bilgisayarı açıkken çalışır.
 - Kapsam genişletme (GPT, 29 Kasım): coğrafi sınır yok; sınırlar sermaye, Türkiye'den erişilebilirlik, hukuki uygulanabilirlik, işlem maliyeti, net kazanç, risk, kanıt kalitesi. Aday pilot: aynı üretici parça numarasında Türkiye (Cimri/Akakçe) ile ABD/AB fiyatı; iki yönlü (ithal ve ihraç); mümkünse liste fiyatı yerine gerçekleşmiş satış fiyatı (ör. eBay satılmış ilanlar).
+
+## Küresel veri kaynakları karşılaştırması (29 Kasım; doğrulama durumu belirtilmiştir)
+| Kaynak | Veri türü | Geçmiş | Erişim / maliyet | Durum |
+|---|---|---|---|---|
+| eBay Product Research | Gerçekleşmiş satış fiyatı (Best Offer dahil), satış oranı, kargo; tüm eBay pazarları | 3 yıl | Ücretsiz, ama Seller Hub gerekir; masaüstünde en az bir satış şartı | Doğrulandı. Verilere hak tanınmaz; sistemli dışa aktarım için uygun değil, elle araştırma için |
+| Keepa (Amazon) | Fiyat, teklif, satış sırası, stok | Uzun | API en az €49/ay, ücretsiz katman yok | Doğrulandı (ikincil kaynak). Şimdilik abonelik yok |
+| Cimri / Akakçe (TR) | Liste fiyatı geçmişi | 30 gün – 1 yıl | Tarayıcıdan; sunucudan 403 | Cimri doğrulandı; kullanım koşulları kontrol edilecek |
+| idealo MCP (DE, AT, UK, FR, IT, ES) | Teklifler, 30 günlük fiyat geçmişi | 30 gün | MCP | Doğrulanmadı |
+| geizhals, PCPartPicker, Kakaku | Liste fiyatı geçmişi | Değişken | Sunucudan 403 (geizhals, PCPP); tarayıcı gerekir | Kısmen |
+| DRAMeXchange / TrendForce | DRAM–NAND spot ve sözleşme | Uzun (üyelik) | Kısmi ücretsiz | Doğrulanmadı |
+| UN Comtrade | HS düzeyinde ticaret | Uzun | API | HS6 dersi (D3) geçerli: SKU kanıtı değil |
+| Ek öneri: Google Trends | Ülkelere göre talep ilgisi | 2004– | Ücretsiz | Talep tarafı gözlem kanalı; doğrulanacak |
+| Ek öneri: ALFRED (FRED arşivi) | ABD serilerinin yayım anı değerleri | Uzun | Ücretsiz | Makro revizyon sorununa ABD tarafında çözüm; doğrulanacak |
+
+İlke: Finansal piyasalar araştırma kapsamında olabilir, ancak mevcut kanıt (D1, D2, D5 olumsuz; makro dondurulmuş) dikkate alınır ve yeni bir mekanizma olmadan yeniden açılmaz. Bildirimler "işlem önerisi değildir" kuralına bağlı kalır.
