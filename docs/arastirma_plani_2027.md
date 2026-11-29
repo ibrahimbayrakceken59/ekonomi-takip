@@ -43,3 +43,9 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - Bilinen eksik: makro yeniden oynatma bugünkü revize edilmiş verilerle yapıldı; revizyon tablosu yalnızca toplamanın başladığı günden itibaren kayıt tutuyor.
 - Raf modülü için geçmiş satıcı, stok ve teslimat koşulları yeniden kurulamaz; yeniden oynatma en fazla E1 düzeyinde olabilir.
 - Ekonomik üstünlük, karar kalitesi, E3 ve işlem doğrulaması için ileriye dönük veri zorunluluğu kalkmaz.
+
+## Geçmiş fiyat kaynakları sondası (29 Kasım, sonuç: `sonda-sonuc` dalı)
+- Akakçe ürün sayfası HTML'inde fiyat geçmişi verisi bulunamadı.
+- Wayback Machine: akakce.com/ram ve /ssd için 0, /ekran-karti için yalnızca 2008–2012 arası 10 görüntü. Kullanılamaz.
+- Cimri, geizhals.de, PCPartPicker: sunucudan (GitHub Actions) 403. Kullanıcının tarayıcısından okunabilir olabilir; denenmedi.
+- Karar: Yurt dışı raf geçmişi Türkiye'deki gecikme mekanizmasını sınamaz (kur, ithalat, distribütör yapısı farklı). Yalnızca R2 için gerçek fiyat biçimli test serisi olarak kullanılabilir; düşük öncelik.
