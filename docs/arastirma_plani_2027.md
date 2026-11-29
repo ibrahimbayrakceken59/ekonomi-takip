@@ -68,3 +68,10 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 | Ek öneri: ALFRED (FRED arşivi) | ABD serilerinin yayım anı değerleri | Uzun | Ücretsiz | Makro revizyon sorununa ABD tarafında çözüm; doğrulanacak |
 
 İlke: Finansal piyasalar araştırma kapsamında olabilir, ancak mevcut kanıt (D1, D2, D5 olumsuz; makro dondurulmuş) dikkate alınır ve yeni bir mekanizma olmadan yeniden açılmaz. Bildirimler "işlem önerisi değildir" kuralına bağlı kalır.
+
+## Rol seviyeleri ve kapılar (29 Kasım mutabakatı)
+- A: pasif gözlem (mevcut sistem). B: aktif keşif, işlem adayı üretir, taahhüt yok. C: insan onaylı piyasa katılımı.
+- Kapılar: G1 gözlemlenebilirlik, G2 Türkiye'den erişim, G3 avantaj neden rekabetle kapanmıyor, G4 doğrulanabilirlik, G5 ölçek (net değer > insan zamanı + operasyon).
+- 28 Aralık sorusu: "Sistem piyasaya doğrudan katılmadan, ekonomik değeri olan işlem adaylarını ne ölçüde keşfedip doğrulayabilir?"
+- Sınır: B arz ve maliyet tarafını doğrulayabilir; ödeme isteğini yalnızca karşılaştırılabilir D4 verisiyle (eBay, BrickLink vb.) dolaylı tahmin edebilir.
+- Pilot tasarımı: sabit dönemde B adayları üretilir; her biri için D4 benzerlerinden ödeme isteği aralığı önceden kaydedilir; yalnızca insan onayıyla, küçük C testleri sonuçla karşılaştırılır. Ölçüt: B tahminlerinin kalibrasyonu.
