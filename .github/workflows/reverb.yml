@@ -1,0 +1,36 @@
+name: Reverb kalibrasyon
+on:
+  schedule:
+    - cron: "10 6 * * *"      # her gün 09:10 TSİ (sunucu yoğunluğundan uzak saat)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reverb
+  cancel-in-progress: false
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Önceki veriyi reverb-veri dalından al
+        run: |
+          mkdir -p data/reverb
+          if git fetch -q origin reverb-veri 2>/dev/null; then
+            git archive FETCH_HEAD data/reverb | tar -x || true
+          fi
+      - run: python scripts/reverb_kalibrasyon.py
+      - name: reverb-veri dalına yaz
+        run: |
+          cp -r data/reverb /tmp/reverb
+          git config user.name "reverb-bot"; git config user.email "reverb-bot@users.noreply.github.com"
+          git checkout -q --orphan reverb-yeni
+          git rm -rq --cached . && git clean -fdq
+          mkdir -p data && cp -r /tmp/reverb data/reverb
+          git add -f data/reverb && git commit -qm "Reverb $(date -u +%F)"
+          git push -f origin reverb-yeni:reverb-veri
