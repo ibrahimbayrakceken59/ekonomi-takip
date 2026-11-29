@@ -1,0 +1,34 @@
+name: Kuresel gozlem
+on:
+  schedule:
+    - cron: "40 4 * * *"      # her gün 07:40 TSİ
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kuresel
+  cancel-in-progress: false
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests openpyxl
+      - name: Önceki veriyi kuresel-veri dalından al
+        run: |
+          mkdir -p data/kuresel
+          if git fetch -q origin kuresel-veri 2>/dev/null; then git archive FETCH_HEAD data/kuresel | tar -x || true; fi
+      - run: python scripts/kuresel.py
+      - name: kuresel-veri dalına yaz
+        run: |
+          cp -r data/kuresel /tmp/kuresel
+          git config user.name "kuresel-bot"; git config user.email "kuresel-bot@users.noreply.github.com"
+          git checkout -q --orphan kuresel-yeni
+          git rm -rq --cached . && git clean -fdq
+          mkdir -p data && cp -r /tmp/kuresel data/kuresel
+          git add -f data/kuresel && git commit -qm "Kuresel $(date -u +%F)"
+          git push -f origin kuresel-yeni:kuresel-veri
