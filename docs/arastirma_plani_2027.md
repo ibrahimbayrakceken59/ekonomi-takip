@@ -119,3 +119,30 @@ Kurulum (30 Kasım): `scripts/reverb_kalibrasyon.py`, `.github/workflows/reverb.
 Ön kayıtlı soru (30 gün veri sonrası, ~1 Ocak 2027): Kohortta kaybolan ilanların yüzde kaçı gerçekten "sold"? Canlı ilan değişimi ile günlük satış artışı arasındaki ilişki sorgu bazında ne kadar güçlü? Oran düşükse (çoğu kayıp satış değilse) Akakçe stok vekili ham haliyle satış ölçüsü sayılamaz; düzeltme katsayısı gerekir.
 
 Kapsam notu: 28 Aralık duraklaması kilitli makro/raf modülleri için geçerli kalır; bu toplayıcı ayrı ve salt okuma. İbrahim'in açık talebiyle başlatıldı.
+
+## 30 Kasım 2026 — Küreselleştirme: kaynak taraması ve küresel gözlem katmanı
+
+İbrahim'in yönlendirmesi: sistem Türkiye'ye (sonra ABD'ye) gereğinden dar bağlıydı; gözlem küresel olmalı. Sunucudan taranan 24 kaynak:
+
+**Çalışan ve bağlanan (anahtarsız):**
+| Katman | Kaynak | Ne veriyor |
+|---|---|---|
+| D4 | PriceCharting | eBay tamamlanmış satışları (tarih, fiyat), 2017'den aylık fiyat, günlük satış hızı. eBay'in kapalı API'sine dolaylı erişim |
+| D4 | Reverb | canlı/satılmış ayrımı (ayrı toplayıcı, bkz. üst bölüm) |
+| D4 | Polymarket | 24 saatlik işlem hacmi (küresel dikkat/risk iştahı) |
+| D4 | CoinGecko | küresel kripto değeri ve 24s hacim |
+| D1 | Wikipedia | 6 dilde (en, de, es, fr, ja, tr) enflasyon/resesyon/işsizlik ilgisi |
+| M | ECB, BIS (12 ülke politika faizi), OECD öncü göstergeler (8 ülke), NY Fed GSCPI, IMF WEO tahmin anlık görüntüsü | küresel makro bağlam; WEO haftalık anlık görüntüyle tahmin revizyonu izlenir |
+
+**Çalışıyor ama bağlanmadı:** Bandcamp canlı satış akışı (ülke ve tutar içeriyor ama 10 dakikalık pencere; sürekli dinleme ister), Bring a Trailer (sonuçlar JS ile yükleniyor), Kakaku (fiyat geçmişi arama sayfasında yok), Discogs (ilan sayısı var, satış yok), Kalshi (hacim alanları sıfır döndü), World Bank (yıllık, düşük frekans), UN Comtrade (önizleme boş döndü).
+
+**Kapalı (sunucudan):** eBay doğrudan, Mercado Libre API, Steam (429), Vinted, Cardmarket, idealo, PriceSpy, PriceRunner, Cimri, geizhals, PCPartPicker.
+
+Kurulum: `scripts/kuresel.py`, `.github/workflows/kuresel.yml` (günlük 07:40 TSİ), veri `kuresel-veri` dalında. İlk çekişte 12 üründe 1.794 eBay satışı.
+
+Ayrım (değişmedi): kilitli makro model (Ocak 2027 ön kayıt) ve raf modülü bu veriyi kullanmaz. Küresel katman ayrı bir hipotez evreni (E2/E3) olarak değerlendirilecek; yeni seriler eski teste sonradan eklenmez, aksi halde ön kayıt bozulur.
+
+İlk sorulacak sorular (veri biriktikçe):
+1. PriceCharting günlük satış sayısı ile canlı ilan/stok vekili ilişkisi (Reverb kalibrasyonuyla aynı soru, ikinci pazar).
+2. Küresel ikinci el fiyatlarının (USD) Akakçe'deki aynı kategori TL fiyatlarına kur düzeltmeli yansıma gecikmesi var mı?
+3. Çok dilli Wikipedia ilgisi, ilgili ülkenin resmi verisinden önce mi hareket ediyor (D1 → makro öncülük)?

@@ -148,7 +148,7 @@ def makro():
         ad = next((k for k in xl if "Monthly" in k), list(xl)[-1]); df = xl[ad]
         df = df[pd.to_numeric(df.iloc[:, 1], errors="coerce").notna()]
         d0, v0 = df.iloc[-1, 0], float(df.iloc[-1, 1])
-        ekle("makro", ["kayit", "kaynak", "seri", "donem", "deger"], [[BUGUN, "NYFED", "GSCPI", str(d0)[:10], round(v0, 3)]]); n += 1
+        ekle("makro", ["kayit", "kaynak", "seri", "donem", "deger"], [[BUGUN, "NYFED", "GSCPI", str(d0)[:11].strip(), round(v0, 3)]]); n += 1
     except Exception as e:
         log.append(f"  gscpi: {type(e).__name__} {e}")
     # IMF WEO tahmin anlık görüntüsü (pazartesi) — revizyonlar izlenir
