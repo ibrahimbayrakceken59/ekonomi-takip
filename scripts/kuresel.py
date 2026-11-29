@@ -2,7 +2,7 @@
 Kilitli makro modeli (Ocak 2027 ön kayıt) ve raf modülü bu veriyi KULLANMAZ; ayrı dal: kuresel-veri.
 Modüller (her biri bağımsız; biri hata verirse diğerleri çalışır):
   D4  pricecharting : küresel ikinci el piyasası (eBay tamamlanmış satışlar, aylık fiyat, günlük satış hızı)
-  D4  tahmin_piyasasi: Polymarket + Kalshi 24 saatlik işlem hacmi (küresel risk iştahı / dikkat)
+  D4  tahmin_piyasasi: Polymarket 24 saatlik işlem hacmi (küresel risk iştahı / dikkat)
   D4  kripto        : CoinGecko küresel piyasa değeri ve 24s hacim
   D1  wikipedia     : 6 dilde enflasyon/resesyon/işsizlik ilgisi
   M   makro         : ECB kurları, BIS politika faizleri, OECD öncü göstergeler, NY Fed tedarik zinciri baskısı,
@@ -64,12 +64,15 @@ def pricecharting():
         hiz = re.findall(r'completed-auctions-(\w+)">\s*<span[^>]*>volume:&nbsp;</span>\s*<a[^>]*>([^<]+)</a>', t)
         hizd = dict(hiz)
         fiyat.append([BUGUN, q, url, son("used"), son("cib"), son("new"), hizd.get("used", ""), hizd.get("cib", ""), "ok"])
-        for blok in re.finditer(r'id="completed-auctions-(\w+)"(.*?)</table>', t, re.S):
-            kosul, govde = blok.group(1), blok.group(2)
-            for sid, tarih, baslik, fiy in re.findall(
-                    r'<tr id="([\w-]+)">\s*<td class="date">([\d-]+)</td>.*?class="title">\s*<a[^>]*>\s*(.*?)</a>.*?js-price"\s*>\$([\d,\.]+)<', govde, re.S):
-                if sid in gorulen: continue
-                gorulen.add(sid); satis.append([sid, q, kosul, tarih, fiy.replace(",", ""), re.sub(r"\s+", " ", baslik)[:120], BUGUN])
+        bolum = [(m.start(), m.group(1)) for m in re.finditer(r'<div class="completed-auctions-([\w-]+)', t)]
+        for m in re.finditer(r'<tr id="([\w-]+)">\s*<td class="date">([\d-]+)</td>(.*?)</tr>', t, re.S):
+            sid, tarih, govde = m.groups()
+            if sid in gorulen: continue
+            kosul = next((k for p0, k in reversed(bolum) if p0 < m.start()), "")
+            fm = re.search(r'js-price"\s*>\$([\d,\.]+)<', govde); bm = re.search(r'class="title">\s*<a[^>]*>\s*(.*?)</a>', govde, re.S)
+            if not fm: continue
+            gorulen.add(sid)
+            satis.append([sid, q, kosul, tarih, fm.group(1).replace(",", ""), re.sub(r"\s+", " ", bm.group(1) if bm else "")[:120], BUGUN])
     ekle("pc_fiyat", ["tarih", "sorgu", "url", "used_cent", "cib_cent", "new_cent", "hiz_used", "hiz_cib", "durum"], fiyat)
     ekle("pc_satislar", ["satis_id", "sorgu", "kosul", "satis_tarihi", "fiyat_usd", "baslik", "kayit"], satis)
     return f"{sum(1 for x in fiyat if x[-1]=='ok')}/{len(PC_SEPET)} ürün, {len(satis)} yeni satış"
@@ -84,18 +87,8 @@ def tahmin_piyasasi():
         L = r.json() if r is not None and r.ok else []
         for x in L: pm += float(x.get("volume24hr") or 0); n += 1
         if len(L) < 100: break
-    ks = 0.0; kn = 0; cur = None
-    for _ in range(10):
-        p = {"limit": "1000", "status": "open"}
-        if cur: p["cursor"] = cur
-        r = get("https://api.elections.kalshi.com/trade-api/v2/markets", p, BOT); time.sleep(1)
-        if r is None or not r.ok: break
-        j = r.json()
-        for x in j.get("markets", []): ks += float(x.get("volume_24h_fp") or x.get("volume_24h") or 0); kn += 1
-        cur = j.get("cursor")
-        if not cur: break
-    ekle("tahmin_piyasasi", ["tarih", "polymarket_ilk500_24s_usd", "polymarket_n", "kalshi_24s_kontrat", "kalshi_n"], [[BUGUN, round(pm), n, round(ks), kn]])
-    return f"PM {pm:,.0f}$ / Kalshi {ks:,.0f} kontrat"
+    ekle("tahmin_piyasasi", ["tarih", "polymarket_ilk500_24s_usd", "polymarket_n"], [[BUGUN, round(pm), n]])
+    return f"Polymarket ilk {n} piyasa 24s hacim {pm:,.0f}$"
 
 # ---------------- D4: Kripto küresel ----------------
 @modul
