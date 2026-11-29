@@ -48,4 +48,8 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - Akakçe ürün sayfası HTML'inde fiyat geçmişi verisi bulunamadı.
 - Wayback Machine: akakce.com/ram ve /ssd için 0, /ekran-karti için yalnızca 2008–2012 arası 10 görüntü. Kullanılamaz.
 - Cimri, geizhals.de, PCPartPicker: sunucudan (GitHub Actions) 403. Kullanıcının tarayıcısından okunabilir olabilir; denenmedi.
-- Karar: Yurt dışı raf geçmişi Türkiye'deki gecikme mekanizmasını sınamaz (kur, ithalat, distribütör yapısı farklı). Yalnızca R2 için gerçek fiyat biçimli test serisi olarak kullanılabilir; düşük öncelik.
+- ~~Karar: yurt dışı veri yalnızca R2 için~~ — geri çekildi (GPT itirazı, 29 Kasım). Düzeltme:
+  - Cimri sunucudan 403 verse de kullanıcının tarayıcısından açılıyor; ürün sayfasında `miniPriceHistory` (30 nokta) ve 1 yıla kadar "Fiyat Analizi" bileşeni var (Claude tarayıcıdan doğruladı). Akakçe'de grafik var (GPT); HTML'de değil, sonradan yükleniyor. 403 ve HTML'de yokluk, verinin yokluğu değildir.
+  - Yurt dışı veri üç ayrı hipotez için kullanılır: H1 küresel şok perakendeye gecikmeli yansır; H2 Türkiye gecikmesi farklıdır; H3 Türkiye gecikmesi bireysel kazanç sağlar (yerel işlem koşulu gerekir).
+  - Sistemli toplama öncesi Cimri/Akakçe kullanım koşulları kontrol edilir; tarayıcı yolu kullanıcının bilgisayarı açıkken çalışır.
+- Kapsam genişletme (GPT, 29 Kasım): coğrafi sınır yok; sınırlar sermaye, Türkiye'den erişilebilirlik, hukuki uygulanabilirlik, işlem maliyeti, net kazanç, risk, kanıt kalitesi. Aday pilot: aynı üretici parça numarasında Türkiye (Cimri/Akakçe) ile ABD/AB fiyatı; iki yönlü (ithal ve ihraç); mümkünse liste fiyatı yerine gerçekleşmiş satış fiyatı (ör. eBay satılmış ilanlar).
