@@ -75,3 +75,7 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - 28 Aralık sorusu: "Sistem piyasaya doğrudan katılmadan, ekonomik değeri olan işlem adaylarını ne ölçüde keşfedip doğrulayabilir?"
 - Sınır: B arz ve maliyet tarafını doğrulayabilir; ödeme isteğini yalnızca karşılaştırılabilir D4 verisiyle (eBay, BrickLink vb.) dolaylı tahmin edebilir.
 - Pilot tasarımı: sabit dönemde B adayları üretilir; her biri için D4 benzerlerinden ödeme isteği aralığı önceden kaydedilir; yalnızca insan onayıyla, küçük C testleri sonuçla karşılaştırılır. Ölçüt: B tahminlerinin kalibrasyonu.
+- B çıktısı dört ayrı tahmin: belirli sürede alıcı bulunma olasılığı, satış olursa fiyat, gereken süre ve insan emeği, satış olmazsa maliyet; teklif koşulları ve ufuk önceden tanımlı. Veri yetmiyorsa sayısal olasılık üretilmez.
+- Kalibrasyonda seçilim yanlılığına karşı dört grup izlenir: B'nin yüksek puan verdikleri, eşiğe yakınlar, reddettikleri ve basit bir kuralın seçtiği referans adaylar. İşlem gerektirmeyen sonuçlar sonraki piyasa gözlemiyle izlenir.
+- B başarısı ayrıca: alternatiflere göre karar üstünlüğü, kaçırılan fırsat, yanlış aday, insan zamanı, araştırma maliyeti, gerçekleşebilir net değer.
+- G3 notu: yapay zekânın düşürdüğü eşleştirme maliyeti herkese açıksa avantaj kalıcı değildir; kalıcı avantaj ticarileşmemiş bir girdiden gelmeli (veri erişimi, dil, yerel bilgi, güven).
