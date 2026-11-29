@@ -86,3 +86,12 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - R6 ve R7 düşük öncelikte; veri birikmeden başlatılmaz.
 - Türkiye D4 için yeni ipucu: stok farkından satış tahmini. Emparator ve benzeri araçlar Trendyol, Hepsiburada, N11 ve Amazon TR için bu yöntemle tahmini satış gösteriyor (tahmin, kayıt değil). Sistem Akakçe sepetinde zaten `stok_adet_alt_sinir` ve `en_dusuk_stok` topluyor; ancak satıcı bazında değil ve "100+" gibi sansürlü değerler var. 28 Aralık sonrası R1'de: satıcı bazında günlük stok kaydının değeri değerlendirilir (yeniden stoklama farkı karıştırır).
 - Gemini öngörüsü (5 Aralık): 0 satış %85, 1 satış %12, ≥2 satış %3.
+
+## Üçlü tartışma kapanışı (29 Kasım: Claude, GPT, Gemini)
+- **Eksen eklendi:** "Değer nerede kazanılır?" yanında "Değer nerede sessizce eriyor?" (Gemini). Kişinin kendi kararlarındaki kayıp önleme, müşteri edinme ve güven maliyeti taşımaz. Raf modülünün satın alma zamanlaması sorusu bu eksene zaten aittir; bu eksen yan kol değil, merkez olarak değerlendirilecek.
+- **G0 mekanizmaya göre:** satış/hizmet için ödeme niyeti veya açık talep; kişisel alım/zamanlama için olası kaybın büyüklüğü, zamanlama hassasiyeti ve alternatife göre net fayda.
+- **Kapanma süresi kuralı:** bir aday ancak (ödeme + teslimat + insan onayı süresi) < (fırsat penceresinin ömrü) ve (keşif + onay maliyeti) < (beklenen net fayda) ise değerlendirilir. Raf pencereleri (~30 gün) uyar; dakikalar ya da saatler içinde kapanan fiyat farkları kapsam dışı.
+- **Stok farkı:** satış adedi olarak yorumlanmaz (tedarik, iade, başka kanal, düzeltme karıştırır). Yalnızca sıralama hipotezi: fiyat düşmeden eriyen stok, yeniden stoklama sıklığı, birden çok satıcıda eşzamanlı hareket. Doğrulama: sonraki fiyat direnci ve gerçek işlem örnekleriyle karşılaştırma.
+- **Ortak kör nokta kaydı:** "Daha çok analiz ve daha sıkı filtre daha iyi fırsat getirir" varsayımı sorgulanmadı. Bu tartışma boyunca çerçeve büyüdü, ekonomik sonuç 0 kaldı.
+- **28 Aralık sonrası tek pilot:** İbrahim'in zaten vereceği gerçek bir satın alma kararında, sistemin zamanlama önerisi kayda geçirilir ve sonuçla karşılaştırılır. Yeni veri toplama ya da hesap açma gerektirmez.
+- Tartışma bu turla kapatıldı. Yeni turu ancak yeni gözlem (5 Aralık Gumroad kaydı, 28 Aralık verisi) açar.
