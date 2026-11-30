@@ -5,6 +5,8 @@ Modüller (her biri bağımsız; biri hata verirse diğerleri çalışır):
   D4  tahmin_piyasasi: Polymarket 24 saatlik işlem hacmi (küresel risk iştahı / dikkat)
   D4  kripto        : CoinGecko küresel piyasa değeri ve 24s hacim
   D1  wikipedia     : 6 dilde enflasyon/resesyon/işsizlik ilgisi
+  F   portwatch     : IMF PortWatch uydu tabanlı günlük boğaz geçişleri (28) ve liman trafiği (TR + küresel büyükler)
+  İ   indeed        : 10 ülkede günlük iş ilanı endeksi
   M   makro         : ECB kurları, BIS politika faizleri, OECD öncü göstergeler, NY Fed tedarik zinciri baskısı,
                       IMF WEO tahmin anlık görüntüsü (pazartesi; tahmin revizyonu izlenir)"""
 import requests, re, json, csv, time, pathlib, datetime as dt, io, traceback
@@ -163,6 +165,67 @@ def makro():
                     if yil in seri: im.append([BUGUN, gost, c, yil, seri[yil]])
         ekle("imf_weo", ["anlik", "gosterge", "ulke", "yil", "deger"], im); n += len(im)
     return f"{n} değer"
+
+
+# ---------------- Fiziksel ticaret: IMF PortWatch (uydu AIS) ----------------
+AG = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
+PW_LIMAN_ADLARI = ["Istanbul", "Ambarli", "Mersin", "Nemrut Bay", "Yarimca", "Diliskelesi",
+                   "Shanghai", "Singapore", "Rotterdam", "Los Angeles-Long Beach", "Jebel Ali", "Piraeus"]
+def _ag(servis, params):
+    r = get(f"{AG}/{servis}/FeatureServer/0/query", dict(params, f="json"), BOT); time.sleep(1)
+    j = r.json() if r is not None and r.ok else {}
+    if "error" in j: raise RuntimeError(j["error"].get("message"))
+    return [f["attributes"] for f in j.get("features", [])]
+@modul
+def portwatch():
+    f = D / "pw_bogaz.csv"; var = set()
+    if f.exists():
+        with f.open(encoding="utf-8") as fh: var = {(r["tarih"], r["id"]) for r in csv.DictReader(fh)}
+    A = _ag("Daily_Chokepoints_Data", {"where": "1=1", "outFields": "date,portid,portname,n_total,n_tanker,n_cargo,n_container,capacity",
+            "orderByFields": "date DESC", "resultRecordCount": "600"})
+    s1 = [[a["date"], a["portid"], a["portname"], a.get("n_total"), a.get("n_tanker"), a.get("n_cargo"), a.get("n_container"), a.get("capacity")]
+          for a in A if (a["date"], a["portid"]) not in var]
+    ekle("pw_bogaz", ["tarih", "id", "ad", "gemi_toplam", "tanker", "kuru_yuk", "konteyner", "kapasite_dwt"], s1)
+    # limanlar
+    L = _ag("PortWatch_ports_database", {"where": "portname IN (" + ",".join(f"'{x}'" for x in PW_LIMAN_ADLARI) + ")",
+            "outFields": "portid,portname,ISO3", "returnGeometry": "false"})
+    ids = {a["portid"]: (a["portname"], a["ISO3"]) for a in L}
+    f2 = D / "pw_liman.csv"; var2 = set()
+    if f2.exists():
+        with f2.open(encoding="utf-8") as fh: var2 = {(r["tarih"], r["id"]) for r in csv.DictReader(fh)}
+    s2 = []; hata = ""
+    for servis in ["Daily_Ports_Data", "Daily_Port_Activity_Data_and_Trade_Estimates", "Daily_Trade_Data"]:
+        try:
+            for pid, (ad, ulke) in ids.items():
+                B = _ag(servis, {"where": f"portid='{pid}'", "outFields": "*", "orderByFields": "date DESC", "resultRecordCount": "21"})
+                for a in B:
+                    if (a.get("date"), pid) in var2: continue
+                    s2.append([a.get("date"), pid, ad, ulke, a.get("portcalls"), a.get("portcalls_container"), a.get("portcalls_tanker"),
+                               a.get("import"), a.get("export")])
+            hata = ""; break
+        except Exception as e:
+            hata = f"{servis}: {e}"; s2 = []
+    ekle("pw_liman", ["tarih", "id", "ad", "ulke", "gemi_gelis", "konteyner", "tanker", "ithalat_ton", "ihracat_ton"], s2)
+    return f"boğaz {len(s1)} yeni satır, liman {len(ids)} bulundu {len(s2)} yeni satır {hata}"
+
+# ---------------- İşgücü talebi: Indeed Hiring Lab (CC BY 4.0) ----------------
+INDEED = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "IE", "CA", "AU"]
+@modul
+def indeed():
+    f = D / "indeed.csv"; var = set()
+    if f.exists():
+        with f.open(encoding="utf-8") as fh: var = {(r["tarih"], r["ulke"], r["tur"]) for r in csv.DictReader(fh)}
+    s = []
+    for c in INDEED:
+        r = get(f"https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/{c}/aggregate_job_postings_{c}.csv", None, BOT)
+        if r is None or not r.ok: continue
+        rows = list(csv.DictReader(io.StringIO(r.text)))
+        for row in rows[-60:]:
+            k = (row["date"], c, row.get("variable", ""))
+            if k in var: continue
+            s.append([row["date"], c, row.get("variable", ""), row.get("indeed_job_postings_index_SA") or row.get("indeed_job_postings_index")])
+    ekle("indeed", ["tarih", "ulke", "tur", "endeks_sa"], s)
+    return f"{len(s)} yeni satır"
 
 (D / "son_durum.txt").write_text(f"{NOW:%Y-%m-%d %H:%M} UTC\n" + "\n".join(log) + "\n", encoding="utf-8")
 print("\n".join(log))
