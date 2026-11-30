@@ -146,3 +146,21 @@ Ayrım (değişmedi): kilitli makro model (Ocak 2027 ön kayıt) ve raf modülü
 1. PriceCharting günlük satış sayısı ile canlı ilan/stok vekili ilişkisi (Reverb kalibrasyonuyla aynı soru, ikinci pazar).
 2. Küresel ikinci el fiyatlarının (USD) Akakçe'deki aynı kategori TL fiyatlarına kur düzeltmeli yansıma gecikmesi var mı?
 3. Çok dilli Wikipedia ilgisi, ilgili ülkenin resmi verisinden önce mi hareket ediyor (D1 → makro öncülük)?
+
+## 30 Kasım 2026 (2) — Literatür taraması ve yeni mekanizmalar
+
+Başkalarının ne bulduğuna bakıldı (IMF, ECB, NBER/MIT, Sırbistan MB, TCMB, BBVA Research, Google Flu Trends eleştirileri).
+
+**Bağlanan (küresel toplayıcıya eklendi):**
+- **IMF PortWatch** — uydu AIS tabanlı, 28 boğaz/kanal (İstanbul Boğazı, Süveyş, Hürmüz, Panama…) günlük gemi geçişi ve kapasite; 12 liman (İstanbul, Ambarlı, Mersin, Nemrut, Yarımca, Dilovası + Şanghay, Singapur, Rotterdam, LA-Long Beach, Jebel Ali, Pire) günlük geliş ve ithalat/ihracat tonaj tahmini. ~1 hafta gecikmeli. IMF bununla ülke düzeyinde aylık ticareti resmi veriden önce tahmin ediyor (WP/26/99).
+- **Indeed Hiring Lab** — 10 ülkede günlük iş ilanı endeksi (CC BY 4.0, GitHub). Türkiye yok.
+
+**Kimlik bilgisi gerektiren, eklenmesi gereken:**
+- **EPİAŞ Şeffaflık** — Türkiye saatlik elektrik tüketimi. Ağustos 2024'ten beri ücretsiz kayıt istiyor (sunucudan 401). TCMB araştırma notu (2502): sanayi elektrik tüketimi sanayi üretimiyle toplam tüketimden daha yüksek korelasyonlu. BBVA Türkiye nowcast modelinde elektrik tüketimi korelasyonu 0.80. Karar: eklenmeli. İbrahim EPİAŞ Kayıt Platformu'ndan kayıt olup kullanıcı adı/şifreyi kendisi GitHub gizli değerlerine (EPIAS_KULLANICI, EPIAS_SIFRE) ekler; kod sonra yazılır.
+
+**Kapalı:** OpenSky (anonim 403), Eurocontrol DDR2 (yalnızca hava seyrüsefer kurumları), Indeed API (anahtar başvurusu).
+
+**Literatürden alınan dersler (sistem tasarımına etkisi):**
+1. Google Flu Trends: başlangıçta başarılı görünen arama verisi sinyali zamanla bozuldu ve basit "son iki ölçümden doğrusal uzatma" modelini her zaman geçemedi. → Her yeni küresel sinyal, en basit taban modele (son değer / mevsimsel naif) karşı ön kayıtlı test edilir; "ilişki var" yetmez, "tabanı geçiyor" gerekir. Mevcut holdout disiplinimiz bunun karşılığı; küresel katmana da aynen uygulanır.
+2. Billion Prices Project (MIT): günlük çevrimiçi fiyatlar resmi TÜFE'yi önceden yakalayabiliyor; Arjantin'de resmi rakam manipülasyonunu ortaya çıkardı. Sırbistan MB fiyat karşılaştırma siteleri dahil web fiyatlarıyla enflasyon nowcast'i yapıyor, ilk yılda ortalama mutlak hata 0.20 puan. → Raf modülünün (Akakçe) ikinci kullanımı: TÜİK'in ilgili alt kalemleri (bilgisayar, telefon, ev elektroniği) için açıklama öncesi tahmin. Ağırlık küçük ama test ucuz: veri zaten toplanıyor.
+3. BBVA (Garanti) Türkiye çalışması: büyük veri katkısı en çok çeyrek başında, resmi veri henüz yokken. → Değerlendirmede sinyal katkısı "resmi veriden kaç gün önce" ekseninde ölçülmeli.
