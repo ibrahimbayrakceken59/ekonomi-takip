@@ -172,17 +172,21 @@ AG = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
 PW_LIMAN_ADLARI = ["Istanbul", "Ambarli", "Mersin", "Nemrut Bay", "Yarimca", "Diliskelesi",
                    "Shanghai", "Singapore", "Rotterdam", "Los Angeles-Long Beach", "Jebel Ali", "Piraeus"]
 def _ag(servis, params):
-    r = get(f"{AG}/{servis}/FeatureServer/0/query", dict(params, f="json"), BOT); time.sleep(1)
-    j = r.json() if r is not None and r.ok else {}
-    if "error" in j: raise RuntimeError(j["error"].get("message"))
-    return [f["attributes"] for f in j.get("features", [])]
+    son = ""
+    for k in range(3):
+        r = get(f"{AG}/{servis}/FeatureServer/0/query", dict(params, f="json"), BOT); time.sleep(2 + 5 * k)
+        try: j = r.json() if r is not None and r.ok else {}
+        except ValueError: j = {}
+        if "error" in j: son = j["error"].get("message"); continue
+        if "features" in j: return [f["attributes"] for f in j["features"]]
+    raise RuntimeError(f"{servis}: {son or 'yanıt yok'}")
 @modul
 def portwatch():
     f = D / "pw_bogaz.csv"; var = set()
     if f.exists():
         with f.open(encoding="utf-8") as fh: var = {(r["tarih"], r["id"]) for r in csv.DictReader(fh)}
     A = _ag("Daily_Chokepoints_Data", {"where": "1=1", "outFields": "date,portid,portname,n_total,n_tanker,n_cargo,n_container,capacity",
-            "orderByFields": "date DESC", "resultRecordCount": "600"})
+            "orderByFields": "date DESC", "resultRecordCount": "300"})
     s1 = [[a["date"], a["portid"], a["portname"], a.get("n_total"), a.get("n_tanker"), a.get("n_cargo"), a.get("n_container"), a.get("capacity")]
           for a in A if (a["date"], a["portid"]) not in var]
     ekle("pw_bogaz", ["tarih", "id", "ad", "gemi_toplam", "tanker", "kuru_yuk", "konteyner", "kapasite_dwt"], s1)
