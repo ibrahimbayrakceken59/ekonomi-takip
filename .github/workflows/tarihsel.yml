@@ -36,7 +36,8 @@ jobs:
         run: |
           KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh denetle tarihsel-sonuc .
           cp -r sonuc /tmp/sonuc
+          rm -rf /tmp/sonuc/sonuc /tmp/sonuc/src; find /tmp/sonuc -name __pycache__ -prune -exec rm -rf {} +
           git config user.name "tarihsel-bot"; git config user.email "tarihsel-bot@users.noreply.github.com"
-          git checkout -q --orphan ts && git rm -rq --cached . && git clean -fdq
+          git checkout -q --orphan ts && git rm -rq --cached . && git clean -fdxq
           cp -r /tmp/sonuc/. . && git add -f . && git commit -qm "${{ github.event.inputs.betik }} $(date -u +%FT%H:%MZ)" || true
           git push -f origin ts:tarihsel-sonuc

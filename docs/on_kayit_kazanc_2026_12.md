@@ -152,3 +152,4 @@ doğrulama ileriye dönük gölge kayıtla yapılır; tarihsel veride dönem bö
 ## H10c — temettü verimi, bağımsız örnekte (gözlemden sonra, son dönem görülmeden yazıldı)
 - Türkiye 2018–2025 (bu faktör için henüz bakılmadı) ve gelişen piyasalar 2010–2025: ortalama > 0 ve NW t > 2.
   İkisi de geçerse ileriye dönük gölge takibe alınır; tarihsel olarak "doğrulandı" denmez.
+- H10c sonucu: Türkiye 2018–2025 aylık %0,18 (t 0,31); gelişen piyasalar 2010–2025 %0,23 (t 1,53). **Geçmedi.**
