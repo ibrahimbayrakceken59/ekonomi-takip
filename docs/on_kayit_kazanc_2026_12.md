@@ -78,3 +78,18 @@ aracı olarak sınırda kaldı (XU100 en büyük düşüş −%49'a karşı −%
 - Ölçüm: isabet oranı, işlem başı mevduata göre net getiri; karşılaştırma: aynı günde girip AYNI süre tutan sıradan al-tut (kuralın katkısı = fark).
 - Teorik beklenti (sürüklenme yoksa): isabet ≈ 1/3, beklenen kazanç ≈ 0 − maliyet.
 - Varlıklar: XU100, XBANK, USD/TRY. Dönem: 2005–2026, alt dönemler ayrı raporlanır. Yön: yalnız alım (bireysel yatırımcı açığa satış yapamaz varsayımı).
+
+## F8 sonucu (işlem başı, mevduata göre net, maliyet sonrası; parantez içi: aynı süre sıradan tutma)
+| Varlık | 2005–2014 | 2015–2021 | 2022–2026 |
+|---|---|---|---|
+| XU100 | isabet %43, −%0,25 (+%0,06) | %42, −%0,41 (−%0,07) | %45, −%0,70 (+%0,18) |
+| XBANK | %40, −%0,30 (+%0,21) | %42, %0,00 (−%0,55) | %50, +%1,02 (+%1,10) |
+| USD/TRY | %34, −%1,01 (−%0,76) | %52, +%0,02 (+%0,30) | %84, −%0,92 (−%0,76) |
+Kural, 9 karşılaştırmanın 8'inde sıradan tutmanın gerisinde. İsabet oranı kuralla değil, varlığın
+nominal sürüklenmesiyle (enflasyon, kur kaybı) belirleniyor. **Geçmedi.**
+
+## Tur 2 adayları (pozitif beklenen getirinin meşru kaynakları)
+1. Yapısal küçük yatırımcı avantajı: halka arz eşit dağıtımı; komisyonsuz TEFAS fon geçişi.
+2. Risk primi toplama: oynaklık (opsiyon satış) primi — VİOP opsiyon verisi erişimi yoklanacak; kuyruk riski ayrıca ölçülecek.
+3. Kanıtlı tasarruf: A3 akaryakıt penceresinin TL karşılığı.
+4. Hisse bazında kâr sürprizi (KAP verisi gerekir).
