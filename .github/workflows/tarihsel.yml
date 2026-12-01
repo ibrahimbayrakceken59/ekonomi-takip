@@ -19,7 +19,7 @@ jobs:
         with: { fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install requests six pandas numpy statsmodels lxml openpyxl pyarrow "kaggle>=1.8.0"
+      - run: pip install requests six pandas numpy scipy statsmodels lxml openpyxl pyarrow "kaggle>=1.8.0"
       - name: Önceki sonuçları al
         run: |
           mkdir -p sonuc
