@@ -203,3 +203,9 @@ Takvim:
 - ~26 Ocak 2027: Test D-TR (e-ticaret fiyat döngüsü; sepet 60 gün) — ön kaydı yazıldı.
 - Ocak 2027: makro model ön kayıtlı testi (değişmedi).
 - Sürekli: gölge defter ve akaryakıt penceresi canlı karnesi.
+
+## 1 Aralık 2026 (öğleden sonra) — Sağlamlık
+
+- Veri dalı koruması (scripts/veri_koruma.sh) 8 iş akışında: önceki veri çekilemezse iş durur; yazmadan önce veri öncekinin %90'ından (ana veritabanında %80) küçükse yazılmaz. Üretimde doğrulandı (veri 23,3 MB, firsat-veri, kuresel-veri).
+- Sistem bekçisi (scripts/bekci.py, bekci.yml, her gün 10:15 TSİ): 7 otomatik işin son çalışması ve tazeliği, raf sepeti/Reverb/gölge defter son kayıt tarihleri, küresel modül hataları. Sorun varsa tek Telegram mesajı; pazartesi kısa sağlık özeti. İlk çalışmada PortWatch arızasını yakaladı.
+- PortWatch: IMF 30 Kasım'da boğaz ve liman düzeyi günlük servisleri anahtara bağladı. Açık dünya ve bölge serilerine geçildi (pw_bolge.csv). Eski boğaz/liman verisi saklı.
