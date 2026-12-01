@@ -71,3 +71,10 @@ yoksa sonuç "yetersiz örnek" sayılır ve geçti denmez.
 7 aile (F1–F7), 0 geçen. Endeks düzeyinde, günlük kapanış verisiyle, herkesin gördüğü sinyallerle zamanlama
 küçük yatırımcıya maliyet sonrası kazanç sağlamadı. F1 (oynaklık hedefleme) getiri değil, kayıp azaltma
 aracı olarak sınırda kaldı (XU100 en büyük düşüş −%49'a karşı −%63).
+
+## F8 — Asimetrik kazanç/kayıp (2'ye 1) kuralı (veri görülmeden eklendi)
+- Soru: "Kazanınca 2, kaybedince 1" kuralı tek başına kâr üretir mi?
+- Kural: her işlem gününün kapanışında gir; zarar durdur = −s, kâr al = +2s, s = 2 × son 20 günün günlük oynaklığı; en fazla 60 gün; çıkış kapanışta. Maliyet varlık başına (gidiş-dönüş).
+- Ölçüm: isabet oranı, işlem başı mevduata göre net getiri; karşılaştırma: aynı günde girip AYNI süre tutan sıradan al-tut (kuralın katkısı = fark).
+- Teorik beklenti (sürüklenme yoksa): isabet ≈ 1/3, beklenen kazanç ≈ 0 − maliyet.
+- Varlıklar: XU100, XBANK, USD/TRY. Dönem: 2005–2026, alt dönemler ayrı raporlanır. Yön: yalnız alım (bireysel yatırımcı açığa satış yapamaz varsayımı).
