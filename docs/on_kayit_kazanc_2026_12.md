@@ -93,3 +93,18 @@ nominal sürüklenmesiyle (enflasyon, kur kaybı) belirleniyor. **Geçmedi.**
 2. Risk primi toplama: oynaklık (opsiyon satış) primi — VİOP opsiyon verisi erişimi yoklanacak; kuyruk riski ayrıca ölçülecek.
 3. Kanıtlı tasarruf: A3 akaryakıt penceresinin TL karşılığı.
 4. Hisse bazında kâr sürprizi (KAP verisi gerekir).
+
+## F9 — Dev kural evreni (veri görülmeden eklendi)
+Kullanıcı talebi: internette paylaşılan "binlerce" yöntemi tek tek denemek. Sitelerde paylaşılan kuralların
+çok büyük kısmı aynı gösterge ailelerinin parametre varyasyonudur; bu yüzden aileler akademik evren
+(Sullivan–Timmermann–White 1999; Hsu–Kuan; Bajgrowicz–Scaillet) örnek alınarak parametre ızgarasıyla üretilir.
+- Aileler (yalnız kapanış fiyatı): filtre kuralı, hareketli ortalama kesişimi (bant + sabit tutma), destek/direnç
+  kırılımı, kanal kırılımı, RSI (dönüş ve trend kipleri), Bollinger (dönüş ve kırılım), MACD, stokastik (kapanışla),
+  değişim oranı/momentum, ardışık gün, z-skor dönüşü, haftanın günü, yılın ayı.
+- Kipler: yalnız al/boşta (boşta para mevduatta). Sinyal t kapanışında, işlem t+1 kapanışında (1 gün gecikme).
+- Varlıklar ve tek yön maliyet: XU100 %0,15, XBANK %0,15, USD/TRY %0,30, gram altın %1,00 (ons × USD/TRY / 31,1035).
+- Keşif 2005–2014: her varlıkta (a) Hansen SPA testi, ölçüt = günlük net getiri − al-tut (ve ayrıca − mevduat);
+  (b) Romano–Wolf adım adım testi (StepM, %5) ile tek tek anlamlı kurallar. Durağan bootstrap, ort. blok 20 gün, 1000 tekrar, tohum 20261201.
+- Geçiş: StepM'nin anlamlı bulduğu kurallar (hiç yoksa evren "kazanç yok" sayılır) doğrulamaya (2015–2021) gider;
+  orada kural başına net fazla getiri > 0 VE yeniden SPA (seçilenler arasında) p < 0,05 gerekir. Geçenler 2022–2026'da tek sefer raporlanır.
+- Kalıcılık testi (her durumda raporlanır): keşifte en iyi %1'lik kuralların sonraki dönemlerdeki ortalaması vs evren ortalaması vs al-tut.
