@@ -22,15 +22,18 @@ for yol in ("https://halkarz.com/k/halka-arz/", "https://halkarz.com/arsiv/", "h
             if t2: linkler += re.findall(r'(https://halkarz\.com/[a-z0-9\-]+-a-s/)', t2)
 linkler = sorted(set(linkler)); log.append(f"şirket sayfası: {len(linkler)}")
 kayit = []
-for u in linkler[:400]:
+for u in linkler:
     t = al(u)
     if not t: continue
+    yil = re.search(r'"keywords":\["(\d{4})"', t)
+    if not yil or int(yil.group(1)) < 2020: continue  # yalnız 2020 ve sonrası arzlar
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", t, flags=re.S)
     metin = re.sub(r"<[^>]+>", " ", t); metin = re.sub(r"\s+", " ", metin)
     def bul(desen):
         m = re.search(desen, metin, re.I); return m.group(1).strip() if m else None
     kayit.append({"url": u, "kod": bul(r"Bist Kodu\s*:?\s*([A-Z]{3,6})"), "fiyat": bul(r"Halka Arz Fiyatı[^0-9]{0,20}([0-9.,]+)\s*TL"),
                   "tarih": bul(r"Halka Arz Tarihi\s*:?\s*([^|]{5,60}?)(?:Dağıtım|Bist|Kodu)"), "bist_tarih": bul(r"Bist İşlem Tarihi\s*:?\s*([0-9]{1,2}[^A-Z]{3,30}20[0-9]{2})"),
                   "dagitim": bul(r"Dağıtım Yöntemi\s*:?\s*([^|]{3,40}?)(?:Pay|Aracı|Fiyat)"), "katilimci": bul(r"([0-9.]{5,})\s*(?:kişi|yatırımcı|katılımcı)"),
-                  "kisi_basi_lot": bul(r"(?:Kişi başı|kişi başına)[^0-9]{0,40}([0-9.,]+)\s*lot"), "ham": metin[:3000]})
+                  "kisi_basi_lot": bul(r"(?:Kişi başı|kişi başına)[^0-9]{0,40}([0-9.,]+)\s*lot"), "yil": int(yil.group(1)), "ham": metin[:12000]})
 json.dump(kayit, open("sonuc/halkarz/sayfalar.json", "w"), ensure_ascii=False)
 open("sonuc/halkarz/log.txt", "w").write("\n".join(log)); print("\n".join(log), len(kayit))
