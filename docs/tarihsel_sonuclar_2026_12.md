@@ -14,6 +14,10 @@ Kural: ölçüt, ön kayıttaki metne göre uygulanır. Betikteki otomatik "gect
 | A1 Batı Avustralya | Aynı | **GEÇTİ**: 0,16 (GA −0,15–0,43); iki yarıda 0,08 ve 0,20 |
 | A2 Fransa / WA | Artışlar düşüşlerden hızlı mı (roket-tüy) | **GEÇMEDİ** (ikisi de): fark pozitif (0,16 / 0,08) ama GA sıfırı içeriyor |
 | E Türkiye | Elektrik tüketimi, TÜİK sanayi üretimini açıklanmadan önce tahmin ediyor mu | **GEÇMEDİ**: hata oranı 0,71 (eşik < 0,90 sağlandı) ama Diebold-Mariano p = 0,105 (eşik < 0,10 sağlanmadı); 2023'ten beri taban modelden kötü |
+| **A3 Türkiye (motorin)** | Aynı kural, İstanbul Opet pompa fiyatı, 2010–2025 (ek ön kayıt ae72880) | **GEÇTİ**: +1,07 puan (GA 0,09–2,10), 53 sinyal, iki yarıda pozitif (1,58 / 0,57) |
+| **A1 Türkiye (motorin)** | Gecikme | **GEÇTİ**: ilk hafta payı 0,34 (GA 0,22–0,44); yarılar 0,17 / 0,39 |
+| **A2 Türkiye (motorin)** | Roket-tüy asimetrisi | **GEÇTİ — ilk ülke**: 2 hafta fark 0,32 (GA 0,06–0,54). 2 haftada zamların ~%52'si, indirimlerin ~%20'si pompaya yansıyor |
+| C M5 / Walmart | Fiyat düşüşü → satış | Ön kayıt ölçütleri biçimsel olarak **geçti** (DiD 0,34; oran 0,43) ama **geçersiz sayılmalı**: fiyat artışlarında da satış "arttı" (+0,24), keşif kontrolünde (stok kesintisiz haftalar) düşüş etkisi −0,06'ya döndü. Sonucu stok kesintisi ve tasfiye indirimleri üretiyor |
 | B Batı Avustralya | İlan edilen fiyatla zamanlamanın tavan değeri | Tanımlayıcı: haftanın en ucuz günü ortalamadan **%8 civarı** ucuz (2025: %8,1); en ucuz gün çoğunlukla salı/pazartesi |
 
 ## Ne anlama geliyor
@@ -25,7 +29,11 @@ Kural: ölçüt, ön kayıttaki metne göre uygulanır. Betikteki otomatik "gect
 
 5. **Türkiye'de elektrik tüketimi sinyali eskidi.** 2019–2022'de sanayi üretimi tahmin hatasını yarıya indirdi (oran 0,64 ve 0,48). 2023'ten beri ise basit "iki ay önceki değer" tahmininden kötü (oran 1,50 ve 1,41). TCMB notunun 2021 sonrası ayrışma bulgusuyla uyumlu (sanayicinin kendi elektriğini üretmesi toplam tüketime yansımıyor). Ders: Google Flu Trends'teki gibi, bir zamanlar çalışan sinyal kendiliğinden bozulabiliyor. Toplam yerine sanayi tüketimi (EPİAŞ'ta OSB/serbest tüketici kırılımı) ayrı bir ön kayıtla denenebilir.
 
+6. **Türkiye'de pencere Fransa ve Avustralya'dakiyle aynı büyüklükte ve ayrıca asimetrik.** Brent'in TL karşılığı iki haftada ≥ %5 artıp pompa henüz değişmemişken, sonraki iki haftada pompa ortalama %1,85 arttı; normal eğilim %0,78. Ek olarak Türkiye, zamların indirimlerden belirgin hızlı yansıdığı tek ülke çıktı. Kurşunsuz 95'te (ikincil, ölçüt değil) A3 etkisi daha büyük: +1,51 puan (GA 0,67–2,39). Keşif: eşel mobil dönemi (Mayıs 2018–2019) çıkarılınca motorinde etki benzer (+1,14) ama GA sıfırı içeriyor (daha az sinyal); benzinde sağlam (+1,57).
+7. **M5 dersi Akakçe için doğrudan geçerli.** Fiyat değişimini satış değişimine bağlamaya çalışırken stoğun bitip geri gelmesi sonucu tersine çevirebiliyor. Akakçe stok vekilinde de aynı karışıklık olacak; stok sıfıra düşen ve geri gelen ürün-satıcı çiftleri ayrı ele alınmalı.
+
 ## Doğrulama
+- Türkiye: 53 motorin sinyalinin dosyadan yeniden hesabı %1,851 ortalama (betikle aynı), %72'si pozitif; 16 yılın 13'ünde ortalama pozitif. Opet arşivinden motorin yıllık aralıkları gerçekle uyumlu (2022: 12,78–30,01; 2025: 44,08–59,34 TL).
 - A3 sinyal dosyalarından bağımsız yeniden hesap: Fransa ortalama ileri değişim %1,549 (34 sinyal), WA %1,271 (39 sinyal) — betikle aynı.
 - Fransa yıllık ortalama motorin fiyatları gerçek değerlerle uyumlu (2016: 1,10; 2022: 1,86; 2025: 1,62 €/l).
 - Ortalama günde 7.200–8.900 Fransız istasyonu; WA Perth metro günlük medyanı.
@@ -33,5 +41,7 @@ Kural: ölçüt, ön kayıttaki metne göre uygulanır. Betikteki otomatik "gect
 - Elektrik: kaydedilen tahminlerden bağımsız RMSE oranı 0,713 (n=93), dönem oranları 2019–20: 0,64; 2021–22: 0,48; 2023–24: 1,50; 2025–26: 1,41. Aylık tüketim 25–30 TWh, gerçekle uyumlu.
 - Elektrik verisinin ilk denemesi EPİAŞ zaman aşımı nedeniyle düştü; istek boyutu değiştirildi, ölçütler değişmedi (commit geçmişinde).
 
-## Test C (M5 / Walmart) — çalışmadı
-Kaggle indirmesi 403 verdi: yarışma kuralları hesapta kabul edilmemiş. İbrahim'in M5 yarışma sayfasında kuralları kabul etmesi gerekiyor; ardından ön kayıt değişmeden çalıştırılacak.
+## Test C (M5) ayrıntı
+Ön kayıt: düşüşte DiD 0,344 (GA 0,325–0,362), 2 hafta/olay oranı 0,43, örtük esneklik −1,21; artışta DiD +0,239 (beklenenin tersi).
+Keşif (stok kesintisiz, |Δfiyat| ≤ %50): düşüşte −0,062 (GA −0,083 – −0,041), artışta −0,083 (GA −0,098 – −0,068).
+Yorum: artış sonucu iktisadi beklentiyle uyumlu hale geldi, düşüş sonucu ise ters döndü; M5'te fiyat düşüşleri büyük ölçüde talebi zaten azalan ürünlerin tasfiyesi. Bu veri setiyle nedensel esneklik ölçülemez; satış vekili kalibrasyonu Reverb (sold/ended ayrımı) üzerinden yürütülecek.
