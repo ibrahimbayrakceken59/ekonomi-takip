@@ -26,16 +26,13 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Onceki kayitlari getir
         run: |
-          if git ls-remote --exit-code --heads origin ithalat-veri; then
-            git fetch origin ithalat-veri --depth=1
-            git checkout origin/ithalat-veri -- data/ithalat || true
-            git reset -q
-          fi
+          scripts/veri_koruma.sh getir ithalat-veri data/ithalat
       - name: Calistir
         run: python -m ithalat tara
       - name: Kayitlari ithalat-veri dalina yaz
         if: always()
         run: |
+          scripts/veri_koruma.sh denetle ithalat-veri data/ithalat
           mkdir -p /tmp/f/data /tmp/f/rapor
           cp -r data/ithalat /tmp/f/data/ 2>/dev/null || true
           cp -r rapor/ithalat /tmp/f/rapor/ 2>/dev/null || true

@@ -36,9 +36,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Veritabanini veri dalindan getir
         run: |
+          scripts/veri_koruma.sh getir veri data/ekotakip.db
           if git ls-remote --exit-code --heads origin veri; then
             git fetch origin veri --depth=1
-            git checkout origin/veri -- data/ekotakip.db || true
             git checkout origin/veri -- config/evds_kodlar.csv || true
             git checkout origin/veri -- data/evds_metaveri.csv || true
             git checkout origin/veri -- data/evds_adaylar.csv || true
@@ -69,6 +69,7 @@ jobs:
       - name: Veritabanini ve raporu veri dalina kaydet
         if: always()
         run: |
+          VERI_KORUMA_ESIK=0.8 scripts/veri_koruma.sh denetle veri data/ekotakip.db
           mkdir -p /tmp/veri && cp -r data rapor config /tmp/veri/ 2>/dev/null || true
           git config user.name "ekotakip-bot"; git config user.email "ekotakip-bot@users.noreply.github.com"
           git checkout --orphan veri-yeni

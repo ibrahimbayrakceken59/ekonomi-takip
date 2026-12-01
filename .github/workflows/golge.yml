@@ -29,11 +29,13 @@ jobs:
       - name: Veritabanı ve önceki defter
         run: |
           git fetch origin veri --depth=1 && git checkout origin/veri -- data/ekotakip.db config/evds_kodlar.csv data/evds_metaveri.csv || true
-          if git fetch -q origin golge-veri 2>/dev/null; then git checkout FETCH_HEAD -- data/golge || true; fi
+          git reset -q
+          scripts/veri_koruma.sh getir golge-veri data/golge
           git reset -q
       - run: python scripts/golge_defter.py
       - name: golge-veri dalına yaz
         run: |
+          scripts/veri_koruma.sh denetle golge-veri data/golge
           cp -r data/golge /tmp/golge
           git config user.name "golge-bot"; git config user.email "golge-bot@users.noreply.github.com"
           git checkout -q --orphan gy && git rm -rq --cached . && git clean -fdq

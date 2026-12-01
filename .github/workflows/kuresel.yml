@@ -21,10 +21,11 @@ jobs:
       - name: Önceki veriyi kuresel-veri dalından al
         run: |
           mkdir -p data/kuresel
-          if git fetch -q origin kuresel-veri 2>/dev/null; then git archive FETCH_HEAD data/kuresel | tar -x || true; fi
+          scripts/veri_koruma.sh getir kuresel-veri data/kuresel
       - run: python scripts/kuresel.py
       - name: kuresel-veri dalına yaz
         run: |
+          scripts/veri_koruma.sh denetle kuresel-veri data/kuresel
           cp -r data/kuresel /tmp/kuresel
           git config user.name "kuresel-bot"; git config user.email "kuresel-bot@users.noreply.github.com"
           git checkout -q --orphan kuresel-yeni

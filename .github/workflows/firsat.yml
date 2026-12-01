@@ -33,11 +33,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Onceki kayitlari getir
         run: |
-          if git ls-remote --exit-code --heads origin firsat-veri; then
-            git fetch origin firsat-veri --depth=1
-            git checkout origin/firsat-veri -- data/firsat || true
-            git reset -q
-          fi
+          scripts/veri_koruma.sh getir firsat-veri data/firsat
           # karnede mevduat karşılaştırması için ana sistemin veritabanı (salt okunur kullanılır)
           if git ls-remote --exit-code --heads origin veri; then
             git fetch origin veri --depth=1
@@ -54,6 +50,7 @@ jobs:
       - name: Kayitlari firsat-veri dalina yaz
         if: always()
         run: |
+          scripts/veri_koruma.sh denetle firsat-veri data/firsat
           mkdir -p /tmp/f/data /tmp/f/rapor
           cp -r data/firsat /tmp/f/data/ 2>/dev/null || true
           cp -r rapor/firsat /tmp/f/rapor/ 2>/dev/null || true

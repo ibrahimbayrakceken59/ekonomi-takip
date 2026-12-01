@@ -30,10 +30,11 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Önceki defter
         run: |
-          if git fetch -q origin pencere-veri 2>/dev/null; then git checkout FETCH_HEAD -- data/pencere || true; git reset -q; fi
+          scripts/veri_koruma.sh getir pencere-veri data/pencere
       - run: python scripts/pencere_tr.py
       - name: pencere-veri dalına yaz
         run: |
+          scripts/veri_koruma.sh denetle pencere-veri data/pencere
           cp -r data/pencere /tmp/pencere
           git config user.name "pencere-bot"; git config user.email "pencere-bot@users.noreply.github.com"
           git checkout -q --orphan pv && git rm -rq --cached . && git clean -fdq

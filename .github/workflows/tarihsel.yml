@@ -22,8 +22,7 @@ jobs:
       - run: pip install requests six pandas numpy scipy statsmodels lxml openpyxl pyarrow "kaggle>=1.8.0"
       - name: Önceki sonuçları al
         run: |
-          mkdir -p sonuc
-          if git fetch -q origin tarihsel-sonuc 2>/dev/null; then git archive FETCH_HEAD | tar -x -C sonuc || true; fi
+          KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh getir tarihsel-sonuc .
       - run: python scripts/tarihsel/${{ github.event.inputs.betik }}.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -35,6 +34,7 @@ jobs:
       - name: tarihsel-sonuc dalına yaz
         if: always()
         run: |
+          KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh denetle tarihsel-sonuc .
           cp -r sonuc /tmp/sonuc
           git config user.name "tarihsel-bot"; git config user.email "tarihsel-bot@users.noreply.github.com"
           git checkout -q --orphan ts && git rm -rq --cached . && git clean -fdq

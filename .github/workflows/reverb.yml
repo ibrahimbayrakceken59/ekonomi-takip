@@ -21,12 +21,11 @@ jobs:
       - name: Önceki veriyi reverb-veri dalından al
         run: |
           mkdir -p data/reverb
-          if git fetch -q origin reverb-veri 2>/dev/null; then
-            git archive FETCH_HEAD data/reverb | tar -x || true
-          fi
+          scripts/veri_koruma.sh getir reverb-veri data/reverb
       - run: python scripts/reverb_kalibrasyon.py
       - name: reverb-veri dalına yaz
         run: |
+          scripts/veri_koruma.sh denetle reverb-veri data/reverb
           cp -r data/reverb /tmp/reverb
           git config user.name "reverb-bot"; git config user.email "reverb-bot@users.noreply.github.com"
           git checkout -q --orphan reverb-yeni
