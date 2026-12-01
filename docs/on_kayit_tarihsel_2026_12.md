@@ -100,3 +100,20 @@ Ana test tüm örneklemdir; eşel mobil dönemi hariç sonuç keşif olarak ayr�
 
 Tahmin (kayıt amaçlı): Türkiye'de geçiş Fransa'dan hızlı (zamlar gece yarısı toplu yansıtılıyor) ama kur şokları sık;
 A3 geçer, etki 1–3 puan; A1 ilk hafta payı Fransa'dan yüksek.
+
+---
+
+## Ek ön kayıt (1 Aralık 2026, 13:35 TSİ) — Test D-TR: Türk e-ticaretinde fiyat döngüsü
+
+Gerekçe: Batı Avustralya'da yalnız "haftanın en ucuz günü" bilgisi ortalama %8 kazandırdı (Test B), maliyet şoku
+sinyali ise %1,2–1,5 (A3). Türk e-ticaretinde düzenli döngü var mı? Geçmiş günlük veri yok (Cimri 30 nokta veriyor);
+bu yüzden test, sistemin kendi sepet verisi (data/firsat/sepet.csv, 30 ürün, 27 Kasım 2026'dan beri günlük) 60 tam güne
+ulaştığında (yaklaşık 26 Ocak 2027) bir kez çalıştırılır. Bu bölüm o veriden önce yazıldı.
+
+Değişken: her ürün için günlük en düşük fiyatın, ürünün 7 günlük merkezi hareketli ortalamasına oranı (log).
+D1 (haftanın günü): 7 günün etkisi sabit etkili regresyonla (ürün sabit etkisi); "en ucuz gün" ile ortalama arasındaki fark ≥ %1
+ve F testi p < 0,05 → döngü VAR.
+D2 (ay içi): ayın 1–5. günleri ile 15–20. günleri farkı (maaş dönemi etkisi); fark ≥ %1 ve p < 0,05.
+D3 (kampanya): 11.11 ve Black Friday haftası (2026) fiyatı, öncesindeki 3 haftanın medyanına göre; kategori bazında rapor (tanımlayıcı).
+Kararlılık: ilk ve ikinci 30 gün aynı yönde olmalı. 30 ürün az olduğu için güven aralığı ürün kümesine göre bootstrap.
+Tahmin: D1 geçmez (Türk e-ticaretinde haftalık döngü zayıf), D3'te belirgin kampanya etkisi görülür.
