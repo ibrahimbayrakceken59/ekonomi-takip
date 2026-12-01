@@ -186,3 +186,20 @@ Daha önce gözlemleyemediğimiz ve geçmiş verisi hazır olan mekanizmalar:
 Önerilen sıra (karar): önce A + B (raf modülünün varsayımı; tamamen anahtarsız; Türkiye dışı ama aynı mekanizma), sonra C ve İ. Bu analizler 28 Aralık duraklamasındaki "kod yok" kuralına takılır mı? Kilitli makro ve raf modüllerine dokunmuyor, tek seferlik ve salt okuma; İbrahim'in onayıyla tarihsel analiz kapsamında yürütülmeli. Her test, en basit taban modele karşı ön kayıtla yapılır (Google Flu dersi).
 
 Kayıt gerektirenler (her biri ~5–10 dakika insan emeği, ücretsiz): Kaggle (M5, Olist), Kore data.go.kr ve ECOS, KAMIS, Japonya e-Stat, Tankerkönig, WTO API, ChileCompra, EPİAŞ. Ücretli: Freightos FBX'in tam geçmişi, Keepa. Lisans uyarısı: Olist ticari olmayan (CC BY-NC-SA); türetilmiş veri satılamaz.
+
+## 1 Aralık 2026 — Tarihsel testler ve sisteme eklenenler
+
+Sonuçlar: docs/tarihsel_sonuclar_2026_12.md (ön kayıt: docs/on_kayit_tarihsel_2026_12.md).
+- Pencere mekanizması (A3) üç ülkede geçti: Fransa +1,46, Batı Avustralya +1,19, Türkiye motorin +1,07 puan. Türkiye'de ayrıca zam/indirim asimetrisi (A2) anlamlı: zamlar 2 haftada ~%52, indirimler ~%20 yansıyor.
+- Elektrik → sanayi üretimi (E) geçmedi; sinyal 2023'ten beri bozuk.
+- M5 fiyat → satış (C) ölçüm hatası nedeniyle geçersiz; stok kesintisi ve tasfiye karışıklığı. Satış vekili kalibrasyonu Reverb'den yürür.
+
+Sisteme eklenenler (kilitli makro modele dokunmaz):
+1. Gölge karar defteri + bozulma alarmı — scripts/golge_defter.py, golge.yml (her gün 22:40), golge-veri dalı. Canlı sinyaller test motoruyla aynı kurallarla takip edilir; ≥ 20 örtüşmeyen kapanmış kayıtta canlı isabet geçmişten anlamlı düşükse Telegram bilgi notu.
+2. Akaryakıt zam penceresi uyarısı — scripts/pencere_tr.py, pencere.yml (cuma 09:00), pencere-veri dalı. Ön kayıtla geçen kural birebir; her uyarının 2 hafta sonraki sonucu defterde.
+
+Takvim:
+- ~1 Ocak 2027: Reverb kalibrasyonu (30 gün) → satış vekili katsayısı (madde 5).
+- ~26 Ocak 2027: Test D-TR (e-ticaret fiyat döngüsü; sepet 60 gün) — ön kaydı yazıldı.
+- Ocak 2027: makro model ön kayıtlı testi (değişmedi).
+- Sürekli: gölge defter ve akaryakıt penceresi canlı karnesi.
