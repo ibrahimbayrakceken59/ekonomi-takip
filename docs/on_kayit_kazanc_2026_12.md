@@ -153,3 +153,14 @@ doğrulama ileriye dönük gölge kayıtla yapılır; tarihsel veride dönem bö
 - Türkiye 2018–2025 (bu faktör için henüz bakılmadı) ve gelişen piyasalar 2010–2025: ortalama > 0 ve NW t > 2.
   İkisi de geçerse ileriye dönük gölge takibe alınır; tarihsel olarak "doğrulandı" denmez.
 - H10c sonucu: Türkiye 2018–2025 aylık %0,18 (t 0,31); gelişen piyasalar 2010–2025 %0,23 (t 1,53). **Geçmedi.**
+
+## A3'ün gerçek parasal karşılığı (tasarruf, gelir değil)
+Opet İstanbul motorin, 53 sinyal (2010–2025, yılda 3,3). Kural: sinyal günü sonraki 14 günün yakıtını şimdi al.
+Ölçüm sinyal başına: fiyat avantajı ort. %0,92, erken ödemenin mevduat fırsat maliyeti %0,25, **net %0,67**
+(medyan −%0,10: kazancın çoğu birkaç büyük zamdan geliyor; sinyallerin yarısında küçük kayıp).
+Bugünkü fiyatla (54,25 TL/L) yıllık net: özel araç (2 haftada 40 L) ≈ **50 TL**; ticari araç (150 L) ≈ **180 TL**;
+depolu şantiye/filo (5.000 L) ≈ **6.000 TL**. Bireye anlamsız, depolu filoya küçük ama gerçek.
+
+## Mekanizma kataloğu
+data/kazanc/mekanizma_katalogu.csv — GPT'nin 196 adayı + 12 yeni aday (Y1–Y12), her biri için durum, avantaj
+kaynağı, neden kapanmadığı, veri, Türkiye'den erişim, risk ve en ucuz yanlışlama testi.
