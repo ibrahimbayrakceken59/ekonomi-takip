@@ -1,0 +1,42 @@
+name: Tarihsel analiz
+on:
+  workflow_dispatch:
+    inputs:
+      betik:
+        description: "scripts/tarihsel altındaki betik adı (uzantısız)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: tarihsel
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests six pandas numpy statsmodels lxml openpyxl pyarrow "kaggle>=1.8.0"
+      - name: Önceki sonuçları al
+        run: |
+          mkdir -p sonuc
+          if git fetch -q origin tarihsel-sonuc 2>/dev/null; then git archive FETCH_HEAD | tar -x -C sonuc || true; fi
+      - run: python scripts/tarihsel/${{ github.event.inputs.betik }}.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          EPIAS_KULLANICI: ${{ secrets.EPIAS_KULLANICI }}
+          EPIAS_SIFRE: ${{ secrets.EPIAS_SIFRE }}
+          PYTHONPATH: src
+      - name: tarihsel-sonuc dalına yaz
+        if: always()
+        run: |
+          cp -r sonuc /tmp/sonuc
+          git config user.name "tarihsel-bot"; git config user.email "tarihsel-bot@users.noreply.github.com"
+          git checkout -q --orphan ts && git rm -rq --cached . && git clean -fdq
+          cp -r /tmp/sonuc/. . && git add -f . && git commit -qm "${{ github.event.inputs.betik }} $(date -u +%FT%H:%MZ)" || true
+          git push -f origin ts:tarihsel-sonuc
