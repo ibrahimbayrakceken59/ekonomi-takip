@@ -2,8 +2,9 @@
 import os, re, time, json, urllib.robotparser, requests
 UA = "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"; H = {"User-Agent": UA}
 os.makedirs("sonuc/halkarz", exist_ok=True); log = []
-rp = urllib.robotparser.RobotFileParser(); rp.set_url("https://halkarz.com/robots.txt"); rp.read()
-log.append("robots: " + requests.get("https://halkarz.com/robots.txt", headers=H, timeout=60).text[:600])
+rtxt = requests.get("https://halkarz.com/robots.txt", headers=H, timeout=60).text
+rp = urllib.robotparser.RobotFileParser(); rp.parse(rtxt.splitlines())  # kendi istemcimizle okunur (urllib 403 alıyordu)
+log.append("robots: " + rtxt[:600])
 def al(u):
     if not rp.can_fetch(UA, u):
         log.append(f"robots izin vermiyor: {u}"); return None
