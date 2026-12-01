@@ -120,3 +120,24 @@ Kullanıcı talebi: internette paylaşılan "binlerce" yöntemi tek tek denemek.
 3.000 rastgele denemede şansla beklenen en yüksek değerin (≈3,4) altında. Geçmişin en iyi %1'i, sonraki
 8 dönem karşılaştırmasının 7'sinde al-tutun gerisinde kaldı. **Hiçbir kural doğrulamaya geçmedi.**
 Ayrıntı: data/kazanc/evren_ozet.json
+
+## Kapsam kararı (1 Aralık 2026, GPT ve İbrahim talebi)
+Önceki araştırma katmanı duraklaması genişletildi: kazanç araştırması artık hisse kesiti, şirket açıklamaları,
+piyasa yapısı, taşıma/nakit yönetimi, türevler, alternatif veri ve finans dışı kazanç alanlarını kapsar.
+Kilitli deneyler, Ocak 2027 makro testi, 5 ve 28 Aralık gözlem noktaları ve satın alma pilotu korunur. İşlem yapılmaz.
+Not: 2022–2026 dönemi çok sayıda deneyde görüldü; artık "görülmemiş" son sınav sayılmaz. Bundan sonra kesin
+doğrulama ileriye dönük gölge kayıtla yapılır; tarihsel veride dönem bölmeleri her deney için ayrıca ilan edilir.
+
+## Motor denetimi (sentetik veri, scripts/kazanc/denetim.py)
+- Avantajsız 10 rastgele yol × 2.993 kural: SPA p hiçbirinde < 0,05 değil; StepM 20 testte 0 yanlış keşif. ✔
+- Zamanlama: getirisi 1 gün önceki harekete bağlı yolda kural kazanamadı (yıllık −%4 … −%21), 2 gün öncekine bağlı yolda kazandı (+%29 … +%44): 1 günlük işlem gecikmesi doğru, geleceği görme yok. ✔
+- Güç: 10 yılda 3.000 kural arasında tek kuralın yakalanabilmesi için gerçekleşen Sharpe ≈ 1,8–2 gerekiyor; Sharpe ≈ 0,9–1,5 avantajlar SPA'da sınırda (p ≈ 0,05–0,3) ve StepM'de görünmüyor.
+  **Yorum:** F9'un "0 kural" sonucu "Sharpe'ı ~1,5'in üstünde basit kural yok" demektir; daha küçük avantajları dışlamaz. Geniş arama gücü düşürür; mekanizma odaklı tek hipotezler çok daha güçlüdür.
+- Denetlenemeyenler (veri eksik): temettü/bölünme düzeltmesi Yahoo'nun ayarlı kapanışına bağlı; endeks bileşen değişimi, borsadan çıkan şirketler, gerçek işlem fiyatı (kapanış seansı), vergi (BIST hisse kazancı stopajı %0) ayrıca modellenmedi.
+
+## F10 — JKP faktörleri Türkiye'de (veri görülmeden)
+- Veri: JKP ülke faktör getirileri, Türkiye, aylık, sınırlı değer ağırlıklı (vw_cap); eşit ağırlıklı yalnız rapor. Faktör yönleri JKP'nin literatür yönüdür (yön seçimi yapılmaz).
+- Dönemler: keşif başlangıç–2009, doğrulama 2010–2017, son 2018–son veri.
+- H10a (tek hipotez, seçim yok): 13 temanın eşit ağırlıklı bileşimi Türkiye'de pozitif getirili; ölçüt doğrulama + son dönemde ortalama > 0 ve t > 2 (Newey–West 6 gecikme).
+- H10b (tarama): keşifte tek yönlü t'lere Benjamini–Hochberg FDR q=%10; seçilenlerin eşit ağırlıklı portföyü doğrulamada t > 2.
+- Uygulanabilirlik: JKP getirileri uzun-kısa ve maliyetsiz; açığa satış kısıtı nedeniyle uzun bacak (üst tercil − piyasa) ayrıca raporlanır, başa baş maliyet hesaplanır.
