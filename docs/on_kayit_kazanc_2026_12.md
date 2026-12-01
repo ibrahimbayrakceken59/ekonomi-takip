@@ -273,3 +273,5 @@ SignalLab ilkesi: üretici fikir seçer, test kurallarını değiştiremez; büt
   tahsis (aile bireyleri ayrı kişi sayılır, yasal).
 - Bilinen sınırlar: tahsis sonucu ilan tarihindeki katılımla belirlenir (katılan herkes aynı lotu alır); talep sırasında bloke
   tutarın fırsat maliyeti (birkaç gün) ihmal edildi, ayrıca raporlanacak.
+- **F13 ek (getiriler görülmeden):** 196 eşit dağıtımlı arzın yalnız 95'inde kişi başı tahsis yazılı. Diğerlerinde sonuç tablosundan
+  türetilir: kişi başı lot ≈ bireysel dağıtılan lot / bireysel kişi sayısı (yuvarlama artıkları nedeniyle yaklaşık). Örneklem buna göre genişletildi.
