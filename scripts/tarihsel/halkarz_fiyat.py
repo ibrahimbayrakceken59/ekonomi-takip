@@ -23,10 +23,10 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"}
 F = []; log = []
 def isy(kod, bas, son):
     u = "https://www.isyatirim.com.tr/_layouts/15/Isyatirim.Website/Common/Data.aspx/HisseTekil"
-    q = requests.get(u, params={"hisse": kod, "startdate": bas.strftime("%d-%m-%Y"), "enddate": son.strftime("%d-%m-%Y")}, headers=UA, timeout=30)
+    q = requests.get(u, params={"hisse": kod, "startdate": bas.strftime("%d-%m-%Y"), "enddate": son.strftime("%d-%m-%Y")}, headers=UA, timeout=60)
     v = q.json().get("value", [])
-    return [{"kod": kod, "tarih": pd.to_datetime(x["HGDG_TARIH"], dayfirst=True).strftime("%Y-%m-%d"), "kapanis": x.get("HGDG_KAPANIS"),
-             "yuksek": x.get("HGDG_MAX"), "dusuk": x.get("HGDG_MIN"), "kaynak": "isyatirim"} for x in v]
+    return [{"kod": kod, "tarih": pd.to_datetime(x["HGDG_TARIH"], dayfirst=True).strftime("%Y-%m-%d"), "kapanis": x.get("HG_KAPANIS"),
+             "yuksek": x.get("HG_MAX"), "dusuk": x.get("HG_MIN"), "kapanis_duzeltilmis": x.get("HGDG_KAPANIS"), "hacim": x.get("HG_HACIM"), "kaynak": "isyatirim (düzeltilmemiş HG_)"} for x in v]
 for _, r in T.dropna(subset=["kod", "ilk_islem"]).iterrows():
     b = pd.Timestamp(r.ilk_islem) - pd.Timedelta(days=3); e = b + pd.Timedelta(days=75)
     try:
