@@ -164,3 +164,25 @@ Başkalarının ne bulduğuna bakıldı (IMF, ECB, NBER/MIT, Sırbistan MB, TCMB
 1. Google Flu Trends: başlangıçta başarılı görünen arama verisi sinyali zamanla bozuldu ve basit "son iki ölçümden doğrusal uzatma" modelini her zaman geçemedi. → Her yeni küresel sinyal, en basit taban modele (son değer / mevsimsel naif) karşı ön kayıtlı test edilir; "ilişki var" yetmez, "tabanı geçiyor" gerekir. Mevcut holdout disiplinimiz bunun karşılığı; küresel katmana da aynen uygulanır.
 2. Billion Prices Project (MIT): günlük çevrimiçi fiyatlar resmi TÜFE'yi önceden yakalayabiliyor; Arjantin'de resmi rakam manipülasyonunu ortaya çıkardı. Sırbistan MB fiyat karşılaştırma siteleri dahil web fiyatlarıyla enflasyon nowcast'i yapıyor, ilk yılda ortalama mutlak hata 0.20 puan. → Raf modülünün (Akakçe) ikinci kullanımı: TÜİK'in ilgili alt kalemleri (bilgisayar, telefon, ev elektroniği) için açıklama öncesi tahmin. Ağırlık küçük ama test ucuz: veri zaten toplanıyor.
 3. BBVA (Garanti) Türkiye çalışması: büyük veri katkısı en çok çeyrek başında, resmi veri henüz yokken. → Değerlendirmede sinyal katkısı "resmi veriden kaç gün önce" ekseninde ölçülmeli.
+
+## 1 Aralık 2026 — GPT'nin 21 kaynağı ve çok dilli tarama: tarihsel veriyle beklemeden sınanabilecek mekanizmalar
+
+31 kaynak tek tek değerlendirildi: GPT'nin 21'i ve Almanca, Fransızca, Portekizce, İspanyolca, Japonca, Korece, Çince, Türkçe aramalarla bulunan 10 benzeri. Tam tablo Sheets "Küresel kaynaklar" sayfasında. Erişim GitHub Actions sunucusundan yalnızca denendi; toplayıcı başlatılmadı. Kilitli modellere dokunulmadı.
+
+Daha önce gözlemleyemediğimiz ve geçmiş verisi hazır olan mekanizmalar:
+
+| # | Mekanizma | Neden önemli | Veri (anahtarsız olanlar kalın) |
+|---|---|---|---|
+| A | Maliyet şokunun (petrol, kur) rafa geçiş hızı ve asimetrisi ("roket ve tüy") | Raf modülünün temel varsayımı "şoktan sonra fiyat gecikmeli yükselir, pencere açılır". Onlarca yıllık veriyle doğrudan sınanabiliyor | **Fransa akaryakıt 2007–**, **FuelWatch 2001–**, ANP 2004– (erişim yeniden denenecek), Tankerkönig 2014– (kayıt); Brent ve kur sistemde var |
+| B | Önceden ilan edilen fiyatla alım zamanlaması | FuelWatch'ta yarının fiyatı yasa gereği bugünden biliniyor: "pencere"nin doğal deneyi | **FuelWatch** |
+| C | Fiyat değişikliği → satış adedi | Akakçe stok vekili ve Reverb kalibrasyonu ile aynı soru, yıllarca geriye | **Online Retail II**, M5 (Kaggle kaydı) |
+| D | Yorum sayısı → gerçek satış oranı | Türkiye'de önerilen "yorum artışı" vekilinin doğrudan kalibrasyonu | Olist (Kaggle, ticari olmayan lisans) |
+| E | Yüksek enflasyonda fiyat değiştirme sıklığı | Arjantin, Türkiye'ye en yakın örnek | SEPA Zenodo arşivi 2016–2018 (43,9 GB; örneklem günler) |
+| F | Arz miktarı şoku → toptan fiyat → dönüş süresi | Gerçekleşmiş miktar fiyatla birlikte | **Tayvan tarım halleri**, SIPSA, Tokyo |
+| G | Üst zincir siparişi → tüketici elektroniği fiyatı (kamçı etkisi) | Raf modülündeki RAM/SSD kategorilerine bağlanıyor | **Tayvan ihracat siparişleri**, TWSE aylık ciro (geçmiş ayrıca), Kore 10 günlük ihracat (kayıt) |
+| H | Açıklanmış kamu talebi → sözleşme | D3'ün gerçek karşılığı | **PNCP Brezilya**, **Dünya Bankası (428 bin ilan)**, OCDS |
+| İ | Toptan gıda fiyatı → TÜFE gıda | Türkiye içi, günlük, 2016'dan | **İzmir hal**; İBB sunucudan engelli |
+
+Önerilen sıra (karar): önce A + B (raf modülünün varsayımı; tamamen anahtarsız; Türkiye dışı ama aynı mekanizma), sonra C ve İ. Bu analizler 28 Aralık duraklamasındaki "kod yok" kuralına takılır mı? Kilitli makro ve raf modüllerine dokunmuyor, tek seferlik ve salt okuma; İbrahim'in onayıyla tarihsel analiz kapsamında yürütülmeli. Her test, en basit taban modele karşı ön kayıtla yapılır (Google Flu dersi).
+
+Kayıt gerektirenler (her biri ~5–10 dakika insan emeği, ücretsiz): Kaggle (M5, Olist), Kore data.go.kr ve ECOS, KAMIS, Japonya e-Stat, Tankerkönig, WTO API, ChileCompra, EPİAŞ. Ücretli: Freightos FBX'in tam geçmişi, Keepa. Lisans uyarısı: Olist ticari olmayan (CC BY-NC-SA); türetilmiş veri satılamaz.
