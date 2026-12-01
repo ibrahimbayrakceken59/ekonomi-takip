@@ -217,3 +217,14 @@ S5: gelişmiş−gelişen farkı anlamlı değil (yalnız borç ihracı t 2,0). 
 kârlılıkta 21.; Türkiye'de momentum pozitif (%0,43) ama gelişen ortalamasının altında.
 **Uygulanabilirlik açık soru:** bu getiriler uzun-kısa ve maliyetsiz; TR yatırımcısı için yol yurtdışı uzun-yalnız faktör ETF'leri
 (gelişen piyasa momentum/kalite) — maliyet ve takip farkıyla ayrı test edilmeli (Y11).
+
+## F12 — Hipotez üreticilerinin karşılaştırması (ayrı araştırma ortamı: scripts/uretici/; test motoru değişmedi)
+- Görev: 30 küresel varlık (döviz, emtia, endeks; Yahoo günlük kapanış, 2002–2026) üzerinde aylık kesitsel sinyal; her ay
+  sinyale göre üst üçte bir al, alt üçte bir sat (eşit ağırlık), sonraki ay getirisi; dönüş başına %0,10 maliyet.
+- Pencereler: **geri bildirim** 2004–2013 (üreticiler yalnız bunu görür); **doğrulama** 2014–2019 (seçim kapısı, üreticiye kapalı);
+  **mühürlü son** 2020–2026 (hiçbir kola gösterilmez; en sonda tek sefer).
+- Her kol en fazla 10 hipotez teslim eder (yalnız geri bildirim penceresine göre seçer).
+- Kollar: A insan/literatür (10 önceden yazılmış hipotez); B rastgele formül (2.000 değerlendirme, en iyi 10);
+  C evrimsel/genetik programlama (2.000 değerlendirme, en iyi 10); D–F dil modeli kolları — ücretli API gerektirdiği için onay bekliyor.
+- Ölçütler: (1) doğrulamada Holm (kol içi 10) sonrası t > 2 geçen hipotez sayısı; (2) kolun 10 hipotezinin eşit ağırlıklı
+  portföyünün doğrulama ve mühürlü dönem net Sharpe'ı; (3) değerlendirme sayısı ve işlemci süresi; (4) birim maliyet başına değer.
