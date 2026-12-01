@@ -1,0 +1,39 @@
+name: Halka arz golge kaydi
+on:
+  schedule:
+    - cron: "40 5 * * *"      # her gün 08:40 TSİ
+  push:
+    branches: [main]
+    paths: ["scripts/halkarz_golge.py", ".github/workflows/halkarz_golge.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: halkarz-golge
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Önceki defter
+        run: scripts/veri_koruma.sh getir halkarz-veri data/halkarz_golge
+      - run: python scripts/halkarz_golge.py
+      - name: halkarz-veri dalına yaz
+        run: |
+          scripts/veri_koruma.sh denetle halkarz-veri data/halkarz_golge
+          cp -r data/halkarz_golge /tmp/hg
+          git config user.name "halkarz-bot"; git config user.email "halkarz-bot@users.noreply.github.com"
+          git checkout -q --orphan hv && git rm -rq --cached . && git clean -fdxq
+          mkdir -p data && cp -r /tmp/hg data/halkarz_golge && git add -f data/halkarz_golge && git commit -qm "Halka arz gölge $(date +%F)"
+          git push -f origin hv:halkarz-veri
