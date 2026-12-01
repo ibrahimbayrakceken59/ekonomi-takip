@@ -260,3 +260,16 @@ SignalLab ilkesi: üretici fikir seçer, test kurallarını değiştiremez; büt
   Bedeli: güç eğrisine göre tek hipotezde Sharpe ~1 avantaj 10 yılda ancak ~%50 olasılıkla geçer. Bu, toplam geçmişi hesaba katmanın fiyatı.
 - **Hakem:** olay (plasebo tarihli), sinyal ve kesit testleri; geliştirme ≤2013, doğrulama 2014+ yalnız kayıtlı hipotezde, bir kez.
 - Kesin doğrulama bundan sonra ileriye dönük gölge kayıtla yapılır.
+
+## F13 — Halka arz eşit dağıtım (fiyatlar görülmeden yazıldı; sicil: F13-IPO)
+- Veri: halkarz.com, 2020–2026 arzları (244 sayfa): fiyat, dağıtım yöntemi, bireysel katılımcı, kişi başı lot/TL, ilk işlem tarihi.
+  Fiyat: Yahoo günlük kapanış (KOD.IS), ilk 30 işlem günü.
+- Örneklem: yalnız "Eşit Dağıtım" arzları, kişi başı tahsis bilgisi olanlar.
+- Kural R1 (birincil): ilk işlem günü ve sonrasında kapanış tavan (günlük getiri ≥ %9,5) olduğu sürece tut; tavan olmayan ilk
+  günün kapanışında sat (en fazla 30 gün). R0 (rapor): ilk gün kapanışında sat. Maliyet: gidiş-dönüş %0,4 (komisyon + makas).
+- Ölçüt: arz başına net getiri; doğrulayıcı test 2023-01-01 – 2026-11-30 arzlarında ortalama > 0, arz düzeyinde bootstrap
+  (2000), tek yönlü p, LORD++ ile. 2020–2022 keşif/rapor.
+- Ekonomik sonuç: kişi başı yıllık TL kazanç (tahsis TL × net getiri, yıl içinde toplam); yıl yıl seyir; kapasite = kişi başı
+  tahsis (aile bireyleri ayrı kişi sayılır, yasal).
+- Bilinen sınırlar: tahsis sonucu ilan tarihindeki katılımla belirlenir (katılan herkes aynı lotu alır); talep sırasında bloke
+  tutarın fırsat maliyeti (birkaç gün) ihmal edildi, ayrıca raporlanacak.
