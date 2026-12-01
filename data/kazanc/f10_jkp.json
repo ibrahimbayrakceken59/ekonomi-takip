@@ -1,0 +1,386 @@
+{
+ "temalar": [
+  "accruals",
+  "debt_issuance",
+  "investment",
+  "low_leverage",
+  "low_risk",
+  "momentum",
+  "profit_growth",
+  "profitability",
+  "quality",
+  "seasonality",
+  "short_term_reversal",
+  "size",
+  "value"
+ ],
+ "H10a_tr_bilesim": {
+  "kesif": {
+   "aylik_%": 0.002,
+   "t": 0.01,
+   "ay": 233
+  },
+  "dogrulama": {
+   "aylik_%": 0.173,
+   "t": 2.54,
+   "ay": 96
+  },
+  "son": {
+   "aylik_%": 0.124,
+   "t": 1.22,
+   "ay": 96
+  }
+ },
+ "H10a_em_bilesim_rapor": {
+  "kesif": {
+   "aylik_%": 0.119,
+   "t": 2.77,
+   "ay": 240
+  },
+  "dogrulama": {
+   "aylik_%": 0.23,
+   "t": 9.54,
+   "ay": 96
+  },
+  "son": {
+   "aylik_%": 0.124,
+   "t": 3.64,
+   "ay": 96
+  }
+ },
+ "tema_tr": {
+  "accruals": {
+   "kesif": {
+    "aylik_%": 0.833,
+    "t": 2.56,
+    "ay": 140
+   },
+   "dogrulama": {
+    "aylik_%": 0.296,
+    "t": 1.33,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": -0.202,
+    "t": -0.54,
+    "ay": 96
+   }
+  },
+  "debt_issuance": {
+   "kesif": {
+    "aylik_%": 0.222,
+    "t": 0.51,
+    "ay": 140
+   },
+   "dogrulama": {
+    "aylik_%": 0.039,
+    "t": 0.27,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": -0.14,
+    "t": -0.5,
+    "ay": 96
+   }
+  },
+  "investment": {
+   "kesif": {
+    "aylik_%": 0.33,
+    "t": 0.68,
+    "ay": 177
+   },
+   "dogrulama": {
+    "aylik_%": 0.08,
+    "t": 0.58,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": 0.141,
+    "t": 0.64,
+    "ay": 96
+   }
+  },
+  "low_leverage": {
+   "kesif": {
+    "aylik_%": -0.259,
+    "t": -0.57,
+    "ay": 199
+   },
+   "dogrulama": {
+    "aylik_%": 0.029,
+    "t": 0.17,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": 0.041,
+    "t": 0.15,
+    "ay": 96
+   }
+  },
+  "low_risk": {
+   "kesif": {
+    "aylik_%": 0.035,
+    "t": 0.09,
+    "ay": 231
+   },
+   "dogrulama": {
+    "aylik_%": 0.262,
+    "t": 1.64,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": 0.155,
+    "t": 0.61,
+    "ay": 96
+   }
+  },
+  "momentum": {
+   "kesif": {
+    "aylik_%": -0.332,
+    "t": -0.51,
+    "ay": 230
+   },
+   "dogrulama": {
+    "aylik_%": 0.076,
+    "t": 0.24,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": 0.79,
+    "t": 1.22,
+    "ay": 96
+   }
+  },
+  "profit_growth": {
+   "kesif": {
+    "aylik_%": -0.078,
+    "t": -0.16,
+    "ay": 217
+   },
+   "dogrulama": {
+    "aylik_%": 0.235,
+    "t": 2.13,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": 0.375,
+    "t": 1.31,
+    "ay": 96
+   }
+  },
+  "profitability": {
+   "kesif": {
+    "aylik_%": -0.341,
+    "t": -0.91,
+    "ay": 152
+   },
+   "dogrulama": {
+    "aylik_%": 0.182,
+    "t": 0.89,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": -0.023,
+    "t": -0.06,
+    "ay": 96
+   }
+  },
+  "quality": {
+   "kesif": {
+    "aylik_%": -0.497,
+    "t": -1.17,
+    "ay": 217
+   },
+   "dogrulama": {
+    "aylik_%": 0.236,
+    "t": 1.25,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": -0.058,
+    "t": -0.21,
+    "ay": 96
+   }
+  },
+  "seasonality": {
+   "kesif": {
+    "aylik_%": -0.507,
+    "t": -1.22,
+    "ay": 220
+   },
+   "dogrulama": {
+    "aylik_%": -0.033,
+    "t": -0.32,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": -0.087,
+    "t": -0.46,
+    "ay": 96
+   }
+  },
+  "short_term_reversal": {
+   "kesif": {
+    "aylik_%": 0.236,
+    "t": 0.62,
+    "ay": 232
+   },
+   "dogrulama": {
+    "aylik_%": 0.042,
+    "t": 0.2,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": -0.369,
+    "t": -1.34,
+    "ay": 96
+   }
+  },
+  "size": {
+   "kesif": {
+    "aylik_%": 0.53,
+    "t": 0.95,
+    "ay": 233
+   },
+   "dogrulama": {
+    "aylik_%": 0.346,
+    "t": 1.66,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": 1.146,
+    "t": 2.24,
+    "ay": 96
+   }
+  },
+  "value": {
+   "kesif": {
+    "aylik_%": 0.69,
+    "t": 2.05,
+    "ay": 217
+   },
+   "dogrulama": {
+    "aylik_%": 0.457,
+    "t": 2.37,
+    "ay": 96
+   },
+   "son": {
+    "aylik_%": -0.151,
+    "t": -0.23,
+    "ay": 96
+   }
+  }
+ },
+ "H10b_test_edilen": 137,
+ "H10b_kesif_secilen": [
+  "div12m_me",
+  "seas_2_5an",
+  "ocf_me",
+  "at_me",
+  "ppeinv_gr1a"
+ ],
+ "H10b_kesif_en_iyi10": [
+  [
+   "div12m_me",
+   3.17
+  ],
+  [
+   "seas_2_5an",
+   3.05
+  ],
+  [
+   "ocf_me",
+   3.03
+  ],
+  [
+   "at_me",
+   3.01
+  ],
+  [
+   "ppeinv_gr1a",
+   2.9
+  ],
+  [
+   "oaccruals_ni",
+   2.44
+  ],
+  [
+   "debt_me",
+   2.41
+  ],
+  [
+   "be_gr1a",
+   2.39
+  ],
+  [
+   "at_gr1",
+   2.33
+  ],
+  [
+   "capx_gr3",
+   2.2
+  ]
+ ],
+ "H10b_secilen_portfoy": {
+  "kesif": {
+   "aylik_%": 1.916,
+   "t": 4.73,
+   "ay": 207
+  },
+  "dogrulama": {
+   "aylik_%": 0.158,
+   "t": 0.89,
+   "ay": 96
+  },
+  "son": {
+   "aylik_%": 0.208,
+   "t": 0.55,
+   "ay": 96
+  }
+ },
+ "H10b_secilen_tek_tek_dogrulama": {
+  "div12m_me": {
+   "aylik_%": 0.805,
+   "t": 2.64,
+   "ay": 96
+  },
+  "seas_2_5an": {
+   "aylik_%": -0.17,
+   "t": -0.56,
+   "ay": 96
+  },
+  "ocf_me": {
+   "aylik_%": 0.493,
+   "t": 1.63,
+   "ay": 96
+  },
+  "at_me": {
+   "aylik_%": -0.126,
+   "t": -0.32,
+   "ay": 96
+  },
+  "ppeinv_gr1a": {
+   "aylik_%": -0.212,
+   "t": -0.49,
+   "ay": 96
+  }
+ },
+ "uzun_bacak_secilen_ort": {
+  "kesif": {
+   "aylik_%": 0.686,
+   "t": 3.07,
+   "ay": 207
+  },
+  "dogrulama": {
+   "aylik_%": 0.069,
+   "t": 0.73,
+   "ay": 96
+  },
+  "son": {
+   "aylik_%": 0.136,
+   "t": 0.84,
+   "ay": 96
+  }
+ },
+ "not": "Getiriler JKP'nin USD bazlı, maliyetsiz uzun-kısa getirileri; açığa satış ve maliyet dahil değil."
+}

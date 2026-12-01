@@ -141,3 +141,14 @@ doğrulama ileriye dönük gölge kayıtla yapılır; tarihsel veride dönem bö
 - H10a (tek hipotez, seçim yok): 13 temanın eşit ağırlıklı bileşimi Türkiye'de pozitif getirili; ölçüt doğrulama + son dönemde ortalama > 0 ve t > 2 (Newey–West 6 gecikme).
 - H10b (tarama): keşifte tek yönlü t'lere Benjamini–Hochberg FDR q=%10; seçilenlerin eşit ağırlıklı portföyü doğrulamada t > 2.
 - Uygulanabilirlik: JKP getirileri uzun-kısa ve maliyetsiz; açığa satış kısıtı nedeniyle uzun bacak (üst tercil − piyasa) ayrıca raporlanır, başa baş maliyet hesaplanır.
+
+## F10 sonucu (aylık, USD, maliyetsiz uzun-kısa; NW t)
+- H10a Türkiye 13 tema bileşimi: keşif %0,00 (t 0,01), doğrulama %0,17 (t 2,54), son %0,12 (t 1,22). **Geçmedi** (son dönemde t < 2).
+  Rapor: gelişen piyasalar bileşimi her dönemde pozitif (t 2,8 / 9,5 / 3,6) ama aylık %0,12–0,23 (yılda ~%1,5–2,8, maliyet öncesi).
+- H10b: 137 faktör, FDR %10 ile keşifte 5 seçildi (temettü verimi, mevsimsellik, nakit akışı/PD, aktif/PD, yatırım büyümesi);
+  birleşik portföy keşifte %1,92 (t 4,7) → doğrulamada %0,16 (t 0,9). **Geçmedi.** Uzun bacak da %0,07 (t 0,7).
+- Gözlem (sayılmaz, sonradan bakış): tek başına temettü verimi (div12m_me) doğrulamada %0,81 (t 2,6) tuttu.
+
+## H10c — temettü verimi, bağımsız örnekte (gözlemden sonra, son dönem görülmeden yazıldı)
+- Türkiye 2018–2025 (bu faktör için henüz bakılmadı) ve gelişen piyasalar 2010–2025: ortalama > 0 ve NW t > 2.
+  İkisi de geçerse ileriye dönük gölge takibe alınır; tarihsel olarak "doğrulandı" denmez.
