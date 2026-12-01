@@ -251,3 +251,12 @@ zamanlaması (A3'ün depolu filo ölçeği), toplu ticari işlemler.
 Değişmeyen: F9 ve F12'deki olumsuz sonuçlar sermayeden değil istatistikten kaynaklanır (geniş formül taramasının doğrulamada
 tersine dönmesi); sermaye kısıtının kalkması bu hükümleri değiştirmez. Yapısal küçük yatırımcı avantajları (halka arz eşit
 dağıtımı) araştırmada kalır, ama kapasitesi sınırlı bir mekanizma olarak işaretlenir.
+
+## Donmuş araştırma ortamı v1.0 (scripts/donmus/, data/kazanc/sicil.jsonl)
+SignalLab ilkesi: üretici fikir seçer, test kurallarını değiştiremez; bütün denemeler (başarısızlar dahil) sicildedir.
+- **Sicil:** 20 geçmiş doğrulayıcı test (8 geçti) ve 9 tarama ailesi (16.177 hipotez) aktarıldı.
+- **Çevrimiçi yanlış keşif kontrolü (LORD++, α=0,05):** Bundan sonraki her doğrulayıcı teste sırayla anlamlılık bütçesi verilir;
+  ilk test p < 0,00125 (t ≈ 3,0), keşif olmadıkça sonrakiler p ≈ 0,0003–0,0001 (t ≈ 3,4–3,7). Keşifler bütçeyi yeniler.
+  Bedeli: güç eğrisine göre tek hipotezde Sharpe ~1 avantaj 10 yılda ancak ~%50 olasılıkla geçer. Bu, toplam geçmişi hesaba katmanın fiyatı.
+- **Hakem:** olay (plasebo tarihli), sinyal ve kesit testleri; geliştirme ≤2013, doğrulama 2014+ yalnız kayıtlı hipotezde, bir kez.
+- Kesin doğrulama bundan sonra ileriye dönük gölge kayıtla yapılır.
