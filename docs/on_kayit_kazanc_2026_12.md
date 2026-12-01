@@ -108,3 +108,15 @@ Kullanıcı talebi: internette paylaşılan "binlerce" yöntemi tek tek denemek.
 - Geçiş: StepM'nin anlamlı bulduğu kurallar (hiç yoksa evren "kazanç yok" sayılır) doğrulamaya (2015–2021) gider;
   orada kural başına net fazla getiri > 0 VE yeniden SPA (seçilenler arasında) p < 0,05 gerekir. Geçenler 2022–2026'da tek sefer raporlanır.
 - Kalıcılık testi (her durumda raporlanır): keşifte en iyi %1'lik kuralların sonraki dönemlerdeki ortalaması vs evren ortalaması vs al-tut.
+
+## F9 sonucu — 11.972 kural (varlık başına 2.993; 17 aile)
+| Varlık | SPA p (al-tuta göre) | SPA p (mevduata göre) | StepM anlamlı kural | Keşifin en iyi %1'i → 2015–21 (al-tut) | → 2022–26 (al-tut) |
+|---|---|---|---|---|---|
+| XU100 | 0,58 | 0,47 | 0 | −%0,5 (+%3,2) | +%7,9 (+%9,6) |
+| XBANK | 0,97 | 0,46 | 0 | −%9,1 (−%5,0) | +%14,0 (+%23,8) |
+| USD/TRY | 0,66 | 1,00 | 0 | +%4,7 (+%17,0) | −%1,3 (−%3,2) |
+| Gram altın | 0,95 | 0,88 | 0 | +%22,4 (+%24,3) | +%10,8 (+%13,1) |
+(yıllık, mevduata göre net fazla getiri). Keşifte en iyi görünen kuralların t değerleri (en yüksek ≈2,9),
+3.000 rastgele denemede şansla beklenen en yüksek değerin (≈3,4) altında. Geçmişin en iyi %1'i, sonraki
+8 dönem karşılaştırmasının 7'sinde al-tutun gerisinde kaldı. **Hiçbir kural doğrulamaya geçmedi.**
+Ayrıntı: data/kazanc/evren_ozet.json

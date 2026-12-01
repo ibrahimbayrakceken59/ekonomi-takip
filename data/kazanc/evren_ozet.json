@@ -1,0 +1,518 @@
+{
+ "xu100": {
+  "kural_sayisi": 2993,
+  "kesif_spa_p_altut": 0.581,
+  "kesif_stepm_altut": [],
+  "kesif_en_iyi_altut": [
+   [
+    "roc_n5_e0.1_alt",
+    2.29,
+    2.09
+   ],
+   [
+    "roc_n2_e-0.1_ust",
+    1.9,
+    1.15
+   ],
+   [
+    "roc_n1_e-0.05_ust",
+    1.68,
+    1.84
+   ],
+   [
+    "kanal_n10_g0.05_tut50",
+    1.49,
+    7.82
+   ],
+   [
+    "kanal_n10_g0.05_tut25",
+    1.2,
+    6.95
+   ],
+   [
+    "rsi_trend_n9_10_80",
+    1.14,
+    5.08
+   ],
+   [
+    "rsi_trend_n9_10_70",
+    1.1,
+    2.05
+   ],
+   [
+    "kanal_n10_g0.1_tut25",
+    1.03,
+    4.78
+   ],
+   [
+    "dd_n5_b0.01_tut25",
+    1.02,
+    3.84
+   ],
+   [
+    "ema_1_10_tut50",
+    1.02,
+    0.57
+   ]
+  ],
+  "kesif_spa_p_mevduat": 0.473,
+  "kesif_stepm_mevduat": [],
+  "kesif_en_iyi_mevduat": [
+   [
+    "ema_15_20_tut10",
+    2.83,
+    8.63
+   ],
+   [
+    "macd_sifir_8_26_9",
+    2.73,
+    12.75
+   ],
+   [
+    "macd_sifir_12_26_9",
+    2.72,
+    13.1
+   ],
+   [
+    "macd_sifir_12_26_5",
+    2.65,
+    12.1
+   ],
+   [
+    "macd_sifir_5_26_9",
+    2.63,
+    12.29
+   ],
+   [
+    "kanal_n50_g0.15_tut5",
+    2.59,
+    5.17
+   ],
+   [
+    "macd_sifir_5_26_15",
+    2.59,
+    12.51
+   ],
+   [
+    "boll_kirilim_n10_k2_orta",
+    2.59,
+    10.62
+   ],
+   [
+    "macd_sifir_8_26_15",
+    2.55,
+    12.49
+   ],
+   [
+    "macd_sifir_19_52_5",
+    2.53,
+    11.16
+   ]
+  ],
+  "kesif_yillik_%": {
+   "en_iyi_%1": 12.09,
+   "evren_ort": 2.96,
+   "altut": 6.89,
+   "altuttan_iyi_kural_orani": 0.211
+  },
+  "dogrulama_yillik_%": {
+   "en_iyi_%1": -0.52,
+   "evren_ort": -0.08,
+   "altut": 3.24,
+   "altuttan_iyi_kural_orani": 0.139
+  },
+  "sinav_yillik_%": {
+   "en_iyi_%1": 7.92,
+   "evren_ort": 4.5,
+   "altut": 9.55,
+   "altuttan_iyi_kural_orani": 0.259
+  }
+ },
+ "xbank": {
+  "kural_sayisi": 2993,
+  "kesif_spa_p_altut": 0.97,
+  "kesif_stepm_altut": [],
+  "kesif_en_iyi_altut": [
+   [
+    "rsi_donus_n28_40_80",
+    1.47,
+    2.75
+   ],
+   [
+    "roc_n1_e-0.1_ust",
+    1.36,
+    0.29
+   ],
+   [
+    "rsi_donus_n14_25_90",
+    1.29,
+    2.39
+   ],
+   [
+    "rsi_donus_n14_30_90",
+    1.29,
+    2.39
+   ],
+   [
+    "rsi_donus_n28_30_80",
+    1.29,
+    7.66
+   ],
+   [
+    "dd_n5_b0_tut25",
+    1.25,
+    0.34
+   ],
+   [
+    "kanal_n5_g0.15_tut25",
+    1.25,
+    0.34
+   ],
+   [
+    "rsi_trend_n7_10_80",
+    1.12,
+    3.15
+   ],
+   [
+    "roc_n1_e0.1_alt",
+    1.11,
+    0.27
+   ],
+   [
+    "rsi_trend_n14_20_60",
+    1.1,
+    3.09
+   ]
+  ],
+  "kesif_spa_p_mevduat": 0.458,
+  "kesif_stepm_mevduat": [],
+  "kesif_en_iyi_mevduat": [
+   [
+    "ema_15_20_tut10",
+    2.88,
+    10.24
+   ],
+   [
+    "ardisik_dus4_tut5",
+    2.76,
+    13.05
+   ],
+   [
+    "ema_10_30_tut10",
+    2.59,
+    9.45
+   ],
+   [
+    "bilesik_ma200_rsi3_5_70",
+    2.52,
+    2.66
+   ],
+   [
+    "ema_10_30_tut5",
+    2.39,
+    4.45
+   ],
+   [
+    "rsi_donus_n3_10_60",
+    2.38,
+    10.19
+   ],
+   [
+    "ema_15_20_tut5",
+    2.34,
+    4.85
+   ],
+   [
+    "ayici_25_31",
+    2.34,
+    12.83
+   ],
+   [
+    "ema_10_20_tut10",
+    2.19,
+    8.42
+   ],
+   [
+    "sma_10_200_b0.02",
+    2.18,
+    16.97
+   ]
+  ],
+  "kesif_yillik_%": {
+   "en_iyi_%1": 15.27,
+   "evren_ort": 4.12,
+   "altut": 9.98,
+   "altuttan_iyi_kural_orani": 0.155
+  },
+  "dogrulama_yillik_%": {
+   "en_iyi_%1": -9.09,
+   "evren_ort": -4.11,
+   "altut": -5.0,
+   "altuttan_iyi_kural_orani": 0.562
+  },
+  "sinav_yillik_%": {
+   "en_iyi_%1": 14.01,
+   "evren_ort": 8.4,
+   "altut": 23.8,
+   "altuttan_iyi_kural_orani": 0.031
+  }
+ },
+ "usd": {
+  "kural_sayisi": 2993,
+  "kesif_spa_p_altut": 0.663,
+  "kesif_stepm_altut": [],
+  "kesif_en_iyi_altut": [
+   [
+    "kanal_n5_g0.01_tut50",
+    2.07,
+    4.23
+   ],
+   [
+    "rsi_donus_n21_30_80",
+    2.0,
+    5.87
+   ],
+   [
+    "rsi_donus_n28_40_75",
+    1.98,
+    4.55
+   ],
+   [
+    "sma_15_20_b0.01",
+    1.95,
+    5.98
+   ],
+   [
+    "sma_30_75_b0.005",
+    1.92,
+    4.88
+   ],
+   [
+    "sma_10_50_b0.05",
+    1.89,
+    5.17
+   ],
+   [
+    "sma_30_100_tut25",
+    1.86,
+    6.8
+   ],
+   [
+    "sma_30_100_tut50",
+    1.79,
+    5.83
+   ],
+   [
+    "sma_10_75_b0.05",
+    1.78,
+    4.77
+   ],
+   [
+    "rsi_donus_n28_40_80",
+    1.78,
+    3.66
+   ]
+  ],
+  "kesif_spa_p_mevduat": 0.997,
+  "kesif_stepm_mevduat": [],
+  "kesif_en_iyi_mevduat": [
+   [
+    "rsi_donus_n7_10_80",
+    1.48,
+    0.87
+   ],
+   [
+    "kanal_n100_g0.1_tut25",
+    1.45,
+    2.56
+   ],
+   [
+    "z_n50_g-2.5_c0.5",
+    1.43,
+    1.84
+   ],
+   [
+    "kanal_n100_g0.05_tut25",
+    1.41,
+    1.66
+   ],
+   [
+    "sma_50_100_tut25",
+    1.41,
+    2.83
+   ],
+   [
+    "sma_30_100_tut25",
+    1.4,
+    3.94
+   ],
+   [
+    "rsi_donus_n7_10_75",
+    1.36,
+    0.72
+   ],
+   [
+    "kanal_n100_g0.1_tut10",
+    1.35,
+    1.77
+   ],
+   [
+    "z_n50_g-3_c0",
+    1.34,
+    0.96
+   ],
+   [
+    "kanal_n100_g0.1_tut50",
+    1.34,
+    2.65
+   ]
+  ],
+  "kesif_yillik_%": {
+   "en_iyi_%1": 2.57,
+   "evren_ort": -3.18,
+   "altut": -2.86,
+   "altuttan_iyi_kural_orani": 0.561
+  },
+  "dogrulama_yillik_%": {
+   "en_iyi_%1": 4.65,
+   "evren_ort": 7.34,
+   "altut": 17.02,
+   "altuttan_iyi_kural_orani": 0.042
+  },
+  "sinav_yillik_%": {
+   "en_iyi_%1": -1.34,
+   "evren_ort": -2.31,
+   "altut": -3.19,
+   "altuttan_iyi_kural_orani": 0.462
+  }
+ },
+ "altin": {
+  "kural_sayisi": 2993,
+  "kesif_spa_p_altut": 0.945,
+  "kesif_stepm_altut": [],
+  "kesif_en_iyi_altut": [
+   [
+    "rsi_donus_n9_40_90",
+    1.46,
+    1.92
+   ],
+   [
+    "rsi_donus_n14_40_90",
+    1.42,
+    1.11
+   ],
+   [
+    "rsi_donus_n9_25_90",
+    1.31,
+    3.18
+   ],
+   [
+    "rsi_donus_n7_40_90",
+    1.2,
+    1.79
+   ],
+   [
+    "filtre_n20_x0.01_y0.2",
+    1.06,
+    0.46
+   ],
+   [
+    "filtre_n20_x0.005_y0.2",
+    1.06,
+    0.46
+   ],
+   [
+    "rsi_donus_n21_40_80",
+    1.05,
+    2.23
+   ],
+   [
+    "dd_n5_b0.005_tut50",
+    0.93,
+    0.51
+   ],
+   [
+    "kanal_n5_g0.05_tut50",
+    0.92,
+    0.45
+   ],
+   [
+    "kanal_n5_g0.15_tut50",
+    0.92,
+    0.45
+   ]
+  ],
+  "kesif_spa_p_mevduat": 0.877,
+  "kesif_stepm_mevduat": [],
+  "kesif_en_iyi_mevduat": [
+   [
+    "rsi_donus_n9_25_90",
+    1.99,
+    12.12
+   ],
+   [
+    "rsi_donus_n9_20_90",
+    1.96,
+    9.54
+   ],
+   [
+    "rsi_donus_n21_30_70",
+    1.87,
+    6.08
+   ],
+   [
+    "rsi_donus_n21_40_80",
+    1.86,
+    11.16
+   ],
+   [
+    "sma_10_20_tut50",
+    1.7,
+    10.75
+   ],
+   [
+    "rsi_donus_n14_30_75",
+    1.69,
+    7.4
+   ],
+   [
+    "rsi_donus_n9_40_90",
+    1.67,
+    10.86
+   ],
+   [
+    "rsi_donus_n7_40_90",
+    1.67,
+    10.73
+   ],
+   [
+    "sma_50_75_b0.01",
+    1.64,
+    8.48
+   ],
+   [
+    "rsi_donus_n9_30_90",
+    1.63,
+    10.3
+   ]
+  ],
+  "kesif_yillik_%": {
+   "en_iyi_%1": 9.75,
+   "evren_ort": -4.23,
+   "altut": 8.94,
+   "altuttan_iyi_kural_orani": 0.012
+  },
+  "dogrulama_yillik_%": {
+   "en_iyi_%1": 22.4,
+   "evren_ort": 5.42,
+   "altut": 24.27,
+   "altuttan_iyi_kural_orani": 0.006
+  },
+  "sinav_yillik_%": {
+   "en_iyi_%1": 10.82,
+   "evren_ort": 0.88,
+   "altut": 13.09,
+   "altuttan_iyi_kural_orani": 0.162
+  }
+ }
+}
