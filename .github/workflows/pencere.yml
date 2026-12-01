@@ -1,0 +1,41 @@
+name: Akaryakit penceresi
+on:
+  schedule:
+    - cron: "0 6 * * 5"       # cuma 09:00 TSİ: perşembe biten hafta değerlendirilir
+  push:
+    branches: [main]
+    paths: ["scripts/pencere_tr.py", ".github/workflows/pencere.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pencere
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+      PYTHONPATH: src
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Önceki defter
+        run: |
+          if git fetch -q origin pencere-veri 2>/dev/null; then git checkout FETCH_HEAD -- data/pencere || true; git reset -q; fi
+      - run: python scripts/pencere_tr.py
+      - name: pencere-veri dalına yaz
+        run: |
+          cp -r data/pencere /tmp/pencere
+          git config user.name "pencere-bot"; git config user.email "pencere-bot@users.noreply.github.com"
+          git checkout -q --orphan pv && git rm -rq --cached . && git clean -fdq
+          mkdir -p data && cp -r /tmp/pencere data/pencere && git add -f data/pencere && git commit -qm "Pencere $(date +%F)"
+          git push -f origin pv:pencere-veri
