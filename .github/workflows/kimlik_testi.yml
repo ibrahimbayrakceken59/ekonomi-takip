@@ -1,0 +1,30 @@
+name: Kimlik testi
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/kimlik_testi.py", ".github/workflows/kimlik_testi.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests "kaggle>=1.8.0"
+      - run: python scripts/kimlik_testi.py
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          EPIAS_KULLANICI: ${{ secrets.EPIAS_KULLANICI }}
+          EPIAS_SIFRE: ${{ secrets.EPIAS_SIFRE }}
+      - name: Sonucu kimlik-testi dalina yaz
+        run: |
+          cp sonda/sonuc.txt /tmp/sonuc.txt
+          git config user.name "test-bot"; git config user.email "test-bot@users.noreply.github.com"
+          git checkout -q --orphan kt && git rm -rq --cached . && git clean -fdq
+          cp /tmp/sonuc.txt . && git add -f sonuc.txt && git commit -qm "Kimlik testi $(date -u +%FT%H:%MZ)"
+          git push -f origin kt:kimlik-testi
