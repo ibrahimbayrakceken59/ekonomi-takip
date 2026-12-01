@@ -164,3 +164,14 @@ depolu şantiye/filo (5.000 L) ≈ **6.000 TL**. Bireye anlamsız, depolu filoya
 ## Mekanizma kataloğu
 data/kazanc/mekanizma_katalogu.csv — GPT'nin 196 adayı + 12 yeni aday (Y1–Y12), her biri için durum, avantaj
 kaynağı, neden kapanmadığı, veri, Türkiye'den erişim, risk ve en ucuz yanlışlama testi.
+
+## F11 — Küresel faktör paneli (JKP, 95 ülke; veri indirildi, analiz öncesi yazıldı)
+- Birim: ülke × ay × 13 tema, sınırlı değer ağırlıklı, USD, maliyetsiz uzun-kısa.
+- Gruplar (MSCI'nin bugünkü sınıflaması, tarihsel değişiklikler yok sayıldı — sınırlılık): Gelişmiş 23 ülke; Gelişen
+  (Türkiye HARİÇ) 23 ülke; Türkiye ayrı. Ortak küresel şok: her ay grup içinde ülkelerin eşit ağırlıklı ortalaması alınır,
+  testler bu tek zaman serisi üzerindedir (ülkeler bağımsız gözlem sayılmaz).
+- Dönemler: keşif 1990–2009, doğrulama 2010–2025.
+- S1 (ortak çalışan tema): iki dönemde ortalama > 0 ve doğrulamada NW t'ye Holm (13 tema × 2 grup = 26) uygulandıktan sonra p < 0,05.
+- S2 (yapıya bağlı): doğrulamada her tema için pozitif ülke oranı; S3 likidite: ülke tema ortalaması (2010–25) ile ülkenin
+  ortalama hisse sayısının logu arasındaki eğim (tema başına, rapor).
+- S5: Gelişmiş − Gelişen farkı (doğrulama, NW t, rapor). Türkiye: gelişen ülkeler içindeki sıra (rapor, ölçüt değil).
