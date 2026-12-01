@@ -1,0 +1,78 @@
+# Ön kayıt: tarihsel mekanizma testleri (1 Aralık 2026)
+
+Bu dosya analiz verisine bakılmadan yazıldı ve sonuçlardan önce depoya işlendi (commit zamanı kanıttır).
+Sonuç ne çıkarsa çıksın, aşağıdaki ölçütler değiştirilmeden raporlanır. Sonradan yapılan her ek analiz
+"keşif" etiketiyle ayrı raporlanır ve başarı sayılmaz.
+
+Kapsam: tek seferlik, salt okuma, tarihsel. Kilitli makro model (Ocak 2027 ön kaydı) ve raf modülü
+bu analizleri kullanmaz, parametreleri değişmez. İbrahim'in 1 Aralık 2026 03:44 onayıyla.
+
+Genel kurallar:
+- Güven aralıkları hareketli blok bootstrap ile (blok = 8 hafta / 6 ay; 2.000 tekrar), %95.
+- "Kararlılık": etki örneklemin ilk ve ikinci yarısında aynı işaretle görülmeli.
+- Ekonomik eşik ile istatistiksel anlamlılık ayrı raporlanır; ikisi birden sağlanmadan "geçti" denmez.
+
+---
+
+## Test A — Maliyet şokunun pompa fiyatına geçişi ve "pencere" (Fransa, Batı Avustralya)
+
+Raf modülünün temel varsayımı: girdi maliyeti yükseldiğinde perakende fiyat gecikmeyle yükselir; arada
+alıcı için bir "pencere" açılır. Akaryakıt, bu varsayımın en uzun ve en temiz verisinin olduğu piyasa.
+
+Veri:
+- Fransa: donnees.roulez-eco.fr yıllık arşivleri, 2014–2025, istasyon fiyatları. Yakıt: motorin (Gazole). Günlük ulusal medyan.
+- Batı Avustralya: FuelWatch aylık CSV, 2014–2025. Yakıt: kurşunsuz (ULP), Perth metro. Günlük medyan.
+- Maliyet: Brent (FRED DCOILBRENTEU), yerel paraya çevrilmiş (FRED DEXUSEU, DEXUSAL), litre başına.
+- Haftalık frekans (perşembe kapanışı), log değişimler.
+
+A1 (gecikme var mı): Asimetrik dağıtılmış gecikme modeli, Δp_t = Σ_{k=0..8} (β⁺_k Δc⁺_{t−k} + β⁻_k Δc⁻_{t−k}) + ε.
+Ölçüt: maliyet artışında kümülatif geçişin 0. haftadaki payı, 8 haftalık toplam geçişin %50'sinden az.
+(Yani tepkinin yarısından fazlası en az bir hafta gecikiyor.)
+
+A2 (asimetri, "roket ve tüy"): 2 haftalık kümülatif geçiş, artışlarda düşüşlerden büyük.
+Ölçüt: fark > 0 ve bootstrap %95 alt sınırı > 0.
+
+A3 (pencerenin ekonomik değeri — asıl test): Önceden sabitlenmiş kural, parametre aranmaz:
+"Son 2 haftada yerel para cinsinden Brent ≥ %5 arttıysa ve pompa fiyatı aynı sürede ≤ %1 arttıysa: ŞİMDİ AL."
+Getiri = sinyal günü fiyatına göre 2 hafta sonraki pompa fiyatı değişimi (kaçınılan artış).
+Taban model = koşulsuz 2 haftalık pompa fiyatı değişimi ortalaması (fiyat eğilimi).
+Ölçüt (hepsi birden): (i) sinyal ortalaması − taban ≥ +1,0 puan; (ii) bootstrap %95 alt sınırı > 0;
+(iii) her iki yarıda pozitif; (iv) en az 15 bağımsız sinyal (aynı 4 haftadaki sinyaller tek sayılır).
+Her ülke ayrı değerlendirilir. Tahmin (kayıt amaçlı): Fransa'da geçer, etki 1–2 puan; WA'da haftalık fiyat döngüsü gürültü katar, sınırda.
+
+## Test B — Önceden ilan edilen fiyatta zamanlama değeri (Batı Avustralya; tanımlayıcı)
+
+WA'da yarının fiyatı yasa gereği bir gün önceden ilan ediliyor. Hipotez testi değil, ölçüm:
+7 günlük pencerede "ilan edilen en düşük günde al" ile "haftanın rastgele gününde al" arasındaki ortalama fark (%),
+yıllara göre. Amaç: bilgiyle zamanlamanın tavan değerini ölçmek (A3'teki tahmine dayalı kazancın üst sınırı).
+
+## Test C — Fiyat değişimi → satış adedi (M5 / Walmart)
+
+Akakçe stok vekili ve Reverb kalibrasyonunun yanıtlayamadığı soru: fiyat düştüğünde satış ne kadar ve ne hızla artıyor?
+
+Veri: M5 (2011–2016, 10 mağaza, 3.049 ürün; haftalık fiyat, günlük adet).
+Olay: bir ürün-mağaza çiftinde haftalık fiyatın önceki haftaya göre ≥ %5 düşmesi (artış ayrıca).
+Karşılaştırma (fark-farkı): aynı ürünün aynı hafta fiyatı değişmeyen diğer mağazaları.
+Ölçü: olay haftası log satış − önceki 4 hafta ortalaması, kontrol grubundaki aynı farka göre.
+
+C1: Fiyat düşüşü satışı artırır. Ölçüt: fark-farkı > 0, %95 alt sınırı > 0 (bootstrap ürün kümesine göre).
+C2: Etkinin süresi: düşüşten sonraki 1. ve 2. haftada etki, olay haftasının yarısından az (geçici satış çekimi).
+Ölçüt: 2. hafta etkisi / olay haftası etkisi < 0,5.
+Raporlanan ek büyüklük (ölçüt değil): örtük fiyat esnekliği medyanı.
+Tahmin: C1 geçer; esneklik −1 ile −3 arası; C2 geçer (satış öne çekilir, kalıcı değil).
+
+## Test E — Elektrik tüketimi → sanayi üretimi (Türkiye)
+
+Veri: EPİAŞ gerçek zamanlı tüketim (saatlik, 2016–), aylık toplam. TÜİK sanayi üretim endeksi, mevsim ve takvim etkisinden arındırılmış (EVDS TP.TSANAYMT2021.BCD).
+Kullanılan ölçü: yıllık değişim (y/y) — mevsimselliği her iki seride de giderir.
+
+Bilgi zamanlaması: Ay t bittiğinde tüketim verisi hazır; TÜİK'in en son yayımladığı ay t−2'dir.
+Taban model: IP_y/y(t) = IP_y/y(t−2) (rastgele yürüyüş).
+Model: IP_y/y(t) = a + b·ELEK_y/y(t) + c·IP_y/y(t−2), genişleyen pencere, örneklem dışı tahmin 2019-01'den son aya.
+Ölçüt: (i) örneklem dışı RMSE oranı model/taban < 0,90; (ii) Diebold-Mariano tek yönlü p < 0,10.
+Ek rapor (ölçüt değil): 2016–2020 ile 2021– ayrı (TCMB notu 2021 sonrası öz üretim nedeniyle ayrışma bildiriyor).
+Tahmin: (i) geçer, oran 0,75–0,90; 2021 sonrası etki zayıflar.
+
+---
+
+Sonuç raporu: docs/tarihsel_sonuclar_2026_12.md (bu dosyaya atıfla). Ham ara veriler: tarihsel-sonuc dalı.
