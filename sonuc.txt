@@ -1,0 +1,7 @@
+KAGGLE_API_TOKEN: VAR
+EPIAS_KULLANICI: VAR
+EPIAS_SIFRE: VAR
+kaggle olist: çıkış 0 | ['name                                       size  creationDate                ', '-------------------------------------  --------  --------------------------  ', 'olist_customers_dataset.csv             9033957  2021-10-01 19:08:30.909000  '] []
+kaggle m5: çıkış 0 | ['name                              size  creationDate                ', '--------------------------  ----------  --------------------------  ', 'calendar.csv                    103469  2020-06-01 14:58:12.717000  '] []
+epias giriş: 201
+epias tüketim: 200, 24 saatlik satır
