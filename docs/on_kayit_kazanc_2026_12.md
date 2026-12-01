@@ -275,3 +275,21 @@ SignalLab ilkesi: üretici fikir seçer, test kurallarını değiştiremez; büt
   tutarın fırsat maliyeti (birkaç gün) ihmal edildi, ayrıca raporlanacak.
 - **F13 ek (getiriler görülmeden):** 196 eşit dağıtımlı arzın yalnız 95'inde kişi başı tahsis yazılı. Diğerlerinde sonuç tablosundan
   türetilir: kişi başı lot ≈ bireysel dağıtılan lot / bireysel kişi sayısı (yuvarlama artıkları nedeniyle yaklaşık). Örneklem buna göre genişletildi.
+
+## F13 sonucu — **sicilde ilk LORD++ keşfi** (doğrulayıcı test 1: p 0,0005 ≤ α 0,00125)
+Fiyat: İş Yatırım herkese açık geçmiş veri, düzeltilmemiş (HG_) kapanışlar; 239/244 arzda veri var. Elle kontrol: ALVES, ATATR, VBTYZ, ESEN.
+| Yıl | Arz (eşit) | R1 ortalama | R1 medyan | R0 (ilk gün) | Zararlı arz | Ort. tavan günü | Kişi başı tahsis (ort.) | **Kişi başı yıllık net kazanç (R1)** |
+|---|---|---|---|---|---|---|---|---|
+| 2021 | 28 | %34 | %24 | %7,7 | %18 | 3,3 | 3.704 TL | ~43.700 TL |
+| 2022 | 21 | %62 | %42 | %8,6 | %10 | 4,8 | 1.914 TL | ~21.000 TL |
+| 2023 | 50 | %101 | %61 | %8,9 | %10 | 7,0 | 506 TL | ~23.900 TL |
+| 2024 | 32 | %54 | %27 | %8,5 | %16 | 4,6 | 1.031 TL | ~9.200 TL |
+| 2025 | 18 | %27 | %9 | %5,8 | %28 | 2,6 | 3.691 TL | ~10.500 TL |
+| 2026 (Kas.) | 35 | %46 | %40 | %7,4 | %20 | 4,1 | 1.949 TL | ~19.300 TL |
+(Nominal TL; 2020'de yalnız 2 arz.) Doğrulama penceresi 2023–2026: n=135, ortalama %65, medyan %44.
+**Ekonomik yorum:** yüzde getiri çok yüksek ama mutlak tutar kişi başı tahsisle sınırlı: kişi başı yılda ~9–24 bin TL
+(varsayımsal, geçmiş veriden; gerçekleşmiş değil). Bağlanan sermaye birkaç bin TL ve birkaç gün → ölçeği sermaye değil
+**kişi sayısı** belirler (her yetişkin aile bireyi ayrı tahsis alır, yasal). Risk: arzların %10–28'i zararla kapanıyor
+(en kötü −%10,4: ilk gün taban). Eğilim: 2025'te zayıfladı, 2026'da toparlandı.
+Sınırlar: talep sırasında bloke tutarın fırsat maliyeti, kurum komisyon farkları, gelecekte SPK dağıtım kuralı değişikliği.
+**Sonraki adım:** ileriye dönük gölge kayıt (her yeni eşit dağıtımlı arz önceden kaydedilir, R1 sonucu sonradan işlenir).
