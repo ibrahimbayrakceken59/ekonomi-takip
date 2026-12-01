@@ -311,3 +311,10 @@ yönetimi değeri brüt getiri farkı (banka/ürün) ve likiditede; bunun için 
 - Ölçüt: piyasaya göre düzeltilmiş birikimli getiri CAR(0,+20) (hisse − XU100, işlem günü); doğrulayıcı H: ortalama < 0, olay düzeyinde
   bootstrap (2000), tek yönlü p, LORD++ (sıra 2). Rapor: CAR(−10,−1), ortalama ve medyan, olay sayısı.
 - Ekonomik kullanım: taahhüt bitişinden önce satış (kaçınılan kayıp) ya da bu dönemde alımdan kaçınma.
+
+## F14 sonucu — **karar vermeye yetmeyen veri** (doğrulayıcı test 2: p 0,157 > α 0,0015)
+93 olay (bitişi 2024–2026; daha eski arzların sayfalarında taahhüt metni bu biçimde yok). Piyasaya göre CAR(0,+20): ortalama −%2,11,
+medyan −%1,90, olayların %55'i negatif; CAR(0,+5) −%0,81; bitiş öncesi CAR(−10,−1) +%0,21. Yıllara göre: 2024 −%0,3, 2025 −%5,5, 2026 −%0,5.
+Yön ABD literatürüyle aynı, büyüklük ekonomik olarak anlamlı (yaklaşık −%2), ama tek yönlü t ≈ 1,0; %95 aralık kabaca −%6 ile +%2.
+GPT'nin üç durumlu sınıflamasıyla: ne avantaj kanıtı ne de avantajı dışlayan kanıt. Ek veri değeri yüksek ve ucuz: her yeni bitiş
+halka arz gölge defterinden otomatik izlenebilir.
