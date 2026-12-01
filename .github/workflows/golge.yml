@@ -1,0 +1,41 @@
+name: Golge defter
+on:
+  schedule:
+    - cron: "40 19 * * *"     # her gün 22:40 TSİ (günlük rapordan sonra)
+  push:
+    branches: [main]
+    paths: ["scripts/golge_defter.py", ".github/workflows/golge.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: golge
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt scipy
+      - name: Veritabanı ve önceki defter
+        run: |
+          git fetch origin veri --depth=1 && git checkout origin/veri -- data/ekotakip.db config/evds_kodlar.csv data/evds_metaveri.csv || true
+          if git fetch -q origin golge-veri 2>/dev/null; then git checkout FETCH_HEAD -- data/golge || true; fi
+          git reset -q
+      - run: python scripts/golge_defter.py
+      - name: golge-veri dalına yaz
+        run: |
+          cp -r data/golge /tmp/golge
+          git config user.name "golge-bot"; git config user.email "golge-bot@users.noreply.github.com"
+          git checkout -q --orphan gy && git rm -rq --cached . && git clean -fdq
+          mkdir -p data && cp -r /tmp/golge data/golge && git add -f data/golge && git commit -qm "Gölge defter $(date +%F)"
+          git push -f origin gy:golge-veri
