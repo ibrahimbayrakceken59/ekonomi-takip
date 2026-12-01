@@ -1,0 +1,41 @@
+# Kazanç araştırması — keşif protokolü ve ön kayıt (Aralık 2026)
+
+Bu belge kilitli deneylerden (config/kilit.json, Ocak 2027 makro testi, D1–D5) ayrıdır ve onları değiştirmez.
+Amaç: küçük sermayeli bir bireyin, yüksek frekans ve ayrıcalıklı veri olmadan uygulayabileceği,
+maliyet sonrası ekonomik değer üreten kuralları bulmak. Sistem işlem yapmaz.
+
+## Dönemler (veri: data/ekotakip.db, Yahoo/EVDS günlük kapanış)
+- **Keşif:** 2005-01-01 – 2014-12-31. Izgara denemesi yalnız burada.
+- **Doğrulama:** 2015-01-01 – 2021-12-31. Aile başına TEK yapılandırma, bu belgeye işlendikten sonra çalıştırılır.
+- **Son sınav:** 2022-01-01 – 2026-11-27. Doğrulamayı geçen aileler için tek sefer; sonuca göre kural değiştirilmez.
+
+## Ortak kurallar
+- Sinyal yalnız t−1 ve öncesi kapanışlarla hesaplanır (yabancı piyasa kapanış saati farkı nedeniyle), pozisyon t kapanışında alınır.
+- Boşta para TL mevduatta (TP.TRY.MT01, %17,5 stopaj sonrası, günlük 1/252).
+- Tek yön maliyet: XU100/XBANK %0,15, USD/TRY %0,30 (banka makası için ayrıca %0,50 duyarlılık).
+- Ölçüt: mevduata göre net fazla getiri (yıllık) ve al-tut ile fark; hareketli blok bootstrap (blok 20 gün, 2000 tekrar, tohum 20261201).
+- Daha önce sınananlar tekrar edilmez: fiyat trendi/kırılım/stop (D1), 12 ay momentum (D5), makro skor.
+
+## Aileler ve keşif ızgarası
+| Kod | Mekanizma | Varlık | Izgara |
+|---|---|---|---|
+| F1 | Oynaklık hedefleme: ağırlık = min(1, σ*/σ̂), σ* = σ̂'nin o güne kadarki medyanı; haftalık ayar | XU100, XBANK | σ̂ penceresi {20, 60} gün |
+| F2 | Küresel risk kaçışı: VIX, son 252 günün q yüzdeliğini aşınca USD tut, değilse TL mevduat | USD/TRY | q {0,8; 0,9} |
+| F3 | ABD'den yavaş yayılım: S&P 500'ün son k günlük getirisi > 0 ise 5 gün XU100, değilse mevduat | XU100 | k {1, 5} |
+| F4 | Gelişen ülke kur öncülüğü: ZAR/BRL/MXN ortalama 5 günlük değer kaybı > e ise 5 gün USD | USD/TRY | e {%1; %2} |
+| F5 | Ay dönümü: ayın son işlem gününden önceki d. kapanışta gir, 3. işlem günü kapanışında çık | XU100 | d {1, 2} |
+| F6 | Aşırı düşüş sonrası tepki: günlük getiri < −z·σ̂60 ise 5 gün XU100/XBANK | XU100, XBANK | z {2, 3} |
+
+## Keşiften doğrulamaya geçiş kuralı
+Her ailede keşif net fazla getirisi en yüksek yapılandırma seçilir (F1'de Sharpe farkı). Aile, keşifte
+bu değer > 0 ve tek yönlü bootstrap p < 0,10 ise doğrulamaya geçer. Seçilen yapılandırmalar aşağıya,
+doğrulama çalıştırılmadan ÖNCE işlenir.
+
+## Doğrulama geçme ölçütü (2015–2021)
+1. Net fazla getiri (F1: Sharpe farkı) > 0.
+2. Tek yönlü bootstrap p, doğrulamaya geçen aile sayısı üzerinden Holm düzeltmesiyle < 0,05.
+3. Her iki alt dönemde (2015–2017, 2018–2021) işaret pozitif.
+4. %0,50 USD makası ya da maliyetin iki katı altında işaret korunuyor (yalnız raporlanır, ölçüt değil).
+
+## Seçilen yapılandırmalar (keşif sonrası doldurulacak)
+_(boş)_
