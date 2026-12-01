@@ -61,3 +61,13 @@ yoksa sonuç "yetersiz örnek" sayılır ve geçti denmez.
 - Birincil: XU100. İkincil (yalnız rapor): XBANK; S&P 500 klasik kapanış-kapanış penceresi.
 - Ölçüt: olay başına mevduata göre net fazla getiri ortalaması; olay yeniden örneklemeli bootstrap (2000, tohum 20261201).
 - Izgara yok. Keşif kapısı: ortalama > 0 ve p < 0,10. Doğrulama: ortalama > 0, p < 0,05, iki alt dönemde pozitif.
+
+## F7 sonucu
+- Keşif (2005–2014), birincil XU100: 75 olay, brüt +%0,30 ama gidiş-dönüş maliyet sonrası −%0,04, p 0,57. **Kapıdan geçmedi**; doğrulamaya gitmedi.
+- Yalnız rapor (S&P 500, kapanış-kapanış): 2005–2014 olay başı +%0,40 (p 0,006); 2015–2021 +%0,04 (p 0,37); 2022–2026 −%0,04.
+  Etki yayından (2011/2015) sonra kayboldu: McLean–Pontiff'in "yayın sonrası çöküş" bulgusunun bizim veride tekrarı.
+
+## Tur 1 hükmü
+7 aile (F1–F7), 0 geçen. Endeks düzeyinde, günlük kapanış verisiyle, herkesin gördüğü sinyallerle zamanlama
+küçük yatırımcıya maliyet sonrası kazanç sağlamadı. F1 (oynaklık hedefleme) getiri değil, kayıp azaltma
+aracı olarak sınırda kaldı (XU100 en büyük düşüş −%49'a karşı −%63).
