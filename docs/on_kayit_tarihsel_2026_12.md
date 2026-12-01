@@ -76,3 +76,27 @@ Tahmin: (i) geçer, oran 0,75–0,90; 2021 sonrası etki zayıflar.
 ---
 
 Sonuç raporu: docs/tarihsel_sonuclar_2026_12.md (bu dosyaya atıfla). Ham ara veriler: tarihsel-sonuc dalı.
+
+---
+
+## Ek ön kayıt (1 Aralık 2026, 13:30 TSİ) — Test A-TR: Türkiye'de maliyet şoku penceresi
+
+Fransa ve Batı Avustralya'da A3 geçti. Aynı kural, hiçbir parametresi değiştirilmeden Türkiye'de sınanır.
+Bu bölüm Türkiye verisine bakılmadan yazıldı (yalnızca uç noktanın biçimi görüldü).
+
+Veri:
+- Pompa: Opet fiyat arşivi (api.opet.com.tr …/prices/archive), İstanbul Anadolu Merkez ilçesi (034002), 2010-01-01 – 2025-12-31.
+  Ana ürün: motorin (Motorin UltraForce, A121; Fransa ile aynı yakıt türü). İkincil (ölçüt değil, rapor): Kurşunsuz 95 (A100).
+  Arşiv yalnız fiyat değişen günleri verir; aradaki günler bir önceki fiyatla doldurulur.
+- Maliyet: Brent (FRED DCOILBRENTEU) × USD/TRY (EVDS TP.DK.USD.A.YTL), litre başına TL.
+- Haftalık (perşembe), aynı A1/A2/A3 tanımları, aynı bootstrap (blok 8 hafta, 2.000 tekrar), aynı tohum.
+
+Ölçütler: A3 Fransa/WA ile birebir: (i) sinyal ortalaması − koşulsuz ortalama ≥ +1,0 puan; (ii) %95 alt sınır > 0;
+(iii) iki yarıda pozitif; (iv) ≥ 15 bağımsız sinyal. A1 ve A2 aynı ölçütlerle (A1'de güven aralığı üst sınırı da < 0,5 olmalı;
+genel kurallar bölümündeki "ekonomik ve istatistiksel birlikte" ilkesine göre).
+
+Türkiye'ye özgü not: eşel mobil sistemi (Mayıs 2018 sonrası dönemler) ÖTV ile pompa fiyatını sabitleyerek geçişi keser.
+Ana test tüm örneklemdir; eşel mobil dönemi hariç sonuç keşif olarak ayrıca raporlanır, ölçüt sayılmaz.
+
+Tahmin (kayıt amaçlı): Türkiye'de geçiş Fransa'dan hızlı (zamlar gece yarısı toplu yansıtılıyor) ama kur şokları sık;
+A3 geçer, etki 1–3 puan; A1 ilk hafta payı Fransa'dan yüksek.
