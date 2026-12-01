@@ -241,3 +241,13 @@ kârlılıkta 21.; Türkiye'de momentum pozitif (%0,43) ama gelişen ortalaması
   özgünlük ve FactorMiner'ın korelasyon kısıtlarının çözmeye çalıştığı sorun.
 - A'da "oynaklığa göre momentum" mühürlü dönemde t 2,0 ama doğrulamada 0,24 — sonradan bakış, sayılmaz.
 - **Hiçbir kol doğrulanmış hipotez üretmedi.** D–F (dil modeli kolları) ücretli API gerektiriyor; onay bekliyor.
+
+## Kapsam kararı 2 (1 Aralık 2026, İbrahim): sermaye kısıtı kaldırıldı
+"Küçük sermaye" artık bir şart ya da eleme ölçütü değildir. Her mekanizma, sermaye ölçeğinden bağımsız araştırılır; sonuç
+raporunda kapasite (hangi tutara kadar çalıştığı) ve gereken asgari sermaye ayrıca gösterilir.
+Bu karar şunları açar: açığa satış/uzun-kısa portföyler (VİOP, yurtdışı aracı kurum), kaldıraçlı taşıma ve türev stratejileri
+(teminat ve kuyruk riski modellenerek), kurumsal ölçekte nakit yönetimi (repo, DİBS, eurobond), büyük tutarlı satın alma/stok
+zamanlaması (A3'ün depolu filo ölçeği), toplu ticari işlemler.
+Değişmeyen: F9 ve F12'deki olumsuz sonuçlar sermayeden değil istatistikten kaynaklanır (geniş formül taramasının doğrulamada
+tersine dönmesi); sermaye kısıtının kalkması bu hükümleri değiştirmez. Yapısal küçük yatırımcı avantajları (halka arz eşit
+dağıtımı) araştırmada kalır, ama kapasitesi sınırlı bir mekanizma olarak işaretlenir.
