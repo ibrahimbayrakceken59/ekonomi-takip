@@ -228,3 +228,16 @@ kârlılıkta 21.; Türkiye'de momentum pozitif (%0,43) ama gelişen ortalaması
   C evrimsel/genetik programlama (2.000 değerlendirme, en iyi 10); D–F dil modeli kolları — ücretli API gerektirdiği için onay bekliyor.
 - Ölçütler: (1) doğrulamada Holm (kol içi 10) sonrası t > 2 geçen hipotez sayısı; (2) kolun 10 hipotezinin eşit ağırlıklı
   portföyünün doğrulama ve mühürlü dönem net Sharpe'ı; (3) değerlendirme sayısı ve işlemci süresi; (4) birim maliyet başına değer.
+
+## F12 sonucu (A, B, C kolları; data/kazanc/f12_arena.json)
+| Kol | Değerlendirme | Süre | 10 hipotezin portföyü: geri bildirim Sharpe (t) | doğrulama | mühürlü son | Holm geçen |
+|---|---|---|---|---|---|---|
+| A insan/literatür | 10 | <1 sn | 0,32 (1,0) | −0,01 (0,0) | 0,11 (0,3) | 0 |
+| B rastgele formül | 2.000 | 52 sn | 1,48 (4,9) | **−0,88 (−2,3)** | 0,41 (0,9) | 0 |
+| C genetik programlama | 2.007 | 89 sn | 1,52 (5,2) | **−0,76 (−2,0)** | 0,29 (0,7) | 0 |
+- Geri bildirim penceresindeki performans aramanın genişliğiyle büyüdü (A < B < C), doğrulamada ise **tersine döndü**: B ve C
+  anlamlı biçimde negatif. Seçim yanlılığının ölçülmüş bedeli: aylık ~%1–1,6 "görünür" getiri.
+- C'nin en iyi 10'u neredeyse aynı formülün kopyaları (zskor(63) × işaret(...) / tepe_orani(5)) — kalabalıklaşma; AlphaAgent'ın
+  özgünlük ve FactorMiner'ın korelasyon kısıtlarının çözmeye çalıştığı sorun.
+- A'da "oynaklığa göre momentum" mühürlü dönemde t 2,0 ama doğrulamada 0,24 — sonradan bakış, sayılmaz.
+- **Hiçbir kol doğrulanmış hipotez üretmedi.** D–F (dil modeli kolları) ücretli API gerektiriyor; onay bekliyor.
