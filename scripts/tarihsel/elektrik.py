@@ -23,7 +23,7 @@ else:
     bas = pd.Timestamp("2016-01-01"); son = pd.Timestamp.today().normalize().replace(day=1) - pd.Timedelta(days=1)
     while bas <= son:
         if time.time() - t0 > 3000: T = tgt(); t0 = time.time()
-        bit = min(bas + pd.Timedelta(days=6), son)
+        bit = min(bas + pd.DateOffset(years=1) - pd.Timedelta(days=1), son)
         body = {"startDate": bas.strftime("%Y-%m-%dT00:00:00+03:00"), "endDate": bit.strftime("%Y-%m-%dT00:00:00+03:00")}
         js = None
         for k in range(6):
