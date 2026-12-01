@@ -50,3 +50,14 @@ doğrulama çalıştırılmadan ÖNCE işlenir.
 Doğrulamaya yalnız `F6|xbank|z3` gider (Holm düzeltmesi tek aile için etkisiz).
 Doğrulama görülmeden eklenen sıkılaştırma: keşifte yalnız 8 olay var; doğrulamada **en az 10 olay**
 yoksa sonuç "yetersiz örnek" sayılır ve geçti denmez.
+
+## Doğrulama sonucu (2015–2021) — F6
+`F6|xbank|z3`: 12 olay, yıllık −%7,6 (p 0,945), iki alt dönemde de negatif. **Geçmedi.** İlk tur (F1–F6) sonuçsuz kapandı.
+
+## Ek aile F7 — FOMC öncesi kayma (veri görülmeden eklendi)
+- Literatür: Lucca–Moench (2015) ABD ve diğer büyük borsalarda karar öncesi 24 saatte anormal getiri buldu; sonraki çalışmalar etkinin 2015 sonrası zayıfladığını bildiriyor. Bu yüzden doğrulama zor bekleniyor.
+- Tarihler: `data/kazanc/fomc_planli.csv` (eco3min kayıt CSV'si, federalreserve.gov ile çapraz kontrol; yalnız planlı toplantılar).
+- Kural: FOMC karar günü BIST işlem günüyse, bir önceki BIST kapanışında XU100 al, karar günü BIST kapanışında sat (açıklama BIST kapandıktan sonra). Gidiş-dönüş maliyet %0,30.
+- Birincil: XU100. İkincil (yalnız rapor): XBANK; S&P 500 klasik kapanış-kapanış penceresi.
+- Ölçüt: olay başına mevduata göre net fazla getiri ortalaması; olay yeniden örneklemeli bootstrap (2000, tohum 20261201).
+- Izgara yok. Keşif kapısı: ortalama > 0 ve p < 0,10. Doğrulama: ortalama > 0, p < 0,05, iki alt dönemde pozitif.
