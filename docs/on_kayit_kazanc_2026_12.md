@@ -37,5 +37,16 @@ doğrulama çalıştırılmadan ÖNCE işlenir.
 3. Her iki alt dönemde (2015–2017, 2018–2021) işaret pozitif.
 4. %0,50 USD makası ya da maliyetin iki katı altında işaret korunuyor (yalnız raporlanır, ölçüt değil).
 
-## Seçilen yapılandırmalar (keşif sonrası doldurulacak)
-_(boş)_
+## Keşif sonucu (2005–2014) ve seçilen yapılandırmalar
+| Aile | Seçilen | Ölçüt | p | Karar |
+|---|---|---|---|---|
+| F1 | XU100 L20 | Sharpe farkı +0,097 | 0,102 | Geçmedi (sınırda; L60 p 0,055 ama seçim kuralı en yüksek ölçütü alır) |
+| F2 | q0,9 | yıllık −%4,4 | 0,94 | Geçmedi (TL faiz farkı, kaçış dönemlerinin kazancından büyük) |
+| F3 | k1 | yıllık +%2,0 | 0,36 | Geçmedi |
+| F4 | e%2 | yıllık −%6,0 | 0,99 | Geçmedi |
+| F5 | d2 | yıllık +%2,6 | 0,27 | Geçmedi |
+| F6 | XBANK z3 | yıllık +%2,7 | 0,040 | **Doğrulamaya geçti** |
+
+Doğrulamaya yalnız `F6|xbank|z3` gider (Holm düzeltmesi tek aile için etkisiz).
+Doğrulama görülmeden eklenen sıkılaştırma: keşifte yalnız 8 olay var; doğrulamada **en az 10 olay**
+yoksa sonuç "yetersiz örnek" sayılır ve geçti denmez.
