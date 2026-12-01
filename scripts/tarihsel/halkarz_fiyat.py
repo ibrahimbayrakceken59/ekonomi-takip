@@ -21,19 +21,20 @@ T = pd.DataFrame(satir); T.to_csv("sonuc/halkarz/tablo.csv", index=False)
 print(T.notna().sum().to_dict())
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"}
 F = []; log = []
+def isy(kod, bas, son):
+    u = "https://www.isyatirim.com.tr/_layouts/15/Isyatirim.Website/Common/Data.aspx/HisseTekil"
+    q = requests.get(u, params={"hisse": kod, "startdate": bas.strftime("%d-%m-%Y"), "enddate": son.strftime("%d-%m-%Y")}, headers=UA, timeout=30)
+    v = q.json().get("value", [])
+    return [{"kod": kod, "tarih": pd.to_datetime(x["HGDG_TARIH"], dayfirst=True).strftime("%Y-%m-%d"), "kapanis": x.get("HGDG_KAPANIS"),
+             "yuksek": x.get("HGDG_MAX"), "dusuk": x.get("HGDG_MIN"), "kaynak": "isyatirim"} for x in v]
 for _, r in T.dropna(subset=["kod", "ilk_islem"]).iterrows():
-    t0 = int(pd.Timestamp(r.ilk_islem).timestamp()) - 86400 * 3; t1 = t0 + 86400 * 75
-    for den in range(4):
-        try:
-            q = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{r.kod}.IS", params={"period1": t0, "period2": t1, "interval": "1d"}, headers=UA, timeout=30)
-            if q.status_code == 429: time.sleep(20 * (den + 1)); continue
-            j = q.json()["chart"]["result"][0]; ts = j.get("timestamp", [])
-            q_ = j["indicators"]["quote"][0]
-            for i, t in enumerate(ts):
-                F.append({"kod": r.kod, "tarih": pd.Timestamp(t, unit="s").strftime("%Y-%m-%d"), "acilis": q_["open"][i], "yuksek": q_["high"][i], "dusuk": q_["low"][i], "kapanis": q_["close"][i]})
-            log.append(f"{r.kod}: {len(ts)}"); break
-        except Exception as e:
-            log.append(f"{r.kod}: hata {e}"); time.sleep(5)
-    time.sleep(1.5)
+    b = pd.Timestamp(r.ilk_islem) - pd.Timedelta(days=3); e = b + pd.Timedelta(days=75)
+    try:
+        v = isy(r.kod, b, e); F += v; log.append(f"{r.kod}: {len(v)}")
+    except Exception as ex:
+        log.append(f"{r.kod}: hata {str(ex)[:80]}")
+    if len(log) % 20 == 0:
+        pd.DataFrame(F).to_csv("sonuc/halkarz/fiyat.csv", index=False); open("sonuc/halkarz/fiyat_log.txt", "w").write("\n".join(log))
+    time.sleep(1.0)
 pd.DataFrame(F).to_csv("sonuc/halkarz/fiyat.csv", index=False)
 open("sonuc/halkarz/fiyat_log.txt", "w").write("\n".join(log)); print(len(F), log[:10])
