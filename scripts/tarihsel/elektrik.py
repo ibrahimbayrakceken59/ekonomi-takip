@@ -20,22 +20,28 @@ if f.exists():
     gunluk = pd.read_csv(f, parse_dates=["tarih"]).set_index("tarih")["mwh"]
 else:
     T = tgt(); t0 = time.time(); parca = []
-    ay = pd.Timestamp("2016-01-01"); son = pd.Timestamp.today().normalize().replace(day=1)
-    while ay < son:
+    bas = pd.Timestamp("2016-01-01"); son = pd.Timestamp.today().normalize().replace(day=1) - pd.Timedelta(days=1)
+    while bas <= son:
         if time.time() - t0 > 3000: T = tgt(); t0 = time.time()
-        bit = ay + pd.offsets.MonthEnd(0)
-        body = {"startDate": ay.strftime("%Y-%m-%dT00:00:00+03:00"), "endDate": bit.strftime("%Y-%m-%dT00:00:00+03:00")}
-        for k in range(4):
-            q = requests.post("https://seffaflik.epias.com.tr/electricity-service/v1/consumption/data/realtime-consumption",
-                              json=body, headers={"TGT": T}, timeout=120)
-            if q.ok: break
-            time.sleep(10 * (k + 1))
-        q.raise_for_status()
-        it = pd.DataFrame(q.json().get("items", []))
-        it["tarih"] = pd.to_datetime(it["date"].astype(str).str[:10])
-        kol = "consumption" if "consumption" in it else [c for c in it.columns if c not in ("date", "time", "tarih")][0]
-        parca.append(pd.to_numeric(it[kol], errors="coerce").groupby(it["tarih"]).sum())
-        ay = ay + pd.offsets.MonthBegin(1); time.sleep(0.5)
+        bit = min(bas + pd.Timedelta(days=6), son)
+        body = {"startDate": bas.strftime("%Y-%m-%dT00:00:00+03:00"), "endDate": bit.strftime("%Y-%m-%dT00:00:00+03:00")}
+        js = None
+        for k in range(6):
+            try:
+                q = requests.post("https://seffaflik.epias.com.tr/electricity-service/v1/consumption/data/realtime-consumption",
+                                  json=body, headers={"TGT": T}, timeout=180)
+                if q.ok: js = q.json(); break
+                if q.status_code == 401: T = tgt(); t0 = time.time()
+            except requests.RequestException:
+                pass
+            time.sleep(15 * (k + 1))
+        if js is None: raise RuntimeError(f"EPİAŞ alınamadı: {body}")
+        it = pd.DataFrame(js.get("items", []))
+        if len(it):
+            it["tarih"] = pd.to_datetime(it["date"].astype(str).str[:10])
+            kol = "consumption" if "consumption" in it else [c for c in it.columns if c not in ("date", "time", "tarih")][0]
+            parca.append(pd.to_numeric(it[kol], errors="coerce").groupby(it["tarih"]).sum())
+        bas = bit + pd.Timedelta(days=1); time.sleep(0.3)
     gunluk = pd.concat(parca).rename("mwh"); gunluk.index.name = "tarih"
     gunluk.to_csv(f)
 
