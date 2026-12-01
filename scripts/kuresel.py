@@ -5,7 +5,7 @@ Modüller (her biri bağımsız; biri hata verirse diğerleri çalışır):
   D4  tahmin_piyasasi: Polymarket 24 saatlik işlem hacmi (küresel risk iştahı / dikkat)
   D4  kripto        : CoinGecko küresel piyasa değeri ve 24s hacim
   D1  wikipedia     : 6 dilde enflasyon/resesyon/işsizlik ilgisi
-  F   portwatch     : IMF PortWatch uydu tabanlı günlük boğaz geçişleri (28) ve liman trafiği (TR + küresel büyükler)
+  F   portwatch     : IMF PortWatch uydu tabanlı günlük dünya ve bölge ticareti (boğaz/liman düzeyi 30.11.2026'dan beri anahtarlı)
   İ   indeed        : 10 ülkede günlük iş ilanı endeksi
   M   makro         : ECB kurları, BIS politika faizleri, OECD öncü göstergeler, NY Fed tedarik zinciri baskısı,
                       IMF WEO tahmin anlık görüntüsü (pazartesi; tahmin revizyonu izlenir)"""
@@ -182,35 +182,22 @@ def _ag(servis, params):
     raise RuntimeError(f"{servis}: {son or 'yanıt yok'}")
 @modul
 def portwatch():
-    f = D / "pw_bogaz.csv"; var = set()
+    """1 Aralık 2026: IMF boğaz ve liman düzeyi günlük servisleri anahtara bağladı (Token Required).
+    Açık kalan dünya ve bölge toplamları kullanılır. Önceki pw_bogaz.csv ve pw_liman.csv korunur (artık güncellenmez)."""
+    f = D / "pw_bolge.csv"; var = set()
     if f.exists():
-        with f.open(encoding="utf-8") as fh: var = {(r["tarih"], r["id"]) for r in csv.DictReader(fh)}
-    A = _ag("Daily_Chokepoints_Data", {"where": "1=1", "outFields": "date,portid,portname,n_total,n_tanker,n_cargo,n_container,capacity",
-            "orderByFields": "date DESC", "resultRecordCount": "300"})
-    s1 = [[a["date"], a["portid"], a["portname"], a.get("n_total"), a.get("n_tanker"), a.get("n_cargo"), a.get("n_container"), a.get("capacity")]
-          for a in A if (a["date"], a["portid"]) not in var]
-    ekle("pw_bogaz", ["tarih", "id", "ad", "gemi_toplam", "tanker", "kuru_yuk", "konteyner", "kapasite_dwt"], s1)
-    # limanlar
-    L = _ag("PortWatch_ports_database", {"where": "portname IN (" + ",".join(f"'{x}'" for x in PW_LIMAN_ADLARI) + ")",
-            "outFields": "portid,portname,ISO3", "returnGeometry": "false"})
-    ids = {a["portid"]: (a["portname"], a["ISO3"]) for a in L}
-    f2 = D / "pw_liman.csv"; var2 = set()
-    if f2.exists():
-        with f2.open(encoding="utf-8") as fh: var2 = {(r["tarih"], r["id"]) for r in csv.DictReader(fh)}
-    s2 = []; hata = ""
-    for servis in ["Daily_Ports_Data", "Daily_Port_Activity_Data_and_Trade_Estimates", "Daily_Trade_Data"]:
-        try:
-            for pid, (ad, ulke) in ids.items():
-                B = _ag(servis, {"where": f"portid='{pid}'", "outFields": "*", "orderByFields": "date DESC", "resultRecordCount": "21"})
-                for a in B:
-                    if (a.get("date"), pid) in var2: continue
-                    s2.append([a.get("date"), pid, ad, ulke, a.get("portcalls"), a.get("portcalls_container"), a.get("portcalls_tanker"),
-                               a.get("import"), a.get("export")])
-            hata = ""; break
-        except Exception as e:
-            hata = f"{servis}: {e}"; s2 = []
-    ekle("pw_liman", ["tarih", "id", "ad", "ulke", "gemi_gelis", "konteyner", "tanker", "ithalat_ton", "ihracat_ton"], s2)
-    return f"boğaz {len(s1)} yeni satır, liman {len(ids)} bulundu {len(s2)} yeni satır {hata}"
+        with f.open(encoding="utf-8") as fh: var = {(r["tarih"], r["bolge"]) for r in csv.DictReader(fh)}
+    alan = "date,portcalls,portcalls_container,portcalls_tanker,portcalls_dry_bulk,import,export"
+    W = _ag("Daily_Trade_Data_WLD", {"where": "1=1", "outFields": alan, "orderByFields": "date DESC", "resultRecordCount": "60"})
+    R = _ag("Daily_Regional_Data", {"where": "1=1", "outFields": alan + ",country,regionid", "orderByFields": "date DESC", "resultRecordCount": "600"})
+    sat = []
+    for a, bolge in [(x, "Dünya") for x in W] + [(x, x.get("country")) for x in R]:
+        k = (a["date"], bolge)
+        if k in var: continue
+        var.add(k); sat.append([a["date"], bolge, a.get("portcalls"), a.get("portcalls_container"), a.get("portcalls_tanker"),
+                                a.get("portcalls_dry_bulk"), a.get("import"), a.get("export")])
+    ekle("pw_bolge", ["tarih", "bolge", "gemi_gelis", "konteyner", "tanker", "kuru_yuk", "ithalat_ton", "ihracat_ton"], sat)
+    return f"{len(sat)} yeni satır (dünya + bölgeler; boğaz/liman düzeyi IMF tarafından kapatıldı)"
 
 # ---------------- İşgücü talebi: Indeed Hiring Lab (CC BY 4.0) ----------------
 INDEED = ["US", "GB", "DE", "FR", "IT", "ES", "NL", "IE", "CA", "AU"]
