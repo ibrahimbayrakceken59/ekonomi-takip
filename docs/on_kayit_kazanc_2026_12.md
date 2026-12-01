@@ -175,3 +175,45 @@ kaynağı, neden kapanmadığı, veri, Türkiye'den erişim, risk ve en ucuz yan
 - S2 (yapıya bağlı): doğrulamada her tema için pozitif ülke oranı; S3 likidite: ülke tema ortalaması (2010–25) ile ülkenin
   ortalama hisse sayısının logu arasındaki eğim (tema başına, rapor).
 - S5: Gelişmiş − Gelişen farkı (doğrulama, NW t, rapor). Türkiye: gelişen ülkeler içindeki sıra (rapor, ölçüt değil).
+
+## GPT ikinci denetim — düzeltmeler (1 Aralık 2026 akşam)
+- **F9 hükmü düzeltildi:** "kazanç yok" değil, "belirlenen araştırma evreninde (4 varlık, 2.993 kapanış kuralı/varlık, 2005–14 keşif,
+  belirtilen maliyetler) istatistiksel olarak doğrulanmış kazanç bulunamadı". Güç eğrisine göre yalnız Sharpe ≳1,5 avantajları dışlıyor.
+- **A3 rakamları varsayımsaldır:** tarihsel veriden hesaplanan tasarruf; gerçekleşmiş tasarruf değil. Sinyaller arasında en az 28 gün var
+  (çakışma yok); 14 günlük yakıtın önceden depolanabildiği varsayıldı (özel araçta depo hacmi sınırı içinde).
+- **F8** kapanış fiyatlı stop/hedef; gün içi stop emirlerine genellenemez (gün içi boşluk ve kayma modellenmedi).
+- **F10/F11** USD bazlı, maliyetsiz uzun-kısa getiriler; TL cinsinden küçük yatırımcı getirisi değildir.
+- **F7:** etkinin yayın sonrası kaybolması, yayının nedeni olduğunu kanıtlamaz (yalnız zamansal eşleşme).
+- **Endeks ≠ ürün:** XU100/XBANK testleri endeks üzerinden; gerçek araç (BIST30 ETF, VİOP) takip farkı ve masrafı ayrıca hesaplanmadı.
+- **Stopaj sabit %17,5 kabulü hatalı:** gerçek oranlar dönemle değişti (2013'ten itibaren vadeye göre farklı; 2020–2024 indirimli oranlar;
+  fonlarda 23.12.2020–30.04.2024 arası %0, sonra %7,5 → %10 → %15 → %17,5). 2020–2024'te mevduat getirisi olduğundan düşük
+  hesaplandığı için mevduata göre ölçülen stratejiler o dönemde **iyimser** görünmüş olabilir; olumsuz hükümler bundan etkilenmez.
+  Ayrıca bu fark kendi başına bir nakit yönetimi mekanizmasıdır (para piyasası fonu %0 stopaj vs mevduat).
+- **Mevduat 1/252 günlük:** hafta sonu/tatil faizi ve gerçek vade/yeniden yatırım modellenmedi; günlük para piyasası fonu yaklaşımına
+  denk. Vadeli mevduatta kırılma maliyeti yok sayıldı (stratejiler lehine).
+
+## Güç eğrisi (HAT 8, data/kazanc/guc_egrisi.json)
+Yöntem: gerçek XU100 kural evreninin (2.991 kural) korelasyon ve kalın kuyruk yapısı korunarak sıfır hipotezi kuruldu (ortalama yalnız
+işlem günlerinden çıkarıldı), yollar durağan bootstrap ile yeniden üretildi, tek kurala bilinen Sharpe gömüldü; 40 tekrar.
+Not: ilk kurguda tüm günlerden ortalama çıkarmak seyrek kurallarda sıfır oynaklık yaratıp yanlış alarm üretti (%87); düzeltildi.
+Düzeltilmiş kurguda sıfır avantajda yanlış alarm %2–15 (nominal %5; 40 tekrarla belirsiz, hafif iyimser olabilir).
+
+| Yakalama olasılığı (10 yıl) | Sharpe 0,5 | 0,75 | 1,0 | 1,5 | 2,0 |
+|---|---|---|---|---|---|
+| Önceden kaydedilmiş tek hipotez | %40–48 | %68–88 | %82–100 | %100 | %100 |
+| 3.000 kural içinde StepM (istikrarlı) | %0 | %5 | %32 | %78 | %98 |
+| ... koşullu (zamanın ~%30'unda çalışan) | %2 | %0 | %12 | %50 | %68 |
+| ... seyrek / zayıflayan | %0–5 | %5 | %18–30 | %68–78 | %90–95 |
+| 3.000 bağımsız kural içinde | %0 | – | %20 | %75 | %100 |
+5 yılda evren içi yakalama Sharpe 2'de bile %10–70. **Sonuç:** geniş taramada Sharpe < 1 avantajlar pratikte görünmez;
+aynı avantaj tek, önceden kaydedilmiş hipotezle %70–100 olasılıkla yakalanır. Bu, mekanizma odaklı tek hipotez stratejisini doğrular.
+
+## F11 sonucu (USD, maliyetsiz uzun-kısa, aylık; grup ortalaması tek seri)
+S1 Holm sonrası geçen (iki dönemde pozitif, doğrulama t): Gelişen (TR hariç): momentum %0,62 (t 7,1), kâr büyümesi %0,30 (6,4),
+kârlılık %0,30 (4,7), kalite %0,31 (4,0), değer %0,28 (3,5). Gelişmiş: momentum %0,48 (4,5), borç ihracı %0,18 (4,4), kâr büyümesi %0,22 (3,7).
+Geçmeyen: düşük kaldıraç (iki grupta negatif), kısa vadeli dönüş, büyüklük, yatırım (gelişen), mevsimsellik ve tahakkuk (doğrulamada ~0).
+S2: geçen temalar ülkelerin %91–100'ünde pozitif (ortak mekanizma). S3: ülke likiditesi (hisse sayısı) ile ilişki zayıf (|r| ≤ 0,29).
+S5: gelişmiş−gelişen farkı anlamlı değil (yalnız borç ihracı t 2,0). Türkiye (rapor): büyüklükte 24 ülke içinde 2., momentumda 17.,
+kârlılıkta 21.; Türkiye'de momentum pozitif (%0,43) ama gelişen ortalamasının altında.
+**Uygulanabilirlik açık soru:** bu getiriler uzun-kısa ve maliyetsiz; TR yatırımcısı için yol yurtdışı uzun-yalnız faktör ETF'leri
+(gelişen piyasa momentum/kalite) — maliyet ve takip farkıyla ayrı test edilmeli (Y11).

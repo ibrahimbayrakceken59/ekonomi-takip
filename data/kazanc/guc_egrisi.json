@@ -1,0 +1,474 @@
+[
+{
+"T_yil": 5,
+"senaryo": "istikrarli",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.075
+},
+{
+"T_yil": 5,
+"senaryo": "istikrarli",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.1
+},
+{
+"T_yil": 5,
+"senaryo": "istikrarli",
+"sharpe": 0.5,
+"stepm_buldu": 0.05,
+"spa_p<.05": 0.1,
+"tek_hipotez": 0.275
+},
+{
+"T_yil": 5,
+"senaryo": "istikrarli",
+"sharpe": 0.75,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.05,
+"tek_hipotez": 0.6
+},
+{
+"T_yil": 5,
+"senaryo": "istikrarli",
+"sharpe": 1.0,
+"stepm_buldu": 0.075,
+"spa_p<.05": 0.1,
+"tek_hipotez": 0.775
+},
+{
+"T_yil": 5,
+"senaryo": "istikrarli",
+"sharpe": 1.5,
+"stepm_buldu": 0.375,
+"spa_p<.05": 0.4,
+"tek_hipotez": 0.95
+},
+{
+"T_yil": 5,
+"senaryo": "istikrarli",
+"sharpe": 2.0,
+"stepm_buldu": 0.7,
+"spa_p<.05": 0.7,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 5,
+"senaryo": "seyrek",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.1,
+"tek_hipotez": 0.15
+},
+{
+"T_yil": 5,
+"senaryo": "seyrek",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.275
+},
+{
+"T_yil": 5,
+"senaryo": "seyrek",
+"sharpe": 0.5,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.3
+},
+{
+"T_yil": 5,
+"senaryo": "seyrek",
+"sharpe": 0.75,
+"stepm_buldu": 0.025,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.475
+},
+{
+"T_yil": 5,
+"senaryo": "seyrek",
+"sharpe": 1.0,
+"stepm_buldu": 0.025,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.575
+},
+{
+"T_yil": 5,
+"senaryo": "seyrek",
+"sharpe": 1.5,
+"stepm_buldu": 0.375,
+"spa_p<.05": 0.4,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 5,
+"senaryo": "seyrek",
+"sharpe": 2.0,
+"stepm_buldu": 0.6,
+"spa_p<.05": 0.575,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 5,
+"senaryo": "kosullu",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.05
+},
+{
+"T_yil": 5,
+"senaryo": "kosullu",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.2
+},
+{
+"T_yil": 5,
+"senaryo": "kosullu",
+"sharpe": 0.5,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.3
+},
+{
+"T_yil": 5,
+"senaryo": "kosullu",
+"sharpe": 0.75,
+"stepm_buldu": 0.025,
+"spa_p<.05": 0.15,
+"tek_hipotez": 0.375
+},
+{
+"T_yil": 5,
+"senaryo": "kosullu",
+"sharpe": 1.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.625
+},
+{
+"T_yil": 5,
+"senaryo": "kosullu",
+"sharpe": 1.5,
+"stepm_buldu": 0.1,
+"spa_p<.05": 0.125,
+"tek_hipotez": 0.825
+},
+{
+"T_yil": 5,
+"senaryo": "kosullu",
+"sharpe": 2.0,
+"stepm_buldu": 0.1,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.85
+},
+{
+"T_yil": 5,
+"senaryo": "zayiflayan",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.075
+},
+{
+"T_yil": 5,
+"senaryo": "zayiflayan",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.225
+},
+{
+"T_yil": 5,
+"senaryo": "zayiflayan",
+"sharpe": 0.5,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.05,
+"tek_hipotez": 0.325
+},
+{
+"T_yil": 5,
+"senaryo": "zayiflayan",
+"sharpe": 0.75,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.45
+},
+{
+"T_yil": 5,
+"senaryo": "zayiflayan",
+"sharpe": 1.0,
+"stepm_buldu": 0.075,
+"spa_p<.05": 0.125,
+"tek_hipotez": 0.7
+},
+{
+"T_yil": 5,
+"senaryo": "zayiflayan",
+"sharpe": 1.5,
+"stepm_buldu": 0.3,
+"spa_p<.05": 0.35,
+"tek_hipotez": 0.925
+},
+{
+"T_yil": 5,
+"senaryo": "zayiflayan",
+"sharpe": 2.0,
+"stepm_buldu": 0.575,
+"spa_p<.05": 0.625,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "istikrarli",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.15,
+"tek_hipotez": 0.075
+},
+{
+"T_yil": 10,
+"senaryo": "istikrarli",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.175,
+"tek_hipotez": 0.1
+},
+{
+"T_yil": 10,
+"senaryo": "istikrarli",
+"sharpe": 0.5,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.475
+},
+{
+"T_yil": 10,
+"senaryo": "istikrarli",
+"sharpe": 0.75,
+"stepm_buldu": 0.05,
+"spa_p<.05": 0.05,
+"tek_hipotez": 0.675
+},
+{
+"T_yil": 10,
+"senaryo": "istikrarli",
+"sharpe": 1.0,
+"stepm_buldu": 0.325,
+"spa_p<.05": 0.35,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "istikrarli",
+"sharpe": 1.5,
+"stepm_buldu": 0.775,
+"spa_p<.05": 0.775,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "istikrarli",
+"sharpe": 2.0,
+"stepm_buldu": 0.975,
+"spa_p<.05": 0.975,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "seyrek",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.075
+},
+{
+"T_yil": 10,
+"senaryo": "seyrek",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.15
+},
+{
+"T_yil": 10,
+"senaryo": "seyrek",
+"sharpe": 0.5,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.45
+},
+{
+"T_yil": 10,
+"senaryo": "seyrek",
+"sharpe": 0.75,
+"stepm_buldu": 0.05,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.8
+},
+{
+"T_yil": 10,
+"senaryo": "seyrek",
+"sharpe": 1.0,
+"stepm_buldu": 0.3,
+"spa_p<.05": 0.35,
+"tek_hipotez": 0.825
+},
+{
+"T_yil": 10,
+"senaryo": "seyrek",
+"sharpe": 1.5,
+"stepm_buldu": 0.675,
+"spa_p<.05": 0.675,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "seyrek",
+"sharpe": 2.0,
+"stepm_buldu": 0.9,
+"spa_p<.05": 0.9,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "kosullu",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.025
+},
+{
+"T_yil": 10,
+"senaryo": "kosullu",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.2
+},
+{
+"T_yil": 10,
+"senaryo": "kosullu",
+"sharpe": 0.5,
+"stepm_buldu": 0.025,
+"spa_p<.05": 0.125,
+"tek_hipotez": 0.4
+},
+{
+"T_yil": 10,
+"senaryo": "kosullu",
+"sharpe": 0.75,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.025,
+"tek_hipotez": 0.7
+},
+{
+"T_yil": 10,
+"senaryo": "kosullu",
+"sharpe": 1.0,
+"stepm_buldu": 0.125,
+"spa_p<.05": 0.15,
+"tek_hipotez": 0.9
+},
+{
+"T_yil": 10,
+"senaryo": "kosullu",
+"sharpe": 1.5,
+"stepm_buldu": 0.5,
+"spa_p<.05": 0.525,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "kosullu",
+"sharpe": 2.0,
+"stepm_buldu": 0.675,
+"spa_p<.05": 0.725,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "zayiflayan",
+"sharpe": 0.0,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.05,
+"tek_hipotez": 0.1
+},
+{
+"T_yil": 10,
+"senaryo": "zayiflayan",
+"sharpe": 0.25,
+"stepm_buldu": 0.0,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.25
+},
+{
+"T_yil": 10,
+"senaryo": "zayiflayan",
+"sharpe": 0.5,
+"stepm_buldu": 0.05,
+"spa_p<.05": 0.2,
+"tek_hipotez": 0.475
+},
+{
+"T_yil": 10,
+"senaryo": "zayiflayan",
+"sharpe": 0.75,
+"stepm_buldu": 0.05,
+"spa_p<.05": 0.075,
+"tek_hipotez": 0.875
+},
+{
+"T_yil": 10,
+"senaryo": "zayiflayan",
+"sharpe": 1.0,
+"stepm_buldu": 0.175,
+"spa_p<.05": 0.2,
+"tek_hipotez": 0.875
+},
+{
+"T_yil": 10,
+"senaryo": "zayiflayan",
+"sharpe": 1.5,
+"stepm_buldu": 0.775,
+"spa_p<.05": 0.8,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "zayiflayan",
+"sharpe": 2.0,
+"stepm_buldu": 0.95,
+"spa_p<.05": 0.95,
+"tek_hipotez": 1.0
+},
+{
+"T_yil": 10,
+"senaryo": "bagimsiz_kurallar",
+"sharpe": 0.5,
+"stepm_buldu": 0.0
+},
+{
+"T_yil": 10,
+"senaryo": "bagimsiz_kurallar",
+"sharpe": 1.0,
+"stepm_buldu": 0.2
+},
+{
+"T_yil": 10,
+"senaryo": "bagimsiz_kurallar",
+"sharpe": 1.5,
+"stepm_buldu": 0.75
+},
+{
+"T_yil": 10,
+"senaryo": "bagimsiz_kurallar",
+"sharpe": 2.0,
+"stepm_buldu": 1.0
+}
+]

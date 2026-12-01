@@ -158,6 +158,16 @@ for grp, liste in (("I", I_list), ("J", J_list), ("K", K_list), ("L", L_list), (
     for no, ad in liste:
         d, n, r = OZEL.get(no, ("test edilmedi", "", "—"))
         M.append((no, grp, ad, d, n, r))
+YENI_VERI = {"Y1": "Hisse günlük OHLC + BIST fiyat adımı/limit kuralları", "Y2": "KAP bedelsiz duyuru zaman damgaları + hisse fiyatı",
+ "Y3": "USD/TRY günlük + e-ticaret sepeti raf fiyatları", "Y4": "Banka alış/satış kotasyonları (saatlik, hafta sonu dahil)",
+ "Y5": "Stopaj mevzuat tarihçesi + EVDS vadeye göre mevduat faizleri", "Y6": "Taksit koşulları + EVDS mevduat faizi",
+ "Y7": "EPDK/BOTAŞ kademe tarifeleri + hane tüketim profili", "Y8": "JKP TR size teması + likidite eşiği", "Y9": "Banka gram altın kotasyonu + ons + USD/TRY",
+ "Y10": "halkarz.com tahsis verisi (41 ile aynı)", "Y11": "Yurtdışı faktör ETF fiyatları + TR aracı kurum maliyetleri", "Y12": "JKP TR + kriz ayı takvimi"}
+ILISKI = {"Y6": "varyasyon:181", "Y10": "varyasyon:41", "Y8": "alt_mekanizma:2", "Y11": "uygulama:17", "Y12": "alt_mekanizma:108", "Y3": "alt_mekanizma:174",
+ "Y7": "alt_mekanizma:175", "Y5": "alt_mekanizma:74", "Y9": "alt_mekanizma:152", 13: "alt_mekanizma:12", 52: "alt_mekanizma:51", 38: "alt_mekanizma:37",
+ 80: "alt_mekanizma:79", 13: "alt_mekanizma:12", 20: "alt_mekanizma:19", 21: "alt_mekanizma:19", 22: "alt_mekanizma:19", 23: "alt_mekanizma:19",
+ 17: "uygulama:16", 46: "alt_mekanizma:11", 71: "alt_mekanizma:70", 63: "alt_mekanizma:62", 98: "alt_mekanizma:93", 124: "alt_mekanizma:123",
+ 194: "alt_mekanizma:185", 196: "alt_mekanizma:185", 173: "uygulama:64", 119: "alt_mekanizma:64", 157: "alt_mekanizma:149"}
 YENI = [  # Claude'un bağımsız önerdikleri
  ("Y1","C","BIST fiyat limiti (±%10) sonrası devam/dönüş ve tavan serileri","test edilmedi","Hisse günlük veri; limit kurala bağlı mekanik etki","—"),
  ("Y2","B","Bedelsiz sermaye artırımı duyurusu → bireysel yatırımcı ilgisi (BIST'e özgü)","test edilmedi","KAP + fiyat; olay sayısı yüksek","—"),
@@ -174,11 +184,12 @@ YENI = [  # Claude'un bağımsız önerdikleri
 ]
 with open("data/kazanc/mekanizma_katalogu.csv", "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
-    w.writerow(["no", "grup", "mekanizma", "durum", "not_ve_en_ucuz_test", "onceki_deney", "avantaj_kaynagi", "neden_kapanmiyor", "gerekli_veri", "turkiyeden_erisim", "baslica_risk", "oneren"])
+    w.writerow(["no", "grup", "mekanizma", "durum", "not_ve_en_ucuz_test", "onceki_deney", "avantaj_kaynagi", "neden_kapanmiyor", "gerekli_veri", "turkiyeden_erisim", "baslica_risk", "oneren", "iliski", "aciklama_duzeyi"])
     for no, g, ad, d, n, r in sorted(M, key=lambda x: x[0]):
-        w.writerow([no, g, ad, d, n, r, *G[g], "GPT"])
+        w.writerow([no, g, ad, d, n, r, *G[g], "GPT", ILISKI.get(no, "bağımsız"), "aile şablonu (avantaj/veri/erişim/risk sütunları); not sütunu kalem özel"])
     for no, g, ad, d, n, r in YENI:
-        w.writerow([no, g, ad, d, n, r, *G[g], "Claude"])
+        gg = list(G[g]); gg[2] = YENI_VERI[no]
+        w.writerow([no, g, ad, d, n, r, *gg, "Claude", ILISKI.get(no, "bağımsız"), "veri sütunu kalem özel; diğerleri aile şablonu"])
 from collections import Counter
 c = Counter(x[3] for x in M) + Counter(x[3] for x in YENI)
 print(len(M), len(YENI), dict(c))
