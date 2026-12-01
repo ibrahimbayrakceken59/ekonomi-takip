@@ -293,3 +293,21 @@ Fiyat: İş Yatırım herkese açık geçmiş veri, düzeltilmemiş (HG_) kapan�
 (en kötü −%10,4: ilk gün taban). Eğilim: 2025'te zayıfladı, 2026'da toparlandı.
 Sınırlar: talep sırasında bloke tutarın fırsat maliyeti, kurum komisyon farkları, gelecekte SPK dağıtım kuralı değişikliği.
 **Sonraki adım:** ileriye dönük gölge kayıt (her yeni eşit dağıtımlı arz önceden kaydedilir, R1 sonucu sonradan işlenir).
+
+## Nakit yönetimi — stopaj kaması (scripts/kazanc/nakit_stopaj.py)
+Stopaj tarihçesi (bireysel, TL): mevduat ≤6 ay %15 → 30.09.2020 %5 → 01.05.2024 %7,5 → 01.11.2024 %10 → 01.02.2025 %15 →
+09.07.2025 %17,5. Para piyasası/borçlanma araçları fonu: %10 → 23.12.2020 %0 → 01.05.2024 %7,5 → %10 → %15 → %17,5
+(Eylül 2026'dan itibaren kurumların para piyasası fonu kazancı %0 → %10). Kaynaklar: banka vergi tabloları ve Resmî Gazete haberleri.
+Aynı brüt getiri varsayımıyla fonun vergi avantajı (yıllık puan): 2015–2019 0,46–0,89; 2020 0,19 (Ekim–Aralık mevduat avantajlı);
+2021 0,83; 2022 0,78; 2023 1,28; 2024 0,78 (yalnız Ocak–Nisan); **2025–2026: 0**. 1 milyon TL için 2023'te ≈12.800 TL/yıl.
+**Hüküm:** vergi kaması gerçek ve kesindi (fiyat tahmini gerektirmez) ama Mayıs 2024'ten beri bireyler için kapalı. Kalan nakit
+yönetimi değeri brüt getiri farkı (banka/ürün) ve likiditede; bunun için TEFAS fon getirisi verisi gerekiyor (API değişti, yeni yol aranacak).
+Öneri: Resmî Gazete hattına "stopaj kararı" dedektörü eklenmeli — kama yeniden açıldığında sistem bildirir.
+
+## F14 — Satmama taahhüdünün bitişi (Claude önerisi; fiyatlar görülmeden yazıldı; sicil F14-LOCKUP)
+- Mekanizma: ana ortakların 1 yıllık satış yasağı bitince arz baskısı (ABD'de Field–Hanka 2001: bitiş etrafında negatif anormal getiri).
+- Örneklem: halkarz.com'da "Satmama Taahhüdü … 1 Yıl, Ortaklar" yazan, ilk işlem tarihi 2020–2025 olan arzlar; bitiş = ilk işlem + 365 gün,
+  bitişi 2026-10-31'den önce olanlar.
+- Ölçüt: piyasaya göre düzeltilmiş birikimli getiri CAR(0,+20) (hisse − XU100, işlem günü); doğrulayıcı H: ortalama < 0, olay düzeyinde
+  bootstrap (2000), tek yönlü p, LORD++ (sıra 2). Rapor: CAR(−10,−1), ortalama ve medyan, olay sayısı.
+- Ekonomik kullanım: taahhüt bitişinden önce satış (kaçınılan kayıp) ya da bu dönemde alımdan kaçınma.
