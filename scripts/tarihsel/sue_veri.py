@@ -46,8 +46,9 @@ with ThreadPoolExecutor(2) as ex:
     for kod, k, f, hata in ex.map(is_, kalan):
         K += k; F += f
         if hata is None: ok.append(kod)
-        if len(ok) % 25 == 0 or time.time() - t0 > SURE:
+        if ok and (len(ok) % 25 == 0 or time.time() - t0 > SURE):
             for ad, L in (("kar", K), ("fiyat", F)):
+                if not L: continue
                 yol = f"sonuc/sue/{ad}.csv"; pd.DataFrame(L).to_csv(yol, mode="a", header=not os.path.exists(yol), index=False)
             K, F = [], []
             with open("sonuc/sue/ilerleme.txt", "a") as fh: fh.write("\n".join(ok) + "\n")
