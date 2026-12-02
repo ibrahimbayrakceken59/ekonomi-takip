@@ -3,8 +3,8 @@
 Tarihsel F18 ile aynı ölçüm:
 - Karar: ay sonu bilgisiyle (ayın 1'inde çalışır). Üst üçte bir = ay sonuna kadar erişilebilir en son SUE (yasal süre erişim tarihleri, ≤200 gün).
 - Evren karar anında sabitlenir (evren_v2.csv) ve yalnız o günkü bilgiyle kurulur; gelecekteki fiyat varlığı evreni belirlemez.
-- Getiri: önceki ayın son işlem günü kapanışı → bu ayın son işlem günü kapanışı (tarihsel ile aynı). Ayrıca liste günü kapanışından
-  ölçülen "gerçekleştirilebilir" getiri ayrı tutulur.
+- Getiri (birincil, canlı doğrulama): liste günü kapanışı (liste üretildikten sonraki ilk fiyat) → bir sonraki çalışmadan önceki son kapanış.
+  Ay sonu → ay sonu getirisi yalnız tarihsel testle kıyas için ayrı sütundadır; canlı kazanç sayılmaz.
 - Maliyet: sürüklenen ağırlıklara göre gerçek devir × %0,3 düşülür.
 - Eksik fiyat sessizce atılmaz: sayısı kaydedilir; ana sonuç eksik=0, duyarlılık eksik=−%100.
 - Tekrar çalıştırma: aynı ay için liste/defter ikinci kez yazılmaz.
@@ -117,34 +117,40 @@ onceki_aylar = sorted(set(E.ay.astype(str)) - {AY})
 if onceki_aylar:
     a0 = onceki_aylar[-1]; E0 = E[E.ay.astype(str) == a0]
     k0 = pd.Timestamp(E0.karar.iloc[0]); t0 = pd.Timestamp(E0.tarih.iloc[0])
-    def getiri(k, bas_t):
+    def seri(k):
         s = fy.get(k)
-        if s is None or len(s) == 0 or s.index.min() > bas_t:
+        if s is None or len(s) == 0 or s.index.min() > k0:
             s = fiyat(k, k0 - pd.Timedelta(days=40), BUGUN); fy[k] = s; time.sleep(0.2)
-        a = s[s.index <= bas_t]; b = s[s.index <= karar]
-        if len(a) == 0 or len(b) == 0 or b.index[-1] < karar - pd.Timedelta(days=7):
-            return np.nan  # başlangıçta ya da dönem sonunda fiyat yok → eksik olarak sayılır
+        return s
+    def canli(k):
+        """BİRİNCİL (canlı doğrulama): liste üretildikten sonraki ilk kapanıştan (liste günü kapanışı, ≥ t0) bu çalışmadan önceki
+        son kapanışa (< bugün). Liste anından önceki fiyatlar canlı sonuca girmez (GPT, 2 Aralık 2026)."""
+        s = seri(k); a = s[s.index >= t0]; b = s[s.index < BUGUN]
+        if len(a) == 0 or len(b) == 0 or b.index[-1] <= a.index[0]: return np.nan
+        return b.iloc[-1] / a.iloc[0] - 1
+    def ay_sonu(k):
+        """İKİNCİL (tarihsel testle kıyas için): karar ay sonu kapanışı → bu ayın son kapanışı. Canlı kazanç sayılmaz."""
+        s = seri(k); a = s[s.index <= k0]; b = s[s.index <= karar]
+        if len(a) == 0 or len(b) == 0 or b.index[-1] < karar - pd.Timedelta(days=7): return np.nan
         return b.iloc[-1] / a.iloc[-1] - 1
-    r_ay = pd.Series({k: getiri(k, k0) for k in E0.kod})          # ay sonu → ay sonu (tarihsel ile aynı)
-    r_gr = pd.Series({k: getiri(k, t0) for k in E0[E0.ust].kod})  # liste günü kapanışı → ay sonu
-    ust0 = E0[E0.ust].kod.tolist(); eksik = int(r_ay.isna().sum()); eksik_ust = int(r_ay[ust0].isna().sum())
-    # devir: önceki dönemin sürüklenmiş ağırlıkları → bu dönemin hedefi
+    ust0 = E0[E0.ust].kod.tolist()
+    r_c = pd.Series({k: canli(k) for k in E0.kod}); r_m = pd.Series({k: ay_sonu(k) for k in E0.kod})
+    eksik = int(r_c.isna().sum()); eksik_ust = int(r_c[ust0].isna().sum())
     w_prev = pd.Series(json.load(open(AGIRLIK))) if os.path.exists(AGIRLIK) else pd.Series(dtype=float)
     hedef0 = pd.Series(1 / len(ust0), index=ust0)
     maliyet = hedef0.sub(w_prev, fill_value=0).abs().sum() * MAL if len(w_prev) else 1.0 * MAL  # ilk dönem: tam alım
-    sonuc = {}
-    for ad, dolgu in (("eksik0", 0.0), ("eksik-100", -1.0)):
-        r = r_ay.fillna(dolgu)
-        sonuc[ad] = r[ust0].mean() - maliyet - r.mean()
-    r = r_ay.fillna(0.0); g = hedef0 * (1 + r[ust0]); w_now = g / g.sum()
-    # bu dönemin hedefine geçiş maliyeti bir sonraki satıra yazılır; sürüklenmiş ağırlıkları sakla
+    rc0, rc100, rm0 = r_c.fillna(0.0), r_c.fillna(-1.0), r_m.fillna(0.0)
+    g = hedef0 * (1 + rc0[ust0]); w_now = g / g.sum()
     json.dump({k: float(v) for k, v in w_now.items()}, open(AGIRLIK, "w"))
-    satir = {"donem": a0, "karar": str(k0.date()), "bitis": str(karar.date()), "ust_brut": r[ust0].mean(), "evren": r.mean(), "maliyet": maliyet,
-             "fazla": sonuc["eksik0"], "fazla_eksik_eksi100": sonuc["eksik-100"], "gerceklesebilir_ust": r_gr.fillna(0).mean(),
+    satir = {"donem": a0, "liste_tarihi": str(t0.date()), "bitis_oncesi": str(BUGUN.date()),
+             "ust_brut": rc0[ust0].mean(), "evren": rc0.mean(), "maliyet": maliyet, "fazla": rc0[ust0].mean() - maliyet - rc0.mean(),
+             "fazla_eksik_eksi100": rc100[ust0].mean() - maliyet - rc100.mean(),
+             "aysonu_fazla_kiyas": rm0[ust0].mean() - maliyet - rm0.mean(),
              "n_evren": len(E0), "n_ust": len(ust0), "eksik_fiyat": eksik, "eksik_fiyat_ust": eksik_ust}
     D = pd.concat([oku(DEFTER, list(satir)), pd.DataFrame([satir])]); D.to_csv(DEFTER, index=False)
-    mesaj_ek = (f"\n{a0} listesi (ay sonu → ay sonu, maliyet sonrası): üst üçte bir %{(r[ust0].mean() - maliyet) * 100:.1f}, sabit evren %{r.mean() * 100:.1f} → "
-                f"fark {sonuc['eksik0'] * 100:+.1f} puan (eksik fiyat {eksik}). İleriye dönük {len(D)} ay, ortalama fark {D.fazla.mean() * 100:+.2f} puan.")
+    mesaj_ek = (f"\n{a0} listesi, canlı (liste günü kapanışından itibaren, maliyet sonrası): üst üçte bir %{(rc0[ust0].mean() - maliyet) * 100:.1f}, "
+                f"sabit evren %{rc0.mean() * 100:.1f} → fark {satir['fazla'] * 100:+.1f} puan (eksik fiyat {eksik}). "
+                f"İleriye dönük {len(D)} dönem, ortalama fark {D.fazla.mean() * 100:+.2f} puan.")
 
 from ekotakip.bildirim import gonder
 gonder(f"Kâr sürprizi listesi ({AY}, karar {karar.date()}): {len(son)} hisse arasında üst üçte bir {len(ust)} hisse.\n"

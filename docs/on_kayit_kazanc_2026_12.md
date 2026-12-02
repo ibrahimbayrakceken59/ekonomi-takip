@@ -545,3 +545,20 @@ Brent Δ(t) → XU100 USD (t+1) eğimi +0,053 (t 1,32): beklenen negatif yönün
 - Rapor (keşif, karar değiştirmez): SUE_faal tek başına üst üçte bir − evren; satış ve brüt kâr sürprizleri tek başına; faaliyet nakit akışı ile teyit (X6).
 - Açık beklenti yok: "teyitsiz" grubun daha çok kazandırması (piyasanın tek seferlik kârı geç fiyatlaması) da mümkün; test tek yönlü olduğu için o durumda geçmez.
 Canlı defter sürüm 2 ilk çalışma (2.12.2026, karar 30.11.2026): 541 hisse, üst üçte bir 181; sürüm 1 listesiyle aynı 181 hisse. listeler.csv (sürüm 1) korunuyor.
+
+## GPT üçüncü değerlendirme (2 Aralık 2026 öğleden sonra) — kararlar
+- **Kapsam düzeltmesi:** dış kaynak bölümündeki "yalnız Türkiye'den veriyle test edilebilen, kodu açık olanlar" süzgeci kaldırıldı. Kapsam küresel;
+  bir mekanizmanın araştırılabilirliği (herhangi bir ülkede, herhangi bir açık veriyle) ile Türkiye'de uygulanabilirliği ayrı sütunlarda değerlendirilir.
+  Kodu olmayan ama yöntemi yeterince tarif edilen çalışmalar bağımsız olarak yeniden üretilebilir; yayımlanmış başarısız/tekrar edilemeyen sonuçlar da kataloğa girer.
+- **Canlı doğrulama tanımı:** canlı kazanç yalnız liste üretildikten sonra gerçekleştirilebilir fiyatlardan ölçülür. sue_canli.py birincil ölçüsü artık
+  liste günü kapanışı → bir sonraki çalışmadan önceki son kapanış (üst üçte bir ve sabit evren aynı biçimde). Ay sonu → ay sonu getirisi yalnız
+  tarihsel testle kıyas sütunudur (aysonu_fazla_kiyas). 2 Aralık listesinin 30 Kasım kapanışından itibaren getirisi canlı sonuç sayılmaz;
+  o liste için ilk geçerli fiyat 2 Aralık kapanışıdır.
+- **Hayatta kalma yanlılığı, doğrudan ölçüm (veri işi: scripts/tarihsel/hayatta_veri.py):** İş Yatırım "Temel Değerler" sayfasının Wayback Machine
+  arşiv kopyalarından (aylık, 2014–2026) geçmiş hisse evreni çıkarılır; bugün listede olmayanların fiyat ve kâr geçmişi alınır. Böylece çıkanlar
+  F18 evrenine eklenip (çıkış öncesi performansları, SUE sıralamasındaki yerleri, çıkış biçimi) sonuç yeniden hesaplanacak. Aynı veriyle piyasa değeri
+  ve işlem hacmi aylık → büyüklük × likidite (ve sektör, sayfadan çıkarılabilirse) eşleştirilmiş kıyas portföyleri ve piyasa değeri ağırlıklı
+  toplam getiri evreni (düzeltilmiş kapanış temettüyü içerir) kurulacak. Bu, XU100 fiyat endeksi kıyasının yerini alır.
+- **Öncelik:** ekonomik ağlar (X2 tedarik zinciri/girdi-çıktı yayılımı, X7 dış ticaret ve ürün fiyatlarından şirket performansı tahmini) bir sonraki
+  ön kayıtlı araştırma hattı. F22 sürüyor; ölçüt "faaliyet kârı daha iyi gösterge mi" değil, "piyasa hangi bilgiyi ne kadar geç fiyatlıyor".
+- Yeni altyapı yok: mevcut sicil, hakem, canlı gölge kayıt ve veri işleriyle ilerlenir. Başarı ölçütü değişmedi: gerçekleştirilebilir, maliyet ve risk sonrası kazanç.
