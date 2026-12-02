@@ -606,3 +606,39 @@ Veri: 629 şirket, 2014–2026, gelir tablosu ve nakit akış kalemleri (scripts
 - Doğrulayıcı: test kümesinde Spearman(tahmin, gerçekleşen 2013–2024 ortalaması) > 0, permütasyon (10.000), tek yönlü, LORD++.
 - Ekonomik rapor: tahmine göre en üst beşte bir sinyallerin eşit ağırlıklı portföyü − tüm test sinyallerinin ortalaması, 2013–2024 aylık, NW t.
 - Betimleyici (karar değil): kategori bazında yayın sonrası koruma oranı (yayın sonrası / örneklem içi), McLean–Pontiff tipi düşüş.
+
+### F23 sonucu (2 Aralık 2026) — GEÇMEDİ (LORD++ sıra 12, α 0,00097; p 0,031)
+Öğrenme 65 sinyal (≤2004, sonuç 2005–12), test 118 sinyal (≥2005, sonuç 2013–24, yalnız yayın sonrası aylar).
+- Tahmin ile gerçekleşen arasında Spearman 0,17 (permütasyon p 0,031): yön doğru, ama LORD++ eşiğinin (0,001) çok uzağında.
+- Ekonomik: tahmine göre en üst beşte bir (24 sinyal) − tüm test sinyalleri: +%0,13/ay (t 2,3); test sinyallerinin yayın sonrası ortalaması %0,29/ay.
+- Öğrenilen ağırlıklar (standart): orijinal t (+0,10), o güne kadarki örneklem dışı başarı (+0,09), örneklem uzunluğu (−0,09); veri türü etkileri küçük.
+**Betimleyici (tüm 212 sinyal, karar değil):** yayın sonrası getiri, örneklem içinin ortalama **%47'si** (McLean–Pontiff'in ~%50–60 düşüşüyle uyumlu).
+| Ekonomik kategori (≥5 sinyal) | Koruma oranı |
+|---|---|
+| Kârlılık | 0,92 |
+| Dış finansman (ihraç/geri alım) | 0,91 |
+| Açığa satış kısıtı | 0,70 |
+| Değerleme | 0,67 |
+| Uzun vadeli dönüş / risk | 0,56–0,66 |
+| Momentum | 0,43 |
+| Kâr tahmini/sürprizi (analist) | 0,31 |
+| Oynaklık | 0,24 |
+| **Öncü-gecikmeli (lead-lag, ekonomik bağlar dahil)** | **0,22** |
+| Likidite | 0,16 |
+| Alternatif yatırım ölçüleri, satış büyümesi, varlık bileşimi | −0,10 … 0,09 |
+Veri türüne göre: 13F (kurumsal pozisyon) 1,21, olay 0,70, muhasebe 0,50, analist 0,40, fiyat 0,39, opsiyon 0,37, işlem 0,38.
+**Çıkarımlar (mevcut bulgularla birlikte):**
+1. ABD'de yayından sonra en iyi yaşayan mekanizmalar kârlılık, finansman davranışı ve değerleme — F11'de gelişen piyasalarda geçen temalarla (kârlılık,
+   kalite, değer, kâr büyümesi, momentum) örtüşüyor. Bu aileler gelecekteki hipotezlerde öncelikli.
+2. ABD'de çabuk kaybolan kâr sürprizi/analist ailesi Türkiye'de (F18, t 4,6) ve gelişen piyasalarda (F17b, t 6,0) güçlü → "az dikkat alan piyasada
+   mekanizma yaşar" görüşüyle tutarlı. Bu, küresel ama Türkiye'de uygulanabilir araştırmanın gerekçesi.
+3. Öncü-gecikmeli/ekonomik bağ ailesi ABD'de yayın sonrası %78 kayıp veriyor → X2 için beklenti düşük tutulmalı; ancak (2)'deki dikkat argümanı
+   X2'yi Türkiye ve ülkeler arası bağlarda yine test edilebilir kılıyor.
+4. Seçim modeli zayıf ama doğru yönde; LORD++ geçmediği için hipotez sıralamasında kullanılmaz, yalnız betimleyici öncelik bilgisi olarak tutulur.
+
+### X2 verisi — erişim sorunu
+OECD ICIO 2025 dosya sunucusu (webfs-sti.oecd.org) GitHub sunucusundan indirmeyi 403 ile reddetti (standart tarayıcı kimliğiyle de). Aşılmadı.
+Alternatif: Eurostat FIGARO (ülkeler arası girdi-çıktı) ve OECD Data Explorer'daki TiVA göstergeleri denenecek. GPT'nin sürüm uyarısı kaydedildi:
+girdi-çıktı tabloları sonradan revize edilir; test, her ay için yalnız o tarihte yayımlanmış olabilecek en eski yapı yılını (≥ 3 yıl gecikmeli)
+kullanacak ve sektör düzeyindeki bağın şirkete aynen geçtiği varsayılmayacak (yalnız sektör portföyleri). Ortak piyasa, sektör momentumu,
+emtia ve kur etkileri kontrol değişkeni olacak.
