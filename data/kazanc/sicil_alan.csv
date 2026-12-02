@@ -1,0 +1,42 @@
+id,alan,ulke,varlik_turu,veri_kaynagi,veri_hazirdi
+A1-FR,fiziksel urun fiyati,FR,akaryakit,resmi fiyat,0
+A1-WA,fiziksel urun fiyati,AU,akaryakit,resmi fiyat,0
+A1-TR,fiziksel urun fiyati,TR,akaryakit,resmi fiyat,0
+A2-FR,fiziksel urun fiyati,FR,akaryakit,resmi fiyat,1
+A2-WA,fiziksel urun fiyati,AU,akaryakit,resmi fiyat,1
+A2-TR,fiziksel urun fiyati,TR,akaryakit,resmi fiyat,1
+A3-FR,fiziksel urun fiyati,FR,akaryakit,resmi fiyat,1
+A3-WA,fiziksel urun fiyati,AU,akaryakit,resmi fiyat,1
+A3-TR,fiziksel urun fiyati,TR,akaryakit,resmi fiyat,1
+B-WA,fiziksel urun fiyati,AU,akaryakit,resmi fiyat,1
+E-TR,makro tahmin,TR,makro,EPIAS,0
+C-M5,tuketici talebi,US,perakende,Kaggle M5,0
+D1,finansal piyasa zamanlama,TR,endeks/kur/altin,fiyat,1
+D5,finansal piyasa zamanlama,TR,endeks/kur/altin,fiyat,1
+F6,finansal piyasa zamanlama,TR,endeks,fiyat,1
+F7-XU100,finansal piyasa zamanlama,TR,endeks,fiyat,1
+H10a,hisse kesiti,TR,hisse faktor,JKP,0
+H10b,hisse kesiti,TR,hisse faktor,JKP,1
+H10c,hisse kesiti,TR+EM,hisse faktor,JKP,1
+F11-S1,hisse kesiti,KURESEL,hisse faktor,JKP,1
+F1-F6-kesif,finansal piyasa zamanlama,TR,endeks/kur,fiyat,1
+F8,finansal piyasa zamanlama,TR,endeks/kur,fiyat,1
+F9,finansal piyasa zamanlama,TR,endeks/kur/altin,fiyat,1
+F10-tarama,hisse kesiti,TR,hisse faktor,JKP,0
+F11-panel,hisse kesiti,KURESEL,hisse faktor,JKP,1
+F12-B,coklu varlik kesiti,KURESEL,doviz/emtia/endeks,fiyat,1
+F12-C,coklu varlik kesiti,KURESEL,doviz/emtia/endeks,fiyat,1
+F12-A,coklu varlik kesiti,KURESEL,doviz/emtia/endeks,fiyat,1
+RG,mevzuat,TR,mevzuat,Resmi Gazete,0
+F13-IPO,piyasa yapisi,TR,halka arz,halkarz.com,0
+F14-LOCKUP,piyasa yapisi,TR,halka arz,halkarz.com,1
+F15-TALEP,piyasa yapisi,TR,halka arz,halkarz.com,1
+F16-ETF,hisse kesiti,EM,ETF,Nasdaq,0
+F17-SUE,hisse kesiti,TR,hisse faktor,JKP,1
+F17b-SUE-EM,hisse kesiti,EM,hisse faktor,JKP,1
+F18-SUE-BIST,hisse kesiti,TR,hisse,Is Yatirim,0
+F19-SUE-MOM,hisse kesiti,TR,hisse,Is Yatirim,1
+F20-RAMAZAN,finansal piyasa zamanlama,TR,endeks,fiyat,1
+F21-PETROL,finansal piyasa zamanlama,TR,endeks,FRED+fiyat,1
+F22-FAALIYET,hisse kesiti,TR,hisse,Is Yatirim,1
+F23-META,arastirma meta,US,hisse faktor,OSAP,0
