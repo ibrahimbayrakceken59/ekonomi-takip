@@ -343,3 +343,12 @@ halka arz gölge defterinden otomatik izlenebilir.
 **Karar değeri:** düşük üçte biri atlamak arz başına ortalamayı %62 → %78'e çıkarır ama düşük grubun ortalaması da pozitif olduğu için
 toplam TL kazancı azalır → kural "hepsine katıl" kalır. Yoğunluk, beklenen getirinin büyüklüğünü işlem başlamadan söyler; canlı bildirime
 eklendi (katılım sonucu ilan edilince sınıf ve tarihsel beklenti gönderilir). Eşikler sabittir (2023–2026 üçte birlikleri), sonradan değiştirilmez.
+
+## F16 — Gelişen piyasa faktörleri, erişilebilir araçla (fiyatlar görülmeden yazıldı; sicil F16-ETF)
+- Soru: F11'de geçen gelişen piyasa temaları (momentum, kalite, değer, kârlılık) Türkiye'den alınabilen, yalnız alım yapan ETF'lerle
+  pazara göre fazla getiri veriyor mu?
+- Araçlar (Nasdaq herkese açık geçmiş veri, son ~10 yıl, fiyat + temettü): birincil portföy = EEMO (S&P EM momentum) ve EMGF (iShares EM
+  çok faktörlü) eşit ağırlık, aylık; kıyas = EEM (MSCI EM). Rapor: EEMV (düşük oynaklık; F11'de geçmemişti).
+- Ölçüt: aylık toplam getiri farkı (portföy − EEM), USD; tek yönlü NW t (6 gecikme); LORD++ sıra 4. Masraf oranları fiyata gömülü;
+  al-tut stratejisi olduğu için işlem maliyeti bir kez (giriş/çıkış) ve ihmal edilebilir. Türk yatırımcı için kur çevrimi ve vergi ayrıca not edilir.
+- Sınır: ~10 yıl → güç düşük; tek yönlü t ≈ 2,8 gerekir.
