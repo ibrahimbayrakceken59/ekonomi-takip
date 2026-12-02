@@ -1,0 +1,48 @@
+{
+ "ay": 126,
+ "ort_teyitli": 63,
+ "ort_teyitsiz": 64,
+ "teyitli_eksi_teyitsiz_%": 0.393,
+ "t": 1.28,
+ "teyitli_%": 4.728,
+ "teyitsiz_%": 4.336,
+ "yillik": {
+  "2016": 12.8,
+  "2017": -3.9,
+  "2018": -9.9,
+  "2019": 10.7,
+  "2020": -2.6,
+  "2021": -3.5,
+  "2022": 5.2,
+  "2023": 22.5,
+  "2024": 13.7,
+  "2025": -8.4,
+  "2026": 20.6
+ },
+ "kesif": {
+  "faaliyet_tek_basina_ust_eksi_evren": {
+   "%": 0.457,
+   "t": 3.2
+  },
+  "satis_tek_basina_ust_eksi_evren": {
+   "%": 0.275,
+   "t": 2.25
+  },
+  "brut_tek_basina_ust_eksi_evren": {
+   "%": 0.474,
+   "t": 3.42
+  },
+  "nakit_tek_basina_ust_eksi_evren": {
+   "%": -0.257,
+   "t": -2.04
+  },
+  "net(F18)_tek_basina_ust_eksi_evren": {
+   "%": 0.624,
+   "t": 4.59
+  },
+  "nakit_teyidi_teyitli_eksi_teyitsiz": {
+   "%": 0.028,
+   "t": 0.09
+  }
+ }
+}

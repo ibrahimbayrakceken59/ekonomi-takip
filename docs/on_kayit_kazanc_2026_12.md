@@ -573,3 +573,22 @@ Dış kaynak taraması, ikinci tur (küresel, başarısızlar dahil):
   43 ülkede ticari kredi bağlarıyla ülkeler arası tahmin edilebilirlik buluyor. **Çıkarım (X2 ön kaydı için):** ABD'de büyük şirketlerde yayın sonrası
   zayıflamış; beklenti sınırlı dikkat alan küçük piyasa/küçük tedarikçi tarafında (BIST bu tanıma uyuyor). Test bu yüzden sektör düzeyinde
   ve ülkeler arası kurulacak (ICIO 2025, Türkiye'nin yabancı müşteri sektörleri).
+
+### F22 sonucu (2 Aralık 2026) — GEÇMEDİ (LORD++ sıra 11, α 0,0011; p 0,099)
+Sapma notu: ön kayıttaki "Esas Faaliyet Karı (Zararı)" kalemi İş Yatırım XI_29'da "FAALİYET KARI (ZARARI)" (3DF) adıyla var; o kullanıldı.
+Veri: 629 şirket, 2014–2026, gelir tablosu ve nakit akış kalemleri (scripts/tarihsel/mali_veri.py). 126 ay.
+- Birincil: net kâr SUE üst üçte biri içinde faaliyet SUE'si medyan üstü (ort. 63 hisse) − medyan altı (64): +%0,39/ay, t 1,28; 11 yılın 6'sında pozitif.
+  Faaliyet kârıyla teyit, net kâr sürprizine kanıtlanabilir bir katkı yapmıyor.
+- Keşif (karar değiştirmez; aynı makine, sürüklenen devirli maliyet sonrası üst üçte bir − evren):
+  | Sürpriz tanımı | Aylık | t |
+  |---|---|---|
+  | Net kâr (F18 düzeltilmiş) | %0,624 | 4,59 |
+  | Brüt kâr | %0,474 | 3,42 |
+  | Faaliyet kârı | %0,457 | 3,20 |
+  | Satış geliri | %0,275 | 2,25 |
+  | Faaliyet nakit akışı | **−%0,257** | **−2,04** |
+  | Nakit akışıyla teyit (teyitli − teyitsiz) | %0,03 | 0,09 |
+- **GPT'nin sorusuna cevap (keşif düzeyinde):** BIST'te gecikmeli fiyatlanan bilgi en çok açıklanan **net kâr** rakamı; faaliyet ve brüt kâr sürprizleri
+  daha zayıf, satış en zayıf. Nakit akışı sürprizi ise ters işaretli: nakit akışı beklenmedik iyileşen şirketler sonraki ay evrenin gerisinde kalıyor.
+  Bu, piyasanın "sürdürülebilir" ölçüye değil manşet rakama gecikmeli tepki verdiği görüşüyle tutarlı; ama bu sıralama aynı veride görüldü,
+  yeni bir doğrulayıcı test olmadan kural değiştirmez. Nakit akışı işaretinin tersliği (tahakkuk etkisinin tersi gibi görünüyor) ayrı bir hipotez adayıdır.
