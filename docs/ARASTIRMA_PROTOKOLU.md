@@ -1,4 +1,4 @@
-# Otonom araştırma protokolü (sürüm 1, 2 Aralık 2026)
+# Otonom araştırma protokolü (sürüm 2, 2 Aralık 2026 — GPT dördüncü değerlendirme)
 
 Her otonom araştırma oturumu bu dosyayı okuyarak başlar. Amaç: herhangi bir ülke, sektör ya da ekonomik alanda **gerçekleştirilebilir,
 maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir biçimde geliştirmek. Sistem işlem yapmaz, harcama yapmaz.
@@ -12,12 +12,17 @@ maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir bi�
 - Başarı beyanla değil ölçümle kabul edilir (`scripts/donmus/olcum.py`).
 
 ## Oturum adımları
-1. **Durum oku:** `docs/yon_denetimi.md` (önce `python scripts/donmus/yon_denetimi.py` ve `python scripts/donmus/surpriz.py` çalıştır), `data/kazanc/dersler.jsonl`,
+1. **Durum oku** (yön denetimi ve sürpriz sıralaması **bilgi sağlar, karar vermez**; ülke/sektör kotası yoktur; yön gerçek ekonomik
+   potansiyele göre seçilir): `docs/yon_denetimi.md` (önce `python scripts/donmus/yon_denetimi.py` ve `python scripts/donmus/surpriz.py` çalıştır), `data/kazanc/dersler.jsonl`,
    en son `docs/elestiri/*.md` (açık maddeler zorunlu girdi), son `docs/oturumlar/*.md`, katalog, canlı defterler (sue-veri, halkarz-veri, nakit-veri).
 2. **Yön seç ve gerekçelendir** (yazılı, oturum dosyasında):
    - Neden bu alan? Yön denetimindeki uyarılarla çelişiyorsa (yoğunlaşma, ölü bölge, veri kolaylığı yanlılığı) neden yine de?
    - Avantaj nereden geliyor, neden diğer aktörler kapatmadı, kim karşı taraf?
-   - Beklenen değer kabası: başarı olasılığı (dersler + meta-analiz koruma oranları) × gerçekleştirilebilir TL değeri × kapasite.
+   - Beklenen ekonomik değer, **ayrı tutulan** parçalarla ve aralık olarak (sahte kesinlik yok; "bilinmiyor" geçerli cevaptır):
+     (a) testin geçme olasılığı (istatistiksel güç dahil), (b) geçerse gerçek dünyada maliyet ve risk sonrası kazanç olasılığı
+     (gerçekleştirme yolu, yayın sonrası zayıflama), (c) gerçekleşirse yıllık TL değeri aralığı. Kapasite (c)'nin içindeyse ayrıca çarpılmaz.
+     F23 koruma oranları olasılık değildir; yalnız (b) için niteliksel girdi. Alanların geçmiş başarı oranları (yön denetimi) testlerin
+     güç, ölçüt ve risk farkları nedeniyle doğrudan karşılaştırılamaz.
    - Seçenekler: mevcut araştırmayı derinleştir / yeni alana geç / dış kaynak incele / bekle (veri birikiyorsa). **Beklemek geçerli karardır.**
 3. **Özgünlük:** `python -c "import sys; sys.path.insert(0,'scripts/donmus'); import ozgunluk; print(ozgunluk.benzer('...'))"` ve aynı katalog
    mekanizma numarası kontrolü. Varyasyonsa ön kayıtta öncekinden farkı ve neden ayrı test olduğu yazılır.
@@ -31,11 +36,24 @@ maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir bi�
 5. **Ön kayıt → veri → test → sicil** (mevcut hakem/motor; yeni altyapı yalnız zorunluysa ve gerekçesiyle). Her yeni sicil kaydı için
    `data/kazanc/sicil_alan.csv`a alan/ülke/varlık/veri kaynağı/veri_hazırdı satırı eklenir (yön denetimi bunsuz kör kalır).
 6. **Kendi sonucunu eleştir:** alternatif açıklamalar (veri sızıntısı, hayatta kalma, maliyet, rejim, çoklu test), plasebo/gecikme tanıları.
-7. **Ders çıkar:** `data/kazanc/dersler.jsonl`'a ekle/güncelle — mekanizma inancı ile gerçekleştirme inancı ayrı; "kural" alanı sonraki
+7. **Dersin etkisini göster:** oturum dosyasında "Ders etkisi" bölümü zorunlu: hangi kararın hangi ders kimliği (dersler.jsonl `id`)
+   nedeniyle değiştiği; aynı hatanın (ölü bölgede gerekçesiz test, sızıntı, tekrar hipotez, sonradan tanım değiştirme) tekrarlanıp
+   tekrarlanmadığı; yöntem değiştiyse eski yöntemle karşılaştırma (mümkünse aynı soruda ikisini çalıştırarak).
+8. **Ders çıkar:** `data/kazanc/dersler.jsonl`'a ekle/güncelle — mekanizma inancı ile gerçekleştirme inancı ayrı; "kural" alanı sonraki
    oturumların davranışını değiştirecek somut bir cümle olmalı. Kayıt etmek öğrenmek değildir: kural yoksa ders yoktur.
-8. **Oturum raporu:** `docs/oturumlar/YYYY-MM-DD.md` (ön bilgi: `baslatan: zamanlayici|insan`, `yon`, `karar`, `sicil_kayitlari`), commit ve İbrahim'e
+   Aşırı genelleme yasak: kural, test edilen mekanizma ailesinin kapsamıyla sınırlı yazılır (ör. "endeks düzeyinde, herkese açık fiyat/takvim
+   verisiyle zamanlama" — "bütün zamanlama" değil).
+9. **Oturum raporu:** `docs/oturumlar/YYYY-MM-DD.md` (ön bilgi: `baslatan: zamanlayici|insan`, `yon`, `karar`, `sicil_kayitlari`), commit ve İbrahim'e
    2–4 satırlık Türkçe özet (oturumun mesaj aracıyla; Telegram anahtarı yalnız GitHub'da olduğu için oturumdan kullanılmaz). Satisfice: geçerli bir sonuç (olumlu ya da olumsuz) elde edince dur.
 
 ## Kapsam ilkesi
 Küresel. Araştırılabilirlik (herhangi bir ülkede açık veriyle test) ile Türkiye'de uygulanabilirlik ayrı değerlendirilir. Finansal piyasalar
 yalnız bir araçtır: fiziksel ürünler, ticaret, mevzuat, arz-talep dengesizlikleri, İbrahim'in inşaat işi (malzeme alım zamanlaması) dahil.
+
+## Yöntemin kendisi de araştırma konusudur
+Bu protokol nihai değildir. Oturum, kendi araştırma yönteminde eksik bulursa (yeni dış proje, daha iyi test, ihmal edilen ekonomik alan,
+hipotez üretme yöntemi) bunu oturum konusu yapabilir ve protokolü değiştirebilir — **yalnız** değişmezlere dokunmadan, değişikliği gerekçesi ve
+ölçüm planıyla (eski ve yeni yöntem nasıl karşılaştırılacak) yazarak. Teknik korumalar: `tests/test_kilit.py` (kilitli deneyler),
+`tests/test_sicil.py` + `config/sicil_kilit.json` (sicil yalnız ileri yazılır; LORD++ ve hakem kodu mühürlü), her push'ta
+`.github/workflows/denetim.yml` çalışır. Bu testleri geçmeyen değişiklik geri alınır.
+Her oturumun kod üretmesi gerekmez: olumsuz sonuç, gerekçeli yön değişikliği ya da "yöntemi koru/veri bekle" kararı geçerli çıktılardır.

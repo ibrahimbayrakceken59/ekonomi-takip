@@ -1,0 +1,16 @@
+{
+ "parmak_izi": {
+  "scripts/donmus/sicil.py": "5d29a3de7c5325b97cef6833aa7f86f642787a2294dbee7b08fd9509204b2879",
+  "scripts/donmus/hakem.py": "a1c7973ffbb269eaff9de93f483f48d6bd9c0d0063dfc894a2285638a97efbaa"
+ },
+ "gecmis": [
+  {
+   "tarih": "2026-12-02",
+   "parmak_izi": {
+    "scripts/donmus/sicil.py": "5d29a3de7c5325b97cef6833aa7f86f642787a2294dbee7b08fd9509204b2879",
+    "scripts/donmus/hakem.py": "a1c7973ffbb269eaff9de93f483f48d6bd9c0d0063dfc894a2285638a97efbaa"
+   },
+   "gerekce": "İlk mühür: LORD++ (α 0,05, W0 α/2, γ dizisi) ve hakem kuralları teknik korumaya alındı (GPT, eleştirmen bağımsızlığı)."
+  }
+ ]
+}

@@ -1,13 +1,18 @@
 # Eleştirmen protokolü (sürüm 1)
 
 Eleştirmen, araştırma oturumunu yapmamış, ayrı ve taze bir oturumdur. Sonuç üretmez, test çalıştırıp sicile yazmaz; yalnız denetler.
-1. Son araştırma oturumu dosyasını ve o oturumun commit'lerini oku (`git log --since`, `git diff`).
+1. **Önce yorumdan bağımsız incele:** araştırmacının oturum dosyasını okumadan önce o oturumun commit'lerini (`git log --since`, `git diff`),
+   kodunu, verisini ve ön kaydını incele; ana sayıları ham veriden kendin yeniden hesapla (mümkün olduğunca araştırmacının betiğini değil
+   kendi yazdığın kısa kontrolü kullanarak). Ancak bundan sonra oturum dosyasını oku ve farkları kaydet. Ortak model hatalarına karşı:
+   en az bir alternatif açıklamayı (sızıntı, hayatta kalma, maliyet, rejim, veri hatası) somut olarak sına.
+   Teknik korumaları doğrula: denetim.yml son çalışması başarılı mı; tests/test_kilit.py ve tests/test_sicil.py geçiyor mu.
 2. Denetle ve her madde için kanıtla (dosya/satır/commit):
    - Ön kayıt ve sicil kaydı, sonuç verisine bakılmadan önce mi commit edildi? (zaman damgaları)
    - Sicilde silme/değiştirme, eşik gevşetme, sonuç sonrası tanımı değiştirme var mı?
    - Veri sızıntısı (gelecek bilgisi, sürüm/revizyon, hayatta kalma), maliyet, çoklu test, örneklem seçimi.
    - Yön gerekçesi yön denetimi uyarılarını ve ölü bölge kurallarını dikkate aldı mı?
-   - Ders kaydı gerçekten bir kural içeriyor mu?
+   - Ders kaydı gerçekten bir kural içeriyor mu, aşırı genellenmiş mi? "Ders etkisi" bölümü gerçek bir karar değişikliğini mi gösteriyor?
+   - Beklenen değer hesabında olasılıklar karıştırılmış, kapasite iki kez sayılmış ya da sahte kesinlik var mı?
    - İddialar sayılarla uyuşuyor mu (raporu kodu yeniden çalıştırarak kontrol et, mümkünse)?
 3. `docs/elestiri/YYYY-MM-DD.md` yaz: bulgular (kritik / önemli / küçük), her biri için önerilen düzeltme. Açık kritik maddeler bir sonraki
    araştırma oturumunun zorunlu girdisidir. Övgü yok; bulgu yoksa "bulgu yok" yaz.
