@@ -1,0 +1,327 @@
+{
+ "kodlar": [
+  "naio_10_fcp",
+  "naio_10_fcp_ii1",
+  "naio_10_fcp_ii2",
+  "naio_10_fcp_ii3",
+  "naio_10_fcp_ii4",
+  "naio_10_fcp_ip1",
+  "naio_10_fcp_ip2",
+  "naio_10_fcp_ip3",
+  "naio_10_fcp_ip4",
+  "naio_10_fcp_s1",
+  "naio_10_fcp_s2",
+  "naio_10_fcp_s3",
+  "naio_10_fcp_s4",
+  "naio_10_fcp_u1",
+  "naio_10_fcp_u2",
+  "naio_10_fcp_u3",
+  "naio_10_fcp_u4"
+ ],
+ "dilim": {
+  "naio_10_fcp_deneme": {
+   "durum": 404,
+   "boy": 135,
+   "bas": "{ \"error\": [{\"status\": 404,\"id\": 100,\"label\": \"ERR_NOT_FOUND_4: NAIO_10_FCP (DATA_FLOW:ALL,1.0) is not available for dissemination.\"}]}"
+  },
+  "naio_10_fcp_2010": {
+   "durum": 404,
+   "boy": 135,
+   "bas": "{ \"error\": [{\"status\": 404,\"id\": 100,\"label\": \"ERR_NOT_FOUND_4: NAIO_10_FCP (DATA_FLOW:ALL,1.0) is not available for dissemination.\"}]}"
+  },
+  "naio_10_fcp_2015": {
+   "durum": 404,
+   "boy": 135,
+   "bas": "{ \"error\": [{\"status\": 404,\"id\": 100,\"label\": \"ERR_NOT_FOUND_4: NAIO_10_FCP (DATA_FLOW:ALL,1.0) is not available for dissemination.\"}]}"
+  },
+  "naio_10_fcp_2019": {
+   "durum": 404,
+   "boy": 135,
+   "bas": "{ \"error\": [{\"status\": 404,\"id\": 100,\"label\": \"ERR_NOT_FOUND_4: NAIO_10_FCP (DATA_FLOW:ALL,1.0) is not available for dissemination.\"}]}"
+  },
+  "naio_10_fcp_ii1_deneme": {
+   "durum": 200,
+   "boy": 13229,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, industry by industry (2010-2013)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T23:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"ind_use\",\"ind_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimension\":{"
+  },
+  "naio_10_fcp_ii1_2010": {
+   "durum": 200,
+   "boy": 2814980
+  },
+  "naio_10_fcp_ii1_2015": {
+   "durum": 200,
+   "boy": 14546
+  },
+  "naio_10_fcp_ii1_2019": {
+   "durum": 200,
+   "boy": 14546
+  },
+  "naio_10_fcp_ii2_deneme": {
+   "durum": 200,
+   "boy": 66253,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, industry by industry (2014-2017)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T23:00:00+0200\",\"value\":{\"0\":6.177,\"1\":0.01,\"2\":0,\"3\":0.095,\"4\":8.702,\"5\":3.04,\"6\":0.32,\"7\":0.169,\"8\":0.019,\"9\":1.726,\"10\":3.009,\"1"
+  },
+  "naio_10_fcp_ii2_2010": {
+   "durum": 200,
+   "boy": 14546
+  },
+  "naio_10_fcp_ii2_2015": {
+   "durum": 200,
+   "boy": 2919760
+  },
+  "naio_10_fcp_ii2_2019": {
+   "durum": 200,
+   "boy": 14546
+  },
+  "naio_10_fcp_ii3_deneme": {
+   "durum": 200,
+   "boy": 13193,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, industry by industry (2018-2021)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T23:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"ind_use\",\"ind_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimension\":{"
+  },
+  "naio_10_fcp_ii3_2010": {
+   "durum": 200,
+   "boy": 14510
+  },
+  "naio_10_fcp_ii3_2015": {
+   "durum": 200,
+   "boy": 14510
+  },
+  "naio_10_fcp_ii3_2019": {
+   "durum": 200,
+   "boy": 2927295
+  },
+  "naio_10_fcp_ii4_deneme": {
+   "durum": 200,
+   "boy": 13243,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, industry by industry (2022 and onwards)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-20T11:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"ind_use\",\"ind_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimen"
+  },
+  "naio_10_fcp_ii4_2010": {
+   "durum": 200,
+   "boy": 14560
+  },
+  "naio_10_fcp_ii4_2015": {
+   "durum": 200,
+   "boy": 14560
+  },
+  "naio_10_fcp_ii4_2019": {
+   "durum": 200,
+   "boy": 14560
+  },
+  "naio_10_fcp_ip1_deneme": {
+   "durum": 200,
+   "boy": 14484,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, product by product (2010-2013)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T11:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"prd_use\",\"prd_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimension\":{\"f"
+  },
+  "naio_10_fcp_ip1_2010": {
+   "durum": 200,
+   "boy": 2720422
+  },
+  "naio_10_fcp_ip1_2015": {
+   "durum": 200,
+   "boy": 15801
+  },
+  "naio_10_fcp_ip1_2019": {
+   "durum": 200,
+   "boy": 15801
+  },
+  "naio_10_fcp_ip2_deneme": {
+   "durum": 200,
+   "boy": 63547,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, product by product (2014-2017)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T11:00:00+0200\",\"value\":{\"0\":5.07,\"1\":0.009,\"2\":0,\"3\":0.056,\"4\":8.835,\"5\":2.789,\"6\":0.281,\"7\":0.036,\"8\":0.006,\"9\":1.562,\"10\":3.422,\"1"
+  },
+  "naio_10_fcp_ip2_2010": {
+   "durum": 200,
+   "boy": 15801
+  },
+  "naio_10_fcp_ip2_2015": {
+   "durum": 200,
+   "boy": 2782978
+  },
+  "naio_10_fcp_ip2_2019": {
+   "durum": 200,
+   "boy": 15801
+  },
+  "naio_10_fcp_ip3_deneme": {
+   "durum": 200,
+   "boy": 14492,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, product by product (2018-2021)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T11:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"prd_use\",\"prd_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimension\":{\"f"
+  },
+  "naio_10_fcp_ip3_2010": {
+   "durum": 200,
+   "boy": 15809
+  },
+  "naio_10_fcp_ip3_2015": {
+   "durum": 200,
+   "boy": 15809
+  },
+  "naio_10_fcp_ip3_2019": {
+   "durum": 200,
+   "boy": 2789823
+  },
+  "naio_10_fcp_ip4_deneme": {
+   "durum": 200,
+   "boy": 14498,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country input-output table at basic prices, product by product (2022 and onwards)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-20T11:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"prd_use\",\"prd_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimensi"
+  },
+  "naio_10_fcp_ip4_2010": {
+   "durum": 200,
+   "boy": 15815
+  },
+  "naio_10_fcp_ip4_2015": {
+   "durum": 200,
+   "boy": 15815
+  },
+  "naio_10_fcp_ip4_2019": {
+   "durum": 200,
+   "boy": 15815
+  },
+  "naio_10_fcp_s1_deneme": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s1_2010": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s1_2015": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s1_2019": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s2_deneme": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s2_2010": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s2_2015": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s2_2019": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s3_deneme": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s3_2010": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s3_2015": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s3_2019": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s4_deneme": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s4_2010": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s4_2015": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_s4_2019": {
+   "durum": 400,
+   "boy": 163,
+   "bas": "{ \"error\": [{\"status\": 400,\"id\": 150,\"label\": \"INVALID_QUERY_DIMENSION: Query is invalid as per its structure's definition. Dimension \\\"C_ORIG\\\" is not defined\"}]}"
+  },
+  "naio_10_fcp_u1_deneme": {
+   "durum": 200,
+   "boy": 13860,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country use table at basic prices (2010-2013)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T11:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"ind_use\",\"prd_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimension\":{\"freq\":{\"label\":\"Time frequency"
+  },
+  "naio_10_fcp_u1_2010": {
+   "durum": 200,
+   "boy": 2683673
+  },
+  "naio_10_fcp_u1_2015": {
+   "durum": 200,
+   "boy": 15177
+  },
+  "naio_10_fcp_u1_2019": {
+   "durum": 200,
+   "boy": 15177
+  },
+  "naio_10_fcp_u2_deneme": {
+   "durum": 200,
+   "boy": 61529,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country use table at basic prices (2014-2017)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T11:00:00+0200\",\"value\":{\"0\":5.431,\"1\":0.01,\"2\":0,\"3\":0.06,\"4\":9.464,\"5\":2.988,\"6\":0.301,\"7\":0.039,\"8\":0.006,\"9\":1.673,\"10\":3.666,\"11\":0.121,\"12\":1.797,\"13\":1.552"
+  },
+  "naio_10_fcp_u2_2010": {
+   "durum": 200,
+   "boy": 15177
+  },
+  "naio_10_fcp_u2_2015": {
+   "durum": 200,
+   "boy": 2739607
+  },
+  "naio_10_fcp_u2_2019": {
+   "durum": 200,
+   "boy": 15177
+  },
+  "naio_10_fcp_u3_deneme": {
+   "durum": 200,
+   "boy": 13859,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country use table at basic prices (2018-2021)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-18T11:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"ind_use\",\"prd_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimension\":{\"freq\":{\"label\":\"Time frequency"
+  },
+  "naio_10_fcp_u3_2010": {
+   "durum": 200,
+   "boy": 15176
+  },
+  "naio_10_fcp_u3_2015": {
+   "durum": 200,
+   "boy": 15176
+  },
+  "naio_10_fcp_u3_2019": {
+   "durum": 200,
+   "boy": 2744844
+  },
+  "naio_10_fcp_u4_deneme": {
+   "durum": 200,
+   "boy": 13874,
+   "bas": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"EU inter-country use table at basic prices (2022 and onwards)\",\"source\":\"ESTAT\",\"updated\":\"2026-07-20T11:00:00+0200\",\"value\":{},\"id\":[\"freq\",\"ind_use\",\"prd_ava\",\"c_dest\",\"unit\",\"c_orig\",\"time\"],\"size\":[1,69,70,1,1,1,0],\"dimension\":{\"freq\":{\"label\":\"Time fr"
+  },
+  "naio_10_fcp_u4_2010": {
+   "durum": 200,
+   "boy": 15191
+  },
+  "naio_10_fcp_u4_2015": {
+   "durum": 200,
+   "boy": 15191
+  },
+  "naio_10_fcp_u4_2019": {
+   "durum": 200,
+   "boy": 15191
+  }
+ }
+}

@@ -1,0 +1,56 @@
+"                EU inter-country supply, use and input-output tables (FIGARO)"	"naio_10_f"	"folder"	" "	" "	" "	" "	
+"                    EU inter-country supply, use and input-output tables (FIGARO) - current prices"	"naio_10_fcp"	"folder"	" "	" "	" "	" "	
+"                        EU inter-country supply table at basic prices (2010-2013)"	"naio_10_fcp_s1"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2013"	819200
+"                        EU inter-country supply table at basic prices (2014-2017)"	"naio_10_fcp_s2"	"dataset"	"20.07.2026"	"20.07.2026"	"2014"	"2017"	819200
+"                        EU inter-country supply table at basic prices (2018-2021)"	"naio_10_fcp_s3"	"dataset"	"20.07.2026"	"20.07.2026"	"2018"	"2021"	819200
+"                        EU inter-country supply table at basic prices (2022 and onwards)"	"naio_10_fcp_s4"	"dataset"	"20.07.2026"	"20.07.2026"	"2022"	"2024"	614400
+"                        EU inter-country use table at basic prices (2010-2013)"	"naio_10_fcp_u1"	"dataset"	"18.07.2026"	"18.07.2026"	"2010"	"2013"	44242800
+"                        EU inter-country use table at basic prices (2014-2017)"	"naio_10_fcp_u2"	"dataset"	"18.07.2026"	"18.07.2026"	"2014"	"2017"	44242800
+"                        EU inter-country use table at basic prices (2018-2021)"	"naio_10_fcp_u3"	"dataset"	"18.07.2026"	"18.07.2026"	"2018"	"2021"	44242800
+"                        EU inter-country use table at basic prices (2022 and onwards)"	"naio_10_fcp_u4"	"dataset"	"20.07.2026"	"20.07.2026"	"2022"	"2024"	33182100
+"                        EU inter-country input-output table at basic prices, product by product (2010-2013)"	"naio_10_fcp_ip1"	"dataset"	"18.07.2026"	"18.07.2026"	"2010"	"2013"	44242800
+"                        EU inter-country input-output table at basic prices, product by product (2014-2017)"	"naio_10_fcp_ip2"	"dataset"	"18.07.2026"	"18.07.2026"	"2014"	"2017"	44242800
+"                        EU inter-country input-output table at basic prices, product by product (2018-2021)"	"naio_10_fcp_ip3"	"dataset"	"18.07.2026"	"18.07.2026"	"2018"	"2021"	44242800
+"                        EU inter-country input-output table at basic prices, product by product (2022 and onwards)"	"naio_10_fcp_ip4"	"dataset"	"20.07.2026"	"20.07.2026"	"2022"	"2024"	33182100
+"                        EU inter-country input-output table at basic prices, industry by industry (2010-2013)"	"naio_10_fcp_ii1"	"dataset"	"18.07.2026"	"18.07.2026"	"2010"	"2013"	44242800
+"                        EU inter-country input-output table at basic prices, industry by industry (2014-2017)"	"naio_10_fcp_ii2"	"dataset"	"18.07.2026"	"18.07.2026"	"2014"	"2017"	44242800
+"                        EU inter-country input-output table at basic prices, industry by industry (2018-2021)"	"naio_10_fcp_ii3"	"dataset"	"18.07.2026"	"18.07.2026"	"2018"	"2021"	44242800
+"                        EU inter-country input-output table at basic prices, industry by industry (2022 and onwards)"	"naio_10_fcp_ii4"	"dataset"	"20.07.2026"	"20.07.2026"	"2022"	"2024"	33182100
+"                    Macroeconomic globalisation indicators based on FIGARO"	"naio_10_fg"	"folder"	" "	" "	" "	" "	
+"                        Imports by industry (FIGARO application)"	"naio_10_fgti"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1682415
+"                        Exports by industry (FIGARO application)"	"naio_10_fgte"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1803255
+"                        Domestic value added in exports - EU perspective (FIGARO application)"	"naio_10_fgde"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	21460320
+"                        Domestic value added in exports - EU country perspective (FIGARO application)"	"naio_10_fgdm"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1682835
+"                        Foreign value added in exports by exporting country and importing country - EU perspective (FIGARO application)"	"naio_10_fgfeie"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	776160
+"                        Foreign value added in exports by country of origin and importing country - EU perspective (FIGARO application)"	"naio_10_fgfoie"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	656640
+"                        Foreign value added in exports by country of origin and exporting country - EU perspective (FIGARO application)"	"naio_10_fgfoee"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	776160
+"                        Foreign value added in exports by exporting country and importing country - EU country perspective (FIGARO application)"	"naio_10_fgfeim"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	5004795
+"                        Foreign value added in exports by country of origin and importing country - EU country perspective (FIGARO application)"	"naio_10_fgfoim"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	3202260
+"                        Foreign value added in exports by country of origin and exporting country - EU country perspective (FIGARO application)"	"naio_10_fgfoem"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	5004795
+"                        Domestic value added in foreign final use by industry of origin (FIGARO application)"	"naio_10_fgdf"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1704690
+"                        Domestic value added in final use by final producer industry (FIGARO application)"	"naio_10_fgdfi"	"dataset"	"17.07.2026"	"17.07.2026"	"2010"	"2024"	1736280
+"                        Foreign value added in domestic final use by industry of origin (FIGARO application)"	"naio_10_fgfd"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1682835
+"                        Global value chain participation - EU perspective (FIGARO application)"	"naio_10_fggvce"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1260
+"                        Global value chain participation - EU country perspective (FIGARO application)"	"naio_10_fggvcm"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1215
+"                        Trading partner exposure (FIGARO application)"	"naio_10_fgtex"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	780390
+"                        Domestic employment in exports - EU perspective (FIGARO application)"	"naio_10_fgdee"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	21460320
+"                        Domestic employment in exports - EU country perspective (FIGARO application)"	"naio_10_fgdem"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1682835
+"                        Domestic employment in foreign final use by industry of origin (FIGARO application)"	"naio_10_fgdfe"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1682835
+"                        Domestic employment in final use by final producer industry (FIGARO application)"	"naio_10_fgdfef"	"dataset"	"17.07.2026"	"17.07.2026"	"2010"	"2024"	1714020
+"                    Environmental footprints based on FIGARO"	"naio_10_fenv"	"folder"	" "	" "	" "	" "	
+"                        Greenhouse gas emission footprints (in CO2 equivalent, FIGARO application)"	"env_ac_ghgfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Carbon dioxide emission footprints (FIGARO application)"	"env_ac_co2fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Methane emission footprints (CH4 in CO2 equivalent, FIGARO application)"	"env_ac_ch4fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Nitrous oxide emission footprints (N2O in CO2 equivalent, FIGARO application)"	"env_ac_n2ofp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Hydrofluorocarbon emission footprints (HFC in CO2 equivalent, FIGARO application)"	"env_ac_hfcfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Perfluorocarbon emission footprints (PFC in CO2 equivalent, FIGARO application)"	"env_ac_pfcfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Nitrogen trifluoride and sulphur hexafluoride emission footprints (NF3-SF6 in CO2 equivalent, FIGARO application)"	"env_ac_nf3sf6fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                Greenhouse gas emission footprints (in CO2 equivalent, FIGARO application)"	"env_ac_ghgfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                Carbon dioxide emission footprints (FIGARO application)"	"env_ac_co2fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                Methane emission footprints (CH4 in CO2 equivalent, FIGARO application)"	"env_ac_ch4fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                Nitrous oxide emission footprints (N2O in CO2 equivalent, FIGARO application)"	"env_ac_n2ofp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                Hydrofluorocarbon emission footprints (HFC in CO2 equivalent, FIGARO application)"	"env_ac_hfcfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                Perfluorocarbon emission footprints (PFC in CO2 equivalent, FIGARO application)"	"env_ac_pfcfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                Nitrogen trifluoride and sulphur hexafluoride emission footprints (NF3-SF6 in CO2 equivalent, FIGARO application)"	"env_ac_nf3sf6fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                EU GHG emissions from the production and consumption (footprint) perspectives (FIGARO application)"	"cli_gge_foot"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	11760
+"                Greenhouse gas emission footprints (in CO2 equivalent, FIGARO application)"	"env_ac_ghgfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
