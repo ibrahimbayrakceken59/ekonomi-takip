@@ -11,7 +11,7 @@ SIMDI = dt.datetime.now(dt.timezone.utc)
 # dosya, görünen ad, en fazla kaç saat önce başarılı çalışmış olmalı
 ISLER = [("gunluk.yml", "Günlük rapor (makro)", 36), ("firsat.yml", "Fırsat radarı / raf", 36),
          ("kuresel.yml", "Küresel gözlem", 36), ("reverb.yml", "Reverb kalibrasyon", 36),
-         ("golge.yml", "Gölge defter", 36), ("pencere.yml", "Akaryakıt penceresi", 8 * 24 + 12), ("halkarz_golge.yml", "Halka arz gölge kaydı", 36), ("nakit.yml", "Nakit aylık karşılaştırma", 33 * 24),
+         ("golge.yml", "Gölge defter", 36), ("pencere.yml", "Akaryakıt penceresi", 8 * 24 + 12), ("halkarz_golge.yml", "Halka arz gölge kaydı", 36), ("nakit.yml", "Nakit aylık karşılaştırma", 33 * 24), ("sue.yml", "Kâr sürprizi aylık liste", 33 * 24),
          ("ithalat.yml", "İthalat taraması", 35 * 24)]
 
 def gh(yol, **p):

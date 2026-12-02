@@ -1,0 +1,39 @@
+name: Kar surprizi aylik liste
+on:
+  schedule:
+    - cron: "10 7 1 * *"      # her ayın 1'i 10:10 TSİ
+  push:
+    branches: [main]
+    paths: ["scripts/sue_canli.py", ".github/workflows/sue.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sue
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Önceki defter
+        run: scripts/veri_koruma.sh getir sue-veri data/sue
+      - run: python scripts/sue_canli.py
+      - name: sue-veri dalına yaz
+        run: |
+          scripts/veri_koruma.sh denetle sue-veri data/sue
+          cp -r data/sue /tmp/sv
+          git config user.name "sue-bot"; git config user.email "sue-bot@users.noreply.github.com"
+          git checkout -q --orphan sv && git rm -rq --cached . && git clean -fdxq
+          mkdir -p data && cp -r /tmp/sv data/sue && git add -f data/sue && git commit -qm "SUE $(date +%F)"
+          git push -f origin sv:sue-veri

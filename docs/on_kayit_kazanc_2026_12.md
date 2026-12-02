@@ -407,3 +407,17 @@ TEFAS yeni API'sine otomatik istek, otomatik güvenlik denetiminden izin almadı
   getirisi; devir × %0,3 maliyet düşülür. Dönem 2016-01 – 2026-10. Doğrulayıcı: ortalama > 0, NW t (6), tek yönlü, LORD++.
   Rapor: uzun-kısa (üst − alt), yıllara göre, aylık işlem sayısı.
 - Sınırlar: hayatta kalma yanlılığı, TMS 29 (2023 sonrası enflasyon düzeltmesi) mevsimsel farkları bozabilir; erişim tarihi KAP zaman damgası yerine yasal süreye göre.
+
+### F18 sonucu (2 Aralık 2026) — GEÇTİ (LORD++ sırası 7, α 0,00315; dördüncü keşif)
+Veri: 587 şirket, 2014–2026 çeyreklik kâr; 126 ay (2016-01 – 2026-10), ayda ortalama 382 hisse.
+| Ölçü | Aylık | NW t |
+|---|---|---|
+| Üst üçte bir − evren (birincil, maliyet sonrası) | **%0,644** | **4,8** (p≈0) |
+| Uzun-kısa (üst − alt) | %1,147 | 4,47 |
+| Aylık maliyet (devir × %0,3) | %0,116 | — |
+Yıllara göre (üst − evren, yıllık toplam %): 2016 5,4 · 2017 9,8 · 2018 1,0 · 2019 12,4 · 2020 5,4 · 2021 15,7 · 2022 8,2 · 2023 5,4 · 2024 13,2 · 2025 5,3 · 2026 1,5 — **11 yılın hepsi pozitif.**
+Tanı testleri (sonuç sonrası, kayıt dışı; karar değiştirmez):
+- Plasebo (SUE aynı erişim tarihindeki hisseler arasında karıştırıldı): −%0,29 (t −2,0) → yapının kendi yanlılığı negatif; gerçek sinyal plaseboya göre ~%0,94/ay.
+- Gecikme: erişim +45 gün → %0,23 (t 2,2); +90 gün → %0,13 (t 1,1). Etki zamanla sönüyor = kazanç sonrası sürüklenme (PEAD) imzası; geç veri sinyali öldürüyor.
+Sınırlar: hayatta kalma yanlılığı (bugün listelenenler), TMS 29 dönemi, erişim tarihi yasal süreden. Gerçek KAP zaman damgası sinyali hem keskinleştirir hem öne çeker.
+**Hüküm:** BIST'te uygulanabilir ilk hisse seçimi sinyali. Aylık canlı liste + ileri defter (scripts/sue_canli.py, .github/workflows/sue.yml) ile gerçek-zamanlı doğrulanacak; geçmiş sonucu ileri defterde tekrar etmeden "kanıtlanmış kazanç" sayılmaz.

@@ -40,7 +40,7 @@ M = [  # (no, grup, mekanizma, durum, en ucuz yanlışlama testi / not, önceki 
  (16,"A","Faktörlerin birlikte kullanılması","test edildi, desteklenmedi","H10a: TR 13 tema bileşimi son dönemde t 1,2","F10 H10a"),
  (17,"A","Faktör çeşitlendirmesi (ülkeler arası)","bağımsız doğrulama bekliyor","EM bileşimi her dönemde pozitif (t 2,8/9,5/3,6) ama yılda ~%2 maliyet öncesi; TR yatırımcısı için uygulanabilir araç (yurtdışı faktör ETF) araştırılmalı","F10 rapor"),
  (18,"A","Şirketler arası göreli momentum","kısmen test edildi","JKP 'momentum' TR: −%0,33/+%0,08/+%0,79; Atılgan: 12-1 momentum ≈0","F10; D5 (endeks)"),
- (19,"B","Kâr sürprizi (SUE)","test edilmedi","Atılgan raporunda BIST'te en sağlam; JKP niq_su TR serisi ile ucuz ön bakış yapılabilir","—"),
+ (19,"B","Kâr sürprizi (SUE)","GEÇTİ (F18)","BIST hisse bazında üst üçte bir − evren %0,64/ay t 4,8; 11/11 yıl pozitif; canlı aylık liste","F17, F17b, F18"),
  (20,"B","Gelir sürprizi","test edilmedi","JKP saleq_su","—"),
  (21,"B","Faaliyet kârı değişimi","test edilmedi","JKP faktörleri","—"),
  (22,"B","Kâr marjı değişimi","test edilmedi","JKP faktörleri","—"),
