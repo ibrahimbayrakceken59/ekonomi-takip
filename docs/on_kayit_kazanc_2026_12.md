@@ -592,3 +592,17 @@ Veri: 629 şirket, 2014–2026, gelir tablosu ve nakit akış kalemleri (scripts
   daha zayıf, satış en zayıf. Nakit akışı sürprizi ise ters işaretli: nakit akışı beklenmedik iyileşen şirketler sonraki ay evrenin gerisinde kalıyor.
   Bu, piyasanın "sürdürülebilir" ölçüye değil manşet rakama gecikmeli tepki verdiği görüşüyle tutarlı; ama bu sıralama aynı veride görüldü,
   yeni bir doğrulayıcı test olmadan kural değiştirmez. Nakit akışı işaretinin tersliği (tahakkuk etkisinin tersi gibi görünüyor) ayrı bir hipotez adayıdır.
+
+## F23 — Mekanizma meta-analizi: hangi hipotezlerin yayından sonra kazanç üretme ihtimali yüksek? (getirilere bakılmadan yazıldı; sicil F23-META)
+- Veri: Open Source Asset Pricing (Chen–Zimmermann, Ekim 2025 sürümü) orijinal makale yapısında aylık uzun-kısa getiriler (ABD, 1926–2024)
+  + SignalDoc (yayın yılı, örneklem yılları, veri türü, ekonomik kategori, ağırlık, tutma süresi, orijinal t). Yalnız "Predictor" (212 sinyal).
+- **Çift bölme (GPT uyarısı: aynı veride öğrenip aynı veride doğrulamamak):** öğrenme kümesi = 2004 ve öncesi yayımlanan sinyaller, sonuç = 2005–2012
+  getirileri; test kümesi = 2005 ve sonrası yayımlanan sinyaller, sonuç = 2013–2024 getirileri (yalnız yayın yılından sonraki aylar). Sinyaller de
+  sonuç dönemleri de ayrık.
+- Özellikler (önceden sabit; atıf sayısı 2025 ölçümü olduğu için ileriye bakış sayılır ve dışarıda): veri türü (Muhasebe / Fiyat / Analist / diğer),
+  değer ağırlıklı mı, tutma süresi ≥ 12 ay mı, log(orijinal t), "1_clear" mi, örneklem uzunluğu, ve **o güne kadarki örneklem dışı başarı**
+  (örneklem bitişinden kesim yılına kadar ortalama uzun-kısa getiri; öğrenme için ≤2004, test için ≤2012).
+- Model: öğrenme kümesinde OLS (sonuç: dönem ortalama aylık uzun-kısa getiri). Tahmin test kümesine uygulanır.
+- Doğrulayıcı: test kümesinde Spearman(tahmin, gerçekleşen 2013–2024 ortalaması) > 0, permütasyon (10.000), tek yönlü, LORD++.
+- Ekonomik rapor: tahmine göre en üst beşte bir sinyallerin eşit ağırlıklı portföyü − tüm test sinyallerinin ortalaması, 2013–2024 aylık, NW t.
+- Betimleyici (karar değil): kategori bazında yayın sonrası koruma oranı (yayın sonrası / örneklem içi), McLean–Pontiff tipi düşüş.
