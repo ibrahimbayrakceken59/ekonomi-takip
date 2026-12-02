@@ -94,7 +94,7 @@ M = [  # (no, grup, mekanizma, durum, en ucuz yanlışlama testi / not, önceki 
  (70,"E","Emtia taşıma getirisi","test edilmedi","Yahoo yakın/uzak vadeli zor; ücretsiz kaynak araştırılmalı","—"),
  (71,"E","Emtia vadeli eğrisi","test edilmedi","Aynı","—"),
  (72,"E","Bankalar arası mevduat faiz farkı","test edilmedi","Fiyat tahmini gerektirmez; banka faiz tablosu toplama gerekir","—"),
- (73,"E","Para piyasası fonu vs mevduat","kısmen test edildi","Stopaj kaması 2015–Nis 2024 yılda 0,5–1,3 puan; Mayıs 2024 sonrası 0 (kapalı). Brüt getiri farkı için TEFAS verisi gerekli","Nakit stopaj"),
+ (73,"E","Para piyasası fonu vs mevduat","kısmen test edildi","Stopaj kaması 2015–Nis 2024 yılda 0,5–1,3 puan, Mayıs 2024 sonrası 0. Gerçek TEFAS getirileri: son 1 yılda aylık yenilenen mevduat net %44,1, medyan fon net %37,0 (≈70 bin TL/yıl/1M TL fark)","Nakit stopaj"),
  (74,"E","Tahvil vs mevduat vergi sonrası","test edilmedi","—","—"),
  (75,"E","Enflasyona endeksli ürünler (TÜFE'ye endeksli DİBS)","test edilmedi","EVDS","—"),
  (76,"E","Kur riskinden korunma maliyeti","test edilmedi","VİOP USD/TRY vadeli primleri","—"),

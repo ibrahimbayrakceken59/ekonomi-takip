@@ -377,3 +377,16 @@ temettü farkı için ±1,5 puan/yıl duyarlılık uygulandı. 2016-12 – 2026-
 Yıllık fiyat getirisi: EEM %5,5, EEMO %2,0, EMGF %6,1, EEMV %3,8. En büyük düşüş: EEM −%38, EEMO −%49, EMGF −%35, EEMV −%27.
 **Hüküm:** F11'deki uzun-kısa faktör primi, yalnız alım yapan ETF'lerle yatırımcıya ulaşmamış. EEMV risk azaltımı sağlıyor (oynaklık
 %12 vs %17, düşüş −%27 vs −%38) ama getiriden fedakârlıkla.
+
+## Nakit — gerçek para piyasası fonu getirileri (TEFAS, 2 Aralık 2026; scripts/kazanc/nakit_brut.py)
+TEFAS'ın eski API'si kapalı ve otomatik erişim bot korumalı (aşılmadı). Veri, TEFAS'ın herkese açık "Fon Getirileri" sayfasından tarayıcıda
+normal görüntülemeyle alındı (Para Piyasası Şemsiye Fonu, 52 fon; bölünme/birim değişikliği nedeniyle −%99 görünen ve %0 sabit fonlar dışarıda).
+| Dönem (bitiş 30.11.2026) | Fon medyanı brüt | Fon net (alış tarihindeki stopaj) | 1 aylık mevduat, her ay yenilenen (EVDS TP.TRY.MT01), net |
+|---|---|---|---|
+| 1 yıl (alış Aralık 2025) | %44,9 (aralık %38,3–50,3; n=22) | %37,0 (stopaj %17,5) | **%44,1** |
+| 3 yıl (alış Aralık 2023) | %258,5 (aralık %241,8–274,0; n=13) | **%258,5** (stopaj %0: 23.12.2020–30.04.2024 alımı) | %254,3 |
+TLREF vekili de aynı yönü gösteriyor: 2022'den beri mevduat, TLREF − %1 ücretli fonun yılda 3–9 puan önünde.
+**Hüküm:** bugün (Mayıs 2024 sonrası eşit stopaj) TL nakitte her ay yenilenen 1 aylık mevduat, medyan para piyasası fonundan yılda ~7 puan
+fazla net getirdi; 1 milyon TL için ≈70.000 TL/yıl. Fonun üstünlüğü yalnız likiditede (günlük çıkış) ve vergi kaması açıkken.
+Sınır: EVDS oranı yeni açılan mevduatların ağırlıklı ortalamasıdır; küçük tutarlarda banka teklif ettiği oran daha düşük olabilir →
+karar için bankanın güncel 32 günlük oranı medyan fon getirisiyle (TEFAS 1 ay) karşılaştırılmalı. Bu karşılaştırma aylık otomatikleştirilebilir.
