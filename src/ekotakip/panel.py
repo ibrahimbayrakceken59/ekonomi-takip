@@ -209,7 +209,7 @@ Kırmızı isabet oranları %50'nin altındadır: o sinyal türü henüz yazı t
 
 <h2>Trend ve birleşik sinyal</h2>
 <div class="not">Trend skoru dört basit kuralın ortalamasıdır: 12 ay ve 3 ay getirisi, 200 günlük ortalamaya göre konum, 55 günlük kırılım. +1 tam yukarı, −1 tam aşağı.
-Birleşik sinyal trendi izler, ancak makro model ters yönde güçlüyse sinyal verilmez. Stop, 2 × ortalama günlük hareket kadar uzaktadır. İzleme amaçlıdır, işlem önerisi değildir.</div>
+Birleşik sinyal trendi izler, ancak makro model ters yönde güçlüyse sinyal verilmez. Stop, 2 × ortalama günlük hareket kadar uzaktadır.</div>
 <div class="kart" style="overflow-x:auto"><table><tr><th>Varlık</th><th>Trend</th><th>12 ay</th><th>3 ay</th><th>200g ort.</th><th>Kırılım</th><th>Makro</th><th>Uyum</th><th>Birleşik</th><th>Stop</th></tr>{tk}</table></div>
 
 <h2>Üçlü karşılaştırma (20 iş günü ufuk)</h2>
@@ -224,7 +224,7 @@ Birleşik sinyal trendi izler, ancak makro model ters yönde güçlüyse sinyal 
 <details class="bolum"><summary>Veri sağlığı ({len(saglik) - len(kes)}/{len(saglik)} güncel)</summary><div><table><tr><th>No</th><th>Değişken</th><th>Kaynak</th><th>Son veri</th><th>Son çekim</th><th>Durum</th></tr>{sg}</table></div></details>
 <details class="bolum"><summary>500 değişkenlik kataloğun durumu</summary><div><table><tr><th>Durum</th><th>Sayı</th></tr>{katalog}</table></div></details>
 
-<footer>Otomatik analizdir, yatırım tavsiyesi değildir. Sistem hiçbir alım-satım işlemi yapmaz. Öznel güven bir olasılık değildir; tarihsel isabet ancak yeterli örnek olduğunda gösterilir.</footer>
+<footer>Sistem hiçbir alım-satım işlemi yapmaz. Öznel güven bir olasılık değildir; tarihsel isabet ancak yeterli örnek olduğunda gösterilir.</footer>
 </div></body></html>"""
     yol = RAPOR / "panel.html"
     yol.write_text(sayfa, encoding="utf-8")
