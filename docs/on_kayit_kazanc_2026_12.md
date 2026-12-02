@@ -390,3 +390,20 @@ TLREF vekili de aynı yönü gösteriyor: 2022'den beri mevduat, TLREF − %1 ü
 fazla net getirdi; 1 milyon TL için ≈70.000 TL/yıl. Fonun üstünlüğü yalnız likiditede (günlük çıkış) ve vergi kaması açıkken.
 Sınır: EVDS oranı yeni açılan mevduatların ağırlıklı ortalamasıdır; küçük tutarlarda banka teklif ettiği oran daha düşük olabilir →
 karar için bankanın güncel 32 günlük oranı medyan fon getirisiyle (TEFAS 1 ay) karşılaştırılmalı. Bu karşılaştırma aylık otomatikleştirilebilir.
+
+## Nakit — aylık otomatik karşılaştırma (canlı)
+.github/workflows/nakit.yml, her ayın 2'si: EVDS 1 aylık mevduat vs TLREF tabanlı para piyasası fonu vekili (TEFAS medyanına göre −2,0 puan kalibre);
+güncel stopajla net getiri farkı ve 1 milyon TL karşılığı Telegram'a. İlk çalışma (2.12.2026): mevduat net %41,5, fon vekili %37,7, fark 3,8 puan (~38 bin TL/yıl/1M).
+TEFAS yeni API'sine otomatik istek, otomatik güvenlik denetiminden izin almadı; kalibrasyon tarayıcıyla elle yenilenir.
+
+## F18 — Borsa İstanbul'da hisse bazında kâr sürprizi, uygulanabilir sürüm (veri görülmeden yazıldı; sicil F18-SUE-BIST)
+- Gerekçe: F17b (gelişen piyasalar, t 6,0) ve F17 (Türkiye JKP, t 2,44). Amaç uygulanabilir bir aylık sinyal.
+- Veri: İş Yatırım herkese açık mali tablolar (XI_29, sanayi şirketleri; bankalar/finansallar hariç), "Ana Ortaklık Payları" (3Z),
+  yıl başından birikimli → çeyreklik net kâr; 2014–2026. Fiyat: İş Yatırım HisseTekil düzeltilmiş kapanış, aylık.
+  Evren: bugün listelenen 629 kod (hayatta kalma yanlılığı: borsadan çıkanlar yok — sınırlılık).
+- Sinyal: SUE_q = (K_q − K_{q−4}) / std(son 8 mevsimsel farkın; en az 4). Erişim tarihi (ihtiyatlı, yasal süre + pay):
+  Ç1 → 20 Mayıs, Ç2 → 20 Ağustos, Ç3 → 20 Kasım, Ç4 → 15 Nisan (enflasyon muhasebesi uzatmaları dahil). Her ay sonu en son erişilebilir SUE kullanılır.
+- Portföy: her ay sonu SUE'ye göre üçte birlik; birincil = üst üçte bir (eşit ağırlık) − evrenin eşit ağırlıklı ortalaması, sonraki ay
+  getirisi; devir × %0,3 maliyet düşülür. Dönem 2016-01 – 2026-10. Doğrulayıcı: ortalama > 0, NW t (6), tek yönlü, LORD++.
+  Rapor: uzun-kısa (üst − alt), yıllara göre, aylık işlem sayısı.
+- Sınırlar: hayatta kalma yanlılığı, TMS 29 (2023 sonrası enflasyon düzeltmesi) mevsimsel farkları bozabilir; erişim tarihi KAP zaman damgası yerine yasal süreye göre.
