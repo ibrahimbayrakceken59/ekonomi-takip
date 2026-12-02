@@ -1,0 +1,24 @@
+{
+ "robots": {
+  "durum": 666,
+  "metin": "<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=iso-8859-9\" />\n</head>\n<body>\n<div style=\"margin-left:30%;margin-top:10%\">\n<a href=\"https:/www.kap.org.tr\"><img src=\"https://www.kap.org.tr/assets/images/errors/hata_500_transparent.png\" style=\"border:none\"/></a>\n<font face=arial />\n<p>Yasadiginiz bu erisim problemini \"11594650-PPE5\" hata numarasi ile </p>\n<p>kapdestek@mkk.com.tr adresine bildirebilirsiniz.</p>\n</div>\n</body>\n</html>"
+ },
+ "https://www.kap.org.tr/tr/api/memberDisclosureQuery": {
+  "robots_izin": null,
+  "hata": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.kap.org.tr', port=443): Read timed out. (read timeout=60)\"))"
+ },
+ "https://www.kap.org.tr/tr/api/disclosure/list/main": {
+  "robots_izin": null,
+  "durum": 405,
+  "tur": null,
+  "boy": 0,
+  "bas": ""
+ },
+ "https://www.kap.org.tr/tr/bildirim-sorgu": {
+  "robots_izin": null,
+  "durum": 200,
+  "tur": "text/html; charset=utf-8",
+  "boy": 1174299,
+  "bas": "<!DOCTYPE html><html lang=\"tr\" class=\"overflow-x-hidden scroll-smooth show:overflow-y-hidden show:pr-1.5\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/0enw6vkhn2ywg.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/3b3q74oodr242.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/1zgmbervt4bfj.js\"/><script src=\"/_next/static/chunks/1gkur241q1z2p.js\" async=\"\"></script><script src=\"/_next/static/chunks/2ji76n9s"
+ }
+}

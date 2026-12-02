@@ -1,0 +1,14 @@
+olist_indir: çıkış 0 | Dataset URL: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+License(s): CC-BY-NC-SA-4.0
+Downloading olist_orders_dataset.csv.zip to /tmp/k | 0%|          | 0.00/6.75M [00:00<?, ?B/s]
+100%|██████████| 6.75M/6.75M [00:00<00:00, 69.3MB/s]
+100%|██████████| 6.75M/6.75M [00:00<00:00, 69.2MB/s]
+m5_tek_dosya: çıkış 1 |  | 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/DownloadDataFile
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+m5_liste: çıkış 0 |   --------  
+https://www.kaggle.com/competitions/m5-forecasting-accuracy     2020-06-30 23:59:00  Featured  50,000 Usd       5558           False         0  
+https://www.kaggle.com/competitions/m5-forecasting-uncertainty  2020-06-30 23:59:00  Featured  50,000 Usd        907           False         0 | 
+surum: çıkış 0 | Kaggle CLI 2.2.5 | 

@@ -1,0 +1,12 @@
+[tur]_[all_factors]_[monthly]_[vw_cap].zip: 200 841643
+  -> [tur]_[all_factors]_[monthly]_[vw_cap].csv
+[tur]_[all_factors]_[monthly]_[ew].zip: 200 838534
+  -> [tur]_[all_factors]_[monthly]_[ew].csv
+[tur]_[all_themes]_[monthly]_[vw_cap].zip: 200 71589
+  -> [tur]_[all_themes]_[monthly]_[vw_cap].csv
+[emerging]_[all_themes]_[monthly]_[vw_cap].zip: 200 81401
+  -> [emerging]_[all_themes]_[monthly]_[vw_cap].csv
+[emerging]_[all_factors]_[monthly]_[vw_cap].zip: 200 834302
+  -> [emerging]_[all_factors]_[monthly]_[vw_cap].csv
+portfolios/[tur]_[all_factors]_[monthly]_[vw_cap].zip: 200 2270817
+  -> [tur]_[all_factors]_[monthly]_[vw_cap].csv

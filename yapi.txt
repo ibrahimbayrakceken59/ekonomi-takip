@@ -1,0 +1,36 @@
+FR zip: [('PrixCarburants_annuel_2024.xml', 336962217)]
+FR baş: <?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?><pdv_liste>
+<pdv id="1000001" latitude="4620100" longitude="519800" cp="01000" pop="R">
+  <adresse>596 AVENUE DE TREVOUX</adresse>
+  <ville>SAINT-DENIS-L&#xE8;S-BOURG</ville>
+  <horaires automate-24-24="">
+    <jour id="1" nom="Lundi" ferme="1"/>
+    <jour id="2" nom="Mardi" ferme="1"/>
+    <jour id="3" nom="Mercredi" ferme="1"/>
+    <jour id="4" nom="Jeudi" ferme="1"/>
+    <jour id="5" nom="Vendredi" ferme="1"/>
+    <jour id="6" nom="Samedi" ferme="1"/>
+    <jour id="7" nom="Dimanche" ferme="1"/>
+  </horaires>
+  <services>
+    <service>Station de gonflage</service>
+    <service>Vente de gaz domestique (Butane, Propane)</service>
+    <service>DAB (Distributeur automatique de billets)</service>
+  </services>
+  <prix nom="Gazole" id="1" maj="2024-01-02T00:37:00" valeur="1.706"/>
+  <prix nom="Gazole" id="1" maj="2024-01-04T00:37:00" valeur="1.699"/>
+  <prix nom="Gazole" id="1" maj="2024-01-08T00:37:00" valeur="1.701"/>
+  <prix nom="Gazole" id="1" maj="2024-01-09T00:37:00" valeur="1.713"/>
+  <prix nom="Gazole" id="1" maj="2024-01-10T00:36:00" valeur="1.699"/>
+  <prix nom="Gazole" id="1" maj="2024-01-15T00:36:00" valeur="1.726"/>
+  <prix nom="Gazole" id="1" maj="2024-01-15T13:16:00" valeur="1.725"/>
+  <prix nom="Gazole" id="1" maj="2024-01-15T14:51:00" valeur="1.725"/>
+  <prix nom="Gazole" id="1" maj="2024-01-16T00:36:00" valeur="1.73"/>
+  <prix nom="Gazole" id="1" maj="2024-01-18T00:36:00" valeur="1.747"/>
+  <prix nom="G
+WA 01-2014: 200 7256110B | PUBLISH_DATE,TRADING_NAME,BRAND_DESCRIPTION,PRODUCT_DESCRIPTION,PRODUCT_PRICE,ADDRESS,LOCATION,POSTCODE,AREA_DESCRIPTION,REGION_DESCRIPTION, ⏎ 01/01/2014,53 Mile Roadhouse,United,ULP,148.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/01/2014,53 Mile Roadhouse,United,Diesel,157.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/01/2014,53 Mile Roadhouse,United,98 RON,164.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/01/2014,86 On South,Independent,ULP,169.5,86 South Coast Hwy,ORANA,6330,Albany,Great Southern, ⏎ 01/01/2014,86 On South,Independent,Diesel,174.5,86 South Coast Hwy,ORANA,6330,Albany,Great Southern, ⏎ 01/01/2014,AFD Kununurra,Independent,ULP,186.9,2257 Victoria Hwy,KUNUNUR
+WA 06-2018: 200 7708989B | PUBLISH_DATE,TRADING_NAME,BRAND_DESCRIPTION,PRODUCT_DESCRIPTION,PRODUCT_PRICE,ADDRESS,LOCATION,POSTCODE,AREA_DESCRIPTION,REGION_DESCRIPTION, ⏎ 01/06/2018,53 Mile Roadhouse,United,ULP,147.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/06/2018,53 Mile Roadhouse,United,Diesel,149.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/06/2018,53 Mile Roadhouse,United,98 RON,162.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/06/2018,7-Eleven Balga,7-Eleven,ULP,149.7,102 Princess Rd,BALGA,6061,North of River,Metro, ⏎ 01/06/2018,7-Eleven Balga,7-Eleven,Brand Diesel,155.9,102 Princess Rd,BALGA,6061,North of River,Metro, ⏎ 01/06/2018,7-Eleven Balga,7-Eleven,PULP,161.7,102 Princess Rd,BALGA,6061,N
+WA 01-2024: 200 8992115B | PUBLISH_DATE,TRADING_NAME,BRAND_DESCRIPTION,PRODUCT_DESCRIPTION,PRODUCT_PRICE,ADDRESS,LOCATION,POSTCODE,AREA_DESCRIPTION,REGION_DESCRIPTION, ⏎ 01/01/2024,53 Mile Roadhouse,United,ULP,185.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/01/2024,53 Mile Roadhouse,United,Diesel,190.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/01/2024,53 Mile Roadhouse,United,98 RON,199.9,31 South Western Hwy,PINJARRA,6208,Murray,Peel, ⏎ 01/01/2024,7-Eleven Ascot,7-Eleven,ULP,163.9,194 Great Eastern Hwy,ASCOT,6104,South of River,Metro, ⏎ 01/01/2024,7-Eleven Ascot,7-Eleven,Brand Diesel,197.9,194 Great Eastern Hwy,ASCOT,6104,South of River,Metro, ⏎ 01/01/2024,7-Eleven Ascot,7-Eleven,PULP,176.9,194 Great Easter
+FRED DCOILBRENTEU: 200 {"realtime_start":"2026-11-30","realtime_end":"2026-11-30","observation_start":"2014-01-01","observation_end":"9999-12-31","units":"lin","output_type":1,"file_type":"json","order_by":"observation_date
+FRED DEXUSEU: 200 {"realtime_start":"2026-11-30","realtime_end":"2026-11-30","observation_start":"2014-01-01","observation_end":"9999-12-31","units":"lin","output_type":1,"file_type":"json","order_by":"observation_date
+FRED DEXUSAL: 200 {"realtime_start":"2026-11-30","realtime_end":"2026-11-30","observation_start":"2014-01-01","observation_end":"9999-12-31","units":"lin","output_type":1,"file_type":"json","order_by":"observation_date

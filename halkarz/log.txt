@@ -1,0 +1,10 @@
+robots: Sitemap: https://halkarz.com/sitemap.xml
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+https://halkarz.com/k/halka-arz/: var 79389
+https://halkarz.com/arsiv/: yok 0
+https://halkarz.com/sitemap.xml: var 2133
+https://halkarz.com/post-sitemap.xml: var 234218
+şirket sayfası: 838

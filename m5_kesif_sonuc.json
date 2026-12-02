@@ -1,0 +1,54 @@
+{
+ "on_kayit": "docs/on_kayit_tarihsel_2026_12.md",
+ "calisma": "2026-12-01T10:11",
+ "veri": {
+  "seri": 30490,
+  "hafta": 278,
+  "donem": [
+   "2011-01-29",
+   "2016-05-22"
+  ]
+ },
+ "dusus": {
+  "olay_sayisi": 6844,
+  "urun_sayisi": 1215,
+  "ort_fiyat_degisimi_%": -14.59,
+  "DiD_olay_haftasi_log": -0.0619,
+  "DiD_olay_ga": [
+   -0.0834,
+   -0.041
+  ],
+  "DiD_1_hafta_sonra": 0.0175,
+  "DiD_2_hafta_sonra": 0.0005,
+  "oran_2hafta_olay": -0.008,
+  "oran_ga": [
+   -0.356,
+   0.282
+  ],
+  "ortuk_esneklik_medyan": 0.21,
+  "C1_gecti": false,
+  "C2_gecti": true,
+  "kararlilik_ilk_ikinci_yari": [
+   -0.0387,
+   -0.0851
+  ]
+ },
+ "artis": {
+  "olay_sayisi": 12514,
+  "urun_sayisi": 1516,
+  "ort_fiyat_degisimi_%": 14.92,
+  "DiD_olay_haftasi_log": -0.0832,
+  "DiD_olay_ga": [
+   -0.0983,
+   -0.0682
+  ],
+  "DiD_1_hafta_sonra": -0.039,
+  "DiD_2_hafta_sonra": -0.0407,
+  "oran_2hafta_olay": 0.489,
+  "oran_ga": [
+   0.313,
+   0.664
+  ],
+  "ortuk_esneklik_medyan": -0.537
+ }
+}

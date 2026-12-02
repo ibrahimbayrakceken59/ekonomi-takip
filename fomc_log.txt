@@ -1,0 +1,24 @@
+eco3min csv linkleri: ['https://eco3min.fr/wp-content/uploads/2026/09/registre-decisions-fed-1990-2026.csv']
+https://eco3min.fr/wp-content/uploads/2026/09/registre-decisions-fed-1990-2026.csv: (317, 27) ['decision_date', 'meeting', 'decision', 'target_low_before', 'target_high_before', 'target_low_after', 'target_high_after', 'change_bp', 'announced', 'votes_for', 'votes_against', 'dissenters']
+fed 2000: toplam 8
+fed 2001: toplam 16
+fed 2002: toplam 24
+fed 2003: toplam 33
+fed 2004: toplam 41
+fed 2005: toplam 49
+fed 2006: toplam 57
+fed 2007: toplam 65
+fed 2008: toplam 73
+fed 2009: toplam 81
+fed 2010: toplam 89
+fed 2011: toplam 97
+fed 2012: toplam 105
+fed 2013: toplam 113
+fed 2014: toplam 121
+fed 2015: toplam 129
+fed 2016: toplam 137
+fed 2017: toplam 143
+fed 2018: toplam 150
+fed 2019: toplam 158
+fed 2020: toplam 165
+fed toplam 218; yıl başına: {'2000': 8, '2001': 8, '2002': 8, '2003': 9, '2004': 8, '2005': 8, '2006': 8, '2007': 8, '2008': 8, '2009': 8, '2010': 8, '2011': 8, '2012': 8, '2013': 8, '2014': 8, '2015': 8, '2016': 8, '2017': 6, '2018': 7, '2019': 8, '2020': 7, '2021': 8, '2022': 8, '2023': 6, '2024': 7, '2025': 8, '2026': 8, '2027': 8}

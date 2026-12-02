@@ -1,0 +1,60 @@
+{
+ "on_kayit": "docs/on_kayit_tarihsel_2026_12.md",
+ "calisma": "2026-12-01T02:23",
+ "veri_donemi": [
+  "2017-03-01",
+  "2026-09-01"
+ ],
+ "ornek_disi": [
+  "2019-01-01",
+  "2026-09-01"
+ ],
+ "ana": {
+  "n": 93,
+  "rmse_model": 0.07057,
+  "rmse_taban": 0.09892,
+  "oran": 0.713,
+  "dm_istatistik": 1.252,
+  "dm_p_tek_yon": 0.1053
+ },
+ "E_gecti": false,
+ "ek_rapor_olcut_degil": {
+  "2019_2020": {
+   "n": 24,
+   "rmse_model": 0.08668,
+   "rmse_taban": 0.13543,
+   "oran": 0.64,
+   "dm_istatistik": 1.426,
+   "dm_p_tek_yon": 0.077
+  },
+  "2021_sonrasi": {
+   "n": 69,
+   "rmse_model": 0.06403,
+   "rmse_taban": 0.08251,
+   "oran": 0.776,
+   "dm_istatistik": 0.647,
+   "dm_p_tek_yon": 0.259
+  },
+  "tum_orneklem_korelasyon_elek_ip_yy": 0.746,
+  "korelasyon_2016_2020": 0.837,
+  "korelasyon_2021_sonrasi": 0.7
+ },
+ "kararlilik_yarilar": {
+  "ilk": {
+   "n": 46,
+   "rmse_model": 0.07433,
+   "rmse_taban": 0.13338,
+   "oran": 0.557,
+   "dm_istatistik": 1.83,
+   "dm_p_tek_yon": 0.0336
+  },
+  "ikinci": {
+   "n": 47,
+   "rmse_model": 0.06669,
+   "rmse_taban": 0.04416,
+   "oran": 1.51,
+   "dm_istatistik": -1.872,
+   "dm_p_tek_yon": 0.9694
+  }
+ }
+}

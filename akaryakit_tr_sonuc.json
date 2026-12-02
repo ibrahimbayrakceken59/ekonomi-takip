@@ -1,0 +1,201 @@
+{
+ "on_kayit": "docs/on_kayit_tarihsel_2026_12.md (Ek ön kayıt, ae72880)",
+ "calisma": "2026-12-01T10:19",
+ "urunler": "{('A100', 'Kurşunsuz Benzin 95'): 1695, ('A121', 'Motorin UltraForce'): 1695}",
+ "TR_motorin": {
+  "donem": [
+   "2010-01-07",
+   "2025-12-25"
+  ],
+  "fiyat_degisen_gun": 1695,
+  "n_hafta": 825,
+  "kum_gecis_artis": [
+   0.193,
+   0.519,
+   0.52,
+   0.546,
+   0.586,
+   0.543,
+   0.566,
+   0.57,
+   0.568
+  ],
+  "kum_gecis_dusus": [
+   0.025,
+   0.199,
+   0.203,
+   0.2,
+   0.218,
+   0.275,
+   0.297,
+   0.404,
+   0.45
+  ],
+  "A1_ilk_hafta_payi": 0.34,
+  "A1_ga": [
+   0.21456299286312513,
+   0.44135838220766993
+  ],
+  "A1_gecti": true,
+  "A2_fark_2hafta": 0.3199,
+  "A2_ga": [
+   0.06233816527367595,
+   0.5380773637065507
+  ],
+  "A2_gecti": true,
+  "A1A2_yarilar": {
+   "ilk": {
+    "A1_ilk_hafta_payi": 0.165,
+    "A1_ga": [
+     0.04166751398388859,
+     0.2855684106572281
+    ],
+    "A1_gecti": true,
+    "A2_fark_2hafta": 0.0062,
+    "A2_ga": [
+     -0.07757711668571883,
+     0.10379678094565158
+    ],
+    "A2_gecti": false
+   },
+   "ikinci": {
+    "A1_ilk_hafta_payi": 0.388,
+    "A1_ga": [
+     0.21772029248105182,
+     0.535543180377839
+    ],
+    "A1_gecti": true,
+    "A2_fark_2hafta": 0.435,
+    "A2_ga": [
+     0.05829202809614504,
+     0.7206174610006749
+    ],
+    "A2_gecti": true
+   }
+  },
+  "A3": {
+   "sinyal_sayisi": 53,
+   "sinyal_ort_ileri_%": 1.85,
+   "taban_ort_ileri_%": 0.778,
+   "fark_puan": 1.073,
+   "fark_ga_puan": [
+    0.086,
+    2.097
+   ],
+   "ilk_yari_puan": 1.579,
+   "ikinci_yari_puan": 0.567,
+   "A3_gecti": true
+  },
+  "KESIF_esel_mobil_haric_A3": {
+   "sinyal_sayisi": 46,
+   "sinyal_ort_ileri_%": 2.006,
+   "taban_ort_ileri_%": 0.867,
+   "fark_puan": 1.139,
+   "fark_ga_puan": [
+    -0.117,
+    2.567
+   ],
+   "ilk_yari_puan": 1.43,
+   "ikinci_yari_puan": 0.823,
+   "A3_gecti": false
+  }
+ },
+ "TR_benzin95": {
+  "donem": [
+   "2010-01-07",
+   "2025-12-25"
+  ],
+  "fiyat_degisen_gun": 1695,
+  "n_hafta": 825,
+  "kum_gecis_artis": [
+   0.169,
+   0.418,
+   0.398,
+   0.402,
+   0.445,
+   0.43,
+   0.462,
+   0.439,
+   0.463
+  ],
+  "kum_gecis_dusus": [
+   0.061,
+   0.238,
+   0.297,
+   0.299,
+   0.309,
+   0.324,
+   0.292,
+   0.346,
+   0.362
+  ],
+  "A1_ilk_hafta_payi": 0.364,
+  "A1_ga": [
+   0.22516684723284872,
+   0.5028964983118612
+  ],
+  "A1_gecti": true,
+  "A2_fark_2hafta": 0.1801,
+  "A2_ga": [
+   -0.040978124151306854,
+   0.41457945162164084
+  ],
+  "A2_gecti": false,
+  "A1A2_yarilar": {
+   "ilk": {
+    "A1_ilk_hafta_payi": 0.243,
+    "A1_ga": [
+     0.07561398096298215,
+     0.4171076030483886
+    ],
+    "A1_gecti": true,
+    "A2_fark_2hafta": 0.0151,
+    "A2_ga": [
+     -0.07941812348376326,
+     0.11247074108812719
+    ],
+    "A2_gecti": false
+   },
+   "ikinci": {
+    "A1_ilk_hafta_payi": 0.417,
+    "A1_ga": [
+     0.22050390188369043,
+     0.6154298926667715
+    ],
+    "A1_gecti": true,
+    "A2_fark_2hafta": 0.2392,
+    "A2_ga": [
+     -0.04950238704460545,
+     0.5875974283433452
+    ],
+    "A2_gecti": false
+   }
+  },
+  "A3": {
+   "sinyal_sayisi": 52,
+   "sinyal_ort_ileri_%": 2.225,
+   "taban_ort_ileri_%": 0.716,
+   "fark_puan": 1.509,
+   "fark_ga_puan": [
+    0.671,
+    2.393
+   ],
+   "ilk_yari_puan": 1.373,
+   "ikinci_yari_puan": 1.808,
+   "A3_gecti": true
+  },
+  "KESIF_esel_mobil_haric_A3": {
+   "sinyal_sayisi": 47,
+   "sinyal_ort_ileri_%": 2.37,
+   "taban_ort_ileri_%": 0.796,
+   "fark_puan": 1.573,
+   "fark_ga_puan": [
+    0.599,
+    2.665
+   ],
+   "ilk_yari_puan": 1.272,
+   "ikinci_yari_puan": 1.915,
+   "A3_gecti": true
+  }
+ }
+}

@@ -1,0 +1,5 @@
+ülke sayısı 95
+[all_countries]_[all_themes]_[monthly]_[vw_cap]: 200 3840766
+[developed]_[all_themes]_[monthly]_[vw_cap]: 200 88021
+[all_countries]_[mkt]_[monthly]_[vw_cap]: 200 544532
+[all_countries]_[market_equity]_[monthly]_[vw_cap]: 200 367291

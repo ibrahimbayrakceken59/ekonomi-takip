@@ -1,0 +1,219 @@
+{
+ "on_kayit": "docs/on_kayit_tarihsel_2026_12.md",
+ "calisma": "2026-12-01T01:03",
+ "FR": {
+  "donem": [
+   "2014-01-02",
+   "2025-12-25"
+  ],
+  "n_hafta": 617,
+  "kum_gecis_artis": [
+   0.095,
+   0.295,
+   0.269,
+   0.283,
+   0.271,
+   0.214,
+   0.235,
+   0.274,
+   0.245
+  ],
+  "kum_gecis_dusus": [
+   -0.001,
+   0.133,
+   0.198,
+   0.244,
+   0.237,
+   0.262,
+   0.259,
+   0.249,
+   0.296
+  ],
+  "A1_ilk_hafta_payi": 0.389,
+  "A1_ga": [
+   0.1432022350140963,
+   0.797825837922675
+  ],
+  "A1_gecti": true,
+  "A2_fark_2hafta": 0.1619,
+  "A2_ga": [
+   -0.06467157095421183,
+   0.3847869177740577
+  ],
+  "A2_gecti": false,
+  "A1A2_yarilar": {
+   "ilk": {
+    "A1_ilk_hafta_payi": 0.165,
+    "A1_ga": [
+     0.039989099519387304,
+     0.3462962830364056
+    ],
+    "A1_gecti": true,
+    "A2_fark_2hafta": 0.0187,
+    "A2_ga": [
+     -0.08735313842558315,
+     0.12200766897242915
+    ],
+    "A2_gecti": false
+   },
+   "ikinci": {
+    "A1_ilk_hafta_payi": 0.503,
+    "A1_ga": [
+     -0.0039056530386476483,
+     1.9256922382771853
+    ],
+    "A1_gecti": false,
+    "A2_fark_2hafta": 0.2693,
+    "A2_ga": [
+     -0.10537154524139197,
+     0.6033611655485291
+    ],
+    "A2_gecti": false
+   }
+  },
+  "A3": {
+   "sinyal_sayisi": 34,
+   "sinyal_ort_ileri_%": 1.549,
+   "taban_ort_ileri_%": 0.092,
+   "fark_puan": 1.457,
+   "fark_ga_puan": [
+    0.726,
+    2.177
+   ],
+   "ilk_yari_puan": 1.81,
+   "ikinci_yari_puan": 0.951,
+   "A3_gecti": true
+  }
+ },
+ "WA": {
+  "donem": [
+   "2014-01-02",
+   "2025-12-25"
+  ],
+  "n_hafta": 617,
+  "kum_gecis_artis": [
+   0.044,
+   0.195,
+   0.271,
+   0.287,
+   0.243,
+   0.221,
+   0.226,
+   0.267,
+   0.273
+  ],
+  "kum_gecis_dusus": [
+   0.011,
+   0.118,
+   0.265,
+   0.371,
+   0.448,
+   0.466,
+   0.456,
+   0.345,
+   0.331
+  ],
+  "A1_ilk_hafta_payi": 0.162,
+  "A1_ga": [
+   -0.15181149177869158,
+   0.4303278422496649
+  ],
+  "A1_gecti": true,
+  "A2_fark_2hafta": 0.0774,
+  "A2_ga": [
+   -0.10925707016593077,
+   0.17977800543488995
+  ],
+  "A2_gecti": false,
+  "A1A2_yarilar": {
+   "ilk": {
+    "A1_ilk_hafta_payi": 0.08,
+    "A1_ga": [
+     -0.20472890160438523,
+     0.26741038667584927
+    ],
+    "A1_gecti": true,
+    "A2_fark_2hafta": 0.0767,
+    "A2_ga": [
+     -0.0919193592521708,
+     0.2566727621753698
+    ],
+    "A2_gecti": false
+   },
+   "ikinci": {
+    "A1_ilk_hafta_payi": 0.198,
+    "A1_ga": [
+     -1.3915363287538678,
+     1.3845948713728624
+    ],
+    "A1_gecti": true,
+    "A2_fark_2hafta": 0.0934,
+    "A2_ga": [
+     -0.27408092838725506,
+     0.24843276582146934
+    ],
+    "A2_gecti": false
+   }
+  },
+  "A3": {
+   "sinyal_sayisi": 39,
+   "sinyal_ort_ileri_%": 1.271,
+   "taban_ort_ileri_%": 0.084,
+   "fark_puan": 1.187,
+   "fark_ga_puan": [
+    0.51,
+    1.902
+   ],
+   "ilk_yari_puan": 1.153,
+   "ikinci_yari_puan": 1.256,
+   "A3_gecti": true
+  }
+ },
+ "B_WA_yillik_ort_fark_%": {
+  "2014": 3.89,
+  "2015": 5.9,
+  "2016": 7.73,
+  "2017": 8.46,
+  "2018": 7.51,
+  "2019": 9.34,
+  "2020": 11.95,
+  "2021": 10.21,
+  "2022": 6.66,
+  "2023": 6.99,
+  "2024": 9.11,
+  "2025": 8.1
+ },
+ "B_WA_en_ucuz_gun_dagilimi": {
+  "Tuesday": 275,
+  "Monday": 242,
+  "Wednesday": 71,
+  "Sunday": 33,
+  "Saturday": 4
+ },
+ "log": [
+  "FR 2014: 699,964 gün-istasyon kaydı, ort. 7181 istasyon/gün",
+  "FR 2015: 1,013,405 gün-istasyon kaydı, ort. 7925 istasyon/gün",
+  "FR 2016: 1,170,171 gün-istasyon kaydı, ort. 8300 istasyon/gün",
+  "FR 2017: 1,079,540 gün-istasyon kaydı, ort. 7673 istasyon/gün",
+  "FR 2018: 1,125,808 gün-istasyon kaydı, ort. 7859 istasyon/gün",
+  "FR 2019: 1,145,212 gün-istasyon kaydı, ort. 7767 istasyon/gün",
+  "FR 2020: 1,049,345 gün-istasyon kaydı, ort. 7584 istasyon/gün",
+  "FR 2021: 1,144,986 gün-istasyon kaydı, ort. 7992 istasyon/gün",
+  "FR 2022: 1,392,432 gün-istasyon kaydı, ort. 8900 istasyon/gün",
+  "FR 2023: 1,262,482 gün-istasyon kaydı, ort. 8440 istasyon/gün",
+  "FR 2024: 1,189,476 gün-istasyon kaydı, ort. 8131 istasyon/gün",
+  "FR 2025: 1,320,560 gün-istasyon kaydı, ort. 8355 istasyon/gün",
+  "WA 2014: tamam",
+  "WA 2015: tamam",
+  "WA 2016: tamam",
+  "WA 2017: tamam",
+  "WA 2018: tamam",
+  "WA 2019: tamam",
+  "WA 2020: tamam",
+  "WA 2021: tamam",
+  "WA 2022: tamam",
+  "WA 2023: tamam",
+  "WA 2024: tamam",
+  "WA 2025: tamam"
+ ]
+}
