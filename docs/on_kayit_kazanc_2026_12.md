@@ -535,3 +535,12 @@ Ramazan günleri − diğer günler: −5,8 bp/gün (t −0,61); Ramazan'da oyna
 ### F21 sonucu — GEÇMEDİ (LORD++ sıra 10, α 0,0013; p 0,91)
 Brent Δ(t) → XU100 USD (t+1) eğimi +0,053 (t 1,32): beklenen negatif yönün tersi. Petrol düşünce BIST, yükselince mevduat stratejisi log toplam 2,06
 (XU100 3,25, mevduat 3,34). Gecikmeli petrol bilgisi bu dönemde BIST'e yayılmıyor.
+
+## F22 — Net kâr sürprizinin faaliyet kârıyla teyidi (veri görülmeden yazıldı; sicil F22-FAALIYET; GPT VI)
+- Soru: piyasa sürdürülebilir faaliyet kârındaki sürprize mi, nominal net kâr rakamına mı gecikmeli tepki veriyor?
+- Veri: İş Yatırım XI_29 gelir tablosu kalemleri; "Esas Faaliyet Karı (Zararı)" kalemi (itemDescTr ile eşleştirilir), birikimli → çeyreklik
+  (ardışıklık denetimli), SUE_faal F18 ile aynı formül ve aynı erişim tarihleri. Fiyat ve evren F18 düzeltilmiş sürümü (sürüklenen devir, %0,3).
+- Birincil ölçü: her ay, net kâr SUE'si üst üçte birdeki hisseler içinde SUE_faal'ı o kümenin medyanının üstünde olanlar (teyitli) − altında olanlar
+  (teyitsiz), eşit ağırlık, sonraki ay getirisi farkı, maliyetli. Doğrulayıcı: ort > 0, NW t (6), tek yönlü, LORD++. Dönem 2016-01 – 2026-10.
+- Rapor (keşif, karar değiştirmez): SUE_faal tek başına üst üçte bir − evren; satış ve brüt kâr sürprizleri tek başına; faaliyet nakit akışı ile teyit (X6).
+- Açık beklenti yok: "teyitsiz" grubun daha çok kazandırması (piyasanın tek seferlik kârı geç fiyatlaması) da mümkün; test tek yönlü olduğu için o durumda geçmez.
