@@ -2,7 +2,7 @@
 Her ayın 1'i (ay sonu dengelemesi, F18 ile aynı): (1) son 2 yılın çeyreklik kârları İş Yatırım'dan güncellenir (birikimli 3Z, sanayi şirketleri),
 (2) F18 kuralıyla SUE hesaplanır (ihtiyatlı erişim tarihleri), (3) üst üçte bir listesi kaydedilir ve Telegram'a gönderilir,
 (4) bir önceki ayın listesinin getirisi (eşit ağırlık − evren) deftere işlenir. Sistem işlem yapmaz."""
-import os, re, time, datetime as dt
+import os, re, sys, time, datetime as dt
 import numpy as np, pandas as pd, requests
 from ekotakip.bildirim import gonder
 
@@ -18,7 +18,7 @@ TOHUM = "data/kazanc/sue_kar_tohum.csv"  # 2014–2026 tarihsel toplama (F18)
 K = pd.read_csv(KAR) if os.path.exists(KAR) else (pd.read_csv(TOHUM) if os.path.exists(TOHUM) else pd.DataFrame(columns=["kod", "yil", "ay", "birikimli"]))
 yeni = []
 for kod in kodlar:
-    for y in range(BUGUN.year, BUGUN.year - 2, -1):
+    for y in ((BUGUN.year,) if "--gozlem" in sys.argv else range(BUGUN.year, BUGUN.year - 2, -1)):
         try:
             r = requests.get(B + "MaliTablo", params={"companyCode": kod, "exchange": "TRY", "financialGroup": "XI_29", "year1": y, "period1": 12,
                                                       "year2": y, "period2": 9, "year3": y, "period3": 6, "year4": y, "period4": 3}, headers=UA, timeout=60)
@@ -30,7 +30,16 @@ for kod in kodlar:
                 v = z.get(f"value{i}")
                 if v not in (None, ""): yeni.append({"kod": kod, "yil": y, "ay": ay, "birikimli": float(v)})
         time.sleep(0.3)
+# ilk görülme tarihi: KAP zaman damgası yerine ileriye dönük gerçek erişim kaydı (çeyreğin İş Yatırım'da ilk göründüğü gün)
+IG = f"{KL}/ilk_gorulme.csv"
+eski = set(map(tuple, K[["kod", "yil", "ay"]].astype({"yil": int, "ay": int}).values.tolist())) if len(K) else set()
+ig = pd.read_csv(IG) if os.path.exists(IG) else pd.DataFrame(columns=["kod", "yil", "ay", "ilk_gorulme"])
+yeni_ig = [{"kod": x["kod"], "yil": x["yil"], "ay": x["ay"], "ilk_gorulme": str(BUGUN.date())} for x in yeni if (x["kod"], x["yil"], x["ay"]) not in eski]
+if yeni_ig:
+    ig = pd.concat([ig, pd.DataFrame(yeni_ig)]).drop_duplicates(["kod", "yil", "ay"], keep="first"); ig.to_csv(IG, index=False)
 K = pd.concat([K, pd.DataFrame(yeni)]).drop_duplicates(["kod", "yil", "ay"], keep="last"); K.to_csv(KAR, index=False)
+if "--gozlem" in sys.argv:  # haftalık hafif mod: yalnız ilk görülme kaydı, liste/Telegram yok
+    print("yeni ceyrek", len(yeni_ig)); sys.exit(0)
 
 K = K.sort_values(["kod", "yil", "ay"]); K["onceki"] = K.groupby(["kod", "yil"]).birikimli.shift(1)
 K["ceyrek"] = np.where(K.ay == 3, K.birikimli, K.birikimli - K.onceki); K = K.dropna(subset=["ceyrek"])

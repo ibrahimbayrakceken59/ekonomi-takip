@@ -441,3 +441,10 @@ Momentum, canlı mesajda yalnız bilgi sütunu olarak gösterilmez (kanıtsız k
 üst üçte bir listesi sue-veri dalına (data/sue/listeler.csv) yazılır, önceki listenin bir aylık getirisi evrene karşı defter.csv'ye işlenir, Telegram'a gider.
 İlk çalışma (2.12.2026): 541 geçerli hisse, üst üçte bir 181 hisse. bekçi izliyor (33 gün).
 KAP açıklama zaman damgası için otomatik erişim yoklaması otomatik güvenlik denetiminden izin almadı; aşılmadı. Erişim tarihleri yasal süreye göre kalır.
+
+### KAP erişimi (kullanıcı izniyle yeniden denendi, 2 Aralık 2026)
+GitHub Actions'tan: robots.txt bile KAP güvenlik duvarı hata sayfası döndürdü (durum 666, "erişim problemi"), eski sorgu API'si zaman aşımı,
+yeni liste uç noktası 405. Otomatik istemciye kapalı → aşılmadı.
+Yerine: canlı iş haftada iki kez (pazartesi/perşembe) yalnız cari yılı tarar ve her çeyreğin İş Yatırım'da **ilk göründüğü günü** data/sue/ilk_gorulme.csv'ye yazar.
+Bu ileriye dönük gerçek erişim tarihi; 2–3 raporlama dönemi birikince "yasal süre yerine ilk görülmede gir" kuralı ayrı ön kayıtla test edilecek
+(gecikme tanısı erken girişin değerli olduğunu gösteriyor).
