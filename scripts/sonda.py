@@ -1,21 +1,23 @@
-"""Sonda: TEFAS sayfasının JS paketlerinden API uç noktalarını bul; adayları dene."""
+"""Sonda: İş Yatırım mali tablo servisi ve hisse listesi."""
 import pathlib, re, requests
 p = pathlib.Path("sonda"); p.mkdir(exist_ok=True); out = []
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"}
-for sayfa in ("https://www.tefas.gov.tr/", "https://www.tefas.gov.tr/TarihselVeriler.aspx"):
-    h = requests.get(sayfa, headers=UA, timeout=40).text
-    out.append(f"{sayfa}: {h[:600]!r}")
-    js = sorted(set(re.findall(r'(?:src|href)="([^"]+\.js[^"]*)"', h)))
-    out.append(f"js: {js}")
-    for u in js[:8]:
-        if u.startswith("/"): u = "https://www.tefas.gov.tr" + u
-        elif not u.startswith("http"): u = "https://www.tefas.gov.tr/" + u
-        try:
-            t = requests.get(u, headers=UA, timeout=40).text
-            for m in sorted(set(re.findall(r'["\'`](/?api/[A-Za-z0-9_/\-\.]{3,80})["\'`]', t)))[:40]:
-                out.append(f"  {u.split('/')[-1][:30]}: {m}")
-            for m in sorted(set(re.findall(r'https?://[a-z0-9\.\-]+(?:/[A-Za-z0-9_\-]+){0,3}', t)))[:30]:
-                out.append(f"  url: {m}")
-        except Exception as e:
-            out.append(f"  {u}: {e}")
+B = "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo"
+for grp in ("XI_29", "UFRS"):
+    try:
+        r = requests.get(B, params={"companyCode": "THYAO", "exchange": "TRY", "financialGroup": grp, "year1": 2025, "period1": 9, "year2": 2025, "period2": 6,
+                                    "year3": 2025, "period3": 3, "year4": 2024, "period4": 12}, headers=UA, timeout=60)
+        v = r.json().get("value", [])
+        out.append(f"{grp}: {r.status_code} {len(v)} kalem")
+        for x in v:
+            if re.search(r"(?i)dönem kar|net kar|ana ortaklık", str(x.get("itemDescTr", ""))):
+                out.append(f"   {x}")
+    except Exception as e:
+        out.append(f"{grp}: {e}")
+try:
+    h = requests.get("https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx", headers=UA, timeout=60).text
+    kod = sorted(set(re.findall(r'hisse=([A-Z0-9]{3,6})', h)))
+    out.append(f"liste: {len(kod)} kod, örnek {kod[:15]}")
+except Exception as e:
+    out.append(f"liste: {e}")
 (p / "sonuc.txt").write_text("\n".join(out) + "\n", encoding="utf-8"); print("\n".join(out))
