@@ -495,3 +495,35 @@ Orijinal F18 sicil kaydı değiştirilmedi; düzeltilmiş sürümler ayrı hesap
   liste günü kapanışından gerçekleştirilebilir getiri, sürüklenen ağırlıkla maliyet, eksik fiyat sayımı + −%100 duyarlılığı, tarih sıralı fiyat,
   aynı ay için tekrar yazmama, kâr sürümleri (kar_surum.csv). 2 Aralık listesi (listeler.csv, sürüm 1) değiştirilmeden korunuyor.
   Telegram ifadesi: "doğrulamak amacıyla izliyor; henüz doğrulama sonucu yok". Sahte ağ verisiyle uçtan uca test edildi (tekrar çalıştırma korundu).
+
+## Dış kaynak taraması (2 Aralık 2026; GPT'nin listesi) — katalog karşılaştırması
+Kaynaklar: Quantpedia tarayıcısı (kategori/strateji listesi), QuantConnect strateji kütüphanesi, AQR Insights ve Cohen–Frazzini "Economic Links",
+WorldQuant BRAIN ve Man Insights ana sayfaları, finance-paper-tracker (JF/JFE/RFS 2000–2025, OpenAlex tabanlı, replikasyon paketi bayrağı),
+awesome-alternative-data, OECD ICIO 2025, NEP (RePEc), OpenAlex API (pilot). interactinganomalies.com erişilemedi (robots okunamadı).
+Bulgular:
+- **Katalogda olmayan, gerçekten farklı mekanizmalar** (X1–X8 olarak eklendi): açıklama dönemi primi, sektör düzeyinde müşteri momentumu (girdi-çıktı
+  tablolarıyla), petrol → hisse gecikmesi (ithalatçı ülke), Ramazan etkisi, faaliyet kârı/satış sürprizi ile net kâr sürprizinin ayrımı,
+  kâr ile nakit akışının birlikte iyileşmesi, sürprizin önceden tahmini (dış ticaret/ürün fiyatı → sektör kârı), anomali etkileşimleri (SUE × küçük/likit olmayan).
+- Quantpedia/QuantConnect listelerinin büyük bölümü (momentum, dönüş, değer, düşük beta, carry, takvim, çift işlem) katalogda var ya da F9/F10/F11'de
+  test edildi; teknik varyasyonlar tekrar edilmeyecek.
+- Erişim: ICIO 2025 Türkiye dahil 81 ülke × 50 sektör, 1995–2022, ücretsiz → X2 için kullanılabilir. Alternatif veri listesindeki Türkiye kapsamı
+  yalnız ücretli emlak verisi; ücretsiz ve Türkiye'ye uygun olanlar GDELT (haber), UN Comtrade (ticaret), Copernicus/NASA (uydu), OpenStreetMap.
+  İş ilanı, uygulama indirme, web trafiği için ücretsiz kaynak yok.
+- WorldQuant BRAIN ve Man sayfaları yöntem ayrıntısı vermiyor (platform içi); AQR'ın son çalışmaları vergi/ML/opsiyon yüzeyi ağırlıklı — opsiyon verisi
+  Türkiye'de sığ, uygulanamaz.
+- Bilimsel yayın takibi (OpenAlex/NEP/NBER): OpenAlex'te serbest metin araması çok gürültülü (25 sonucun 2'si ilgili); değer ancak dergi/konu filtresi +
+  replikasyon paketi bayrağıyla (finance-paper-tracker bunu JF/JFE/RFS için hazır yapıyor) çıkıyor. Hüküm: ayrı modül kurulmayacak; ayda bir
+  NEP-FMK + NBER asset pricing başlıkları elle/oturumda taranıp yalnız "Türkiye'den veriyle test edilebilir, kodu açık" olanlar kataloğa alınacak.
+
+## F20 — Ramazan etkisi, BIST 100 (veri görülmeden yazıldı; sicil F20-RAMAZAN)
+- Gerekçe: Białkowski, Etebari, Wisniewski (2012): Müslüman ülkelerde Ramazan ayında getiriler yüksek, oynaklık düşük (örneklem 1989–2007, Türkiye dahil).
+  Örneklem dışı dönem: 2008-01-01 – 2026-11-27.
+- Veri: XU100 günlük kapanış (eko.db a_xu100), mevduat (v245, günlük = yıllık/365). Ramazan günleri Diyanet başlangıç tarihleri, 30 gün (bayram arifesi dahil).
+- Ölçü: Ramazan günleri ortalama günlük log getiri − diğer günler (mevduat üstü), NW t (lag 10), tek yönlü (>0), LORD++.
+- Rapor: yıllara göre Ramazan dönemi getirisi vs aynı uzunlukta diğer dönemler; strateji: yalnız Ramazan'da BIST 100, kalan zamanda mevduat; yılda 2 işlem × %0,2.
+
+## F21 — Petrol fiyatı → BIST gecikmesi (veri görülmeden yazıldı; sicil F21-PETROL)
+- Gerekçe: Driesprong, Jacobsen, Maat (2008): petrol fiyatı değişimi sonraki ay hisse getirilerini negatif öngörür (gecikmeli yayılım); Türkiye net enerji ithalatçısı.
+- Veri: Brent aylık (FRED DCOILBRENTEU, ay sonu), XU100 USD bazında (a_xu100 / a_usdtry), dönem 2008-01 – 2026-10 (makalenin örneklemi dışında).
+- Ölçü: r_XU100USD(t+1) = a + b · Δlog Brent(t) regresyonunda b < 0, NW t (lag 6), tek yönlü, LORD++.
+- Rapor: işaret stratejisi (petrol önceki ay yükseldiyse mevduat, düştüyse BIST) maliyetli getirisi.
