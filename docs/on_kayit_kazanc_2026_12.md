@@ -359,3 +359,9 @@ eklendi (katılım sonucu ilan edilince sınıf ve tarihsel beklenti gönderilir
 - Veri: JKP Türkiye, niq_su (çeyreklik net kâr sürprizi), aylık, sınırlı değer ağırlıklı, USD, maliyetsiz uzun-kısa.
 - Doğrulayıcı H: 2010-01 – 2025-12 ortalama > 0, NW t (6), tek yönlü, LORD++ sıra 5. Rapor: uzun bacak (üst tercil − tercil ortalaması), eşit ağırlıklı sürüm, saleq_su.
 - Not: açığa satış gerektirir (sermaye kısıtı kaldırıldı); maliyetsiz olduğu için başa baş maliyet raporlanır.
+- **F17 sonucu (doğrulayıcı test 4: p 0,0073 > α 0,0029) — geçmedi, kanıt eşik altında güçlü:** 2010–2025 aylık %0,84 (t 2,44);
+  eşit ağırlıklı %0,66 (t 3,85); satış sürprizi %1,19 (t 3,6); uzun bacak %0,57 (t 2,83); 2010–17 %0,56 (t 2,7), 2018–25 %1,12 (t 1,7).
+
+## F17b — Kâr sürprizi gelişen piyasalarda (bağımsız örnek; değerlere bakılmadan yazıldı; sicil F17b-SUE-EM)
+- JKP "emerging" niq_su, sınırlı değer ağırlıklı, 2010–2025, ortalama > 0, NW t, LORD++ sıra 5. Not: gelişen grup Türkiye'yi küçük
+  ağırlıkla içerir (tam bağımsız değil). F11'de "kâr büyümesi" teması (niq_su içerir) zaten geçmişti; bu test tek faktörü sınar.
