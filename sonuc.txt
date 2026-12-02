@@ -1,0 +1,10 @@
+XI_29: 200 147 kalem
+   {'itemCode': '2AAGD', 'itemDescTr': '  Dönem Karı Vergi Yükümlülüğü', 'itemDescEng': 'Taxation Liabilities on Income (-)', 'value1': '0', 'value2': '0', 'value3': '0', 'value4': '0'}
+   {'itemCode': '2OCF', 'itemDescTr': '  Dönem Net Kar/Zararı', 'itemDescEng': 'Current Year Income /(Losses)', 'value1': '81064000000', 'value2': '25013000000', 'value3': '-1854000000', 'value4': '148375617139'}
+   {'itemCode': '3J', 'itemDescTr': 'SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI/ZARARI', 'itemDescEng': 'PROFIT FROM CONTINUING OPERATIONS ', 'value1': '80951000000', 'value2': '24935000000', 'value3': '-1854000000', 'value4': '148375617139'}
+   {'itemCode': '3KA', 'itemDescTr': 'Durdurulan Faaliyetler Vergi Sonrası Dönem Karı (Zararı)', 'itemDescEng': 'Profit After Taxes from Discontinued Operations', 'value1': '0', 'value2': '0', 'value3': '0', 'value4': '0'}
+   {'itemCode': '3L', 'itemDescTr': 'DÖNEM KARI (ZARARI)', 'itemDescEng': 'NET PROFIT AFTER TAXES', 'value1': '80951000000', 'value2': '24935000000', 'value3': '-1854000000', 'value4': '148375617139'}
+   {'itemCode': '3LA', 'itemDescTr': 'Dönem Kar/Zararının Dağılımı', 'itemDescEng': 'Distrubition of Profit (Loss)', 'value1': '0', 'value2': '0', 'value3': '0', 'value4': None}
+   {'itemCode': '3Z', 'itemDescTr': 'Ana Ortaklık Payları', 'itemDescEng': 'Parent Shares', 'value1': '81064000000', 'value2': '25013000000', 'value3': '-1818000000', 'value4': '148403104528'}
+UFRS: 200 0 kalem
+liste: 629 kod, örnek ['A1CAP', 'A1YEN', 'AAGYO', 'ACSEL', 'ADEL', 'ADESE', 'ADGYO', 'AEFES', 'AFYON', 'AGESA', 'AGHOL', 'AGROT', 'AGYO', 'AHGAZ', 'AHSGY']
