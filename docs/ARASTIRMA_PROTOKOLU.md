@@ -48,7 +48,8 @@ maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir bi�
 
 ## Kapsam ilkesi
 Küresel. Araştırılabilirlik (herhangi bir ülkede açık veriyle test) ile Türkiye'de uygulanabilirlik ayrı değerlendirilir. Finansal piyasalar
-yalnız bir araçtır: fiziksel ürünler, ticaret, mevzuat, arz-talep dengesizlikleri, İbrahim'in inşaat işi (malzeme alım zamanlaması) dahil.
+yalnız bir araçtır: fiziksel ürünler, ticaret, mevzuat, arz-talep dengesizlikleri ve kullanıcının kendi ticari faaliyetleri dahil.
+(Not 3 Aralık: önceki sürümdeki belirli konu örneği, otonom oturumun yön seçimini yönlendirebileceği için kaldırıldı — eleştiri 2026-12-02 önemli 2.)
 
 ## Yöntemin kendisi de araştırma konusudur
 Bu protokol nihai değildir. Oturum, kendi araştırma yönteminde eksik bulursa (yeni dış proje, daha iyi test, ihmal edilen ekonomik alan,
