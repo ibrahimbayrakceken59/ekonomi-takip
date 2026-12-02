@@ -5,7 +5,8 @@ import os, io, zipfile, requests, pandas as pd, numpy as np
 O = "sonuc/icio"; os.makedirs(O, exist_ok=True)
 URL = "https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2025/2016-2022_SML.zip"
 yol = "/tmp/icio.zip"
-with requests.get(URL, stream=True, timeout=600) as r:
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"}
+with requests.get(URL, stream=True, timeout=600, headers=UA) as r:
     r.raise_for_status()
     with open(yol, "wb") as fh:
         for c in r.iter_content(1 << 20): fh.write(c)
