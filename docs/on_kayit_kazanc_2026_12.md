@@ -421,3 +421,12 @@ Tanı testleri (sonuç sonrası, kayıt dışı; karar değiştirmez):
 - Gecikme: erişim +45 gün → %0,23 (t 2,2); +90 gün → %0,13 (t 1,1). Etki zamanla sönüyor = kazanç sonrası sürüklenme (PEAD) imzası; geç veri sinyali öldürüyor.
 Sınırlar: hayatta kalma yanlılığı (bugün listelenenler), TMS 29 dönemi, erişim tarihi yasal süreden. Gerçek KAP zaman damgası sinyali hem keskinleştirir hem öne çeker.
 **Hüküm:** BIST'te uygulanabilir ilk hisse seçimi sinyali. Aylık canlı liste + ileri defter (scripts/sue_canli.py, .github/workflows/sue.yml) ile gerçek-zamanlı doğrulanacak; geçmiş sonucu ileri defterde tekrar etmeden "kanıtlanmış kazanç" sayılmaz.
+
+## F19 — Kâr sürprizi × fiyat momentumu birleşimi (veri görülmeden yazıldı; sicil F19-SUE-MOM)
+- Gerekçe: Chan–Jegadeesh–Lakonishok (1996): kâr sürprizi ve fiyat momentumu ayrı bilgi taşır; ikisi birlikte daha güçlü. GPT III (zayıf sinyal birleşimi).
+  F11'de gelişen piyasa momentumu güçlü (t 7,1), F10'da Türkiye JKP momentumu zayıftı → katkı belirsiz, test edilmeli.
+- Kural: her ay sonu F18'in üst SUE üçte biri içinde, 12-1 ay momentumu (t−12 → t−1 kapanış getirisi; en az 12 ay fiyat) o ayın
+  geçerli evren medyanının üstünde olanlar, eşit ağırlık. Maliyet devir × %0,3.
+- Birincil ölçü: D19 = birleşik portföy − F18 üst üçte bir portföyü (ikisi de maliyet sonrası), aynı aylar. Doğrulayıcı: ort > 0, NW t (6), tek yönlü, LORD++.
+- Rapor: birleşik − evren, yıllar, ortalama hisse sayısı. Dönem 2016-01 – 2026-10 (momentum için en az 12 ay fiyatı olmayanlar o ay dışarıda;
+  F18 portföyü de aynı hisse kümesinde yeniden hesaplanır ki fark yalnız momentum filtresinden gelsin).
