@@ -663,3 +663,11 @@ Ancak arşiv boşlukları nedeniyle hayatta kalma yanlılığı **tamamen ölç�
 **Piyasa değeri ağırlıklı toplam getiri evreni** (düzeltilmiş kapanış, temettü dahil): yıllık %36,2; eşit ağırlık evren %54,4; üst üçte bir (brüt) %64,7.
 Üst − piyasa değeri ağırlıklı: %1,79/ay brüt (t 3,0). XU100 fiyat endeksi kıyasının yerine bu kullanılmalı; ancak evren hâlâ büyük ölçüde hayatta kalanlardan oluşuyor.
 Sektör eşleştirmesi: güncel sayfa HTML'inde sektör alanı ayrıştırılmadı (açık iş). X2 (ICIO) verisi alınamadı (OECD 403); FIGARO denemesi ayrı görevde.
+
+### X2 verisi — Eurostat FIGARO alındı (2 Aralık 2026 akşam)
+OECD ICIO yerine Eurostat FIGARO endüstri × endüstri tabloları (açık API, 2026 sürümü) Türkiye satıcılı dilimler: 2010, 2015, 2019 yapı yılları
+(scripts/tarihsel/figaro_veri.py → scripts/kazanc/figaro_baglar.py → data/kazanc/figaro_tr_baglar.csv; 64 Türk sektörü, yabancı alıcı ülke-sektör/nihai talep payları ≥ %0,1).
+Yabancıya giden çıktı payı (2019): deniz taşımacılığı %63, motorlu taşıt %55, diğer ulaşım aracı %49, elektrikli teçhizat %46, makine %44; sektör medyanı %5,8.
+Sınırlılık (GPT sürüm uyarısı): tablolar 2026 sürümü, geçmiş yılların revize değerleri; test ayı için ≥3 yıl gecikmeli yapı yılı kullanılacak.
+**Bilinçli karar:** X2 ön kaydı ve testi bu akşam yazılmadı. GPT ilk otonom araştırma oturumunun yönünün etkilenmemesini istedi; veri hazır,
+X2'yi sürdürüp sürdürmemek otonom oturumun kendi kararı (diğer açık işlerle birlikte).
