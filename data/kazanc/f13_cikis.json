@@ -1,0 +1,35 @@
+{
+ "n": 135,
+ "R0": {
+  "n": 135,
+  "ort_%": 8.0,
+  "medyan_%": 9.6,
+  "zararli_%": 11.1
+ },
+ "R1": {
+  "n": 135,
+  "ort_%": 65.5,
+  "medyan_%": 44.3,
+  "zararli_%": 16.3
+ },
+ "R1b": {
+  "n": 135,
+  "ort_%": 58.2,
+  "medyan_%": 31.3,
+  "zararli_%": 22.2
+ },
+ "R5": {
+  "n": 135,
+  "ort_%": 35.2,
+  "medyan_%": 52.5,
+  "zararli_%": 19.3
+ },
+ "R10": {
+  "n": 135,
+  "ort_%": 54.4,
+  "medyan_%": 37.5,
+  "zararli_%": 25.2
+ },
+ "R1b_taban_kilidine_takilan_arz": 42,
+ "R1_eksi_R1b_ort_puan": 7.32
+}

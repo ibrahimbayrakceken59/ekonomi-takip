@@ -30,7 +30,7 @@ jobs:
       - name: Önceki defter
         run: scripts/veri_koruma.sh getir sue-veri data/sue
       - run: |
-          if [ "${{ github.event.schedule }}" = "10 4 * * 1,4" ] || [ "${{ github.event_name }}" = "push" ]; then python scripts/sue_canli.py --gozlem; else python scripts/sue_canli.py; fi
+          if [ "${{ github.event.schedule }}" = "10 4 * * 1,4" ]; then python scripts/sue_canli.py --gozlem; else python scripts/sue_canli.py; fi
       - name: sue-veri dalına yaz
         run: |
           scripts/veri_koruma.sh denetle sue-veri data/sue

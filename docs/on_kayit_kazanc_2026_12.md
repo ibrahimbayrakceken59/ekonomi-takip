@@ -448,3 +448,50 @@ yeni liste uç noktası 405. Otomatik istemciye kapalı → aşılmadı.
 Yerine: canlı iş haftada iki kez (pazartesi/perşembe) yalnız cari yılı tarar ve her çeyreğin İş Yatırım'da **ilk göründüğü günü** data/sue/ilk_gorulme.csv'ye yazar.
 Bu ileriye dönük gerçek erişim tarihi; 2–3 raporlama dönemi birikince "yasal süre yerine ilk görülmede gir" kuralı ayrı ön kayıtla test edilecek
 (gecikme tanısı erken girişin değerli olduğunu gösteriyor).
+
+## GPT bağımsız kod denetimi (2 Aralık 2026) — düzeltmeler ve etkileri
+Orijinal F18 sicil kaydı değiştirilmedi; düzeltilmiş sürümler ayrı hesaplandı (scripts/kazanc/f18_duzeltme.py → data/kazanc/f18_denetim.json).
+| Sürüm | Üst − evren (aylık) | t | Uzun-kısa | Aylık maliyet | Pozitif yıl |
+|---|---|---|---|---|---|
+| 0 Orijinal | %0,644 | 4,80 | %1,147 | %0,116 | 11/11 |
+| 1 Gelecek getiri koşulu kaldırıldı (evren yalnız t fiyatıyla) | %0,644 | 4,80 | %1,147 | %0,116 | 11/11 |
+| 2 + çeyrek ardışıklığı denetimi (eksik ara çeyrekte SUE yok; 70 gözlem düştü) | %0,648 | 4,77 | %1,184 | %0,116 | 11/11 |
+| 3 + sürüklenen ağırlıkla gerçek devir, kısa bacak ayrı | **%0,624** | **4,59** | %1,132 | %0,140 | 11/11 |
+| 3 + aylık getiriler ±%50 kırpıldı | %0,541 | 4,44 | %1,026 | %0,138 | 11/11 |
+| 3 + −%80 altı aylar eksik sayıldı | %0,614 | 4,47 | %1,109 | %0,140 | 10/11 |
+- Sızıntı (I): kod hatası gerçekti ama bu örneklemde etkisi sıfır: veri yalnız bugün listelenen hisseleri içerdiği için gelecek ayı eksik hiçbir hisse yok
+  (eksik getiri sayısı 0; −%30 ve −%100 senaryoları aynı sonucu verdi). Asıl risk sızıntı değil **hayatta kalma yanlılığı**: borsadan çıkanlar veride hiç yok.
+  Başabaş hesabı: üst üçte bir ~127 hisse; yılda tam kayıpla çıkan her hisse farkı ~%0,066/ay düşürür → avantajı silmek için üst üçte birde yılda ~9 hissenin
+  %100 kaybetmesi gerekir. BIST'te borsadan çıkışlar çoğunlukla birleşme/pay alımı (prim) ile olduğundan bu olası görünmüyor; yine de borsadan çıkanların
+  listesiyle doğrudan ölçülmeli (açık iş).
+- Eksik çeyrek (II): düzeltildi; etkisi önemsiz (+0,004 puan).
+- Devir maliyeti (III): gerçek devir maliyeti %0,116'dan %0,140'a çıktı; fark %0,62'ye indi, t 4,6.
+- Bağımlılığa dayanıklı denetim (IX): online Bonferroni (α·γ_j; her bağımlılık yapısında aile bazlı hata ≤ %5) eşikleriyle F13 (2,5e-3), F15 (4,6e-4),
+  F17b (2,8e-4), F18 (2,5e-4) dört keşfin dördü de geçer. Daha sert sınama: o güne kadar taranan 16.185 hipotezin tamamına klasik Bonferroni uygulansa
+  F18 (düzeltilmiş p 2,2e-6 × 16.185 = 0,036) ve F17b yine geçer; F13 ve F15 geçmez (onlar tarama ailesinden değil, ayrı ön kayıtlı tek testler).
+- Mutlak kıyas (XII.9; scripts/kazanc/f18_kiyas.py): 126 ayda yıllık üst üçte bir %62,2, eşit ağırlık evren %51,0, XU100 (fiyat endeksi, temettüsüz) %28,7,
+  mevduat (brüt) %27,6. Mevduata göre Sharpe: üst 0,86, evren 0,65, XU100 0,16. Beta 0,99; XU100'e göre alfa %2,1/ay (t 4,2). Mevduatı 7/11 yıl, XU100'ü 9/11 yıl geçti.
+  En büyük düşüş (aylık) üst −%41, XU100 −%26. **Uyarı:** evren−XU100 farkının (yılda ~22 puan) büyük kısmı hayatta kalma yanlılığı ve küçük şirket
+  etkisidir; anlamlı ölçü üst − evren (%0,62/ay ≈ yılda ~7,7 puan), mutlak rakamlar değil.
+- TRHOL (V): SUE 122. Tera Finansal Yatırımlar Holding 2026 Ç2'de 4,53 milyar TL çeyreklik net kâr açıkladı (Ç1: 31 milyon; geçen yıl Ç2 zarar),
+  esas faaliyet kârı ise −36,5 milyon TL; özkaynak çeyrekte ~%2.061 arttı. Yani faaliyet dışı, tek seferlik bir kalem (büyük olasılıkla grup içi
+  pay/değerleme işlemi). Ayrıca geçmiş çeyrek farklarının oynaklığı çok küçük (on milyonlar) → payda küçük. Sinyal burada ekonomik iyileşmeyi değil
+  muhasebe olayını ölçüyor. Hisse çıkarılmadı; bu bulgu VI'daki "faaliyet kârı sürprizi" hipotezinin gerekçesi. KAP açıklaması 7 Ağustos'tu;
+  F18'in varsaydığı erişim 20 Ağustos → varsayım ihtiyatlı.
+- F13 satış kuralı (VIII; scripts/kazanc/f13_cikis.py, sicil değişmez): n 135 (2023–2026), maliyet sonrası.
+  | Kural | Ort. | Medyan | Zararlı |
+  |---|---|---|---|
+  | R0 ilk gün kapanışı | %8,0 | %9,6 | %11 |
+  | R1 tavan olmayan ilk günün kapanışı (orijinal; aynı kapanışta satış varsayımı) | %65,5 | %44,3 | %16 |
+  | R1b ertesi gün kapanışı, taban kilidinde bekle | **%58,2** | %31,3 | %22 |
+  | R5 sabit 5. gün | %35,2 | %52,5 | %19 |
+  | R10 sabit 10. gün | %54,4 | %37,5 | %25 |
+  Düzeltme: F13'teki %65 **ilk gün getirisi değil**, tavan serisi bitene kadar tutmanın getirisidir; ilk gün getirisi ortalama %8. Gerçekleştirilebilir
+  R1b, R1'den ortalama 7,3 puan düşük; 42 arzda ertesi gün taban kilidine takılındı. Kişi başı yıllık kazanç tahminleri R1b ile ~%11 aşağı çekilmeli.
+  Gün içi veriyle "tavan bozulduğu an sat" kuralı veri olmadığından test edilemedi.
+- F15 (VIII): talep yoğunluğu tahsisten sonra öğrenilir → katılım kararında kullanılamaz. Ekonomik kullanımı: tahsis sonrası tutma süresi/risk değerlendirmesi.
+  "Yüksek talepte daha uzun tut" ayrı bir hipotezdir, henüz test edilmedi.
+- Canlı defter (IV): scripts/sue_canli.py sürüm 2. Ay sonu karar, sabitlenmiş evren (evren_v2.csv), ay sonu → ay sonu getiri (tarihsel ile aynı) ve ayrıca
+  liste günü kapanışından gerçekleştirilebilir getiri, sürüklenen ağırlıkla maliyet, eksik fiyat sayımı + −%100 duyarlılığı, tarih sıralı fiyat,
+  aynı ay için tekrar yazmama, kâr sürümleri (kar_surum.csv). 2 Aralık listesi (listeler.csv, sürüm 1) değiştirilmeden korunuyor.
+  Telegram ifadesi: "doğrulamak amacıyla izliyor; henüz doğrulama sonucu yok". Sahte ağ verisiyle uçtan uca test edildi (tekrar çalıştırma korundu).
