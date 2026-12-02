@@ -365,3 +365,15 @@ eklendi (katılım sonucu ilan edilince sınıf ve tarihsel beklenti gönderilir
 ## F17b — Kâr sürprizi gelişen piyasalarda (bağımsız örnek; değerlere bakılmadan yazıldı; sicil F17b-SUE-EM)
 - JKP "emerging" niq_su, sınırlı değer ağırlıklı, 2010–2025, ortalama > 0, NW t, LORD++ sıra 5. Not: gelişen grup Türkiye'yi küçük
   ağırlıkla içerir (tam bağımsız değil). F11'de "kâr büyümesi" teması (niq_su içerir) zaten geçmişti; bu test tek faktörü sınar.
+
+## F17b sonucu — **üçüncü LORD++ keşfi** (test 5: p ≈ 1e-9 ≤ α 0,0009)
+Gelişen piyasalar kâr sürprizi (niq_su) 2010–2025: aylık %0,46, t 6,0. Mekanizma gelişen piyasalarda sağlam; Türkiye'deki eşik altı
+sonuç (t 2,44) bununla tutarlı. Uygulama için hisse bazında KAP çeyreklik kâr verisi + fiyat gerekir (bir sonraki veri işi).
+
+## F16 sonucu — geçmedi (test 6)
+**Sapma:** Nasdaq kaynağı Nasdaq dışı ETF'lerin temettü geçmişini vermiyor; ön kayıttaki toplam getiri yerine fiyat getirisi kullanıldı,
+temettü farkı için ±1,5 puan/yıl duyarlılık uygulandı. 2016-12 – 2026-11 (119 ay): (EEMO+EMGF)/2 − EEM aylık −%0,085, t −0,49
+(duyarlılık bandında t −1,2 … +0,23); p 0,687. Tek tek: EEMO −%0,21/ay, EMGF +%0,04, EEMV −%0,20.
+Yıllık fiyat getirisi: EEM %5,5, EEMO %2,0, EMGF %6,1, EEMV %3,8. En büyük düşüş: EEM −%38, EEMO −%49, EMGF −%35, EEMV −%27.
+**Hüküm:** F11'deki uzun-kısa faktör primi, yalnız alım yapan ETF'lerle yatırımcıya ulaşmamış. EEMV risk azaltımı sağlıyor (oynaklık
+%12 vs %17, düşüş −%27 vs −%38) ama getiriden fedakârlıkla.
