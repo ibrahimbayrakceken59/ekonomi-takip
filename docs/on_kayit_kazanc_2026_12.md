@@ -430,3 +430,8 @@ Sınırlar: hayatta kalma yanlılığı (bugün listelenenler), TMS 29 dönemi, 
 - Birincil ölçü: D19 = birleşik portföy − F18 üst üçte bir portföyü (ikisi de maliyet sonrası), aynı aylar. Doğrulayıcı: ort > 0, NW t (6), tek yönlü, LORD++.
 - Rapor: birleşik − evren, yıllar, ortalama hisse sayısı. Dönem 2016-01 – 2026-10 (momentum için en az 12 ay fiyatı olmayanlar o ay dışarıda;
   F18 portföyü de aynı hisse kümesinde yeniden hesaplanır ki fark yalnız momentum filtresinden gelsin).
+
+### F19 sonucu (2 Aralık 2026) — GEÇMEDİ (LORD++ sıra 8, α 0,0036; p 0,089)
+Birleşik (SUE üst üçte bir ∩ momentum > medyan, ort. 76 hisse) − F18 portföyü: +%0,21/ay, t 1,35. Birleşik − evren %0,85/ay (t 3,75), F18 − evren aynı kümede %0,64.
+Yıllık fark işareti 6/11 pozitif. **Hüküm:** momentum filtresi ortalamada biraz ekliyor ama kanıt yetersiz; canlı liste F18 kuralında kalır.
+Momentum, canlı mesajda yalnız bilgi sütunu olarak gösterilmez (kanıtsız katman eklenmez).
