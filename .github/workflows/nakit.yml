@@ -1,0 +1,40 @@
+name: Nakit aylik karsilastirma
+on:
+  schedule:
+    - cron: "20 6 2 * *"       # her ayın 2si 09:20 TSİ
+  push:
+    branches: [main]
+    paths: ["scripts/nakit_aylik.py", ".github/workflows/nakit.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nakit
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+      PYTHONPATH: src
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Önceki defter
+        run: scripts/veri_koruma.sh getir nakit-veri data/nakit
+      - run: python scripts/nakit_aylik.py
+      - name: nakit-veri dalına yaz
+        run: |
+          scripts/veri_koruma.sh denetle nakit-veri data/nakit
+          cp -r data/nakit /tmp/nk
+          git config user.name "nakit-bot"; git config user.email "nakit-bot@users.noreply.github.com"
+          git checkout -q --orphan nv && git rm -rq --cached . && git clean -fdxq
+          mkdir -p data && cp -r /tmp/nk data/nakit && git add -f data/nakit && git commit -qm "Nakit $(date +%F)"
+          git push -f origin nv:nakit-veri
