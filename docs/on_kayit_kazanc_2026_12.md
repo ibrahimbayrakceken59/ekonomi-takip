@@ -352,3 +352,10 @@ eklendi (katılım sonucu ilan edilince sınıf ve tarihsel beklenti gönderilir
 - Ölçüt: aylık toplam getiri farkı (portföy − EEM), USD; tek yönlü NW t (6 gecikme); LORD++ sıra 4. Masraf oranları fiyata gömülü;
   al-tut stratejisi olduğu için işlem maliyeti bir kez (giriş/çıkış) ve ihmal edilebilir. Türk yatırımcı için kur çevrimi ve vergi ayrıca not edilir.
 - Sınır: ~10 yıl → güç düşük; tek yönlü t ≈ 2,8 gerekir.
+
+## F17 — Türkiye'de kâr sürprizi (literatür önceliği; 2010+ değerleri görülmeden yazıldı; sicil F17-SUE)
+- Gerekçe: Sabancı CEF (Atılgan) raporunda Borsa İstanbul'da çoklu test sonrası en sağlam değişken standartlaştırılmış kâr sürprizi.
+  F10 taramasında (keşif 1990–2009, FDR) seçilmedi; 2010 sonrası değerine bakılmadı.
+- Veri: JKP Türkiye, niq_su (çeyreklik net kâr sürprizi), aylık, sınırlı değer ağırlıklı, USD, maliyetsiz uzun-kısa.
+- Doğrulayıcı H: 2010-01 – 2025-12 ortalama > 0, NW t (6), tek yönlü, LORD++ sıra 5. Rapor: uzun bacak (üst tercil − tercil ortalaması), eşit ağırlıklı sürüm, saleq_su.
+- Not: açığa satış gerektirir (sermaye kısıtı kaldırıldı); maliyetsiz olduğu için başa baş maliyet raporlanır.
