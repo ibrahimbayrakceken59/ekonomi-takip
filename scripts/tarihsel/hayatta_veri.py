@@ -30,7 +30,8 @@ if not os.path.exists(f"{O}/evren_arsiv.csv"):
     pd.DataFrame(satir).to_csv(f"{O}/evren_arsiv.csv", index=False)
     h = requests.get("https://" + SAYFA, headers=UA, timeout=60).text; open(f"{O}/guncel.html", "w").write(h[:600000])
 A = pd.read_csv(f"{O}/evren_arsiv.csv")
-guncel = set(open("sonuc/sue/kodlar.txt").read().split())
+guncel = set(open("sonuc/sue/kodlar.txt").read().split()) if os.path.exists("sonuc/sue/kodlar.txt") else \
+    set(re.findall(r'hisse=([A-Z0-9]{3,6})', requests.get("https://" + SAYFA, headers=UA, timeout=60).text))
 cikan = sorted(set(A.kod) - guncel)
 json.dump({"arsiv_kopya": int(A.ts.nunique()), "arsiv_kod": int(A.kod.nunique()), "guncel": len(guncel), "cikan_aday": len(cikan),
            "yillik_kod_sayisi": {str(k)[:4]: int(v) for k, v in A.groupby(A.ts.astype(str).str[:4]).kod.nunique().items()}},

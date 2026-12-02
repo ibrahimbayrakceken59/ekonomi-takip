@@ -5,10 +5,14 @@ on:
       betik:
         description: "scripts/tarihsel altındaki betik adı (uzantısız)"
         required: true
+      grup:
+        description: "paralel çalışma grubu (boş = ana grup, tarihsel-sonuc dalı; dolu = tarihsel-sonuc-<grup> dalı)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
-  group: tarihsel
+  group: tarihsel${{ github.event.inputs.grup && format('-{0}', github.event.inputs.grup) || '' }}
   cancel-in-progress: false
 jobs:
   calis:
@@ -20,9 +24,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests six pandas numpy scipy statsmodels lxml openpyxl pyarrow "kaggle>=1.8.0"
+      - run: pip install openassetpricing || echo "openassetpricing kurulamadı"
       - name: Önceki sonuçları al
         run: |
-          KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh getir tarihsel-sonuc .
+          KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh getir tarihsel-sonuc${{ github.event.inputs.grup && format('-{0}', github.event.inputs.grup) || '' }} .
       - run: python scripts/tarihsel/${{ github.event.inputs.betik }}.py
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -34,10 +39,10 @@ jobs:
       - name: tarihsel-sonuc dalına yaz
         if: always()
         run: |
-          KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh denetle tarihsel-sonuc .
+          KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh denetle tarihsel-sonuc${{ github.event.inputs.grup && format('-{0}', github.event.inputs.grup) || '' }} .
           cp -r sonuc /tmp/sonuc
           rm -rf /tmp/sonuc/sonuc /tmp/sonuc/src; find /tmp/sonuc -name __pycache__ -prune -exec rm -rf {} +
           git config user.name "tarihsel-bot"; git config user.email "tarihsel-bot@users.noreply.github.com"
           git checkout -q --orphan ts && git rm -rq --cached . && git clean -fdxq
           cp -r /tmp/sonuc/. . && git add -f . && git commit -qm "${{ github.event.inputs.betik }} $(date -u +%FT%H:%MZ)" || true
-          git push -f origin ts:tarihsel-sonuc
+          git push -f origin ts:tarihsel-sonuc${{ github.event.inputs.grup && format('-{0}', github.event.inputs.grup) || '' }}
