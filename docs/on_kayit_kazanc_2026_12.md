@@ -324,3 +324,11 @@ halka arz gölge defterinden otomatik izlenebilir.
   yakalanan karar Telegram'a bildirilir (aynı başlık bir kez). Nakit kaması yeniden açılırsa sistem haber verir.
 - **F14 ileriye dönük:** halka arz gölge işine satmama taahhüdü defteri eklendi (data/halkarz_golge/kilit.csv). Tohum: bitişi
   2026-12-02 sonrasında olan 37 arz; yeni arzlar sayfadan otomatik eklenir. Bitişten 5 gün önce bilgi, 35 gün sonra CAR işlenir.
+
+## F15 — Halka arzda talep yoğunluğu (Claude önerisi; özellik–getiri ilişkisine bakılmadan yazıldı; sicil F15-TALEP)
+- Mekanizma: eşit dağıtımda talep/arz oranı yükseldikçe ilk günlerde karşılanmamış talep büyür → tavan serisi uzar.
+- Ölçü (işlem öncesi bilinir): talep yoğunluğu = bireysel katılımcı sayısı / halka arz büyüklüğü (TL). Katılımcı sayısı sonuç ilanında,
+  ilk işlem gününden önce açıklanır.
+- Doğrulayıcı H: 2023-01-01 – 2026-11-30 eşit dağıtımlı arzlarda log(talep yoğunluğu) ile R1 arasında Spearman korelasyonu > 0;
+  permütasyon testi (5000), tek yönlü p, LORD++ (sıra 3). Rapor: yoğunluk üçte birliklerine göre R1 ortalaması/medyanı ve zarar oranı;
+  karar değeri = en düşük üçte biri atlamanın ortalama getiriye etkisi.
