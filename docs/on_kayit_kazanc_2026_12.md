@@ -562,3 +562,14 @@ Canlı defter sürüm 2 ilk çalışma (2.12.2026, karar 30.11.2026): 541 hisse,
 - **Öncelik:** ekonomik ağlar (X2 tedarik zinciri/girdi-çıktı yayılımı, X7 dış ticaret ve ürün fiyatlarından şirket performansı tahmini) bir sonraki
   ön kayıtlı araştırma hattı. F22 sürüyor; ölçüt "faaliyet kârı daha iyi gösterge mi" değil, "piyasa hangi bilgiyi ne kadar geç fiyatlıyor".
 - Yeni altyapı yok: mevcut sicil, hakem, canlı gölge kayıt ve veri işleriyle ilerlenir. Başarı ölçütü değişmedi: gerçekleştirilebilir, maliyet ve risk sonrası kazanç.
+Dış kaynak taraması, ikinci tur (küresel, başarısızlar dahil):
+- **Open Source Asset Pricing (Chen–Zimmermann; Federal Reserve/Köln):** 319 karakteristik, 205 tahminci için ABD aylık uzun-kısa getirileri ve kod,
+  ücretsiz; orijinal makalelerde anlamlı olan 180 tahmincinin %98'i yeniden üretilmiş. Bizde olmayan yetenek: yayın tarihi bilinen yüzlerce
+  mekanizmanın yayın sonrası davranışı → hangi mekanizma ailelerinin yayından sonra yaşadığını ölçmek (F7'deki "yayın sonrası çöküş"ün sistematik
+  sürümü) ve üretici arenası (F12) için hazır, belgeli bir "literatür kolu" kütüphanesi. Veri ABD; mekanizma araştırılabilirliği küresel kapsam ilkesine uygun.
+- **Müşteri momentumu, bağımsız tekrarlar:** Cohen–Frazzini (2008) ABD 1981–2004; 2004 sonrası örneklem dışı tekrar etkinin küçüldüğünü ve
+  anlamlılığını yitirdiğini buluyor (arXiv 2301.11394). Shahrur–Becker–Rosenfeld (2010) 22 gelişmiş ülkede ABD girdi-çıktı tablolarıyla
+  sektör düzeyinde müşteri→tedarikçi öncülüğü buluyor; etki küçük tedarikçilerde güçlü, en büyüklerde anlamsız. Albuquerque–Ramadorai–Watugala
+  43 ülkede ticari kredi bağlarıyla ülkeler arası tahmin edilebilirlik buluyor. **Çıkarım (X2 ön kaydı için):** ABD'de büyük şirketlerde yayın sonrası
+  zayıflamış; beklenti sınırlı dikkat alan küçük piyasa/küçük tedarikçi tarafında (BIST bu tanıma uyuyor). Test bu yüzden sektör düzeyinde
+  ve ülkeler arası kurulacak (ICIO 2025, Türkiye'nin yabancı müşteri sektörleri).
