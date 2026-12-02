@@ -435,3 +435,9 @@ Sınırlar: hayatta kalma yanlılığı (bugün listelenenler), TMS 29 dönemi, 
 Birleşik (SUE üst üçte bir ∩ momentum > medyan, ort. 76 hisse) − F18 portföyü: +%0,21/ay, t 1,35. Birleşik − evren %0,85/ay (t 3,75), F18 − evren aynı kümede %0,64.
 Yıllık fark işareti 6/11 pozitif. **Hüküm:** momentum filtresi ortalamada biraz ekliyor ama kanıt yetersiz; canlı liste F18 kuralında kalır.
 Momentum, canlı mesajda yalnız bilgi sütunu olarak gösterilmez (kanıtsız katman eklenmez).
+
+## Kâr sürprizi — canlı aylık liste (2 Aralık 2026'dan beri)
+.github/workflows/sue.yml, her ayın 1'i: İş Yatırım'dan son 2 yılın kârları güncellenir (tarihsel tohum data/kazanc/sue_kar_tohum.csv), F18 kuralıyla
+üst üçte bir listesi sue-veri dalına (data/sue/listeler.csv) yazılır, önceki listenin bir aylık getirisi evrene karşı defter.csv'ye işlenir, Telegram'a gider.
+İlk çalışma (2.12.2026): 541 geçerli hisse, üst üçte bir 181 hisse. bekçi izliyor (33 gün).
+KAP açıklama zaman damgası için otomatik erişim yoklaması otomatik güvenlik denetiminden izin almadı; aşılmadı. Erişim tarihleri yasal süreye göre kalır.
