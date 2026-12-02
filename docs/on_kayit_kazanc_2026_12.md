@@ -544,3 +544,4 @@ Brent Δ(t) → XU100 USD (t+1) eğimi +0,053 (t 1,32): beklenen negatif yönün
   (teyitsiz), eşit ağırlık, sonraki ay getirisi farkı, maliyetli. Doğrulayıcı: ort > 0, NW t (6), tek yönlü, LORD++. Dönem 2016-01 – 2026-10.
 - Rapor (keşif, karar değiştirmez): SUE_faal tek başına üst üçte bir − evren; satış ve brüt kâr sürprizleri tek başına; faaliyet nakit akışı ile teyit (X6).
 - Açık beklenti yok: "teyitsiz" grubun daha çok kazandırması (piyasanın tek seferlik kârı geç fiyatlaması) da mümkün; test tek yönlü olduğu için o durumda geçmez.
+Canlı defter sürüm 2 ilk çalışma (2.12.2026, karar 30.11.2026): 541 hisse, üst üçte bir 181; sürüm 1 listesiyle aynı 181 hisse. listeler.csv (sürüm 1) korunuyor.
