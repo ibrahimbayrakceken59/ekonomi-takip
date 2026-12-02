@@ -1,0 +1,122 @@
+{
+ "test": 41,
+ "surpriz_sayisi": 11,
+ "en_surpriz": [
+  {
+   "id": "A1-FR",
+   "alan": "fiziksel urun fiyati",
+   "onsel": 0.5,
+   "sonsal": 0.25,
+   "degisim": 0.25
+  },
+  {
+   "id": "A1-WA",
+   "alan": "fiziksel urun fiyati",
+   "onsel": 0.25,
+   "sonsal": 0.5,
+   "degisim": 0.25
+  },
+  {
+   "id": "RG",
+   "alan": "mevzuat",
+   "onsel": 0.5,
+   "sonsal": 0.25,
+   "degisim": 0.25
+  },
+  {
+   "id": "F14-LOCKUP",
+   "alan": "piyasa yapisi",
+   "onsel": 0.75,
+   "sonsal": 0.5,
+   "degisim": 0.25
+  },
+  {
+   "id": "F13-IPO",
+   "alan": "piyasa yapisi",
+   "onsel": 0.5,
+   "sonsal": 0.75,
+   "degisim": 0.25
+  },
+  {
+   "id": "H10a",
+   "alan": "hisse kesiti",
+   "onsel": 0.5,
+   "sonsal": 0.25,
+   "degisim": 0.25
+  }
+ ],
+ "ucb1_sirasi": [
+  {
+   "alan": "katalog K (hiç denenmedi)",
+   "ziyaret": 0,
+   "odul": 0,
+   "gecen": 0,
+   "ucb1": Infinity
+  },
+  {
+   "alan": "arastirma meta",
+   "ziyaret": 1,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 3.725
+  },
+  {
+   "alan": "makro tahmin",
+   "ziyaret": 1,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 3.725
+  },
+  {
+   "alan": "mevzuat",
+   "ziyaret": 1,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 3.725
+  },
+  {
+   "alan": "tuketici talebi",
+   "ziyaret": 1,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 3.725
+  },
+  {
+   "alan": "piyasa yapisi",
+   "ziyaret": 3,
+   "odul": 2,
+   "gecen": 2,
+   "ucb1": 2.24
+  },
+  {
+   "alan": "coklu varlik kesiti",
+   "ziyaret": 3,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 1.907
+  },
+  {
+   "alan": "fiziksel urun fiyati",
+   "ziyaret": 10,
+   "odul": 2,
+   "gecen": 7,
+   "ucb1": 1.062
+  },
+  {
+   "alan": "finansal piyasa zamanlama",
+   "ziyaret": 9,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 1.02
+  },
+  {
+   "alan": "hisse kesiti",
+   "ziyaret": 12,
+   "odul": 1,
+   "gecen": 3,
+   "ucb1": 0.87
+  }
+ ],
+ "kalibrasyon_brier": null,
+ "on_inancli_test": 0
+}

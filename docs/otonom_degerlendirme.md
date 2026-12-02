@@ -44,3 +44,15 @@ oturumlar (Claude), veri işleri (Actions). Eksikti: (a) ders hafızası (mekani
   modeli kolu; sürekli çalışan ajan (gerekmiyor). Actions dakikaları özel depoda sınırlı olabilir; ağır işler sırayla.
 - **Kısıt:** otomatik güvenlik denetimi bazı işlemleri (bazı veri kaynakları, yinelenen otonom görev oluşturma) insan onayına bağlıyor; bu doğru bir
   güvence ve döngünün içinde kalır.
+
+## 6. AutoDiscovery (Allen AI) — kod incelemesi ve küçük deney (2 Aralık 2026)
+Kod: `src/beliefs.py` dil modelinden deney öncesi ve sonrası çoklu inanç örnekleri alır → Beta dağılımı; `mcts_utils.get_self_value` inanç değişimi ≥ 0,2
+(ve/veya KL ölçeği) ise "sürpriz" sayar; `mcts.py` UCB1 ve aşamalı genişletmeyle sürpriz üreten dallara daha çok deney ayırır; `deduplication.py` tekrarları ayıklar.
+Depoda lisans dosyası yok → kod alınmadı, yöntem `scripts/donmus/surpriz.py` olarak yeniden yazıldı.
+**Deney (dil modeli inancı yerine nesnel önsel: aynı alandaki önceki sonuçlar):** 41 sonuçlanmış kayıtta 11 "sürpriz". Ancak sürprizlerin neredeyse tamamı
+bir alandaki ilk ya da ikinci deneme (önsel 0,5 → 0,25/0,75). **Bulgu:** nesnel taban-oran önseli zayıf; sürpriz ödülü fiilen "yenilik bonusu"na indirgeniyor.
+AutoDiscovery'nin gücü bilgili önselden (modelin deney öncesi inancı) geliyor. Sonuç: protokole `on_inanc` / `on_etki` zorunluluğu eklendi; her testten
+önce araştırmacının tahmini kaydedilir → gerçek sürpriz ve araştırmacının kalibrasyonu (Brier) ölçülür ("kendi hatasını tespit" ölçütü).
+UCB1 sıralaması (girdi, karar değil): hiç denenmemiş katalog K (beklenti–gerçekleşme farkı) > tek denemeli alanlar (mevzuat, makro tahmin, tüketici talebi,
+meta) > piyasa yapısı > çoklu varlık > fiziksel ürün fiyatları > zamanlama > hisse kesiti en son. Yön denetimiyle aynı sonuç: hisse kesitinden uzaklaş.
+Fark: UCB keşfi, yön denetimi beklenen değeri (fiziksel fiyatlarda 10'da 7) öne çıkarıyor — ikisi birlikte okunur.

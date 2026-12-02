@@ -12,7 +12,7 @@ maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir bi�
 - Başarı beyanla değil ölçümle kabul edilir (`scripts/donmus/olcum.py`).
 
 ## Oturum adımları
-1. **Durum oku:** `docs/yon_denetimi.md` (önce `python scripts/donmus/yon_denetimi.py` çalıştır), `data/kazanc/dersler.jsonl`,
+1. **Durum oku:** `docs/yon_denetimi.md` (önce `python scripts/donmus/yon_denetimi.py` ve `python scripts/donmus/surpriz.py` çalıştır), `data/kazanc/dersler.jsonl`,
    en son `docs/elestiri/*.md` (açık maddeler zorunlu girdi), son `docs/oturumlar/*.md`, katalog, canlı defterler (sue-veri, halkarz-veri, nakit-veri).
 2. **Yön seç ve gerekçelendir** (yazılı, oturum dosyasında):
    - Neden bu alan? Yön denetimindeki uyarılarla çelişiyorsa (yoğunlaşma, ölü bölge, veri kolaylığı yanlılığı) neden yine de?
@@ -21,12 +21,14 @@ maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir bi�
    - Seçenekler: mevcut araştırmayı derinleştir / yeni alana geç / dış kaynak incele / bekle (veri birikiyorsa). **Beklemek geçerli karardır.**
 3. **Özgünlük:** `python -c "import sys; sys.path.insert(0,'scripts/donmus'); import ozgunluk; print(ozgunluk.benzer('...'))"` ve aynı katalog
    mekanizma numarası kontrolü. Varyasyonsa ön kayıtta öncekinden farkı ve neden ayrı test olduğu yazılır.
-4. **Ön kayıt → veri → test → sicil** (mevcut hakem/motor; yeni altyapı yalnız zorunluysa ve gerekçesiyle). Her yeni sicil kaydı için
+4. **Önsel inanç:** doğrulayıcı testin sicil kaydına, veriye bakmadan önce `on_inanc` (geçme olasılığı, 0–1) ve `on_etki`
+   (beklenen etki büyüklüğü, birimiyle) alanlarını yaz. Sürpriz ve kalibrasyon (Brier) bundan ölçülür; tahmin etmekten kaçınma.
+5. **Ön kayıt → veri → test → sicil** (mevcut hakem/motor; yeni altyapı yalnız zorunluysa ve gerekçesiyle). Her yeni sicil kaydı için
    `data/kazanc/sicil_alan.csv`a alan/ülke/varlık/veri kaynağı/veri_hazırdı satırı eklenir (yön denetimi bunsuz kör kalır).
-5. **Kendi sonucunu eleştir:** alternatif açıklamalar (veri sızıntısı, hayatta kalma, maliyet, rejim, çoklu test), plasebo/gecikme tanıları.
-6. **Ders çıkar:** `data/kazanc/dersler.jsonl`'a ekle/güncelle — mekanizma inancı ile gerçekleştirme inancı ayrı; "kural" alanı sonraki
+6. **Kendi sonucunu eleştir:** alternatif açıklamalar (veri sızıntısı, hayatta kalma, maliyet, rejim, çoklu test), plasebo/gecikme tanıları.
+7. **Ders çıkar:** `data/kazanc/dersler.jsonl`'a ekle/güncelle — mekanizma inancı ile gerçekleştirme inancı ayrı; "kural" alanı sonraki
    oturumların davranışını değiştirecek somut bir cümle olmalı. Kayıt etmek öğrenmek değildir: kural yoksa ders yoktur.
-7. **Oturum raporu:** `docs/oturumlar/YYYY-MM-DD.md` (ön bilgi: `baslatan: zamanlayici|insan`, `yon`, `karar`, `sicil_kayitlari`), commit ve İbrahim'e
+8. **Oturum raporu:** `docs/oturumlar/YYYY-MM-DD.md` (ön bilgi: `baslatan: zamanlayici|insan`, `yon`, `karar`, `sicil_kayitlari`), commit ve İbrahim'e
    2–4 satırlık Türkçe özet (oturumun mesaj aracıyla; Telegram anahtarı yalnız GitHub'da olduğu için oturumdan kullanılmaz). Satisfice: geçerli bir sonuç (olumlu ya da olumsuz) elde edince dur.
 
 ## Kapsam ilkesi
