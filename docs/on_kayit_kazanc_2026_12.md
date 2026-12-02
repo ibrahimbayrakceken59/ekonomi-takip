@@ -527,3 +527,11 @@ Bulgular:
 - Veri: Brent aylık (FRED DCOILBRENTEU, ay sonu), XU100 USD bazında (a_xu100 / a_usdtry), dönem 2008-01 – 2026-10 (makalenin örneklemi dışında).
 - Ölçü: r_XU100USD(t+1) = a + b · Δlog Brent(t) regresyonunda b < 0, NW t (lag 6), tek yönlü, LORD++.
 - Rapor: işaret stratejisi (petrol önceki ay yükseldiyse mevduat, düştüyse BIST) maliyetli getirisi.
+
+### F20 sonucu — GEÇMEDİ (LORD++ sıra 9, α 0,0015; p 0,73)
+Ramazan günleri − diğer günler: −5,8 bp/gün (t −0,61); Ramazan'da oynaklık daha düşük değil (%1,79 vs %1,65). 19 Ramazan'ın 10'unda mevduat üstü.
+Örneklem dışında (2008–2026) etki yok; strateji mevduatın gerisinde.
+
+### F21 sonucu — GEÇMEDİ (LORD++ sıra 10, α 0,0013; p 0,91)
+Brent Δ(t) → XU100 USD (t+1) eğimi +0,053 (t 1,32): beklenen negatif yönün tersi. Petrol düşünce BIST, yükselince mevduat stratejisi log toplam 2,06
+(XU100 3,25, mevduat 3,34). Gecikmeli petrol bilgisi bu dönemde BIST'e yayılmıyor.

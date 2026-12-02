@@ -182,6 +182,16 @@ YENI = [  # Claude'un bağımsız önerdikleri
  ("Y11","E","Gelişen piyasa faktör bileşimine TR'den erişim (yurtdışı ETF) maliyeti","test edilmedi","17'nin uygulanabilirlik testi","17"),
  ("Y12","H","Faktörlerin Türkiye kriz aylarındaki davranışı (risk azaltıcı faktör var mı)","test edilmedi","JKP TR + kriz ayları (2001, 2018, 2021)","F10"),
 ]
+DIS = [  # dış kaynak taraması, 2 Aralık 2026 (GPT listesi) — kaynak not sütununda
+ ("X1","B","Kâr açıklama dönemi primi (açıklama ayında getiri yüksek)","test edilmedi","Frazzini–Lamont; Barber vd. BIST'te açıklama pencereleri yasal; ilk_gorulme birikince firma bazında","Quantpedia","İlk görülme tarihleri + aylık fiyat"),
+ ("X2","I","Sektör düzeyinde müşteri momentumu (girdi-çıktı bağları)","test edilmedi","Cohen–Frazzini (2008), Menzly–Ozbas; OECD ICIO 2025 (81 ülke × 50 sektör, ücretsiz) ile TR sektörlerinin yabancı müşteri sektörleri → BIST sektör endeksleri","AQR","ICIO 2025 + sektör ETF fiyatları + BIST sektör endeksleri"),
+ ("X3","D","Petrol fiyatı → BIST gecikmesi (ithalatçı ülke)","test edildi, desteklenmedi","F21: eğim +0,053 (beklenen negatif), t 1,32; 2008–2026","Quantpedia/QuantConnect","FRED Brent + XU100 + USD/TRY"),
+ ("X4","H","Ramazan etkisi (BIST 100)","test edildi, desteklenmedi","F20: fark −5,8 bp/gün, t −0,61 (2008–2026, örneklem dışı)","Quantpedia","XU100 günlük + Diyanet takvimi"),
+ ("X5","B","Esas faaliyet kârı / satış / brüt kâr sürprizi vs net kâr sürprizi","test edilmedi","GPT VI; TRHOL örneği (faaliyet dışı kâr SUE 122). İş Yatırım MaliTablo diğer kalem kodları; F18'den ayrı ön kayıt","GPT/denetim","İş Yatırım MaliTablo (satış, brüt kâr, esas faaliyet kârı)"),
+ ("X6","B","Kâr ve faaliyet nakit akışının birlikte iyileşmesi","test edilmedi","Tahakkuk + SUE etkileşimi; nakit akış kalemleri gerekli","GPT VI","İş Yatırım MaliTablo nakit akış tablosu"),
+ ("X7","I","Kâr sürprizinin önceden tahmini (dış ticaret, ürün fiyatı → sektör kârı)","test edilmedi","GPT X; Kore/Tayvan ihracat, ürün fiyatları → BIST sektör SUE dağılımı","GPT X","TÜİK/Comtrade dış ticaret + F18 SUE"),
+ ("X8","B","Anomali etkileşimi: SUE × küçük/az işlem gören/az takip edilen","test edilmedi","GPT VII; aynı örneklemde optimize edilmeden, ayrı ön kayıt","interactinganomalies (erişilemedi)/literatür","F18 verisi + hacim"),
+]
 with open("data/kazanc/mekanizma_katalogu.csv", "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
     w.writerow(["no", "grup", "mekanizma", "durum", "not_ve_en_ucuz_test", "onceki_deney", "avantaj_kaynagi", "neden_kapanmiyor", "gerekli_veri", "turkiyeden_erisim", "baslica_risk", "oneren", "iliski", "aciklama_duzeyi"])
@@ -190,6 +200,9 @@ with open("data/kazanc/mekanizma_katalogu.csv", "w", newline="", encoding="utf-8
     for no, g, ad, d, n, r in YENI:
         gg = list(G[g]); gg[2] = YENI_VERI[no]
         w.writerow([no, g, ad, d, n, r, *gg, "Claude", ILISKI.get(no, "bağımsız"), "veri sütunu kalem özel; diğerleri aile şablonu"])
+    for no, g, ad, d, n, kaynak, veri in DIS:
+        gg = list(G[g]); gg[2] = veri
+        w.writerow([no, g, ad, d, n, "—", *gg, "dış kaynak: " + kaynak, {"X5": "alt_mekanizma:21", "X6": "alt_mekanizma:23", "X8": "alt_mekanizma:19", "X2": "alt_mekanizma:185"}.get(no, "bağımsız"), "veri sütunu kalem özel"])
 from collections import Counter
-c = Counter(x[3] for x in M) + Counter(x[3] for x in YENI)
+c = Counter(x[3] for x in M) + Counter(x[3] for x in YENI) + Counter(x[3] for x in DIS)
 print(len(M), len(YENI), dict(c))
