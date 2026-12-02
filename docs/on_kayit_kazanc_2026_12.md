@@ -332,3 +332,14 @@ halka arz gölge defterinden otomatik izlenebilir.
 - Doğrulayıcı H: 2023-01-01 – 2026-11-30 eşit dağıtımlı arzlarda log(talep yoğunluğu) ile R1 arasında Spearman korelasyonu > 0;
   permütasyon testi (5000), tek yönlü p, LORD++ (sıra 3). Rapor: yoğunluk üçte birliklerine göre R1 ortalaması/medyanı ve zarar oranı;
   karar değeri = en düşük üçte biri atlamanın ortalama getiriye etkisi.
+
+## F15 sonucu — **sicilde ikinci LORD++ keşfi** (doğrulayıcı test 3: p 0,0002 ≤ α 0,0005)
+2023–2026, 126 eşit dağıtımlı arz: talep yoğunluğu ile R1 arasında Spearman 0,455.
+| Talep yoğunluğu (katılımcı / milyon TL arz) | n | R1 ortalama | medyan | zararlı |
+|---|---|---|---|---|
+| Düşük (< 403) | 42 | %29 | %17 | %29 |
+| Orta (403–1.194) | 42 | %52 | %42 | %12 |
+| Yüksek (> 1.194) | 42 | %104 | %81 | %10 |
+**Karar değeri:** düşük üçte biri atlamak arz başına ortalamayı %62 → %78'e çıkarır ama düşük grubun ortalaması da pozitif olduğu için
+toplam TL kazancı azalır → kural "hepsine katıl" kalır. Yoğunluk, beklenen getirinin büyüklüğünü işlem başlamadan söyler; canlı bildirime
+eklendi (katılım sonucu ilan edilince sınıf ve tarihsel beklenti gönderilir). Eşikler sabittir (2023–2026 üçte birlikleri), sonradan değiştirilmez.

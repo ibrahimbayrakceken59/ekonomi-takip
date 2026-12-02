@@ -12,7 +12,11 @@ from ekotakip.bildirim import gonder
 UA = "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"; H = {"User-Agent": UA}
 KLASOR = "data/halkarz_golge"; DEFTER = f"{KLASOR}/defter.csv"; os.makedirs(KLASOR, exist_ok=True)
 AY = {"Ocak": 1, "Şubat": 2, "Mart": 3, "Nisan": 4, "Mayıs": 5, "Haziran": 6, "Temmuz": 7, "Ağustos": 8, "Eylül": 9, "Ekim": 10, "Kasım": 11, "Aralık": 12}
-SUTUN = ["kod", "url", "kayit_zamani", "durum", "dagitim", "fiyat", "talep_metin", "ilk_islem", "kisi_lot", "kisi_tl", "tavan_gun", "r1", "sonuc_tarihi"]
+SUTUN = ["kod", "url", "kayit_zamani", "durum", "dagitim", "fiyat", "talep_metin", "ilk_islem", "kisi_lot", "kisi_tl", "tavan_gun", "r1", "sonuc_tarihi",
+         "katilimci", "buyukluk_tl", "yogunluk_sinif", "talep_bildirildi"]
+# F15 (LORD++ 2. keşif): katılımcı / arz büyüklüğü — sabit eşikler 2023–2026 üçte birliklerinden (katılımcı / milyon TL)
+YOG_ESIK = (403.2, 1193.5)
+YOG_TARIH = {"düşük": "ort. %29, medyan %17, zararlı %29", "orta": "ort. %52, medyan %42, zararlı %12", "yüksek": "ort. %104, medyan %81, zararlı %10"}
 BUGUN = pd.Timestamp(dt.date.today())
 MAL = 0.004
 
@@ -46,7 +50,9 @@ def ayristir(u, t):
             "talep_metin": g(r"Halka Arz Tarihi\s*:\s*(.{3,40}?)\s+Halka Arz Fiyatı"),
             "ilk_islem": (f"{ilk.group(3)}-{AY[ilk.group(2)]:02d}-{int(ilk.group(1)):02d}" if ilk and ilk.group(2) in AY else None),
             "kisi_lot": lot, "kisi_tl": (lot * fiyat if lot and fiyat else None),
-            "kilit_1yil": bool(re.search(r"Satmama Taahhüdü.{0,200}?1 Yıl, Ortaklar", m))}
+            "kilit_1yil": bool(re.search(r"Satmama Taahhüdü.{0,200}?1 Yıl, Ortaklar", m)),
+            "katilimci": (sayi(re.search(r"([\d.]+) katılım ~", m).group(1)) if re.search(r"([\d.]+) katılım ~", m) else (sayi(bir.group(1)) if bir else None)),
+            "buyukluk_tl": (lambda b: sayi(b.group(1)) * (1e9 if b.group(2) == "Milyar" else 1e6) if b else None)(re.search(r"Halka Arz Büyüklüğü\s*～?\s*([\d.,]+)\s*(Milyar|Milyon)\s*TL", m))}
 
 
 def fiyatlar(kod, bas):
@@ -57,7 +63,7 @@ def fiyatlar(kod, bas):
     return s[s.index >= bas]
 
 
-D = pd.read_csv(DEFTER, dtype=str) if os.path.exists(DEFTER) else pd.DataFrame(columns=SUTUN)
+D = (pd.read_csv(DEFTER, dtype=str) if os.path.exists(DEFTER) else pd.DataFrame(columns=SUTUN)).reindex(columns=SUTUN)
 # F14 ileriye dönük: satmama taahhüdü bitişleri (bitiş kayıt anından SONRA olanlar kanıta sayılır)
 KILIT = f"{KLASOR}/kilit.csv"; KS = ["kod", "ilk_islem", "bitis", "kayit_zamani", "durum", "car_m10_m1", "car_0_5", "car_0_20", "sonuc_tarihi"]
 K = pd.read_csv(KILIT, dtype=str) if os.path.exists(KILIT) else pd.DataFrame(columns=KS)
@@ -82,7 +88,7 @@ for u in yeni_url:
     if not a["kod"] or a["kod"] in set(D.kod):
         if a["kod"] in set(D.kod) and a["ilk_islem"]:  # bilgi güncelle (ilk işlem tarihi, tahsis)
             i = D.index[D.kod == a["kod"]][0]
-            for k in ("ilk_islem", "kisi_lot", "kisi_tl", "fiyat"):
+            for k in ("ilk_islem", "kisi_lot", "kisi_tl", "fiyat", "katilimci", "buyukluk_tl"):
                 if a[k] is not None and pd.isna(D.at[i, k]): D.at[i, k] = a[k]
         continue
     if "Eşit" not in (a["dagitim"] or ""): continue
@@ -95,6 +101,14 @@ for u in yeni_url:
         mesaj.append(f"Yeni eşit dağıtımlı halka arz kaydı: {a['kod']} — fiyat {a['fiyat']} TL, talep: {a['talep_metin']}.\n"
                      f"Tarihsel (2023–2026, 135 arz): tavan serisi bitince satma kuralında medyan net getiri %44, arzların %10–28'i zararlı (en kötü ≈ −%10).\n"
                      f"Gölge kayıt: sonuç işlem bittikten sonra işlenecek. İşlem önerisi değildir.")
+# talep yoğunluğu: katılım sonucu ilan edildi, işlem başlamadı → bir kez bildir
+for i, r in D[D.durum == "kayitli"].iterrows():
+    if pd.notna(r.get("talep_bildirildi")) or pd.isna(r.get("katilimci")) or pd.isna(r.get("buyukluk_tl")): continue
+    yog = float(r.katilimci) / float(r.buyukluk_tl) * 1e6
+    sinif = "düşük" if yog < YOG_ESIK[0] else ("orta" if yog < YOG_ESIK[1] else "yüksek")
+    D.loc[i, ["yogunluk_sinif", "talep_bildirildi"]] = [sinif, SIMDI]
+    mesaj.append(f"Halka arz katılım sonucu: {r.kod} — {float(r.katilimci):,.0f} bireysel katılımcı, milyon TL arz başına {yog:,.0f} kişi → talep yoğunluğu {sinif}.\n"
+                 f"Bu sınıfın 2023–2026 geçmişi (tavan bitince sat kuralı): {YOG_TARIH[sinif]}. Yoğunluk düşük olsa da ortalama pozitif; atlamak toplam kazancı azaltır.")
 # sonuçlandırma
 for i, r in D[D.durum.isin(["kayitli", "izleniyor"])].iterrows():
     if pd.isna(r.ilk_islem) or pd.Timestamp(r.ilk_islem) > BUGUN: continue
