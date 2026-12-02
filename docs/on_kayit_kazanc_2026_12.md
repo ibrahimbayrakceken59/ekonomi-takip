@@ -642,3 +642,24 @@ Alternatif: Eurostat FIGARO (ülkeler arası girdi-çıktı) ve OECD Data Explor
 girdi-çıktı tabloları sonradan revize edilir; test, her ay için yalnız o tarihte yayımlanmış olabilecek en eski yapı yılını (≥ 3 yıl gecikmeli)
 kullanacak ve sektör düzeyindeki bağın şirkete aynen geçtiği varsayılmayacak (yalnız sektör portföyleri). Ortak piyasa, sektör momentumu,
 emtia ve kur etkileri kontrol değişkeni olacak.
+
+## F18 hayatta kalma ve eşleştirme tanısı (2 Aralık 2026 akşam; sicil değiştirilmedi; scripts/kazanc/f18_hayatta.py)
+**Arşiv kapsamı (eksikler açıkça):** Wayback Machine'de İş Yatırım "Temel Değerler" sayfasının yalnız **19 kopyası** var ve hepsi **2018–2020** arasında
+(2018: 4, 2019: 9, 2020: 6 kopya; 411–419 kod). 2014–2017 ve 2021–2026 dönemine ait arşiv kopyası yok → bu dönemlerde borsadan çıkan şirketler
+**görülemedi** (yokluk "o tarihte borsada değildi" anlamına gelmez). Bugün listede olmayan 69 aday kodun yalnız **28'inin** fiyatı, **26'sının** kârı
+İş Yatırım'dan alınabildi; 41 kod için kayıt bulunamadı (kod değişikliği, birleşme ya da veri kaynağında tutulmama — ayrıştırılamadı).
+Bulunanların çoğu birleşme/devralma: OYAK çimento birleşmesi (ADANA, ADBGR, ADNAC, ASLAN, UNYEC, 2020), Şişecam birleşmesi (TRKCM, ANACM, SODA, DENCM, 2020),
+KIPA (Migros), EGCEY/EGCYO/EGCYH; yani hisse değeri çoğunlukla başka paya dönüştü, sıfırlanmadı.
+**Sonuç (düzeltilmiş F18 makinesi, maliyet sonrası üst üçte bir − evren):**
+| Senaryo (çıkış ayı getirisi) | Aylık | t | Pozitif yıl |
+|---|---|---|---|
+| Çıkanlar eklenmeden (önceki düzeltilmiş) | %0,624 | 4,59 | 11/11 |
+| Çıkanlar eklendi, çıkış ayı 0 | %0,628 | 4,67 | 11/11 |
+| Çıkanlar eklendi, çıkış ayı −%100 | %0,647 | 4,77 | 11/11 |
+Görülebilen çıkanlar sonucu değiştirmiyor; −%100 senaryosunun farkı büyütmesi, çıkanların üst SUE üçte birinde değil diğerlerinde yoğunlaştığını gösteriyor.
+Ancak arşiv boşlukları nedeniyle hayatta kalma yanlılığı **tamamen ölçülmüş değil**, yalnız 2018–2020 penceresi için.
+**Büyüklük × likidite eşleştirmesi** (her ay piyasa değeri ve aylık TL hacim üçte birlikleriyle 9 kova; her hisse kendi kovasının ortalamasına göre, maliyet öncesi):
+%0,839/ay, t 6,57 (126 ay). Devir maliyeti (%0,14) düşülünce ~%0,70. → Fazla getiri küçük/az işlem gören hisselerde yoğunlaşmanın sonucu değil.
+**Piyasa değeri ağırlıklı toplam getiri evreni** (düzeltilmiş kapanış, temettü dahil): yıllık %36,2; eşit ağırlık evren %54,4; üst üçte bir (brüt) %64,7.
+Üst − piyasa değeri ağırlıklı: %1,79/ay brüt (t 3,0). XU100 fiyat endeksi kıyasının yerine bu kullanılmalı; ancak evren hâlâ büyük ölçüde hayatta kalanlardan oluşuyor.
+Sektör eşleştirmesi: güncel sayfa HTML'inde sektör alanı ayrıştırılmadı (açık iş). X2 (ICIO) verisi alınamadı (OECD 403); FIGARO denemesi ayrı görevde.

@@ -1,0 +1,50 @@
+{
+ "arsiv": {
+  "arsiv_kopya": 19,
+  "arsiv_kod": 429,
+  "guncel": 629,
+  "cikan_aday": 69,
+  "yillik_kod_sayisi": {
+   "2018": 411,
+   "2019": 413,
+   "2020": 419
+  }
+ },
+ "cikan_aday": 69,
+ "cikan_fiyatli": 28,
+ "cikan_karli": 26,
+ "hayatta_eklenmis_eksik0": {
+  "fazla_%": 0.628,
+  "t": 4.67,
+  "p": 1.5393859483792127e-06,
+  "uzun_kisa_%": 1.17,
+  "uk_t": 4.62,
+  "maliyet_%": 0.14,
+  "ay": 126,
+  "ort_hisse": 390,
+  "eksik_getiri_toplam": 23,
+  "pozitif_yil": 11
+ },
+ "hayatta_eklenmis_eksik-100": {
+  "fazla_%": 0.647,
+  "t": 4.77,
+  "p": 9.35971975146721e-07,
+  "uzun_kisa_%": 1.184,
+  "uk_t": 4.66,
+  "maliyet_%": 0.14,
+  "ay": 126,
+  "ort_hisse": 390,
+  "eksik_getiri_toplam": 23,
+  "pozitif_yil": 11
+ },
+ "buyukluk_likidite_eslesmis_fazla_brut_%": 0.839,
+ "eslesmis_t": 6.57,
+ "eslesmis_ay": 126,
+ "yillik_%": {
+  "ust_brut": 64.7,
+  "ew_evren": 54.4,
+  "vw_toplam_getiri_evren": 36.2
+ },
+ "ust_eksi_vw_aylik_brut_%": 1.785,
+ "ust_eksi_vw_t": 3.04
+}
