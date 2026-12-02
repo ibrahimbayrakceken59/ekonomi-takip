@@ -21,6 +21,11 @@ maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir bi�
    - Seçenekler: mevcut araştırmayı derinleştir / yeni alana geç / dış kaynak incele / bekle (veri birikiyorsa). **Beklemek geçerli karardır.**
 3. **Özgünlük:** `python -c "import sys; sys.path.insert(0,'scripts/donmus'); import ozgunluk; print(ozgunluk.benzer('...'))"` ve aynı katalog
    mekanizma numarası kontrolü. Varyasyonsa ön kayıtta öncekinden farkı ve neden ayrı test olduğu yazılır.
+   **Literatür yenilik kontrolü:** en az iki arama (WebSearch; gerekirse OpenAlex API'si WebFetch ile, örn.
+   `https://api.openalex.org/works?filter=title_and_abstract.search:<İngilizce anahtar sözcükler>,primary_topic.field.id:20&per-page=10&select=title,publication_year,cited_by_count`;
+   serbest metin araması + atıf sıralaması gürültülü çıktı (10'da ~1 ilgili), başlık+özet filtresi 10'da 7 ilgili verdi).
+   Ön kayda yaz: bu mekanizma yayımlanmış mı, hangi ülkede, yayından sonra tekrarlanmış mı/çökmüş mü (F23 koruma oranları), Türkiye'de denenmiş mi.
+   Yayımlanmış olması eleme nedeni değildir; beklentiyi ve 'neden kapanmadı' cevabını belirler.
 4. **Önsel inanç:** doğrulayıcı testin sicil kaydına, veriye bakmadan önce `on_inanc` (geçme olasılığı, 0–1) ve `on_etki`
    (beklenen etki büyüklüğü, birimiyle) alanlarını yaz. Sürpriz ve kalibrasyon (Brier) bundan ölçülür; tahmin etmekten kaçınma.
 5. **Ön kayıt → veri → test → sicil** (mevcut hakem/motor; yeni altyapı yalnız zorunluysa ve gerekçesiyle). Her yeni sicil kaydı için

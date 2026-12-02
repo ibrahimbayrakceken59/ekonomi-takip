@@ -56,3 +56,8 @@ AutoDiscovery'nin gücü bilgili önselden (modelin deney öncesi inancı) geliy
 UCB1 sıralaması (girdi, karar değil): hiç denenmemiş katalog K (beklenti–gerçekleşme farkı) > tek denemeli alanlar (mevzuat, makro tahmin, tüketici talebi,
 meta) > piyasa yapısı > çoklu varlık > fiziksel ürün fiyatları > zamanlama > hisse kesiti en son. Yön denetimiyle aynı sonuç: hisse kesitinden uzaklaş.
 Fark: UCB keşfi, yön denetimi beklenen değeri (fiziksel fiyatlarda 10'da 7) öne çıkarıyor — ikisi birlikte okunur.
+
+## 7. Literatür yenilik kontrolü (OpenAlex) — ölçüm
+Aynı sorgu ("post-earnings announcement drift emerging"): serbest metin + atıf sıralaması → 10 sonucun ~1'i konuyla ilgili; başlık+özet filtresi
+(ekonomi/finans alanı) → 10'da 7 ilgili. Ayrı modül kurulmadı; protokolde her doğrulayıcı test öncesi zorunlu adım (WebFetch ile).
+Sandbox'tan doğrudan API erişimi kapalı (proxy), oturum araçlarıyla erişiliyor.
