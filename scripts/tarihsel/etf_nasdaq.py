@@ -8,6 +8,14 @@ for t in ("EEM", "EEMO", "EMGF", "EEMV"):
     pd.DataFrame(rows).to_csv(f"sonuc/etf/{t}_fiyat.csv", index=False)
     time.sleep(2)
     d = requests.get(f"https://api.nasdaq.com/api/quote/{t}/dividends", params={"assetclass": "etf"}, headers=UA, timeout=60).json()
-    dv = ((d.get("data") or {}).get("dividends") or {}).get("rows") or []
+    open(f"sonuc/etf/{t}_temettu_ham.json", "w").write(__import__("json").dumps(d)[:200000])
+    def bul(o):
+        if isinstance(o, dict):
+            if "rows" in o and isinstance(o["rows"], list) and o["rows"] and isinstance(o["rows"][0], dict) and any("amount" in k.lower() for k in o["rows"][0]): return o["rows"]
+            for v in o.values():
+                r_ = bul(v)
+                if r_: return r_
+        return None
+    dv = bul(d) or []
     pd.DataFrame(dv).to_csv(f"sonuc/etf/{t}_temettu.csv", index=False)
     print(t, len(rows), len(dv)); time.sleep(2)
