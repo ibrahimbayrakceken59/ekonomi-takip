@@ -62,7 +62,7 @@ M = [  # (no, grup, mekanizma, durum, en ucuz yanlışlama testi / not, önceki 
  (38,"C","Endeksten çıkarılanlar","test edilmedi","Aynı","—"),
  (39,"C","Endeks ağırlık yeniden dengelemesi","test edilmedi","MSCI TR yeniden dengeleme günleri","—"),
  (40,"C","ETF/fon mekanik alım-satımı","test edilmedi","TEFAS akışları (API değişti)","—"),
- (41,"C","Halka arz tahsis mekanizması","ileriye dönük doğrulama bekliyor (tarihsel doğrulayıcı testi geçti)","F13: 2023–26 n=135, R1 ort. %65, medyan %44, p 0,0005 (LORD++ 1. keşif); kişi başı yılda ~9–24 bin TL varsayımsal","F13"),
+ (41,"C","Halka arz tahsis mekanizması","ileriye dönük doğrulama bekliyor (tarihsel doğrulayıcı testi geçti)","F13: 2023–26 n=135, R1 ort. %65, medyan %44, p 0,0005 (LORD++ 1. keşif); kişi başı yılda ~9–24 bin TL varsayımsal. F15: talep yoğunluğu getiriyi öngörüyor (Spearman 0,455, p 0,0002; 2. keşif); canlı gölge kayıt + bildirim aktif","F13, F15"),
  (42,"C","Halka arz satış kısıtının bitişi","istatistiksel güç yetersiz","F14: 93 olay, CAR(0,+20) −%2,1, p 0,157 (LORD α 0,0015); ileriye dönük izleme önerildi","F14"),
  (43,"C","Fonların dönem sonu pozisyonları","test edilmedi","Ay/çeyrek sonu; F5 ay dönümü olumsuzdu","F5"),
  (44,"C","Vergi kaynaklı satış","test edilmedi","TR'de hisse kazancı stopajı %0 → mekanizma zayıf","—"),
