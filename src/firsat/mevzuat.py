@@ -15,6 +15,10 @@ from .raf import UA
 
 ANAHTAR = (r"özel tüketim|katma değer vergisi|harçlar kanun|maktu|ilave gümrük|ithalat rejimi|korunma önlem|"
            r"haksız rekabet|tarife kontenjan|ek mali yükümlülük|ithalatta gözetim|gümrük tarife")
+# Stopaj/tevkifat kararları (2006/10731 sayılı BKK, GVK geçici 67): nakit yönetimindeki vergi kamasını açıp kapatır.
+# 2015–Nisan 2024 arasında fon/mevduat kaması yılda 0,5–1,3 puan değer üretti; Mayıs 2024'ten beri kapalı. Bu başlıklar BİLDİRİLİR.
+STOPAJ = r"tevkifat|stopaj|geçici 67|2006/10731|menkul sermaye irad|mevduat ve katılım hesab"
+ANAHTAR = ANAHTAR + "|" + STOPAJ
 SUTUN = ["tarih", "gorulme", "sayi", "baslik", "bag", "tur"]
 
 
@@ -50,4 +54,5 @@ def gunluk(G, bugun, getir=None):
     yeni = pd.DataFrame([{"tarih": t.strftime("%Y-%m-%d"), "gorulme": gorulme, "sayi": s[0], "baslik": s[1],
                           "bag": s[2], "tur": s[3]} for s in ilgili], columns=SUTUN)
     return pd.concat([G, yeni], ignore_index=True), {"durum": "tamam", "toplam_baslik": len(satirlar),
-                                                     "ilgili": [s[1][:160] for s in ilgili]}
+                                                     "ilgili": [s[1][:160] for s in ilgili],
+                                                     "stopaj": [s[1][:200] for s in ilgili if re.search(STOPAJ, s[1], re.I)]}

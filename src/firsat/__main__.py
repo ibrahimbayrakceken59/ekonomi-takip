@@ -350,6 +350,14 @@ def calistir(mod="gunluk", fiyat_fn=veri.fiyat_cek, haber_fn=veri.haber_say, bil
             telegram.gonder("🔭 Fırsat Radarı · bolluk işareti\n\n" + tema_metni(t))
         if mod == "haftalik":
             telegram.gonder(ozet_metni(rapor))
+    stopaj = (rapor.get("mevzuat") or {}).get("stopaj") or []
+    yeni_stopaj = [b for b in stopaj if b not in durum.get("rg_stopaj_bildirilen", [])]
+    if bildir and yeni_stopaj:
+        telegram.gonder("🧾 Resmî Gazete · stopaj/tevkifat kararı\n\n" + "\n".join("• " + b for b in yeni_stopaj) +
+                        "\n\nMevduat ile para piyasası fonu arasındaki vergi kaması değişmiş olabilir (2015–Nisan 2024 "
+                        "arasında yılda 0,5–1,3 puan; Mayıs 2024'ten beri 0). Oranlar scripts/kazanc/nakit_stopaj.py "
+                        "tablosuna işlenip kama yeniden hesaplanmalı.")
+    durum["rg_stopaj_bildirilen"] = (durum.get("rg_stopaj_bildirilen", []) + yeni_stopaj)[-50:]
     durum["asama"] = {t["tema"]: t["asama"] for t in rapor["temalar"]}
     durum["raf"] = {t["tema"]: t.get("raf_durum") for t in rapor["temalar"] if t.get("raf_durum")}
     durum["raf_kategori"] = rapor.get("raf_kategori_durum", durum.get("raf_kategori", {}))

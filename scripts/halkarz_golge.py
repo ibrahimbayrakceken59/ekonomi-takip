@@ -45,7 +45,8 @@ def ayristir(u, t):
             "dagitim": g(r"Dağıtım Yöntemi\s*:\s*([^:]{3,40}?)\s+(?:\*+\s+)?Pay\s*:"),
             "talep_metin": g(r"Halka Arz Tarihi\s*:\s*(.{3,40}?)\s+Halka Arz Fiyatı"),
             "ilk_islem": (f"{ilk.group(3)}-{AY[ilk.group(2)]:02d}-{int(ilk.group(1)):02d}" if ilk and ilk.group(2) in AY else None),
-            "kisi_lot": lot, "kisi_tl": (lot * fiyat if lot and fiyat else None)}
+            "kisi_lot": lot, "kisi_tl": (lot * fiyat if lot and fiyat else None),
+            "kilit_1yil": bool(re.search(r"Satmama Taahhüdü.{0,200}?1 Yıl, Ortaklar", m))}
 
 
 def fiyatlar(kod, bas):
@@ -57,6 +58,18 @@ def fiyatlar(kod, bas):
 
 
 D = pd.read_csv(DEFTER, dtype=str) if os.path.exists(DEFTER) else pd.DataFrame(columns=SUTUN)
+# F14 ileriye dönük: satmama taahhüdü bitişleri (bitiş kayıt anından SONRA olanlar kanıta sayılır)
+KILIT = f"{KLASOR}/kilit.csv"; KS = ["kod", "ilk_islem", "bitis", "kayit_zamani", "durum", "car_m10_m1", "car_0_5", "car_0_20", "sonuc_tarihi"]
+K = pd.read_csv(KILIT, dtype=str) if os.path.exists(KILIT) else pd.DataFrame(columns=KS)
+SIMDI = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+def kilit_ekle(kod, ilk):
+    global K
+    b = pd.Timestamp(ilk) + pd.Timedelta(days=365)
+    if kod in set(K.kod) or b <= BUGUN: return
+    K = pd.concat([K, pd.DataFrame([{"kod": kod, "ilk_islem": ilk, "bitis": b.strftime("%Y-%m-%d"), "kayit_zamani": SIMDI, "durum": "bekliyor"}])], ignore_index=True)
+TOHUM = "data/kazanc/kilit_tohum.csv"
+if os.path.exists(TOHUM):
+    for _, t_ in pd.read_csv(TOHUM).iterrows(): kilit_ekle(t_.kod, t_.ilk_islem)
 sm = al("https://halkarz.com/post-sitemap.xml") or ""
 yeni_url = [u for u, lm in re.findall(r"<loc>(https://halkarz\.com/[a-z0-9\-]+-a-s/)</loc>\s*<lastmod>([^<]+)</lastmod>", sm)
             if pd.Timestamp(lm[:10]) >= BUGUN - pd.Timedelta(days=10)]
@@ -65,6 +78,7 @@ for u in yeni_url:
     t = al(u)
     if not t: continue
     a = ayristir(u, t)
+    if a["kod"] and a["ilk_islem"] and a["kilit_1yil"]: kilit_ekle(a["kod"], a["ilk_islem"])
     if not a["kod"] or a["kod"] in set(D.kod):
         if a["kod"] in set(D.kod) and a["ilk_islem"]:  # bilgi güncelle (ilk işlem tarihi, tahsis)
             i = D.index[D.kod == a["kod"]][0]
@@ -98,9 +112,30 @@ for i, r in D[D.durum.isin(["kayitli", "izleniyor"])].iterrows():
     D.loc[i, ["durum", "tavan_gun", "r1", "sonuc_tarihi"]] = ["sonuclandi", j, round(r1, 4), str(s.index[j].date())]
     tl = f", kişi başı ≈ {float(r.kisi_tl) * r1:,.0f} TL" if pd.notna(r.kisi_tl) else ""
     mesaj.append(f"Halka arz gölge sonucu: {r.kod} — tavan {j} gün sürdü, kural sonucu net %{r1 * 100:.1f}{tl}. İşlem önerisi değildir.")
+# taahhüt bitişi: 5 gün önce bilgi, +35 takvim günü sonra sonuç
+import numpy as np
+for i, r in K.iterrows():
+    b = pd.Timestamp(r.bitis)
+    if r.durum == "bekliyor" and BUGUN >= b - pd.Timedelta(days=5) and BUGUN < b:
+        mesaj.append(f"Satmama taahhüdü bitiyor: {r.kod} — {r.bitis}. Tarihsel (93 olay): sonraki 20 işlem gününde piyasaya göre "
+                     f"ortalama −%2,1, medyan −%1,9; istatistiksel olarak kararsız (p 0,16). İleriye dönük kayıtta izleniyor.")
+        K.at[i, "durum"] = "uyarildi"
+    if r.durum in ("bekliyor", "uyarildi") and BUGUN >= b + pd.Timedelta(days=35):
+        try:
+            q = requests.get("https://www.isyatirim.com.tr/_layouts/15/Isyatirim.Website/Common/Data.aspx/HisseTekil",
+                             params={"hisse": r.kod, "startdate": (b - pd.Timedelta(days=45)).strftime("%d-%m-%Y"), "enddate": (b + pd.Timedelta(days=50)).strftime("%d-%m-%Y")}, headers=H, timeout=60)
+            f = pd.DataFrame([{"t": pd.to_datetime(x["HGDG_TARIH"], dayfirst=True), "p": x["HGDG_KAPANIS"], "e": x.get("END_DEGER")} for x in q.json().get("value", [])]).dropna().sort_values("t").reset_index(drop=True)
+            i0 = f.index[f.t >= b][0]
+            ar = np.log(f.p).diff() - np.log(f.e).diff()
+            K.loc[i, ["durum", "car_m10_m1", "car_0_5", "car_0_20", "sonuc_tarihi"]] = ["sonuclandi", round(ar.iloc[i0 - 10:i0].sum(), 4), round(ar.iloc[i0:i0 + 6].sum(), 4), round(ar.iloc[i0:i0 + 21].sum(), 4), str(BUGUN.date())]
+            kk = K[K.durum == "sonuclandi"].car_0_20.astype(float)
+            mesaj.append(f"Taahhüt bitişi sonucu: {r.kod} — piyasaya göre 20 gün %{float(K.at[i, 'car_0_20']) * 100:.1f}. İleriye dönük {len(kk)} olay, ortalama %{kk.mean() * 100:.1f}.")
+        except Exception:
+            pass
+K[KS].to_csv(KILIT, index=False)
 D[SUTUN].to_csv(DEFTER, index=False)
 s = D[D.durum == "sonuclandi"]
 if mesaj:
     ozet = f"\nİleriye dönük kayıt: {len(s)} sonuç, ortalama %{s.r1.astype(float).mean() * 100:.1f}" if len(s) else ""
     gonder("\n\n".join(mesaj) + ozet)
-print(f"sayfa {len(yeni_url)}, defter {len(D)}, durumlar {D.durum.value_counts().to_dict()}")
+print(f"sayfa {len(yeni_url)}, defter {len(D)}, durumlar {D.durum.value_counts().to_dict()}, kilit {K.durum.value_counts().to_dict()}")

@@ -79,3 +79,14 @@ def test_mevzuat_gunluk_ilgili_basliklar_ve_mukerrer():
         return SimpleNamespace(status_code=200, content=icerik.encode("windows-1254"))
     G, ozet = mevzuat.gunluk(None, "2026-11-28", getir)
     assert len(G) == 2 and set(G["sayi"]) == {"asil", "20261128M1"} and ozet["toplam_baslik"] == 4
+
+
+def test_mevzuat_stopaj_karari_ayri_isaretlenir():
+    from types import SimpleNamespace
+    from firsat import mevzuat
+    asil = ('<a href="20250709-5.htm">–– 2006/10731 Sayılı Bakanlar Kurulu Kararı Eki Kararda Değişiklik Yapılmasına Dair Karar (Karar Sayısı: 10197)</a>'
+            '<a href="20250709-6.htm">–– Gelir Vergisi Kanununun Geçici 67 nci Maddesi Kapsamında Tevkifat Oranlarına İlişkin Karar</a>'
+            '<a href="20250709-7.htm">–– Üniversite Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik</a>')
+    getir = lambda u: SimpleNamespace(status_code=200, content=asil.encode("windows-1254"))
+    G, ozet = mevzuat.gunluk(None, "2025-07-09", getir)
+    assert len(ozet["stopaj"]) == 2 and len(G) == 2

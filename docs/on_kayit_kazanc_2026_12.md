@@ -318,3 +318,9 @@ medyan −%1,90, olayların %55'i negatif; CAR(0,+5) −%0,81; bitiş öncesi CA
 Yön ABD literatürüyle aynı, büyüklük ekonomik olarak anlamlı (yaklaşık −%2), ama tek yönlü t ≈ 1,0; %95 aralık kabaca −%6 ile +%2.
 GPT'nin üç durumlu sınıflamasıyla: ne avantaj kanıtı ne de avantajı dışlayan kanıt. Ek veri değeri yüksek ve ucuz: her yeni bitiş
 halka arz gölge defterinden otomatik izlenebilir.
+
+## Altyapı (2 Aralık 2026)
+- **Stopaj kararı dedektörü:** Resmî Gazete günlük taramasına tevkifat/stopaj/GVK geçici 67/2006/10731 başlıkları eklendi;
+  yakalanan karar Telegram'a bildirilir (aynı başlık bir kez). Nakit kaması yeniden açılırsa sistem haber verir.
+- **F14 ileriye dönük:** halka arz gölge işine satmama taahhüdü defteri eklendi (data/halkarz_golge/kilit.csv). Tohum: bitişi
+  2026-12-02 sonrasında olan 37 arz; yeni arzlar sayfadan otomatik eklenir. Bitişten 5 gün önce bilgi, 35 gün sonra CAR işlenir.
