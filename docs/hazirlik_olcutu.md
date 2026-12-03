@@ -11,3 +11,8 @@ haftada iki tura döner; sağlanmazsa günlük + ek turlarla sürer.
 
 Durum (3 Aralık akşamı): tur 2 / kritik bulgusuz arka arkaya 0 (2 Aralık turu 0 kritik, 3 Aralık turu 1 kritik) / kapanma: 2 kapandı + 2 kısmen
 (%50 tam) / tamamlanmış test 0 / korumalar sağlam / müdahale yok.
+
+Durum (3 Aralık 22:45 gece denetimi): 3 tur. Kritik bulgusuz arka arkaya: 1 (03-2 turu 0 kritik). Önceki maddelerin kapanması: 03-2 turunda
+4/4 kritik+önemli kapandı (%100; seri 1). Tekrarlanan hata: yok (kesitsel sızıntı ve çatallanan yol tekrar etmedi). Tamamlanmış test: 0 —
+F24 K1 nedeniyle iptal edildi (sicilde hâlâ 'kayitli': eleştiri 03-2 önemli 2), düzeltilmiş F24b'nin gücü ≈0,10 bulunduğu için **kaydedilmedi**
+(doğru karar: kalibrasyon önce, test sonra). Korumalar: 7/7 parmak izi aynı, sicilde silme yok, denetim.yml 4/4 başarılı. Müdahale: yok.
