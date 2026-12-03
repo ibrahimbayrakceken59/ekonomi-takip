@@ -708,3 +708,29 @@ Analiz kodu (`scripts/kazanc/f24_insaat.py`) ve veri çekim betiği (`scripts/ta
   olmayan fiziksel alım için doğrudan uygulanmaz.
 - **Bilinen sınırlılıklar:** Yİ-ÜFE fabrika çıkış fiyatıdır, bayinin İbrahim'e verdiği fiyat değil; ABD hurda ÜFE Türkiye ithal hurdasının vekili;
   FRED güncel sürümü kullanılır (ABD ÜFE 4 ay revize edilir → küçük ileriye bakış; ALFRED sürümü kullanılmadı).
+
+### F24 sapma notu (3 Aralık 2026, ikinci otonom oturum — eleştiri 2026-12-03 K1; F24 verisi hâlâ açılmadı)
+Bu not yazılırken `tarihsel-sonuc-insaat` dalı bu oturumda **çekilmedi**; seri değerleri, `veri_ozet.json` dahil, görülmedi.
+- **F24-INSAAT sonuçlandırılmayacak (iptal).** Gerekçe K1: `ort(z·(y−r))` + NW(6) normal yaklaşımı, aylık öngörü yokken de nominal α'nın üstünde
+  geçebiliyor. Kendi sentetik ölçümüm (`scripts/kazanc/f24b_boyut.py`, R 20000, `data/kazanc/f24b_boyut.json`): α 0,000863'te yanlış geçme
+  bağımsız seride 0,0015 (1,7×), kalıcı seride (φS 0,9, φu 0,7) 0,0043 (5×), ortak rejim yükü 0,45'te 0,0072 (8×). Sicil kodu kayıt iptali
+  içermiyor ve `sonuclandir` ile sahte p yazmak LORD++ sırasını tüketip yanlış sonuç bırakır; bu yüzden kayıt `kayitli` durumda kalır ve
+  **hiçbir zaman** `--dogrula` ile sonuçlandırılmaz. `scripts/kazanc/f24_insaat.py` değiştirilmedi.
+- **"Vekil seri sahte geçiş üretmez" ifadesi düzeltildi** (eleştiri küçük 3): vekil seri tek başına gücü düşürür; ama testin kendisi (K1) sahte
+  geçiş üretebiliyordu.
+- **Aday düzeltilmiş tasarım (F24b, KAYDEDİLMEDİ):** `scripts/kazanc/f24b_insaat.py` — u = y − r; karar istatistiği u ~ 1 + z + u_{m−1} + z_{m−1}
+  NW(6) regresyonunda z eğiminin t'si; p = önceden sabit 19 senaryoluk H0 ızgarasında (φS ∈ {0,5; 0,8; 0,9}, φu ∈ {0,3; 0,7}, rejim yükü
+  λ ∈ {0; 0,3; 0,45}, normal hata + en elverişsiz köşe t(4) hata) R 50000 simülasyonla en büyük p (sup-p; `scripts/kazanc/f24b_kalibre.py`);
+  kendi-momentum tanısı own = log P_{m−1} − log P_{m−2} (önemli 1); r_m = MT_{m−1}'den (küçük 4).
+  Neden bu istatistik: sekiz aday aynı üretim süreçlerinde karşılaştırıldı (`f24b_boyut.json`); sabitli regresyon (B) ve yalnız-geçmişle
+  merkezleme (C–F) boyutu **kötüleştirdi** (λ 0,45'te 0,026–0,048), gecikmeli kontroller (G) en iyi boyut/güç dengesini verdi (λ 0,45'te 0,009;
+  β 0,3'te güç 0,54–0,68). Normal yaklaşım G'de de 3–10× fazla reddettiği için p simülasyondan alınır.
+  Eleştirinin önerdiği "z'yi 12+ ay kaydırarak eşleştirme" boş dağılımı n ≈ 150'de en fazla ~126 farklı kaydırma verir → en küçük p ≈ 0,008 >
+  α 0,00086; bu α'ya ulaşamadığı için alınmadı.
+- **Düzeltilmiş tasarımın gücü (sentetik, `f24b_kalibre.json`):** sup kritik t = 4,78 (normal yaklaşımda 3,13). Güç: β(≈ρ) 0,1 → 0,001–0,002;
+  0,2 → 0,013–0,032; 0,3 → 0,09–0,21; 0,4 → 0,33–0,62. F24'teki ρ önseliyle beklenen güç ≈ **0,10** (F24'ün 0,32'si boyutu bozuk testin
+  gücüydü). D-guc-aylik kuralı (beklenen güç < 0,2 → önce daha güçlü tasarım aranır) nedeniyle F24b **bu oturumda sicile yazılmadı**.
+- **Sonraki tasarım adayı:** aynı mekanizmanın (ithal girdi $ fiyatı × kur → Türk üretici fiyatı, gecikmeli geçiş) birden çok Yİ-ÜFE kaleminde
+  **tek hipotez** olarak paneli (ör. demir-çelik, alüminyum, bakır, plastik ham madde, kağıt; kalem ve girdi serileri veri görülmeden tek tek
+  yazılarak). F24 verisi açılmadığı için demir-çelik kalemi panelde yer alabilir. Panel kalemleri ortak kur şokunu paylaştığından güç kazancı
+  √k'dan az olur; kalibrasyon aynı sup-p yaklaşımıyla, kalemler arası korelasyon ızgaraya eklenerek yapılmalı.
