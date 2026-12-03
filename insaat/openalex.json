@@ -1,0 +1,6 @@
+{
+ "scrap price pass-through steel": [],
+ "steel price cost pass-through exchange rate": {
+  "hata": "HTTPSConnectionPool(host='api.openalex.org', port=443): Read timed out. (read timeout=60)"
+ }
+}

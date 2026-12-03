@@ -1,0 +1,150 @@
+sorgu,id,title,frequency_short,units_short,seasonal_adjustment_short,observation_start,observation_end,popularity
+iron and steel scrap,WPU1012,Producer Price Index by Commodity: Metals and Metal Products: Iron and Steel Scrap,M,Index 1982=100,NSA,1947-01-01,2026-10-01,48
+iron and steel scrap,WPS1012,Producer Price Index by Commodity: Metals and Metal Products: Iron and Steel Scrap,M,Index 1982=100,SA,1973-01-01,2026-10-01,14
+iron and steel scrap,M0442DUS16980M288NNBR,"Wholesale Price of Steel Scrap, Heavy Melting for Chicago, IL",M,$ Per Long Ton,NSA,1894-09-01,1958-04-01,3
+iron and steel scrap,M0442CUS16980M290NNBR,"Wholesale Price of Steel Scrap, Mixed Steel for Chicago, IL",M,$ Per Net Ton,NSA,1889-10-01,1893-12-01,1
+iron and steel scrap,M0718BGBM440NNBR,"Imports of Raw Materials, Value for United Kingdom",M,Mil. Of Pounds Sterling,NSA,1901-01-01,1935-03-01,1
+iron and steel scrap,NGMPPRIMETMANUSMP,Gross Domestic Product: Private Industries: Manufacturing: Durable Goods Manufacturing: Primary Metals Manufacturing for United States Metropolitan Portion (DISCONTINUED),A,Mil. of $,NSA,2001-01-01,2016-01-01,1
+iron and steel scrap,RGMPPRIMETMANUSMP,Real Gross Domestic Product: Private Industries: Manufacturing: Durable Goods Manufacturing: Primary Metals Manufacturing for United States Metropolitan Portion (DISCONTINUED),A,Mil. of Chn. 2009 $,NSA,2001-01-01,2016-01-01,1
+iron and steel scrap,QGMPPRIMETMANUSMP,Quantity Indexes for Real GDP: Private Industries: Manufacturing: Durable Goods Manufacturing: Primary Metals Manufacturing for United States Metropolitan Portion (DISCONTINUED),A,Index 2009=100,NSA,2001-01-01,2016-01-01,1
+steel mill products,WPU1017,Producer Price Index by Commodity: Metals and Metal Products: Steel Mill Products,M,Index 1982=100,NSA,1939-01-01,2026-10-01,59
+steel mill products,IPUEN3311W200000000,Employment for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,Thous. of Jobs,NSA,1987-01-01,2025-01-01,25
+steel mill products,WPU10170301,"Producer Price Index by Commodity: Metals and Metal Products: Hot Rolled Steel Sheet and Strip, Including Tin Mill Products",M,Index Dec 2003=100,NSA,2003-12-01,2022-02-01,20
+steel mill products,WPU101703,"Producer Price Index by Commodity: Metals and Metal Products: Hot Rolled Steel Sheet and Strip, Including Tin Mill Products",M,Index Jun 1982=100,NSA,1982-06-01,2022-02-01,14
+steel mill products,IPUEN3311W201000000,Employment for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,1
+steel mill products,IPUEN3311W010000000,Employment for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,1
+steel mill products,WPU101702,Producer Price Index by Commodity: Metals and Metal Products: Semifinished Steel Mill Products,M,Index Jun 1982=100,NSA,1982-06-01,2026-10-01,20
+steel mill products,WPS101702,Producer Price Index by Commodity: Metals and Metal Products: Semifinished Steel Mill Products,M,Index Jun 1982=100,SA,1988-01-01,2026-10-01,2
+steel mill products,A31ANO,Manufacturers' New Orders: Iron and Steel Mills and Ferroalloy and Steel Product Manufacturing,M,Mil. of $,SA,1992-02-01,2026-09-01,15
+steel mill products,U31ANO,Manufacturers' New Orders: Iron and Steel Mills and Ferroalloy and Steel Product Manufacturing,M,Mil. of $,NSA,1992-02-01,2026-09-01,2
+steel mill products,U31ATI,Manufacturers' Total Inventories: Iron and Steel Mills and Ferroalloy and Steel Product Manufacturing,M,Mil. of $,NSA,1992-01-01,2026-09-01,10
+steel mill products,A31ATI,Manufacturers' Total Inventories: Iron and Steel Mills and Ferroalloy and Steel Product Manufacturing,M,Mil. of $,SA,1992-01-01,2026-09-01,3
+steel mill products,WPUSISTEEL1,"Producer Price Index by Commodity: Special Indexes: Steel Mill Products, Including Fabricated Wire Products",M,Index 1982=100,NSA,1939-01-01,2026-10-01,8
+steel mill products,IR141,Import Price Index (End Use): Iron and Steel Mill Products - Semifinished,M,Index Jan 2025=100,NSA,2025-01-01,2026-10-01,7
+steel mill products,PCU3311103311103,Producer Price Index by Industry: Iron and Steel Mills and Ferroalloy Manufacturing: Steel Ingots and Semifinished Products,M,Index Jun 1982=100,NSA,1965-01-01,2026-10-01,6
+steel mill products,WPU10170205,"Producer Price Index by Commodity: Metals and Metal Products: Steel Ingots and Semifinished Steel Mill Products, Stainless",M,Index Dec 2010=100,NSA,2010-12-01,2015-09-01,6
+steel mill products,PCU331110331110P,Producer Price Index by Industry: Iron and Steel Mills and Ferroalloy Manufacturing: Primary Products,M,Index Jun 1982=100,NSA,1982-06-01,2026-10-01,5
+steel mill products,WPUSISTEEL2,"Producer Price Index by Commodity: Special Indexes: Finished Steel Mill Products, Excluding Fabricated Wire Products",M,Index 1982=100,NSA,1939-01-01,2026-10-01,5
+steel mill products,IPUEN33111W200000000,Employment for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 33111) in the United States,A,Thous. of Jobs,NSA,1987-01-01,2025-01-01,5
+steel mill products,IPUEN33111L000000000,Labor Productivity for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 33111) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,3
+steel mill products,IPUEN33111L001000000,Labor Productivity for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 33111) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,2
+steel mill products,IPUEN33111W010000000,Employment for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 33111) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,1
+steel mill products,IPUEN33111W201000000,Employment for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 33111) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,1
+steel mill products,IPUEN3311C071000000,Contribution of Capital Intensity to Labor Productivity for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2023-01-01,4
+steel mill products,A31AVS,Manufacturers' Value of Shipments: Iron and Steel Mills and Ferroalloy and Steel Product Manufacturing,M,Mil. of $,SA,1992-01-01,2026-09-01,3
+steel mill products,IPUEN331110W001000000,Output per Worker for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 331110) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,3
+steel mill products,U31AVS,Manufacturers' Value of Shipments: Iron and Steel Mills and Ferroalloy and Steel Product Manufacturing,M,Mil. of $,NSA,1992-01-01,2026-09-01,1
+steel mill products,IPUEN331110W000000000,Output per Worker for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 331110) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,1
+steel mill products,IPUEN3311C070000000,Contribution of Capital Intensity to Labor Productivity for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,Index 2017=100,NSA,1987-01-01,2023-01-01,1
+steel mill products,PCU33111033111035,"Producer Price Index by Industry: Iron and Steel Mills and Ferroalloy Manufacturing: Steel Ingots and Semifinished Products, Stainless",M,Index Dec 2010=100,NSA,2010-12-01,2015-09-01,3
+steel mill products,IPUEN33111U121000000,Hourly Compensation for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 33111) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,3
+steel mill products,PCU3311103311105,"Producer Price Index by Industry: Iron and Steel Mills and Ferroalloy Manufacturing: Hot Rolled Steel Sheet and Strip, Including Tin Mill Products",M,Index Jun 1982=100,NSA,1965-01-01,2022-02-01,3
+steel mill products,IPUEN3311M000000000,Total Factor Productivity for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,Index 2017=100,NSA,1987-01-01,2023-01-01,3
+steel mill products,IPUEN331110L031000000,Labor Share for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 331110) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2023-01-01,3
+steel mill products,IPUEN331110L000000000,Labor Productivity for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 331110) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,3
+steel mill products,IPUEN3311P010000000,Intermediate Inputs for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,Index 2017=100,NSA,1987-01-01,2023-01-01,3
+steel mill products,PCU3311103311106,Producer Price Index by Industry: Iron and Steel Mills and Ferroalloy Manufacturing: Ferroalloys and Related Products,M,Index Dec 2009=100,NSA,2009-12-01,2026-10-01,3
+steel mill products,IPUEN3311U100000000,Unit Labor Costs for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,2
+steel mill products,IPUEN3311U101000000,Unit Labor Costs for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 3311) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,2
+steel mill products,IPUEN33111U120000000,Hourly Compensation for Manufacturing: Iron and Steel Mills and Ferroalloy Production (NAICS 33111) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,1
+rebar,LEU0254560400A,Employed full time: Median usual weekly nominal earnings (second quartile): Wage and salary workers: Reinforcing iron and rebar workers occupations: 16 years and over,A,$,NSA,2000-01-01,2011-01-01,1
+rebar,LEU0254507000A,Employed full time: Wage and salary workers: Reinforcing iron and rebar workers occupations: 16 years and over,A,Thous. of Persons,NSA,2000-01-01,2025-01-01,1
+rebar,LEU0254667200A,Employed full time: Median usual weekly nominal earnings (second quartile): Wage and salary workers: Reinforcing iron and rebar workers occupations: 16 years and over: Men,A,$,NSA,2000-01-01,2011-01-01,1
+rebar,LEU0254774000A,Employed full time: Median usual weekly nominal earnings (second quartile): Wage and salary workers: Reinforcing iron and rebar workers occupations: 16 years and over: Women,A,$,NSA,2000-01-01,2011-01-01,1
+rebar,LEU0254720600A,Employed full time: Wage and salary workers: Reinforcing iron and rebar workers occupations: 16 years and over: Women,A,Thous. of Persons,NSA,2000-01-01,2025-01-01,1
+rebar,LEU0254613800A,Employed full time: Wage and salary workers: Reinforcing iron and rebar workers occupations: 16 years and over: Men,A,Thous. of Persons,NSA,2000-01-01,2025-01-01,1
+concrete reinforcing bar,WPU1074051,Producer Price Index by Commodity: Metals and Metal Products: Fabricated Structural Metal Bar Joists and Concrete Reinforcing Bars,M,Index 1982=100,NSA,1961-01-01,2026-10-01,30
+concrete reinforcing bar,PCU3323123323121,Producer Price Index by Industry: Fabricated Structural Metal Manufacturing: Fabricated Structural Metal Bar Joists and Concrete Reinforcing Bars,M,Index Jun 1982=100,NSA,1965-01-01,2026-10-01,18
+concrete reinforcing bar,PCU33111033111075,"Producer Price Index by Industry: Iron and Steel Mills: Concrete Reinforcing Bar, Carbon (DISCONTINUED)",M,Index Dec 2010=100,NSA,2010-12-01,2013-11-01,4
+concrete reinforcing bar,WPU10170405,"Producer Price Index by Commodity for Metals and Metal Products: Concrete Reinforcing Bar, Carbon (DISCONTINUED)",M,Index Dec 2010=100,NSA,2010-12-01,2013-11-01,1
+cement,PCU32733273,Producer Price Index by Industry: Cement and Concrete Product Manufacturing,M,Index Dec 2003=100,NSA,2003-12-01,2026-10-01,52
+cement,PCU3241213241210131,"Producer Price Index by Industry: Asphalt Paving Mixture and Block Manufacturing: Asphalt and Tar Paving Mixture (Excluding Liquid), Including Bitumen or Asphalt Concrete, Asphalt Paving Cement",M,Index Dec 2004=100,NSA,2004-12-01,2026-10-01,37
+cement,PCU327310327310,Producer Price Index by Industry: Cement Manufacturing,M,Index Jun 1982=100,NSA,1965-01-01,2026-10-01,23
+cement,PCU3273132731,Producer Price Index by Industry: Cement Manufacturing,M,Index Jun 1982=100,NSA,1965-01-01,2026-10-01,21
+cement,PCU327320327320,Producer Price Index by Industry: Ready-Mix Concrete Manufacturing,M,Index Jun 1981=100,NSA,1965-01-01,2026-10-01,35
+cement,PCU3273232732,Producer Price Index by Industry: Ready-Mix Concrete Manufacturing,M,Index Dec 2003=100,NSA,2003-12-01,2026-10-01,6
+cement,IPG3273S,Industrial Production: Manufacturing: Durable Goods: Cement and Concrete Product (NAICS = 3273),M,Index 2022=100,SA,1972-01-01,2026-10-01,18
+cement,IPG3273SQ,Industrial Production: Manufacturing: Durable Goods: Cement and Concrete Product (NAICS = 3273),Q,Index 2022=100,SA,1972-01-01,2026-07-01,6
+cement,IPG3273N,Industrial Production: Manufacturing: Durable Goods: Cement and Concrete Product (NAICS = 3273),M,Index 2022=100,NSA,1972-01-01,2026-10-01,3
+cement,IPG3273NQ,Industrial Production: Manufacturing: Durable Goods: Cement and Concrete Product (NAICS = 3273),Q,Index 2022=100,NSA,1972-01-01,2026-07-01,2
+cement,IPG3273A,Industrial Production: Manufacturing: Durable Goods: Cement and Concrete Product (NAICS = 3273),A,Index 2022=100,NSA,1972-01-01,2025-01-01,2
+cement,WPU1322,"Producer Price Index by Commodity: Nonmetallic Mineral Products: Cement, Hydraulic",M,Index 1982=100,NSA,1971-01-01,2026-10-01,16
+cement,WPU13220161,"Producer Price Index by Commodity: Nonmetallic Mineral Products: Cement, Hydraulic",M,Index Jun 1989=100,NSA,1991-07-01,2026-10-01,5
+cement,WPS1322,"Producer Price Index by Commodity: Nonmetallic Mineral Products: Cement, Hydraulic",M,Index 1982=100,SA,1986-01-01,2026-10-01,4
+cement,WPU132201,"Producer Price Index by Commodity: Nonmetallic Mineral Products: Cement, Hydraulic",M,Index 1982=100,NSA,1971-01-01,2026-10-01,3
+cement,WPS132201,"Producer Price Index by Commodity: Nonmetallic Mineral Products: Cement, Hydraulic",M,Index 1982=100,SA,1981-01-01,2026-10-01,2
+cement,WPU1333,Producer Price Index by Commodity: Nonmetallic Mineral Products: Ready-Mix Concrete,M,Index 1982=100,NSA,1971-01-01,2026-10-01,21
+cement,WPS1333,Producer Price Index by Commodity: Nonmetallic Mineral Products: Ready-Mix Concrete,M,Index 1982=100,SA,1990-01-01,2026-10-01,8
+cement,WPU133301,Producer Price Index by Commodity: Nonmetallic Mineral Products: Ready-Mix Concrete,M,Index 1982=100,NSA,1975-01-01,2026-10-01,4
+cement,WPS133301,Producer Price Index by Commodity: Nonmetallic Mineral Products: Ready-Mix Concrete,M,Index 1982=100,SA,1989-01-01,2026-10-01,4
+cement,PCU3273103273100,"Producer Price Index by Industry: Cement Manufacturing: Cement, Hydraulic (Including Cost of Shipping Containers)",M,Index Jun 1989=100,NSA,1989-06-01,2026-10-01,12
+cement,WPU13330101,Producer Price Index by Commodity: Nonmetallic Mineral Products: Ready-Mix Concrete,M,Index 1982=100,NSA,1958-01-01,2026-10-01,2
+cement,PCU3241223241221,"Producer Price Index by Industry: Asphalt Shingle and Coating Materials Manufacturing: Roofing Asphalts and Pitches, Coatings, and Cements",M,Index Jun 1984=100,NSA,1984-06-01,2026-10-01,11
+cement,M0499AUSM053NNBR,"Wholesale Price of Portland Cement, Six Production Centers for United States",M,$ Per Barrel,NSA,1922-01-01,1938-12-01,6
+cement,IR13020,"Import Price Index (End Use): Stone, Sand, and Cement",M,Index Dec 2019=100,NSA,2019-12-01,2026-10-01,6
+cement,IPN32731S,Industrial Production: Manufacturing: Durable Goods: Cement (NAICS = 32731),M,Index 2022=100,SA,1972-01-01,2026-07-01,5
+cement,IPN32731N,Industrial Production: Manufacturing: Durable Goods: Cement (NAICS = 32731),M,Index 2022=100,NSA,1972-01-01,2026-07-01,2
+cement,IPN32731A,Industrial Production: Manufacturing: Durable Goods: Cement (NAICS = 32731),A,Index 2022=100,NSA,1972-01-01,2025-01-01,1
+cement,IPN32731SQ,Industrial Production: Manufacturing: Durable Goods: Cement (NAICS = 32731),Q,Index 2022=100,SA,1972-01-01,2026-04-01,1
+cement,IPN32731NQ,Industrial Production: Manufacturing: Durable Goods: Cement (NAICS = 32731),Q,Index 2022=100,NSA,1972-01-01,2026-04-01,1
+cement,PCU32733132733106,Producer Price Index by Industry: Concrete Block and Brick Manufacturing: Concrete Brick,M,Index Jun 1981=100,NSA,1981-06-01,2026-10-01,15
+cement,WPU11910201,"Producer Price Index by Commodity: Machinery and Equipment: Oil and Gas Field Drilling, Surveying, and Cementing Machinery (Except Parts Sold Separately)",M,Index Sep 2020=100,NSA,2020-09-01,2026-10-01,1
+cement,PCU327320327320C,Producer Price Index by Industry: Ready-Mix Concrete Manufacturing: Ready-Mix Concrete for South Census Region,M,Index Dec 2012=100,NSA,2012-12-01,2026-10-01,14
+cement,IDXIII,"Export Price Index (Harmonized System): Articles of Stone, Plaster, Cement, Asbestos, Mica or Similar Materials; Ceramic Products; Glass and Glassware",M,Index 2000=100,NSA,1992-12-01,2026-10-01,4
+cement,SMU48000003132730001,All Employees: Manufacturing: Durable Goods: Cement and Concrete Product Manufacturing in Texas,M,Thous. of Persons,NSA,1990-01-01,2026-10-01,3
+cement,SMU48000003132730001SA,All Employees: Manufacturing: Durable Goods: Cement and Concrete Product Manufacturing in Texas,M,Thous. of Persons,SA,1990-01-01,2026-10-01,3
+cement,WPU1362,"Producer Price Index by Commodity: Nonmetallic Mineral Products: Roofing Asphalts, Pitches, Coatings, and Cement",M,Index 1982=100,NSA,1964-12-01,2026-10-01,3
+cement,WPU13620121,"Producer Price Index by Commodity: Nonmetallic Mineral Products: Roofing Asphalts, Pitches, Coatings, and Cement",M,Index Jun 1984=100,NSA,1984-06-01,2026-10-01,1
+copper wire,WPU10260314,Producer Price Index by Commodity: Metals and Metal Products: Copper Wire and Cable,M,Index Dec 1986=100,NSA,1986-12-01,2026-10-01,53
+copper wire,WPU10230101,"Producer Price Index by Commodity: Metals and Metal Products: No. 1 Copper Scrap, Including Wire",M,Index Dec 1986=100,NSA,1986-12-01,2026-10-01,9
+copper wire,WPU10230102,"Producer Price Index by Commodity: Metals and Metal Products: No. 2 Copper Scrap, Including Wire",M,Index Dec 1986=100,NSA,1986-12-01,2026-10-01,9
+copper wire,PCU331420331420A,"Producer Price Index by Industry: Copper Rolling, Drawing, Extruding, and Alloying: Copper Wire and Cable",M,Index Dec 2003=100,NSA,2003-12-01,2026-10-01,6
+copper wire,M04178US000NYM267NNBR,Wholesale Price of Copper Wire for New York,M,Cents Per Pound,NSA,1901-01-01,1951-12-01,4
+copper wire,Q04178US000NYQ267NNBR,Wholesale Price of Copper Wire for New York,Q,Cents Per Pound,NSA,1890-01-01,1924-10-01,1
+copper wire,PCU33142033142011,"Producer Price Index by Industry: Copper Rolling, Drawing, Extruding, and Alloying: Copper Wire, Bare and Tinned (Nonelectrical)",M,Index Dec 1980=100,NSA,1980-12-01,2011-12-01,3
+copper wire,PCU3314203314202,"Producer Price Index by Industry: Copper Rolling, Drawing, Extruding, and Alloying: Copper Wire and Cable (Except Mechanical) Drawing (DISCONTINUED)",M,Index Dec 2003=100,NSA,2003-12-01,2017-12-01,2
+copper wire,PCU429930429930211,"Producer Price Index by Industry: Material Recyclers: No 1 Copper Wire, Heavy",M,Index Dec 1986=100,NSA,1986-12-01,2026-10-01,2
+copper wire,PCU331420331420B,"Producer Price Index by Industry: Copper Rolling, Drawing, Extruding, and Alloying: Copper and Copper Alloy Mill Shapes, Except Wire and Cable",M,Index Dec 2022=100,NSA,2022-12-01,2026-10-01,2
+copper wire,PCU429930429930212,"Producer Price Index by Industry: Material Recyclers: No 2 Copper Wire, Mixed",M,Index Dec 1986=100,NSA,1986-12-01,2026-10-01,1
+copper wire,M08135GBM173NNBR,Employment in Producers' Durable Goods Trades for Great Britain,M,Thous.,NSA,1924-01-01,1939-07-01,1
+copper wire,M10014M144NNBR,"New Corporate Issues, Bonds, Notes, and Stocks, Industrial, United States, Canadian, and Foreign",M,Mil. Of $,NSA,1919-01-01,1946-11-01,1
+construction materials,WPUSI012011,Producer Price Index by Commodity: Special Indexes: Construction Materials,M,Index 1982=100,NSA,1947-01-01,2026-10-01,68
+construction materials,WPSID612,Producer Price Index by Commodity: Intermediate Demand by Commodity Type: Materials and Components for Construction,M,Index 1982=100,SA,1973-01-01,2026-10-01,15
+construction materials,WPUID612,Producer Price Index by Commodity: Intermediate Demand by Commodity Type: Materials and Components for Construction,M,Index 1982=100,NSA,1947-01-01,2026-10-01,10
+construction materials,S4233SM144NCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Sales",M,Mil. of $,NSA,1992-01-01,2026-09-01,8
+construction materials,S4233SM144SCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Sales",M,Mil. of $,SA,1992-01-01,2026-09-01,3
+construction materials,P4233MM157SCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Sales",M,%,SA,1992-02-01,2026-09-01,1
+construction materials,M4233MM157NCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Sales",M,%,NSA,1992-02-01,2026-09-01,1
+construction materials,ACMSNO,Manufacturers' New Orders: Construction Materials and Supplies,M,Mil. of $,SA,1992-02-01,2026-09-01,8
+construction materials,WPUID6121,Producer Price Index by Commodity: Intermediate Demand by Commodity Type: Materials for Construction,M,Index Nov 2009=100,NSA,2009-11-01,2026-10-01,4
+construction materials,WPSID6121,Producer Price Index by Commodity: Intermediate Demand by Commodity Type: Materials for Construction,M,Index Nov 2009=100,SA,2009-11-01,2026-10-01,4
+construction materials,UCMSNO,Manufacturers' New Orders: Construction Materials and Supplies,M,Mil. of $,NSA,1992-02-01,2026-09-01,1
+construction materials,IPUGN4233U101000000,Unit Labor Costs for Wholesale Trade: Lumber and Other Construction Materials Merchant Wholesalers (NAICS 4233) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,7
+construction materials,IPUGN4233U100000000,Unit Labor Costs for Wholesale Trade: Lumber and Other Construction Materials Merchant Wholesalers (NAICS 4233) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,1
+construction materials,R4233IM163SCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Inventories/Sales Ratio",M,Ratio,SA,1992-01-01,2026-09-01,5
+construction materials,R4233IM163NCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Inventories/Sales Ratio",M,Ratio,NSA,1992-01-01,2026-09-01,2
+construction materials,ACMSTI,Manufacturers' Total Inventories: Construction Materials and Supplies,M,Mil. of $,SA,1992-01-01,2026-09-01,4
+construction materials,UCMSTI,Manufacturers' Total Inventories: Construction Materials and Supplies,M,Mil. of $,NSA,1992-01-01,2026-09-01,2
+construction materials,PCU4233042330,Producer Price Index by Industry: Lumber and Other Construction Materials Merchant Wholesalers,M,Index May 2019=100,NSA,2009-02-01,2026-10-01,2
+construction materials,PCU423300423300,Producer Price Index by Industry: Lumber and Other Construction Materials Merchant Wholesalers,M,Index May 2019=100,NSA,2009-02-01,2026-10-01,2
+construction materials,ACMSUO,Manufacturers' Unfilled Orders: Construction Materials and Supplies,M,Mil. of $,SA,1992-01-01,2026-09-01,2
+construction materials,ACMSVS,Manufacturers' Value of Shipments: Construction Materials and Supplies,M,Mil. of $,SA,1992-01-01,2026-09-01,2
+construction materials,NASDAQNQDMEU5010,Nasdaq Developed Markets: Europe Construction and Materials Index,D,Index,NSA,2001-03-30,2026-12-01,3
+construction materials,PCU42334233,Producer Price Index by Industry: Lumber and Other Construction Materials Merchant Wholesalers,M,Index May 2019=100,NSA,2009-02-01,2026-10-01,1
+construction materials,UCMSUO,Manufacturers' Unfilled Orders: Construction Materials and Supplies,M,Mil. of $,NSA,1992-01-01,2026-09-01,1
+construction materials,UCMSVS,Manufacturers' Value of Shipments: Construction Materials and Supplies,M,Mil. of $,NSA,1992-01-01,2026-09-01,1
+construction materials,I4233IM144SCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Inventories",M,Mil. of $,SA,1992-01-01,2026-09-01,2
+construction materials,T4233MM157NCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Inventories",M,%,NSA,1992-02-01,2026-09-01,1
+construction materials,O4233MM157SCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Inventories",M,%,SA,1992-02-01,2026-09-01,1
+construction materials,I4233IM144NCEN,"Merchant Wholesalers, Except Manufacturers' Sales Branches and Offices: Durable Goods: Lumber and Other Construction Materials Inventories",M,Mil. of $,NSA,1992-01-01,2026-09-01,1
+construction materials,IPUGN4233L001000000,Labor Productivity for Wholesale Trade: Lumber and Other Construction Materials Merchant Wholesalers (NAICS 4233) in the United States,A,% Chg. from Yr. Ago,NSA,1988-01-01,2025-01-01,3
+construction materials,NASDAQNQJP5010N,Nasdaq Japan Construction and Materials Net Total Return Index,D,Index,NSA,2001-03-30,2026-12-01,3
+construction materials,NASDAQNQEU5010LM,Nasdaq Europe Construction and Materials Large Mid Cap Index,D,Index,NSA,2001-03-30,2026-12-01,3
+construction materials,IPUGN4233L000000000,Labor Productivity for Wholesale Trade: Lumber and Other Construction Materials Merchant Wholesalers (NAICS 4233) in the United States,A,Index 2017=100,NSA,1987-01-01,2025-01-01,1
+construction materials,NASDAQNQDM5010N,Nasdaq Developed Markets Construction and Materials Net Total Return Index,D,Index,NSA,2001-03-30,2026-12-01,3
+construction materials,NASDAQNQDM5010LM,Nasdaq Developed Markets Construction and Materials Large Mid Cap Index,D,Index,NSA,2001-03-30,2026-12-01,3
+construction materials,NASDAQNQUSB5010N,Nasdaq US Benchmark Construction and Materials Net Total Return Index,D,Index,NSA,2012-12-03,2026-12-01,3
+construction materials,M02245USM349NNBR,"Index of Output of Construction Materials, Total for United States",M,Index 1947-1949=100,NSA,1947-01-01,1963-12-01,2
+construction materials,NASDAQNQDMASPA5010,Nasdaq Developed Markets: Asia Pacific Construction and Materials Index,D,Index,NSA,2001-03-30,2026-12-01,2
+construction materials,NASDAQNQASPA5010LM,Nasdaq ASPA Construction and Materials Large Mid Cap Index,D,Index,NSA,2001-03-30,2026-12-01,2
+construction materials,NASDAQNQASPA5010N,Nasdaq ASPA Construction and Materials Net Total Return Index,D,Index,NSA,2001-03-30,2026-12-01,2
