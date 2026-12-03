@@ -671,3 +671,40 @@ Yabancıya giden çıktı payı (2019): deniz taşımacılığı %63, motorlu ta
 Sınırlılık (GPT sürüm uyarısı): tablolar 2026 sürümü, geçmiş yılların revize değerleri; test ayı için ≥3 yıl gecikmeli yapı yılı kullanılacak.
 **Bilinçli karar:** X2 ön kaydı ve testi bu akşam yazılmadı. GPT ilk otonom araştırma oturumunun yönünün etkilenmemesini istedi; veri hazır,
 X2'yi sürdürüp sürdürmemek otonom oturumun kendi kararı (diğer açık işlerle birlikte).
+
+## F24 — İnşaat demiri/çelik: hurda$×kur maliyet sinyaliyle alım erteleme (veri görülmeden yazıldı, 3 Aralık 2026; sicil F24-INSAAT)
+Otonom oturum 2026-12-03. Seri **değerleri** bu commit'te yok; yalnız 2 Aralık yoklamasının metaverisi (seri adı, kapsam, sıklık) görüldü.
+Analiz kodu (`scripts/kazanc/f24_insaat.py`) ve veri çekim betiği (`scripts/tarihsel/insaat_veri.py`) bu ön kayıtla aynı commit'te.
+- **Mekanizma:** Türkiye inşaat demirinin büyük kısmı elektrik ark ocağında ithal hurdadan üretilir; maliyet ≈ hurda $ fiyatı × USD/TRY (+ enerji).
+  Üretici fiyatı bu maliyete gecikmeyle uyum sağlıyorsa, karar anında bilinen maliyet değişimi sonraki ayın fiyat değişimini öngörür.
+  Avantaj: küçük/orta alıcı (müteahhit) ücretli hurda–demir marj servisini (Argus, Platts, SteelOrbis) izlemez; karşı taraf gecikmeden marj alan
+  üretici/bayi. Kazanç işlem değil harcama zamanlaması (aylık ihtiyacı bir ay öne/sonraya kaydırma).
+- **Seriler (tek tek; yedek yok):** bağımlı P = EVDS `TP.TUFE1YI.T74` (Yİ-ÜFE 3.15.1 Ana demir-çelik ve ferro alaşımlar, aylık; yoklamada adında
+  demir-çelik geçen fiyat serileri arasında inşaat demirini kapsayan tek ana kalem). Maliyet H = FRED `WPU1012` (ABD ÜFE demir-çelik hurdası, NSA;
+  Türkiye'nin ithal hurda fiyatı (HMS 1&2 CFR Türkiye) ücretli olduğu için vekil). Kur K = EVDS `TP.DK.USD.A.YTL` günlük → aylık ortalama.
+  Faiz MT = EVDS `TP.TRY.MT01` (TL mevduat, yıllık %) → aylık ortalama. **Yedek seçim kuralı:** dördünden biri alınamaz ya da 2014 öncesini
+  kapsamazsa test ertelenir; başka seri denenmez (çatallanan yol yok — eleştiri 2026-12-02 önemli 4). Yoklamadaki diğer adaylar (ör. T75 çelik boru,
+  Sanayi Üretim Endeksi C241, inşaat maliyet endeksi malzeme alt kalemi) yalnız betimleyici olarak, test sonucundan sonra raporlanabilir.
+- **Zamanlama (gerçek zamanlı bilgi):** karar ayı m'nin başında (Yİ-ÜFE m−1 ayın ~3'ünde yayımlanır) bilinen: P_{m−1}'e kadar, K_{m−1}'e kadar,
+  H yalnız m−2'ye kadar (ABD ÜFE ~ayın ortasında). Sinyal S_m = log C_{m−2} − log C_{m−4}, C = H×K. z_m = (S_m − son 24 ay S ortalaması) /
+  son 60 ay S std'si (≥36 gözlem); yalnız geçmiş kullanılır (TL değer kaybının rejim değişiminden kaynaklanan sürüklenmeyi ayıklamak için).
+- **Sonuç:** y_m = log P_{m+1} − log P_m; r_m = log(1 + MT_m/100)/12. Ertelemenin şimdi almaya göre kazancı ≈ r_m − y_m.
+- **Doğrulayıcı test (tek):** x_m = z_m·(y_m − r_m), karar ayları 2014-01 → son (hakem doğrulama penceresi); H: ort(x) > 0
+  (maliyet yükseliyorsa öne al, düşüyorsa ertele işe yarar). `hakem.kesit` (Newey–West 6 gecikme), tek yönlü p ≤ LORD++ α_i (kayıt anında sıradaki α ≈ 0,00086).
+- **Ekonomik ölçüt (gerçekleştirme, ayrı):** kural "z_m < 0 ise bu ayın alımını gelecek aya ertele, değilse şimdi al". Kazanç G_m = 1[z<0]·(r−y),
+  aylık alım tutarının oranı. "Kazanç" denebilmesi için: doğrulayıcı test geçer **ve** ort(G) > max(0, ort(r−y)) (hiç ertelememe ve her ay erteleme
+  kıyaslarının ikisini de yener). Brüt mevduat (stopaj düşülmedi; ertelemeyi hafif kayırır), stok/depolama ve bayi iskontosu yok sayıldı.
+- **Tanılar (karar değil):** kendi gecikmesiyle (y_{m−1}) aynı yapı ve ikisi birlikte NW regresyon (maliyet sinyali fiyatın kendi momentumuna ek
+  bilgi taşıyor mu); 2014–2019 / 2020–son alt dönemleri; %1 kırpılmış ortalama (2018 ve 2021 kur şoku ayları uç değer üretebilir).
+- **Güç (sentetik simülasyon, veri yok; scripts/kazanc/f24_guc.py):** n ≈ 150 ay, α 0,00086, z AR(1) 0,5, normal ve t(4) hata:
+  korelasyon ρ(z, y−r) = 0,1 → güç %4; 0,2 → %25–28; 0,3 → %66–69; 0,4 → %93–94.
+- **Önsel:** ρ için dağılım 0,3 (<0,1), 0,25 (0,1–0,2), 0,25 (0,2–0,3), 0,15 (0,3–0,4), 0,05 (>0,4) → beklenen güç ≈ 0,32. Gecikmeler 2–4 ay
+  (gerçek zamanlılık zorunlu) geçişin hızlı kısmını (Akman 2016: haftalık veride tepki 1. haftada başlıyor) kaçırabilir → **on_inanc 0,25**.
+  **on_etki:** ρ ≈ 0,2; ort(x) ≈ +%0,8/ay (z'nin 1 std'si başına); kural kazancı ≈ ertelenen aylarda %0,5–1.
+- **Literatür (3 Aralık; WebSearch 2 arama + OpenAlex veri betiğinde):** Akman (2016, EcoForum) "Impacts of EURO/USD Volatility on Steel Prices of
+  Turkey" — ölçülen değişken **EUR/USD paritesi oynaklığı** (USD/TRY değil); haftalık demir/sıcak hadde fiyatı. Sektör yayınları (Argus "Turkish
+  scrap-rebar margins", Platts günlük Türk inşaat demiri yorumu, SMM haftalık "cost-push materializes in long steel") hurda→demir geçişini günlük
+  izliyor (ücretli). Küçük alıcı için açık resmi seriyle alım zamanlama kuralı test eden yayın bulunmadı. F23 koruma oranları bir fiyat tahmini
+  olmayan fiziksel alım için doğrudan uygulanmaz.
+- **Bilinen sınırlılıklar:** Yİ-ÜFE fabrika çıkış fiyatıdır, bayinin İbrahim'e verdiği fiyat değil; ABD hurda ÜFE Türkiye ithal hurdasının vekili;
+  FRED güncel sürümü kullanılır (ABD ÜFE 4 ay revize edilir → küçük ileriye bakış; ALFRED sürümü kullanılmadı).
