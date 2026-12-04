@@ -42,8 +42,8 @@ pozitif olan yok.** Bekletme dönemine aday çıkmadı; bekletme verisi çekilme
 | E4 baz geri dönüşü (4) | negatif | 1,0 | negatif (sık devir) |
 | E5 alıcı dengesizliği (6), E6 hacim şoku (3) | ±%0,04 | ≥ 0,075 | negatif |
 | E7 yüksek fonlamada ödeme öncesi saat | **+%0,083** (beklenenin tersi) | 0,0057 | taker ile −%0,06; maker (~%0,04 gidiş-dönüş) ile kâğıt üstünde pozitif |
-- **Tanı (aile dışı, karar değil):** fonlama 2022–26 ortalaması nominal yıllık %1,2–11,3 (2022 −%5,2, 2024 %11,3, 2026 ilk yarı −%2,1);
-  ödemelerin %28,5'i negatif, %34'ü taban %0,01. Her zaman açık taşıma sermaye başına yılda ~%0,5–5,6 → USD hazine bonosu getirisinin altında;
+- **Tanı (aile dışı, karar değil):** fonlama yıllık ortalaması nominal −%5,2 (2022) … +%11,3 (2024); 2023 %4,8, 2025 %1,2, 2026 ilk yarı −%2,1;
+  ödemelerin %28,5'i negatif, %34'ü taban %0,01. Her zaman açık taşıma, pozitif yıllarda sermaye başına yılda ~%0,6–5,6 (negatif yıllarda zarar) → USD hazine bonosu getirisinin altında;
   TL bazlı yatırımcı için fırsat değil. 2024 dışında "bedava fonlama" yok.
 - **Ders adayı:** 1 saatlik çözünürlükte ve perakende taker maliyetiyle (perp %0,05+kayma) bu yapısal sinyallerin hiçbiri maliyeti karşılamıyor;
   brüt etkiler (≤ %0,1/işlem) maliyetle aynı büyüklükte. Ya maker emir (limit) maliyetiyle ya da daha seyrek/büyük etkiler gerekiyor.
