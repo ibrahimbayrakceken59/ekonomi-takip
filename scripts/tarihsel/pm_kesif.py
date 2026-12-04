@@ -8,9 +8,12 @@ import numpy as np, pandas as pd, requests
 
 GUNLER = [dt.date(2026, a, g) for a in range(2, 7) for g in (10, 24)]
 assert max(GUNLER) <= dt.date(2026, 6, 30)
+if os.environ.get("PM_GUNLER"):  # yalnız bekletme betiği (pm_bekletme_*.py) ayarlar; ön kayıt P1-H commit'inden sonra
+    GUNLER = [dt.date.fromisoformat(x) for x in os.environ["PM_GUNLER"].split(",")]
+CIKTI = os.environ.get("PM_CIKTI", "sonuc/pm")
 PAZAR = [("btc", "15m", 900), ("eth", "15m", 900), ("sol", "15m", 900), ("xrp", "15m", 900), ("btc", "5m", 300)]
 SEMBOL = {"btc": "BTCUSDT", "eth": "ETHUSDT", "sol": "SOLUSDT", "xrp": "XRPUSDT"}
-os.makedirs("sonuc/pm", exist_ok=True)
+os.makedirs(CIKTI, exist_ok=True)
 log = []
 yerel = threading.local()
 
@@ -118,12 +121,12 @@ for v in SEMBOL:
                 d = pd.DataFrame(kayit, columns=["T0", "ts", "taraf", "oi", "fiyat", "pay", "up_kazandi", "K", "S1", "S0",
                                                  "sigma", "binance_up", "ucret_rate", "ucret_us"])
                 d["gun"] = str(gun)
-                yol = f"sonuc/pm/islem_{v}_{h}_{gun}.parquet"
+                yol = f"{CIKTI}/islem_{v}_{h}_{gun}.parquet"
                 d.to_parquet(yol, index=False, compression="zstd")
             n_ok = sum(1 for b_, _ in sonuc if b_ and b_.get("durum") == "ok")
             log.append(f"{v} {h} {gun}: pazar {n_ok}/{len(isler)}, işlem {len(kayit)}")
             print(log[-1], flush=True)
 
-pd.DataFrame(pazar_kayit).to_parquet("sonuc/pm/pazar.parquet", index=False)
-open("sonuc/pm/log.txt", "w").write("\n".join(log))
+pd.DataFrame(pazar_kayit).to_parquet(f"{CIKTI}/pazar.parquet", index=False)
+open(f"{CIKTI}/log.txt", "w").write("\n".join(log))
 print("\n".join(log[-10:]))

@@ -50,3 +50,21 @@ kuralıyla çekilen veride bir kez test edilir; sicile o test kaydedilir.
 Dönem: 2024-01 – 2026-06 keşif.
 
 Gerçek işlem yok; harcama yok. Sonuç ne çıkarsa çıksın (negatif dahil) bu dosyaya ve sicile yazılır.
+
+## Keşif sonucu (5 Aralık, P verisi geldikten sonra eklendi)
+11,9 milyon taker alımı, 6.426 pazar, 10 gün. Model olasılığı ile pazar fiyatı ortalamada aynı kalibrasyonda (q kovası → isabet
+≈ fiyat); pazar Brier'i her τ diliminde modelden iyi (τ<5 sn hariç). Ayrıntı: `docs/kisa_sonuc_2026_12.md`.
+- P1: getiri/yatırım **+%2,56**, pazar-kümeli t 2,13, gün düzeyi t 1,90 (10 gün, 8 pozitif), 5/5 ay pozitif. Kontrol (tüm τ≥30
+  alımlar): −%2,22. **Ön kayıtlı t>3 ölçütü GEÇMEDİ.**
+- P3: −%1,9 (geçmedi). P4 (kalibre): +%0,96, t 0,54 (geçmedi).
+
+## P1-H — bekletme doğrulama testi (sapma notu ile; veri çekilmeden önce yazıldı)
+Sapma: ön kayıt bekletmeyi yalnız P1/P4 ölçütü geçerse öngörüyordu. P1 geçmedi; ancak 5/5 ay pozitif ve kontrolle fark ~4,8 puan
+olduğu için tek bir doğrulayıcı test yapılıyor. Bedeli: LORD++ α harcaması. Kural P1 ile birebir aynı (eşikler, ücret, kayma, 100 $
+tavan, S için 1 sn gecikme), değişiklik yok.
+- Veri: 2026 Temmuz–Kasım, her ayın 1, 5, 9, 13, 17, 21, 25, 29'u (40 gün); 15 dk BTC/ETH/SOL/XRP + 5 dk BTC.
+  Betik `pm_bekletme_a.py` / `_b.py` (gün kuralı önceden sabit).
+- Ana istatistik: gün düzeyi getiri r_g = Σ K/Z / Σ yatırım (tüm P1 alımları, tüm pazarlar); H0: E[r_g] ≤ 0, tek yönlü t (df = gün−1).
+  Geçer: p ≤ α_i (LORD++). Tanımlayıcı: varlık, fiyat kovası, ay kırılımı; pazar-kümeli bootstrap.
+- Yorum sınırı: geçse bile bu bir ÜST SINIRdır (başkasının gerçekleşmiş taker alımını kopyalamak; o likiditeye bizden önce
+  davranılmıştı). Gerçekleştirilebilirlik için ileri dönem defter (order book) kaydı ayrıca gerekir.
