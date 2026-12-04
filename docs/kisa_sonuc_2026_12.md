@@ -52,3 +52,11 @@ kendi ücret çizelgesi (eski ve güncel formülden büyüğü) + 0,5 sent kayma
 Polymarket kısa vadeli kripto pazarlarında Binance tabanlı adil olasılıkla ücret sonrası kalıcı kenar **yok**. Keşifteki +%2,6
 2026 ilk yarısına ait, sonra kayboldu; canlı defterde negatif. Kalan tek kanal Chainlink akışının kendisini (ücretli Data Streams)
 gerçek zamanlı izlemek ve saniye altı gecikme yarışına girmek: altyapımız ve "ücretsiz" kısıtımızla uygun değil.
+
+## Sıradaki adaylar (gecikme yarışı gerektirmeyen, saat–gün geri bildirimli)
+1. Polymarket "Bitcoin/Ethereum above X on <tarih>" günlük pazarları ↔ Deribit opsiyonlarından türetilen olasılık
+   (history.deribit.com süresi dolmuş opsiyon işlemleri). Ufuk saatler; saniye yarışı yok. Gerçekleşmiş Polymarket taker
+   fiyatı + Deribit o anki işlem fiyatı, sonuç kayıtlı.
+2. Binance BTCTRY ↔ BtcTurk BTCTRY (envanterli, transfer gerektirmeyen iki taraflı arbitraj): sapma dağılımı vs iki borsanın taker
+   ücreti; BtcTurk geçmiş mum uç noktası Actions'tan denenecek.
+3. E7 (fonlama öncesi saat) maker dolumu: Binance aggTrades ile "maker fiyatından dolum gerçekleşir miydi" testi.
