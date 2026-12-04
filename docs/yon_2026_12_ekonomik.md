@@ -45,3 +45,16 @@ Kanal Y bulgusu sicile yazılmaz (tahmin değil); `docs/firsatlar/` altına fır
 
 ## İlerleme ölçütü (olcum.py'ye yeni alan eklemeden, elle raporlanır)
 Fırsat kartı sayısı; kaynaklı TL değeri olan kart sayısı; İbrahim'in uyguladığı kart sayısı; gerçekleşmiş TL (İbrahim bildirirse).
+
+## İbrahim'in girdileri (4 Aralık 2026, aynen özet) ve sonucu
+- Tek başına çalışıyor (çalışanı yok) → işveren SGK teşvikleri (1c'nin bu kısmı) kapsam dışı.
+- Şu an ayrılabilecek nakit ~200.000 TL; gerekçeli fırsat için daha büyük tutar bulunabilir.
+- Belirli bir alım kalemi yok → tedarik/toplu alım/akaryakıt (1f) ve Yİ-ÜFE paneli öncelik dışı.
+- Halka arza katılabilecek yetişkin: **4**.
+- ihalebul.com üzerinden ihaleye girebilir; doğrudan kazanç olmadığı için karar sistemde → tek kişilik işletmede yürütme kapasitesi belirsiz; 1e park edildi.
+**Yeni sıra:** (1) F13'ün 4 yetişkinle kullanımı ve gerçekleşen sonuçların defterde tutulması; (2) 200 bin TL nakdin vergi sonrası en iyi aracı
+ve halka arz talebinde teminat olarak kullanımı (aracı kurum koşulları kaynaklı doğrulanacak); (3) vadeli/faizsiz taksitli ödeme kartı (düzenli
+harcama varsa); (4) Kanal T yeni hipotezler.
+- F13 bilgi sınırı sonrası ön kontrol (depodaki `f13_arzlar.csv`, ilk işlem 2026-07-01 – 2026-09-17, n 19): R1 ort %26,3, medyan %15,5, zararlı
+  %37, kişi başı toplam ~8,7 bin TL (R1, aynı kapanışta satış varsayımı; R1b ~%11 düşük). 2023–26 ortalamasının (%65) çok altında ama pozitif;
+  küçük örneklem, doğrulayıcı test değil.
