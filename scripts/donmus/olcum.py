@@ -7,14 +7,19 @@ yalnız dersler.jsonl. v1 alanı karşılaştırma için korunur.
 Sürüm 3 (3 Aralık 2026 ikinci oturum, eleştiri 2026-12-03 önemli 2 ve küçük 1): 'ders_atfi_v3' yalnız "## Ders etkisi" bölümünde,
 "karar değişikliği:" ifadesini içeren SATIRLARDAKİ (önceden var olan) kimlikleri sayar — uyum beyanı sayılmaz. ("→" işareti eleştiride önerilmişti ama 2 Aralık dosyasında uyum beyanları da "→" ile yazılmış; ayırt etmediği için alınmadı.)
 'kritik_bulgu_v3': eleştiri dosyasında makinece okunur "kritik_sayisi: N" satırı varsa N, yoksa v2 kuralı (satır deseni).
-v2 alanları ('ders_atfi_v2', 'kritik_bulgu') karşılaştırma için korunur."""
+v2 alanları ('ders_atfi_v2', 'kritik_bulgu') karşılaştırma için korunur.
+Sürüm 4 (4 Aralık 2026, eleştiri 2026-12-03-2 önemli 2): sicilde tur "iptal" satırları (sicil.kaydet ile; ilgili = iptal edilen kimlik).
+'dogrulayici_test_v4' iptal edilmiş kimlikleri saymaz; 'iptal_edilen' ayrı sayılır; 'dogrulayici_sonuclanan' yalnız gecti/gecmedi.
+'etiketsiz_test' ve alan HHI iptal satırlarını dışlar (test değiller). v1–v3 alanları korunur; dogrulayici_test (v1) değişmeden kalır."""
 import json, glob, re, datetime as dt, subprocess
 import pandas as pd
-SURUM = 3
+SURUM = 4
 S = [json.loads(l) for l in open("data/kazanc/sicil.jsonl")]
 A = pd.read_csv("data/kazanc/sicil_alan.csv").set_index("id")
 D = pd.DataFrame(S).join(A, on="id")
 dog = D[D.tur == "dogrulayici"]
+iptal_id = set(D[D.tur == "iptal"].get("ilgili", pd.Series(dtype=object)).dropna())
+Dt = D[D.tur != "iptal"]
 olu = {"finansal piyasa zamanlama", "coklu varlik kesiti"}  # dersler.jsonl ölü bölgeleri (D-zamanlama, D-genis-arama)
 oturum = glob.glob("docs/oturumlar/*.md"); elest = glob.glob("docs/elestiri/*.md")
 otonom = sum(1 for f in oturum if re.search(r"baslatan:\s*zamanlayici", open(f).read()))
@@ -46,9 +51,11 @@ kritik_v3 = sum(_kritik_v3(f) for f in elest)
 def hhi(s):
     p = s.value_counts(normalize=True); return round(float((p ** 2).sum()), 3)
 satir = {"tarih": str(dt.date.today()), "dogrulayici_test": int(len(dog)), "gecen": int((dog.durum == "gecti").sum()),
-         "etiketsiz_test": int(D.alan.isna().sum()),
-         "alan_cesitliligi_hhi": hhi(D.alan.dropna()), "ulke_sayisi": int(D.ulke.dropna().nunique()),
-         "olu_bolgede_test_son10": int(D.tail(10).alan.isin(olu).sum()),
+         "etiketsiz_test": int(Dt.alan.isna().sum()),
+         "dogrulayici_test_v4": int((~dog.id.isin(iptal_id)).sum()), "iptal_edilen": int(dog.id.isin(iptal_id).sum()),
+         "dogrulayici_sonuclanan": int(dog.durum.isin(["gecti", "gecmedi"]).sum()),
+         "alan_cesitliligi_hhi": hhi(Dt.alan.dropna()), "ulke_sayisi": int(Dt.ulke.dropna().nunique()),
+         "olu_bolgede_test_son10": int(Dt.tail(10).alan.isin(olu).sum()),
          "ders_sayisi": sum(1 for l in open("data/kazanc/dersler.jsonl") if l.strip()), "olcum_surumu": SURUM,
          "oturum": len(oturum), "oturumlarda_ders_atfi": ders_atfi, "ders_atfi_v2": ders_atfi_v2, "ders_atfi_v3": ders_atfi_v3,
          "arac_notu_sayisi": sum(1 for l in open("data/kazanc/arac_notlari.jsonl") if l.strip()) if __import__("os").path.exists("data/kazanc/arac_notlari.jsonl") else 0, "otonom_oturum": otonom, "elestiri": len(elest), "kritik_bulgu": kritik, "kritik_bulgu_v3": kritik_v3,

@@ -49,5 +49,8 @@ rap = {"ay": int(len(T)), "bas": str(T.index[0])[:7], "son": str(T.index[-1])[:7
 print(json.dumps(rap, ensure_ascii=False, indent=1)); print("p", ana["p_tek"])
 if "--dogrula" in sys.argv:
     import sicil
+    # 4 Aralık 2026: F24-INSAAT iptal edildi (sicil satırı F24-INSAAT-IPTAL); sonuçlandırma engellenir. Test tanımı değişmedi.
+    if any(x.get("tur") == "iptal" and x.get("ilgili") == "F24-INSAAT" for x in sicil.oku()):
+        sys.exit("F24-INSAAT iptal edildi (sicil: F24-INSAAT-IPTAL); --dogrula çalıştırılmaz.")
     k = sicil.sonuclandir("F24-INSAAT", float(ana["p_tek"]), rap, "hakem.kesit: NW(6) tek yönlü ortalama>0; x=z·(y−r), 2014+")
     print(k["durum"], k["lord_sira"], k["alfa_i"])
