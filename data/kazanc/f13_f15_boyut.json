@@ -1,0 +1,43 @@
+{
+ "B": 200000,
+ "tohum": 20261204,
+ "F13": {
+  "n": 135,
+  "ort_%": 65.47,
+  "ay_sayisi": 34,
+  "ceyrek_sayisi": 14,
+  "birincil_ay_kume_boot_p": 5e-06,
+  "birincil_ay_kume_boot_esik_aşan": 0,
+  "duy_i_ceyrek_kume_boot_p": 1.5e-05,
+  "duy_ii_kume_t": 6.02,
+  "duy_ii_kume_t_p": 4.48927953923315e-07,
+  "duy_iii_ay_esit_agirlik_ort_%": 62.01,
+  "duy_iii_ay_esit_boot_p": 5e-06,
+  "tani_negatif_ortalamali_ay": "2/34",
+  "tani_orijinal_iid_boot_p_ust_cozunurluk": null,
+  "tani_iid_boot_p_B20000": 5e-05,
+  "alfa_i": 0.0012511306609107014,
+  "karar": "kümelenmeye dayanıklı"
+ },
+ "F15": {
+  "n": 126,
+  "spearman": 0.4549,
+  "ceyrek_sayisi": 13,
+  "ay_sayisi": 32,
+  "birincil_ceyrek_ici_perm_p": 0.0071,
+  "birincil_bos_ortalama": 0.3503,
+  "birincil_bos_dagilim_sd": 0.0427,
+  "birincil_bos_99_9_kantil": 0.4795,
+  "duy_i_ay_ici_perm_p": 0.011175,
+  "duy_i_tekil_ay_arz": 6,
+  "duy_ii_ay_arindirilmis_rho": 0.2189,
+  "tani_ceyrek_arindirilmis_rho": 0.2356,
+  "duy_iii_ay_kume_boot_rho_99_9_aralik": [
+   0.01,
+   0.717
+  ],
+  "tani_ceyrekler_arasi_rho": 0.434,
+  "alfa_i": 0.000503818649765886,
+  "karar": "boyut riski"
+ }
+}

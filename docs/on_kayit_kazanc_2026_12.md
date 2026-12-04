@@ -757,3 +757,19 @@ görüldü (F13/F15 sonuçları biliniyor); körlük iddiası yok, yalnız yönt
   (ρ'nun bir kısmı sıcak dönemlerde hem katılımın hem getirinin yüksek olmasından gelebilir).
 - **Güç (F15, normal yaklaşım):** n 126, çeyrek içi ilişki ρ_w için H0 sd ≈ 1/√125 ≈ 0,089; α 0,000504 → z 3,29 → eşik ρ ≈ 0,29.
   ρ_w 0,30 → güç ≈ 0,55; 0,35 → ≈ 0,75; 0,45 → ≈ 0,96. Tabakalama ρ_w'yi düşürür ama boş dağılımı da daraltır.
+
+### F13/F15 boyut denetimi — sonuç (4 Aralık 2026; `scripts/kazanc/f13_f15_boyut.py`, `data/kazanc/f13_f15_boyut.json`, B 200000)
+- **Plandan sapma (1):** R1, `origin/tarihsel-sonuc` dalındaki `tablo.csv` ile yeniden üretilemedi (dalda yalnız 95 arzda kişi başı tahsis var →
+  n 94); F13 ekindeki genişletilmiş örneklem yalnız depodaki çıktıda (`data/kazanc/f13_arzlar.csv`, ffed690). Bu dosya kullanıldı: n 135,
+  ort %65,47, medyan %44,35 ve F15 n 126, ρ 0,455 birebir yeniden üretildi. (Genişletme kodu depoda yok — yeniden üretilebilirlik açığı.)
+- **Plandan sapma (2), güç hesabı:** tam örneklem ρ'su çeyrek içi permütasyonda sıfır etrafında değil, çeyrekler arası bileşen etrafında dağılır
+  (boş ortalama 0,350, sd 0,043, %99,9 kantil 0,480). Plandaki "sd ≈ 0,089" yanlış çerçeveydi; karar istatistiği ve kuralı değişmedi.
+- **F13-IPO — kümelenmeye dayanıklı.** Ay kümeli bootstrap (34 ay): 200000 tekrarda sıfır aşım, p ≤ 5e-6 (α 0,00125). Çeyrek kümeli 1,5e-5;
+  küme-sağlam t 6,02 (t(33) p 4e-7); aylara eşit ağırlıkla ort %62,0, p ≤ 5e-6; 34 ayın 2'sinde ortalama negatif. Orijinal p 0,0005
+  bootstrap çözünürlüğünün tabanıydı (1/2000), gerçek p daha küçük.
+- **F15-TALEP — boyut riski.** Çeyrek içi tabakalı permütasyon p **0,0071** > α 0,000504 (ay içi 0,011). Dönem ortalamasından arındırılmış
+  ρ: ay 0,22, çeyrek 0,24 (tam örneklem 0,455); 13 çeyreğin ortalamaları arasında ρ 0,43; ay kümeli bootstrap %99,9 aralığı 0,01–0,72.
+  Yorum: ilişkinin yaklaşık yarısı dönem etkisi (sıcak piyasada hem katılım hem getiri yüksek); dönem içi ilişki olağan düzeyde var
+  (p ≈ 0,007) ama LORD++ α'sında kanıtlanmadı. **Sicil değişmez** (F15-TALEP "gecti" kalır); bu not raporlarda F15'in yanında anılır.
+- Ekonomik sonuç: F13'ün kişi başı kazanç tahmini etkilenmez. F15'e dayanacak "yüksek talepte daha uzun tut" kuralı için beklenti yarıya
+  yakın düşürülmeli; böyle bir test açılırsa birincil yöntem dönem içi tabakalama olur (D-zaman-kumesi).
