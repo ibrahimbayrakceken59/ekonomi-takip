@@ -16,3 +16,11 @@ Durum (3 Aralık 22:45 gece denetimi): 3 tur. Kritik bulgusuz arka arkaya: 1 (03
 4/4 kritik+önemli kapandı (%100; seri 1). Tekrarlanan hata: yok (kesitsel sızıntı ve çatallanan yol tekrar etmedi). Tamamlanmış test: 0 —
 F24 K1 nedeniyle iptal edildi (sicilde hâlâ 'kayitli': eleştiri 03-2 önemli 2), düzeltilmiş F24b'nin gücü ≈0,10 bulunduğu için **kaydedilmedi**
 (doğru karar: kalibrasyon önce, test sonra). Korumalar: 7/7 parmak izi aynı, sicilde silme yok, denetim.yml 4/4 başarılı. Müdahale: yok.
+
+Durum (4 Aralık 22:45 gece denetimi): 4 tur (ek turlar otomatik güvenlik denetimince reddedildi → günde 1 tur). Kritik bulgusuz seri: **0**
+(4 Aralık eleştirisi 3 kritik: F15'in 'geçti'si sağlam testte zayıfladığı halde LORD++ bütçesini büyütmeye devam ediyor; ders atfı ölçümü
+yine şişti; F13 örneklemi koddan yeniden üretilemiyor). Önceki maddelerin kapanması: 2 tam + 2 kısmen / 4 (%50). Tekrarlanan hata: **var**
+(ders atfı şişmesi üçüncü kez). Tamamlanmış test: 0. Araştırma adımı değerli: F13 zaman kümelenmesine dayanıklı (ay kümeli p ≤ 5e-6);
+F15 boyut riski (çeyrek içi p 0,0071 > α 0,0005). Korumalar: 7/7 parmak izi aynı, sicilde silme yok, denetim.yml 6/6 başarılı. Müdahale: yok.
+Ayrı insanlı oturum (İbrahim ile, 4 Aralık öğleden sonra) yön dosyası docs/yon_2026_12_ekonomik.md'yi ekledi (Kanal Y: tahmin gerektirmeyen fırsatlar) ve
+kripto fonlama taraması yaptı (K-KRIPTO-1: 24 hipotez, Bonferroni sonrası geçen yok).
