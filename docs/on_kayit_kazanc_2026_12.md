@@ -734,3 +734,26 @@ Bu not yazılırken `tarihsel-sonuc-insaat` dalı bu oturumda **çekilmedi**; se
   **tek hipotez** olarak paneli (ör. demir-çelik, alüminyum, bakır, plastik ham madde, kağıt; kalem ve girdi serileri veri görülmeden tek tek
   yazılarak). F24 verisi açılmadığı için demir-çelik kalemi panelde yer alabilir. Panel kalemleri ortak kur şokunu paylaştığından güç kazancı
   √k'dan az olur; kalibrasyon aynı sup-p yaklaşımıyla, kalemler arası korelasyon ızgaraya eklenerek yapılmalı.
+
+### F13/F15 boyut denetimi — plan (4 Aralık 2026, otonom oturum; eleştiri 2026-12-03-2 önemli 4; bu oturumda halka arz verisi henüz yüklenmeden yazıldı)
+Sicil değişmez; bu yeni doğrulayıcı test değil, iki geçmiş "geçti"nin zaman kümelenmesine dayanıklılık denetimidir. Veri önceki oturumlarda
+görüldü (F13/F15 sonuçları biliniyor); körlük iddiası yok, yalnız yöntem ve karar kuralı önceden sabitleniyor.
+- **Ön not (kod okuması, veri değil):** eleştiri, D-uc-alfa'daki "NW normal yaklaşımı fazla reddediyor" bulgusunu bu iki teste bağladı; ama
+  F13 normal yaklaşım değil arz düzeyinde **iid bootstrap** (2000, p tabanı 1/2000), F15 **iid permütasyon** (5000, p tabanı 1/5000) kullandı.
+  Asıl risk aynı: iki yöntem de arzları bağımsız sayar; aynı dönemdeki arzlar ortak piyasa koşulunu paylaşır.
+- **Veri:** `origin/tarihsel-sonuc` dalı `halkarz/tablo.csv`, `halkarz/fiyat.csv`, `halkarz/sayfalar.json`; R1 ve yoğunluk orijinal betiklerle
+  (`f13_ipo.py`, `f15_talep.py`, değiştirilmeden) üretilir; önce orijinal n (135 / 126) ve istatistikler (ort %65,47; ρ 0,455) yeniden üretilmeli —
+  üretilmezse denetim durur ve fark raporlanır.
+- **F13 (H0: ort R1 ≤ 0), birincil:** ilk işlem **takvim ayı** kümeli bootstrap: aylar yerine koyarak örneklenir, R1 genel ortalamaya merkezlenir,
+  B = 200000, p = P(boot ort ≥ gözlenen ort), taban 1/B. Duyarlılık: (i) çeyrek kümeleri; (ii) küme-sağlam t (ay kümeleri), t(G−1);
+  (iii) ay ortalamalarının ortalaması (her ay eşit ağırlık) için aynı bootstrap.
+- **F15 (H0: dönem içinde yoğunluk ile R1 ilişkisiz), birincil:** **takvim çeyreği içinde tabakalı permütasyon** (R1 yalnız aynı çeyrekteki arzlar
+  arasında karıştırılır; ortak dönem etkisini dışlar), istatistik tüm örneklem Spearman ρ, B = 200000, tek yönlü. Duyarlılık: (i) takvim ayı
+  içinde tabakalı permütasyon; (ii) ay ortalamasından arındırılmış R1 ve yoğunluk sıralarıyla kısmi Spearman; (iii) ay kümeli bootstrap ile ρ'nun
+  %99,9 güven aralığı.
+- **Karar kuralı (her test için birincil yöntemle):** p ≤ sicildeki α_i (F13 0,00125; F15 0,000504) → "kümelenmeye dayanıklı"; değilse
+  "boyut riski" notu ön kayıt raporuna ve derse işlenir (sicil yine değişmez). Duyarlılıklar karar değil, rapordur.
+- **Ön inanç (denetim için, sicile yazılmaz):** F13 dayanıklı 0,9 (yüksek ortalama, aylar arası işaret tutarlılığı beklenir); F15 dayanıklı 0,55
+  (ρ'nun bir kısmı sıcak dönemlerde hem katılımın hem getirinin yüksek olmasından gelebilir).
+- **Güç (F15, normal yaklaşım):** n 126, çeyrek içi ilişki ρ_w için H0 sd ≈ 1/√125 ≈ 0,089; α 0,000504 → z 3,29 → eşik ρ ≈ 0,29.
+  ρ_w 0,30 → güç ≈ 0,55; 0,35 → ≈ 0,75; 0,45 → ≈ 0,96. Tabakalama ρ_w'yi düşürür ama boş dağılımı da daraltır.
