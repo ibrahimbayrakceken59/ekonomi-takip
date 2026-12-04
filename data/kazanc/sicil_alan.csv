@@ -41,3 +41,4 @@ F21-PETROL,finansal piyasa zamanlama,TR,endeks,FRED+fiyat,1
 F22-FAALIYET,hisse kesiti,TR,hisse,Is Yatirim,1
 F23-META,arastirma meta,US,hisse faktor,OSAP,0
 F24-INSAAT,fiziksel urun fiyati,TR,insaat demiri/celik,EVDS+FRED,0
+K-KRIPTO-1,finansal piyasa zamanlama,GLOBAL,kripto,Binance toplu arsiv,0
