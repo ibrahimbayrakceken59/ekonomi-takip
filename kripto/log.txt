@@ -1,0 +1,23 @@
+BTCUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+ETHUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+BNBUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+SOLUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+XRPUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+DOGEUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+ADAUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+AVAXUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+LINKUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+LTCUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+DOTUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+TRXUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+BCHUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+NEARUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+APTUSDT: funding 45 ay, perp 45 ay, spot 45 ay
+ARBUSDT: funding 40 ay, perp 40 ay, spot 40 ay
+OPUSDT: funding 49 ay, perp 49 ay, spot 49 ay
+SUIUSDT: funding 38 ay, perp 38 ay, spot 38 ay
+FILUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+ATOMUSDT: funding 54 ay, perp 54 ay, spot 54 ay
+funding: 94467 satır
+perp_1h: 754393 satır
+spot_1h: 755105 satır
