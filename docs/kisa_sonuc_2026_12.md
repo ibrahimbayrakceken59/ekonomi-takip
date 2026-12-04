@@ -35,5 +35,20 @@ kendi ücret çizelgesi (eski ve güncel formülden büyüğü) + 0,5 sent kayma
 - Okuma: Ocak 2026 ücretinden sonra bile Polymarket defteri spot'un gerisinde kalan anlar var, ama kalan pay küçük, aylara göre
   azalıyor (Şubat'tan Mayıs'a) ve büyük kısmı ucuz (düşük olasılıklı) tarafta. Bu bir **üst sınır**: o fiyatlardan alan başka
   biri zaten bizden önce davranmıştı.
-- Sonraki: P1-H bekletme testi (2026 Tem–Kas, 40 gün, gün düzeyi t, LORD α ≈ 0,00086) ve P-İLERİ canlı defter kaydı
-  (bizim için o anda gerçekten satışta olan fiyat ve miktar).
+
+### P1-H bekletme (2026 Tem–Kas, 40 gün, 5,16 milyon alım, 26.369 pazar): GEÇMEDİ
+- Gün düzeyi ortalama **−%1,52**, t −1,38, tek yönlü p 0,91 (19/40 gün pozitif). Havuz −%1,40; kontrol −%2,23.
+- Aylar: Tem +1,3, Ağu +0,05, Eyl −2,8, Eki −2,5, Kas −4,3. Varlıklardan yalnız XRP pozitif (+%2,8, t 1,08).
+- Ucuz taraf etkisi tersine döndü (fiyat <0,20 → −%5,0).
+- Somut neden adayı: Binance kapanışının Chainlink sonucuyla uyumu keşifte %98,1 iken Temmuz %97,7, Ağustos'tan itibaren
+  %89–93'e düştü. Modelin "adil olasılık" vekili sonuç kaynağından koptu; modelin gördüğü "kenar" büyük ölçüde model hatası.
+
+### P-İLERİ canlı defter kaydı (5 Aralık, 45 dk, 6.360 anlık görüntü, 25 çözülmüş pazar)
+- Spot okuması ile defter okuması arası gecikme medyan 0,6 sn; Up+Down en iyi satış toplamı ortalama 1,014 (≈1,4 sent spread).
+- P1 kuralının o an **gerçekten satışta olan** fiyattan gördüğü 488 fırsat (10 sn tekilleştirilmiş; ortalama 261 pay mevcut):
+  isabet %28,7, getiri/yatırım **−%23,8** (−3.476 $ / 14.621 $). Örnek küçük ve pazarlar ilişkili, ama yön bekletmeyle aynı.
+
+### Hüküm (P)
+Polymarket kısa vadeli kripto pazarlarında Binance tabanlı adil olasılıkla ücret sonrası kalıcı kenar **yok**. Keşifteki +%2,6
+2026 ilk yarısına ait, sonra kayboldu; canlı defterde negatif. Kalan tek kanal Chainlink akışının kendisini (ücretli Data Streams)
+gerçek zamanlı izlemek ve saniye altı gecikme yarışına girmek: altyapımız ve "ücretsiz" kısıtımızla uygun değil.
