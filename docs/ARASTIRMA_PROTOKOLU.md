@@ -14,7 +14,7 @@ maliyet ve risk sonrası net kazanç** bulmak ve bu yeteneği ölçülebilir bi�
 ## Oturum adımları
 1. **Durum oku** (yön denetimi ve sürpriz sıralaması **bilgi sağlar, karar vermez**; ülke/sektör kotası yoktur; yön gerçek ekonomik
    potansiyele göre seçilir): `docs/yon_denetimi.md` (önce `python scripts/donmus/yon_denetimi.py` ve `python scripts/donmus/surpriz.py` çalıştır), `data/kazanc/dersler.jsonl`,
-   en son `docs/elestiri/*.md` (açık maddeler zorunlu girdi), `docs/yon_2026_12_ekonomik.md` (yön önceliği: tahmin gerektirmeyen fırsatlar için Kanal Y ve tur başına en az bir fırsat kartı/hipotez), son `docs/oturumlar/*.md`, katalog, canlı defterler (sue-veri, halkarz-veri, nakit-veri).
+   en son `docs/elestiri/*.md` (açık maddeler zorunlu girdi), `docs/yon_2026_12_ekonomik.md` (yön önceliği: dosyanın en üstündeki GÜNCEL YÖN bölümü geçerlidir), son `docs/oturumlar/*.md`, katalog, canlı defterler (sue-veri, halkarz-veri, nakit-veri).
 2. **Yön seç ve gerekçelendir** (yazılı, oturum dosyasında):
    - Neden bu alan? Yön denetimindeki uyarılarla çelişiyorsa (yoğunlaşma, ölü bölge, veri kolaylığı yanlılığı) neden yine de?
    - Avantaj nereden geliyor, neden diğer aktörler kapatmadı, kim karşı taraf?

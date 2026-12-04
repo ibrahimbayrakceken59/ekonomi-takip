@@ -1,3 +1,20 @@
+# GÜNCEL YÖN — 5–12 Aralık 2026 (bu bölüm aşağıdakilerin önüne geçer)
+
+7 günlük sınırlı araştırma dönemi: **kısa geri bildirimli (saniye–gün), doğrudan para kazancına dönüşebilen piyasa mekanizmaları.**
+- Kapsam: kripto, hisse, emtia, döviz, tahmin piyasaları; spot–vadeli, fonlama, likidite, piyasalar arası fiyat farkı, bilgi yayılımı,
+  istatistiksel arbitraj ve ötesi. Dakika/saniye verisi dışlanmaz (yüksek çözünürlük HFT gerektirmez).
+- Her fırsat için zorunlu kayıt: tespit anında **gerçekleştirilebilir fiyat** (gerçekleşmiş işlem ya da defter fiyatı; kapanış değil),
+  maliyet (ücret, kayma, fonlama), sonradan gerçekleşen sonuç. Negatif sonuç kabul; nedeni somut deneyle gösterilir.
+- Kişisel finans (mevduat karşılaştırma, aile halka arz katılımı, harcama optimizasyonu) bu dönemde ÖNCELİK DEĞİL; aşağıdaki Kanal Y
+  listesi askıda. İbrahim'in kişisel finans verisi ön koşul değildir.
+- Otonom tur kendini denetlemekle değil ekonomik dünyayı incelemekle meşgul olur: tur başına en az bir somut veri deneyi (veri çek →
+  ölç → sonuç), denetim işleri tur süresinin küçük bir kısmı.
+- Başlangıç: `docs/on_kayit_kisa_2026_12.md` (K-KISA-1: Polymarket 5/15 dk kripto pazarları ↔ Binance 1 sn; BTCTRY üçgeni;
+  BTC vadeli → altcoin dakika yayılımı). Sonuçlar ve sıradaki adaylar `docs/kisa_sonuc_2026_12.md` içinde.
+- Değişmezler aynen: kilit, sicil, LORD++, hakem, keşif/bekletme ayrımı, gerçek işlem ve harcama yok.
+
+---
+
 # Araştırma yönü — ekonomik değer önceliği (4 Aralık 2026; İbrahim/GPT yönlendirmesi üzerine)
 
 Soru: mevcut bilgi, veri, araç ve yapay zekâ kapasitesiyle bugün ve gelecekte nasıl para kazanılır?
