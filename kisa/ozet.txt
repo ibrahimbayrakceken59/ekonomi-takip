@@ -1,0 +1,39 @@
+T1: 1313280 ortak dakika; d medyan 0.00002, |d| p50 0.00015 p99 0.00075 p999 0.00126
+T1 eşik 0.0036: olay 45, gün 16, t+1 VWAP kâr ort -0.00316 medyan -0.00316 pozitif oranı 0.044, toplam kapasite-ağırlıklı kâr TRY -99,155
+T1 eşik 0.005: olay 18, gün 9, t+1 VWAP kâr ort -0.00330 medyan -0.00321 pozitif oranı 0.000, toplam kapasite-ağırlıklı kâr TRY -36,534
+T1 eşik 0.01: olay 2, gün 2, t+1 VWAP kâr ort -0.00367 medyan -0.00367 pozitif oranı 0.000, toplam kapasite-ağırlıklı kâr TRY -3,017
+T1 d özkorelasyon lag 1 dk: 0.229
+T1 d özkorelasyon lag 5 dk: 0.179
+T1 d özkorelasyon lag 30 dk: 0.139
+L1: BTC vadeli |r|≥%0,5 dakika sayısı 1314
+L1 ETHUSDT: olay dakikasında aynı yön hareket ort 0.00776
+L1 SOLUSDT: olay dakikasında aynı yön hareket ort 0.00879
+L1 XRPUSDT: olay dakikasında aynı yön hareket ort 0.00789
+L1 DOGEUSDT: olay dakikasında aynı yön hareket ort 0.00925
+L1 ADAUSDT: olay dakikasında aynı yön hareket ort 0.00911
+L1 AVAXUSDT: olay dakikasında aynı yön hareket ort 0.00971
+L1 LINKUSDT: olay dakikasında aynı yön hareket ort 0.00847
+L1 LTCUSDT: olay dakikasında aynı yön hareket ort 0.00760
+L1 DOTUSDT: olay dakikasında aynı yön hareket ort 0.00849
+L1 BCHUSDT: olay dakikasında aynı yön hareket ort 0.00729
+L1 k=1: brüt ort 0.00026, net ort -0.00214, olay-kümeli t 0.92, n olay 1314
+L1 k=2: brüt ort 0.00047, net ort -0.00193, olay-kümeli t 1.01, n olay 1314
+L1 k=3: brüt ort 0.00103, net ort -0.00137, olay-kümeli t 1.73, n olay 1314
+L1 k=4: brüt ort 0.00122, net ort -0.00118, olay-kümeli t 1.81, n olay 1314
+L1 k=5: brüt ort 0.00130, net ort -0.00110, olay-kümeli t 1.87, n olay 1314
+
+LOG
+spot BTCTRY: 1313280 dk, 30 ay
+spot BTCUSDT: 1313280 dk, 30 ay
+spot USDTTRY: 1313280 dk, 30 ay
+futures/um BTCUSDT: 1313280 dk, 30 ay
+spot ETHUSDT: 1313280 dk, 30 ay
+spot SOLUSDT: 1313280 dk, 30 ay
+spot XRPUSDT: 1313280 dk, 30 ay
+spot DOGEUSDT: 1313280 dk, 30 ay
+spot ADAUSDT: 1313280 dk, 30 ay
+spot AVAXUSDT: 1313280 dk, 30 ay
+spot LINKUSDT: 1313280 dk, 30 ay
+spot LTCUSDT: 1313280 dk, 30 ay
+spot DOTUSDT: 1313280 dk, 30 ay
+spot BCHUSDT: 1313280 dk, 30 ay
