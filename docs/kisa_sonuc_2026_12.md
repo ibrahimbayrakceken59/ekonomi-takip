@@ -248,3 +248,17 @@ Giriş + teyit + yapısal stop + yarı kâr alma + hareketli stop + iptal + reji
   2024 sonrası belirginleşmiş olabilir; ya da şans. Ayrı ileri test açıldı.
 - Anormal hacim (ilgi) iki dönemde de pozitif ama anlamsız (IS +%0,80/hafta p 0,06; OOS +%0,30 p 0,26).
 - Momentum, kısa vadeli tersine dönüş, BTC'den arındırılmış artık tersine dönüş, baz kesiti ve şok yayılımı: dönemler arasında işaret değiştiriyor, kenar yok.
+
+## K-KESİT-2 (keşif, 5 Ara 2026) — fonlama kesiti, trend ilişkisi, kaldıraç
+
+Doğrulama iddiası yok; tümü keşif. Rapor: `docs/kesit2_rapor_2026_12.txt`, betik: `scripts/kazanc/k_kesit2.py`.
+
+- **Getiri kaynağı fonlama değil fiyat.** OOS net +1.19 %/hf = fiyat +1.15 + fonlama +0.18 − maliyet. Yüksek/düşük fonlama farkı yalnızca ~0,2 bp/8s. IS'de (2022–23) aynı yapı −0.47 %/hf: fiyat −0.64.
+- **Rejim tersine dönmesi:** düşük fonlamalı long − yüksek fonlamalı short farkı 2022 −1.04, 2023 −1.32, 2024 +0.36, 2025 +0.93, 2026 +1.41 %/hf. Ayı/toparlanma döneminde kalabalık (yüksek fonlamalı) coinler daha iyi gitti; 2024 sonrası kalabalık coinler geride kaldı.
+- **Piyasa nötrlüğü:** eşit nominal hâliyle β −0.15, ρ −0.27 (hafif short eğilimli). Beta-nötr sürüm IS −0.42, OOS +1.42 %/hf. Kalabalık bileşimi (fonlama+bazis z) IS −0.04, OOS +0.91.
+- **Likidasyon:** tek coinde en kötü haftalık ters hareket medyan %20, %95'lik %46, maksimum %131. İzole kaldıraçta likidasyona uğrayan hafta payı: 1× %0,8, 2× %4,1, 3× %16, 5× %51.
+- **Trend seçici ile ilişki (177 hafta):** korelasyon +0.10; BTC'nin en kötü %10 haftasında trend +6.5, fonlama +3.8 %. Trend yıllık +29.6% Sharpe 0.94 DD −26%; fonlama +9.7% Sharpe 0.44 DD −62%; 50/50 +22.8% Sharpe 0.90 DD −40%.
+- **Kaldıraç:** trend tam Kelly 2.8× (yarım 1.4×). Trend 2×: yıllık +53%, DD −48%, 2 yılda %50 kayıp olasılığı %7; 3×'te %25. Volatilite hedefli trend Sharpe 1.19, DD −20%.
+- **1 yıllık bootstrap:** trend 1× medyan +30% (1.000→1.297 $, 10.000→12.967 $), en kötü %10 −9%, zarar olasılığı %18. 50/50 2× medyan +46%, en kötü %10 −39%.
+- **Karar:** uygulanabilir aday trend seçici, 1–1,4× (yarım Kelly), tercihen volatilite hedefli. Fonlama kesiti rejime bağlı; M4 ileri testi sonuçlanmadan kaldıraç gerekçesiz. Pozisyon başına ≥3× izole kaldıraç likidasyon riski nedeniyle reddedilir. 2025–26'ya dayanan rakamlar sonradan seçilmiştir.
+- **Opsiyon verisi:** Deribit herkese açık API'si Actions'tan erişilebilir (DVOL 2022'den beri saatlik, vadesi geçmiş enstrümanlar, history.deribit.com geçmiş işlemler + IV). Opsiyon araştırması bir sonraki adım (ön kayıtla).
