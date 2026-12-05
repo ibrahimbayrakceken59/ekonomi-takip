@@ -62,3 +62,23 @@ def test_tepki_24_saat_ve_giris_oncesi():
 def test_mtm_acik_pozisyonu_icerir():
     e = k.mtm_ozkaynak(1000.0, [("BTC", -1, 500.0, 100.0)], {"BTC": 110.0})
     assert abs(e - (1000 + 500 * (-0.10 - k.YON_MAL))) < 1e-9
+
+
+def test_eksik_mum_guvenilmez():
+    t = np.array([0, 60, 120, 240, 300]) + 1_800_000_000   # 180 eksik
+    assert k.bosluk_var(t, 60, 1_800_000_000, 1_800_000_000 + 360)
+    t2 = np.arange(0, 360, 60) + 1_800_000_000
+    assert not k.bosluk_var(t2, 60, 1_800_000_000, 1_800_000_000 + 360)
+
+
+def test_gercek_giris_buyuklugu_ve_tavan():
+    nom, rk, sp, kuc = k.gercek_buyukluk(10.0, 1.0, 100.0, 0.0, 1000.0)
+    assert abs(sp - 0.02) < 1e-12 and abs(nom - 500.0) < 1e-9 and not kuc
+    nom, rk, sp, kuc = k.gercek_buyukluk(10.0, 1.0, 100.0, 2800.0, 1000.0)   # tavan 3.000, kalan 200
+    assert kuc and abs(nom - 200.0) < 1e-9 and abs(rk - 4.0) < 1e-9
+
+
+def test_kullanici_gecikmesi():
+    t = np.arange(0, 1200, 60) + 1_800_000_000; o = np.arange(len(t), dtype=float)
+    g = k.gecikmeli_giris(t, o, 1_800_000_000 + 10)
+    assert g[60][0] == 1_800_000_000 + 120 and g[900][0] == 1_800_000_000 + 960

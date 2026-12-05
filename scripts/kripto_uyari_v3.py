@@ -12,11 +12,15 @@ Model: config/rejim_model_v2.json katsayıları (K-REJİM-1b, dondurulmuş 26002
 Düzeltmeler (GPT incelemesi): girişten önceki fiyatlar sonuca girmez; ATR yoksa hesap durur; giriş = bildirim başarıyla gönderildikten
 SONRAKİ ilk 1 dk açılışı (reddedilenler için aynı karar anı); kayma çift sayılmaz; R paydası gerçek girişe göre; sanal portföy saatlik MTM;
 4 s'te bir çalıştığı için aradaki saatlerin tepki sinyalleri de kaydedilir ve gecikmeleri ayrı tutulur.
-Defter: data/kripto_uyari/v3_defter.csv, v3_durum.json, v3_mtm.csv"""
+Defter: data/kripto_uyari/v3_defter.csv, v3_durum.json, v3_mtm.csv
+v3.1 (5 Aralık 2026 ~15:30 TSİ, commit saati esas; yeni satırlar surum="v3.1"): gerçek girişe göre nominal ve tavan kontrolü; eksik mum varsa
+sonuç yazılmaz ("veri_eksik"); fonlama değişkeni sinyal anından ÖNCEKİ veriden ve referans zamanıyla kaydedilir; kullanıcı 1/5/15 dk gecikmesiyle
+giriş fiyatları ve sonuçları; ara raporlarda model seçimi ile portföyün aldıkları ayrı. v3 satırları v3 kurallarıyla izlenmeye devam eder."""
 import io, json, os, time, zipfile, datetime as dt, numpy as np, pandas as pd, requests
 from ekotakip import bildirim
 from kripto_v3 import cekirdek as K
 
+SURUM = "v3.1"
 SEMBOL = ["BTC", "ETH", "BNB", "SOL", "XRP", "DOGE", "ADA", "AVAX", "LINK", "LTC", "DOT", "TRX", "BCH", "NEAR", "APT", "ARB", "OP", "SUI", "FIL", "ATOM"]
 SP = "https://data-api.binance.vision/api/v3"; FA = "https://fapi.binance.com/fapi/v1"
 KL = "data/kripto_uyari"; os.makedirs(KL, exist_ok=True)
@@ -97,23 +101,26 @@ def ozellik(g1):
             "r24": float(c.iloc[-1] / c.iloc[-25] - 1)}
 
 
-def fon_karar(sembol):
-    j = get(f"{FA}/fundingRate", symbol=sembol + "USDT", limit=9)
-    if j: return float(np.mean([float(x["fundingRate"]) for x in j])), "fapi"
+def fon_karar(sembol, t_ust):
+    """Model değişkeni fon3g için: t_ust'ten (sinyal anı) ÖNCEKİ son 9 ödeme (fapi) ya da son 72 saat premium vekili. Dönüş (değer, kaynak, referans_ts)."""
+    j = get(f"{FA}/fundingRate", symbol=sembol + "USDT", endTime=int(t_ust * 1000) - 1, limit=9)
+    if j: return float(np.mean([float(x["fundingRate"]) for x in j])), "fapi", int(j[-1]["fundingTime"]) // 1000
     v = []
-    for gun in range(1, 6):
-        d = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=gun)).strftime("%Y-%m-%d")
+    for gun in range(0, 6):
+        d = (dt.datetime.fromtimestamp(t_ust, dt.timezone.utc) - dt.timedelta(days=gun)).strftime("%Y-%m-%d")
         try:
             r = S.get(f"https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/{sembol}USDT/1h/{sembol}USDT-1h-{d}.zip", timeout=30)
             if r.status_code != 200: continue
-            x = pd.read_csv(zipfile.ZipFile(io.BytesIO(r.content)).open(zipfile.ZipFile(io.BytesIO(r.content)).namelist()[0]), header=None)
+            z = zipfile.ZipFile(io.BytesIO(r.content)); x = pd.read_csv(z.open(z.namelist()[0]), header=None)
             if not str(x.iloc[0, 0]).isdigit(): x = x.iloc[1:]
-            v.extend(x.iloc[:, 4].astype(float).tolist())
+            x = x.astype(float); x = x[x.iloc[:, 0] / 1000 + 3600 <= t_ust]  # yalnız sinyal anından önce kapanmış saatler
+            v = list(zip((x.iloc[:, 0] // 1000).astype(int), x.iloc[:, 4])) + v
         except Exception:
             continue
         if len(v) >= 72: break
-    if not v: return np.nan, "yok"
-    P = np.array(v[-72:]); return float(np.mean(P + np.clip(0.0001 - P, -0.0005, 0.0005))), "premium_vekil"
+    if not v: return np.nan, "yok", None
+    v = sorted(v)[-72:]; P = np.array([b for _, b in v])
+    return float(np.mean(P + np.clip(0.0001 - P, -0.0005, 0.0005))), "premium_vekil", int(v[-1][0]) + 3600
 
 
 def fon_gercek(sembol, t0, t1):
@@ -142,7 +149,7 @@ durum = json.load(open(DUR)) if os.path.exists(DUR) else {"gerceklesen": 1000.0,
 
 # ---- 1) bekleyen girişler ve açık pozisyonlar ----
 if len(D):
-    for i, r in D[D.durum.isin(["giris_bekliyor", "acik", "atr_eksik"])].iterrows():
+    for i, r in D[D.durum.isin(["giris_bekliyor", "acik", "atr_eksik", "veri_eksik"])].iterrows():
         s = r.sembol
         if r.durum == "giris_bekliyor":
             m = kl(s, "1m", bas=r.karar_ts, bit=r.karar_ts + 3600)
@@ -150,10 +157,19 @@ if len(D):
             ts, E = K.giris_fiyati(m.index.to_numpy(), m.o.to_numpy(), r.karar_ts)
             if ts is None: continue
             D.loc[i, ["giris_ts", "giris", "stop_pct_gercek", "durum"]] = [ts, E, 2 * r.atr_giris / E, "acik"]
+            if r.get("surum") == "v3.1":
+                for d_, (tsd, Ed) in K.gecikmeli_giris(m.index.to_numpy(), m.o.to_numpy(), r.karar_ts).items():
+                    D.loc[i, [f"giris_{d_//60}dk_ts", f"giris_{d_//60}dk"]] = [tsd, Ed]
+                if r.portfoy == "alindi":
+                    digger = D[(D.portfoy == "alindi") & D.durum.isin(["acik", "atr_eksik", "veri_eksik"]) & (D.index != i)]
+                    nom, rk_g, sp_g, kuc = K.gercek_buyukluk(float(r.risk), float(r.atr_giris), E, float(digger.nominal.sum()), durum["gerceklesen"])
+                    D.loc[i, ["nominal_karar", "nominal", "risk_gercek", "nominal_kucultuldu"]] = [r.nominal, nom, rk_g, kuc]
             r = D.loc[i]
         if r.aday == "TEPKI-24s":
             m = kl(s, "1m", bas=r.giris_ts, bit=r.giris_ts + 86400 + 120)
             if m is None: continue
+            if K.bosluk_var(m.index.to_numpy(), 60, int(r.giris_ts), int(min(r.giris_ts + 86400 + 60, (SIMDI // 60) * 60 - 60))):
+                D.loc[i, "durum"] = "veri_eksik"; continue
             sonuc = K.tepki_simule(int(r.yon), float(r.giris), int(r.giris_ts), float(r.atr_giris),
                                    {"t": m.index.to_numpy(), "o": m.o.to_numpy(), "h": m.h.to_numpy(), "l": m.l.to_numpy()})
         else:
@@ -165,6 +181,10 @@ if len(D):
             b4.loc[b4.index < bas4 - 200 * 14400, "atr"] = np.nan  # ısınmamış ATR kullanılmaz
             ml = K.mum_listesi(int(r.giris_ts), {"t": m.index.to_numpy(), "o": m.o.to_numpy(), "h": m.h.to_numpy(), "l": m.l.to_numpy(), "c": m.c.to_numpy()},
                                {"t": b4.index.to_numpy(), "o": b4.o.to_numpy(), "h": b4.h.to_numpy(), "l": b4.l.to_numpy(), "c": b4.c.to_numpy(), "atr": b4.atr.to_numpy()})
+            son_tam = int((SIMDI // 60) * 60 - 60)
+            if K.bosluk_var(m.index.to_numpy(), 60, int(r.giris_ts), min(bas4 + 14400, son_tam)) or \
+               (len(b4[b4.index >= bas4 + 14400]) and K.bosluk_var(b4.index.to_numpy(), 14400, bas4 + 14400, int(b4.index.max()) + 14400)):
+                D.loc[i, "durum"] = "veri_eksik"; continue
             sonuc = K.trend_simule(int(r.yon), float(r.giris), float(r.atr_giris), ml)
             if sonuc["durum"] == "atr_eksik" and SIMDI - (ml[-1][1] if ml else SIMDI) < 14400 * 2:
                 sonuc["durum"] = "acik"  # son mum henüz kapanmadı: beklemek normal; 2 mumdan uzun sürerse atr_eksik kalır
@@ -173,6 +193,11 @@ if len(D):
             net = K.net_getiri(int(r.yon), float(r.giris), sonuc["X"], sonuc["neden"])
             D.loc[i, ["durum", "cikis_ts", "cikis", "cikis_nedeni", "net_fiyat", "R_fiyat", "fon_durum"]] = [
                 "kapandi", int(sonuc["t_cikis"]), sonuc["X"], sonuc["neden"], net, K.r_degeri(net, float(r.atr_giris), float(r.giris)), "bekliyor"]
+            for d_ in (1, 5, 15):
+                c_ = f"giris_{d_}dk"
+                if c_ in D and pd.notna(r.get(c_)) and r.get(c_ + "_ts") < sonuc["t_cikis"]:
+                    nd_ = K.net_getiri(int(r.yon), float(r[c_]), sonuc["X"], sonuc["neden"])
+                    D.loc[i, [f"net_{d_}dk", f"R_{d_}dk"]] = [nd_, nd_ / float(r.stop_pct_gercek)]
             if r.portfoy == "alindi":
                 durum["gerceklesen"] += float(r.nominal) * net
         else:
@@ -220,7 +245,7 @@ yeni, bilgi = [], []
 for s in SEMBOL:
     g1, g4 = G1[s], G4[s]
     if g1 is None or g4 is None or len(g1) < 2900 or len(g4) < 120: continue
-    fon, fon_kay = fon_karar(s)
+    fon_onbellek = {}
     a4s = atr_seri(g4)
     t4 = int(g4.index[-1] + 14400)
     adaylar = [(f"{k_}-4s-A-TR", d_, t4, g1[g1.index < t4]) for k_, d_ in isaret(g4).items() if d_ != 0]  # özellikler sinyal anına göre
@@ -231,6 +256,8 @@ for s in SEMBOL:
         if abs(r24) >= 0.05: adaylar.append(("TEPKI-24s", -int(np.sign(r24)), h, gk))
     for ad, yon, tsig, gk in adaylar:
         if len(D) and ((D.sembol == s) & (D.aday == ad) & (D.sinyal_ts == tsig)).any(): continue
+        if tsig not in fon_onbellek: fon_onbellek[tsig] = fon_karar(s, tsig)
+        fon, fon_kay, fon_ref = fon_onbellek[tsig]
         oz = ozellik(gk); btc30 = float(btc.c[btc.index < tsig].iloc[-1] / btc.c[btc.index < tsig].iloc[-721] - 1)
         a4 = float(a4s[a4s.index + 14400 <= tsig].iloc[-1])  # sinyal anında kapanmış son 4 s mumun ATR'si
         x = {"btc30_y": btc30 * yon, "oyn_yuzdelik": oz["oyn_yuzdelik"], "oyn_degisim": oz["oyn_degisim"], "trend_verim": oz["trend_verim"],
@@ -248,10 +275,11 @@ for s in SEMBOL:
             elif nom_top + nom > 3 * eq_mtm: pdur = "atlandi_nominal"
             else:
                 pdur = "alindi"; acik_sem.add(s); risk_top += rk; yon_risk[yon] += rk; nom_top += nom
-        yeni.append({"surum": "v3", "deney": "E-CANLI-SPOT", "sinyal_ts": tsig, "sinyal_utc": dt.datetime.fromtimestamp(tsig, dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+        yeni.append({"surum": SURUM, "deney": "E-CANLI-SPOT", "sinyal_ts": tsig, "sinyal_utc": dt.datetime.fromtimestamp(tsig, dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
                      "sembol": s, "aday": ad, "yon": yon, "skor": round(skor, 4), "secildi": secildi, "portfoy": pdur, "fiyat_tespit": fiyat,
                      "atr_giris": a4, "stop_pct_tahmini": sp, "nominal": nom if pdur == "alindi" else 0.0, "risk": rk if pdur == "alindi" else 0.0,
-                     "ozkaynak_mtm_karar": eq_mtm, "fon_kaynak_karar": fon_kay, "durum": "giris_bekliyor",
+                     "ozkaynak_mtm_karar": eq_mtm, "fon_kaynak_karar": fon_kay, "fon_ref_ts": fon_ref,
+                     "fon_ref_gecikme_saat": round((tsig - fon_ref) / 3600, 2) if fon_ref else None, "durum": "giris_bekliyor",
                      **{f"oz_{k_}": (round(v, 6) if np.isfinite(v) else None) for k_, v in x.items()}})
     g4c = g4.c.iloc[-1] / g4.o.iloc[-1] - 1
     if s in ("BTC", "ETH") and (abs(g1.c.iloc[-1] / g1.c.iloc[-25] - 1) >= 0.05 or abs(g4c) >= 2.5 * float(a4s.iloc[-1]) / g4.c.iloc[-1]):
@@ -292,10 +320,14 @@ if len(D) and "durum" in D:
             fon_ok = sec.fon_durum.ne("bekliyor").mean()
             mt = pd.read_csv(MTM) if os.path.exists(MTM) else None
             dd = float((mt.mtm / mt.mtm.cummax() - 1).min()) if mt is not None and len(mt) else float("nan")
+            al_ = Kp[Kp.portfoy == "alindi"]
+            gec = "; ".join(f"{d_} dk: ort {sec[f'R_{d_}dk'].mean():+.2f} R" for d_ in (1, 5, 15) if f"R_{d_}dk" in sec and sec[f'R_{d_}dk'].notna().any())
             bildirim.gonder(f"📋 E-CANLI-SPOT BETİMLEYİCİ ara rapor ({esik} tamamlanmış seçilmiş işlem) — kesin doğrulama değil; karar kuralları değişmez.\n"
                             f"Seçilen: {len(sec)} işlem, isabet %{(sec.net_fiyat > 0).mean()*100:.0f}, ort. {sec.R_fiyat.mean():+.2f} R (fonlama hariç; fonlaması gelen %{fon_ok*100:.0f})\n"
                             f"  tarihsel evrenle eş zamanlı (gecikme ≤ 1 s): {len(ez)} işlem, ort. {ez.R_fiyat.mean() if len(ez) else float('nan'):+.2f} R | "
                             f"gecikmeli tepki: {len(gc)} işlem, ort. {gc.R_fiyat.mean() if len(gc) else float('nan'):+.2f} R\n"
+                            f"Portföyün gerçekten aldığı: {len(al_)} işlem, ort. {al_.R_fiyat.mean() if len(al_) else float('nan'):+.2f} R (model seçip portföy sınırıyla atlananlar: {int((sec.portfoy != 'alindi').sum())})\n"
+                            f"Kullanıcı gecikmesiyle (seçilen): {gec or 'veri yok'}\n"
                             f"Reddedilen: {len(red)} işlem, ort. {red.R_fiyat.mean() if len(red) else float('nan'):+.2f} R\n"
                             f"Sanal portföy: MTM özkaynak {eq_mtm:,.0f} $ (başlangıç 1.000), en derin MTM düşüş %{dd*100:.0f}")
             durum["raporlanan"].append(esik)

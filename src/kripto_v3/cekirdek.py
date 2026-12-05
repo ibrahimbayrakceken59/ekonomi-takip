@@ -94,3 +94,28 @@ def mtm_ozkaynak(gerceklesen, acik_pozisyonlar, fiyatlar):
         if s in fiyatlar and np.isfinite(fiyatlar[s]):
             u += nom * (yon * (fiyatlar[s] / E - 1) - YON_MAL)
     return gerceklesen + u
+
+
+# ---- v3.1 ekleri (5 Aralık 2026, GPT incelemesi C) ----
+def bosluk_var(t, adim, bas, bit):
+    """[bas, bit) aralığını kapsaması gereken mum zamanlarında eksik var mı? Eksik veya kapsamsız → True (sonuç güvenilmez)."""
+    t = np.asarray(t, dtype=np.int64)
+    t = t[(t >= bas // adim * adim) & (t < bit)]
+    if not len(t): return True
+    if t[0] > bas // adim * adim + adim: return True
+    return bool(np.any(np.diff(t) != adim))
+
+
+def gercek_buyukluk(risk, atr_giris, E, acik_nominal, ozkaynak, nominal_tavan=3.0):
+    """Gerçek giriş fiyatına göre: stop oranı = 2×ATR/E, nominal = risk / stop oranı; toplam nominal tavanı aşılırsa küçültülür.
+    Dönüş (nominal, gercek_risk, stop_orani, kucultuldu)."""
+    sp = 2 * atr_giris / E; nom = risk / sp
+    kalan = nominal_tavan * ozkaynak - acik_nominal
+    if nom > kalan:
+        nom = max(kalan, 0.0); return nom, nom * sp, sp, True
+    return nom, risk, sp, False
+
+
+def gecikmeli_giris(m1_t, m1_o, karar_ts, gecikmeler=(60, 300, 900)):
+    """Kullanıcının bildirimden 1/5/15 dk sonra işlem yapabildiği varsayımıyla giriş fiyatları {gecikme: (ts, fiyat)}."""
+    return {d: giris_fiyati(m1_t, m1_o, karar_ts + d) for d in gecikmeler}
