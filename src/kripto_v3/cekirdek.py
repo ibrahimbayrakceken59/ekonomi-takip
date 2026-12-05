@@ -91,19 +91,23 @@ def mtm_ozkaynak(gerceklesen, acik_pozisyonlar, fiyatlar):
     acik_pozisyonlar: [(sembol, yon, nominal, E)], fiyatlar: {sembol: son fiyat}."""
     u = 0.0
     for s, yon, nom, E in acik_pozisyonlar:
-        if s in fiyatlar and np.isfinite(fiyatlar[s]):
-            u += nom * (yon * (fiyatlar[s] / E - 1) - YON_MAL)
+        f = fiyatlar.get(s, np.nan)
+        if f is None or not np.isfinite(f):
+            return np.nan  # v3.2: açık pozisyonun fiyatı eksikse değerleme güvenilmez → NaN (yok sayılmaz)
+        u += nom * (yon * (f / E - 1) - YON_MAL)
     return gerceklesen + u
 
 
 # ---- v3.1 ekleri (5 Aralık 2026, GPT incelemesi C) ----
 def bosluk_var(t, adim, bas, bit):
-    """[bas, bit) aralığını kapsaması gereken mum zamanlarında eksik var mı? Eksik veya kapsamsız → True (sonuç güvenilmez)."""
+    """[bas, bit) aralığını kapsaması gereken TÜM mumlar (başlangıcı bas'ı içeren mumdan, başlangıcı bit'ten küçük son muma kadar)
+    var mı? İlk, son ya da aradaki herhangi bir mum eksikse True (sonuç güvenilmez). v3.2: ilk ve son eksik mum da yakalanır."""
     t = np.asarray(t, dtype=np.int64)
-    t = t[(t >= bas // adim * adim) & (t < bit)]
-    if not len(t): return True
-    if t[0] > bas // adim * adim + adim: return True
-    return bool(np.any(np.diff(t) != adim))
+    ilk = bas // adim * adim
+    son = (bit - 1) // adim * adim
+    if son < ilk: return False  # kapsanacak mum yok
+    beklenen = np.arange(ilk, son + 1, adim)
+    return not np.isin(beklenen, t).all()
 
 
 def gercek_buyukluk(risk, atr_giris, E, acik_nominal, ozkaynak, nominal_tavan=3.0):

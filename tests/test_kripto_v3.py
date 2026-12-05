@@ -82,3 +82,19 @@ def test_kullanici_gecikmesi():
     t = np.arange(0, 1200, 60) + 1_800_000_000; o = np.arange(len(t), dtype=float)
     g = k.gecikmeli_giris(t, o, 1_800_000_000 + 10)
     assert g[60][0] == 1_800_000_000 + 120 and g[900][0] == 1_800_000_000 + 960
+
+
+def test_bosluk_ilk_ve_son_eksik():
+    b = 1_800_000_000 // 60 * 60
+    tam = np.arange(b, b + 600, 60)
+    assert not k.bosluk_var(tam, 60, b, b + 600)
+    assert k.bosluk_var(tam[1:], 60, b, b + 600)        # ilk mum eksik
+    assert k.bosluk_var(tam[:-1], 60, b, b + 600)       # son mum eksik
+    assert k.bosluk_var(np.delete(tam, 4), 60, b, b + 600)
+
+
+def test_mtm_eksik_fiyat_yok_sayilmaz():
+    e = k.mtm_ozkaynak(1000.0, [("BTC", 1, 500.0, 100.0), ("ETH", -1, 300.0, 10.0)], {"BTC": 101.0})
+    assert np.isnan(e)
+    e2 = k.mtm_ozkaynak(1000.0, [("BTC", 1, 500.0, 100.0)], {"BTC": float("nan")})
+    assert np.isnan(e2)
