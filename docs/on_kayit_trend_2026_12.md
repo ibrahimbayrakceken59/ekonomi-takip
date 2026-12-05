@@ -43,3 +43,31 @@ oynaklığı (son 1 yıl medyanının üstü/altı). Long ve short ayrı.
 Binance 1 dk perp/spot (BTC), 5 dk açık pozisyon/long-short oranı/taker hacmi (metrik arşivi), fonlama, haber yayın saatleri
 (kaynaklı). Her aşamada "o an bilinen" bilgi; hangi kural ne zaman sinyal üretirdi; giriş, stop, çıkış ve maliyet sonrası sonuç.
 Aynı koşulların (aynı kural sinyali + aynı fonlama/OI/hacim durumu) geçmişteki tüm örnekleri ve sonraki seyirleri.
+
+---
+# K-REJİM-1 — koşula göre strateji seçimi / işlem yapmama (5 Aralık 2026, veri analizinden önce)
+
+Soru: tek strateji yerine, işlem anında bilinen koşullara bakarak hangi stratejinin (ya da hiçbirinin) çalışacağını önceden
+seçebilir miyiz? Seçimin kendisi bir tahmindir; ileriye dönük (walk-forward) sınanır.
+Dürüstlük notu: 2022-01 – 2026-11 işlem sonuçlarını K-TREND-1/2/3'te gördüm. Walk-forward seçimde geleceği kullanmaz, ama aday
+listesi ve değişkenler o bilgiyle yazıldı; bu yüzden buradaki sonuç "yarı-örneklem dışı"dır. Kesin doğrulama 2026-12 sonrası
+ileri veride yapılır.
+
+**Adaylar (5, sonuçlara göre değil mekanizmaya göre; K-TREND-3 kanonik çıkışı A-TR):** trend: D20-4s-A-TR, D55-4s-A-TR,
+EMAX-4s-A-TR, PB-4s-A-TR; tepki: K-TREND-1'in aynası (24 s getirisi ≤ −%5 → long, ≥ +%5 → short, 24 s tutma, sembol başına
+tek pozisyon), maliyet K-TREND-3 ile aynı (yön başı %0,08 + fonlama), R = net / (2×ATR14(4 s)/fiyat).
+
+**Durum değişkenleri (işlem anında bilinen; yöne göre işaretlenenler × yön):** BTC 30 g getirisi (×yön), sembolün 30 g oynaklık
+yüzdeliği (son 1 yıl), oynaklık değişimi (7 g / 30 g), trend verimliliği (30 g |net getiri| / Σ|saatlik getiri|), fonlama son 3 gün
+ort. (×yön), 24 s hacim / 30 g ort., 24 s alıcı payı − 0,5 (×yön), likidite (24 s Amihud / 90 g medyan), 24 s getiri (×yön).
+Yalnız metrik verisi olan 6 sembolde ek: OI 24 s değişimi, tasfiye vekili (24 s içinde |saatlik getiri| > 1,5 σ ve OI düşüşü
+olan saat sayısı, getiri yönüne göre işaretli ×yön). Haber zaman damgası geçmiş için yok → haber kaynaklı satış sistematik
+test edilemez; vekili oynaklık sıçraması + tasfiye vekili.
+
+**Yöntem:** aylık walk-forward; eğitim 2022-01'den ilgili aydan önceki son işleme kadar (genişleyen), ilk tahmin ayı 2023-07.
+Her aday için ridge (λ = 10, değişkenler eğitim ort./sd ile standartlaştırılır, eksik = 0) ile işlem R'si tahmini;
+tahmin > 0 ise işlem alınır, değilse "işlem yapma". Eğitimde yalnız çıkışı tahmin anından önce gerçekleşmiş işlemler.
+**Ana ölçüt (aday başına, 5 test, Bonferroni α = 0,01):** seçilen işlemlerin ortalama R'si − aynı adayın tüm işlemlerinin
+ortalama R'si > 0 (haftaya kümeli, tek yönlü). Ayrıca seçilenlerin kendi ortalaması > 0.
+**Tanımlayıcı:** her değişkenin tek başına walk-forward açıklayıcılığı (tahmin–gerçekleşen Spearman, BH %5); "işlem yapma"
+koşullarının sıklığı; seçilen işlemlerle 1.000 $ / %1 risk / toplam risk ≤ %5 portföy.

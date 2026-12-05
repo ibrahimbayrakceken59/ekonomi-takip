@@ -37,6 +37,7 @@ h["oi24"] = h.oi / h.oi.shift(24) - 1
 sp_tum = pd.read_parquet("/tmp/tr/trend/btc_1m_spot.parquet"); tt = sp_tum.acilis_zamani.astype("int64").to_numpy()
 sp_tum["t"] = np.where(tt > 1e14, tt // 10**6, tt // 1000)
 sh = sp_tum.groupby(sp_tum.t // 3600 * 3600).agg(v=("hacim", "sum"), bv=("alici_hacim", "sum"))
+h["vr_perp"] = (h.v / h.v.rolling(48).mean().shift(1)).to_numpy()  # geçmiş benzerleri için (perp hacmi; 2022'den beri tutarlı)
 h["vr"] = (sh.v / sh.v.rolling(48).mean().shift(1)).reindex(h.index).to_numpy(); h["alici"] = (sh.bv / sh.v).reindex(h.index).to_numpy()
 h["r24"] = h.c / h.c.shift(24) - 1
 gun = h.c[h.index % 86400 == 0]; r30 = (gun / gun.shift(30) - 1)
@@ -90,7 +91,7 @@ for strat in ("D20-1s-A-TR", "D20-1s-F-R2", "D20-4s-A-TR", "D20-4s-A-R2", "EMAX-
     x = T[T.strat == strat].copy()
     if not len(x): continue
     k = h_sig.reindex(x.t_giris.to_numpy())
-    x["btc30"] = k.btc30.to_numpy(); x["oi24"] = k.oi24.to_numpy(); x["vr"] = k.vr.to_numpy()
+    x["btc30"] = k.btc30.to_numpy(); x["oi24"] = k.oi24.to_numpy(); x["vr"] = k.vr_perp.to_numpy()
     gir = btc.o.reindex(x.t_giris.to_numpy()).to_numpy()
     for H in (6, 24, 72):
         x[f"r{H}"] = btc.c.reindex(x.t_giris.to_numpy() + (H - 1) * 3600).to_numpy() / gir - 1
@@ -103,6 +104,10 @@ for strat in ("D20-1s-A-TR", "D20-1s-F-R2", "D20-4s-A-TR", "D20-4s-A-R2", "EMAX-
         y = x[np.asarray(msk)]
         if not len(y): out.append(f"    {ad}: örnek yok"); continue
         devam = (y.r24 < -0.02).mean(); geri = (y.r24 > 0).mean()
+        if strat == "D20-1s-A-TR" and ad.startswith("+ ayı + OI artıyor + hacim"):
+            L = y.assign(giris_tr=pd.to_datetime(y.t_giris + IST, unit="s").dt.strftime("%Y-%m-%d %H:%M"),
+                         giris_fiyat=gir[np.asarray(msk)]).loc[:, ["giris_tr", "giris_fiyat", "btc30", "oi24", "vr", "net", "R", "r6", "r24", "r72"]]
+            L.to_csv("/tmp/olay_benzer_D20_1s.csv", index=False)
         out.append(f"    {ad}: n {len(y)}, kural net ort {y.net.mean()*100:+.2f}% (isabet %{(y.net>0).mean()*100:.0f}, R {y.R.mean():+.2f}), "
                    f"24 s sonra düşüş sürdü (<−%2) %{devam*100:.0f}, geri döndü (>0) %{geri*100:.0f}; fiyat ort 6/24/72 s "
                    f"{-y.r6.mean()*100:+.2f}/{-y.r24.mean()*100:+.2f}/{-y.r72.mean()*100:+.2f}% (short lehine)")
