@@ -306,3 +306,10 @@ Rapor: `docs/opsiyon0_rapor_2026_12.txt`. Kısa ATM straddle, günlük delta hed
 değerlendirme `scripts/sanal_degerlendir.py`, iş akışı `sanal_islem.yml` (v3 bitince), veri dalı `sanal-islem-veri`.
 Uçtan uca test (geçici klasör): giriş (OKX defter yürüyüşü, Binance miktar adımı), 1 dk stop tarama, çıkış dolumu, OKX fonlaması, Binance perp arşivi eşliği çalıştı.
 Kanıt notu: 100 işlemde standart hata ≈ 0,17 R → küçük avantaj kanıtlanamaz; karar kuralı zarar testi + şüpheci önselle sonsal olasılık.
+
+## E-SANAL-1 s1.1 (5 Ara 2026, canlı veriden önce; GPT incelemesi)
+Çıkış maliyeti tahmin etiketli + kötümser sınır; giriş öncesi dakikalar iz süren stopa girmiyor; girişten sonraki boşlukta stoptan dolum varsayılmıyor;
+eksik dakika (kapsama < %95 → bekle; 24 s sonra 4 s yedek), kısmi dolum, başarısız mark/fonlama sorguları yönetiliyor; CR1 kümeli se (eşit olmayan haftalar,
+birim testli; s1.0 formülü yanlıştı); önsel duyarlılık tablosu; P2 oynaklık hedefli izleme portföyü (ayrı defter `data/sanal_islem/oyn30`).
+Entegrasyon testinde aynı yapay BTC pozisyonu s1.0'da stoptan (−1,10 R), s1.1'de dakika açılışındaki boşluktan (−1,63 R; kötümser −2,45 R) kapandı.
+Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).

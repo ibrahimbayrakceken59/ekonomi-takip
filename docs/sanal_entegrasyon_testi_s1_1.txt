@@ -1,0 +1,60 @@
+GİRİŞ SONUCU:
+  sembol durum   neden    giris  giris_orta  giris_etki_bp          stop  stop_pct   nominal  miktar      atr_okx
+0    BTC  acik  alindi  42986.1   42986.050       0.011632  38152.839115  0.112438   85.9721   0.002  2416.630442
+1    ETH  acik  alindi   1319.0    1319.005       0.037907   1442.868003  0.093911  105.5204   0.080    61.934001
+
+P2 GİRİŞ:
+  sembol durum   neden         k   sigma    sigma_kaynak    nominal      risk
+0    BTC  acik  alindi  0.806885  0.3718  tohum_backtest  68.777680  7.733217
+1    ETH  acik  alindi  0.806885  0.3718  tohum_backtest  85.735325  8.051420
+
+$ scripts/sanal_islem.py
+E-SANAL-1 s1.1 P1: yeni 0, alınan 0, açık 2, kapanan 2, cüzdan 994.51, MTM 994.64, veri sorunu 0, fiyat eksik 0
+E-SANAL-1 s1.1 P2-OYN30: yeni 0, alınan 0, açık 2, kapanan 0, cüzdan 1,000.00, MTM 1,000.09, veri sorunu 0, fiyat eksik 0
+testnet aynası kapalı; olay 0
+
+
+
+YÖNETİM/ÇIKIŞ SONUCU:
+  sembol    durum     giris          stop        uc  cikis_temel         cikis cikis_tip  cikis_etki_bp cikis_maliyet_kaynak         R  R_kotumser fon_durum       pnl  cuzdan_sonra  maliyet_usd    stop_son veri
+0    BTC     acik  42986.10  38152.839115  42986.10          NaN           NaN       NaN            NaN                  NaN       NaN         NaN       NaN       NaN           NaN          NaN         NaN  NaN
+1    ETH     acik   1319.00   1442.868003   1319.00          NaN           NaN       NaN            NaN                  NaN       NaN         NaN       NaN       NaN           NaN          NaN         NaN  NaN
+2    BTC  kapandi  52493.40  51968.466000  52493.40   51688.3000  51688.239804    bosluk       0.011646   tahmin_anlik_kitap -1.633831   -2.448790     tamam -3.267663    996.732337     0.220233  51968.4660  1dk
+3    SOL  kapandi     64.14     64.781400     64.14      64.7814     64.787214      stop       0.897424   tahmin_anlik_kitap -1.109064   -1.247212     tamam -2.218128    994.514209     0.237948     64.7814  1dk
+
+$ scripts/sanal_degerlendir.py
+E-SANAL-1 P1 değerlendirme — 2 kapanan işlem (eşik 2), 2026-12-05 14:39 UTC
+1) Sinyal eşliği (tetik, model öncesi; spot canlı ↔ perp arşiv): ortak 0, yalnız arşiv 13, yalnız canlı 0, Jaccard %0 (eksik arşivli sembol 0)
+   veri: 4 s yedekle denetlenen işlem 0, fonlaması bekleyen 0, kısmi dolum 0
+2) Yürütme: maliyet ort 11.5 bp = ücret 10 + giriş defter etkisi (ÖLÇÜLDÜ) 1.0 + çıkış etkisi (TAHMİN, tetik anı defteri yok) 0.5; model 21.0 bp → oran 0.55; stop kayması (dolum temeli − stop, aleyhe +; boşluklar dahil, ÖLÇÜLDÜ 1 dk) ort 27.0 bp
+   gecikme+mekân farkı (OKX dolum − Binance perp mum açılışı, aleyhe +) medyan 1.8 bp
+   aynı işlemlerin Binance perp arşivinde backtest çıkışı: 1 işlem, sanal ort R -1.109, backtest ort R -1.037, fark ort -0.072 R (sd nan), işaret uyumu %100
+3) Net performans: ort R -1.371 (%90 GA -1.803 … -0.940, haftaya kümeli se 0.262), isabet %0; cüzdan 1.000 → 995 $; MTM düşüş %-1 (fitil %-1)
+   kötümser çıkış (tetik dakikasının aleyhe ucu) ile ort R -1.848; toplam maliyet 0 $, toplam risk 4 $
+   önsel duyarlılığı P(μ>0): düz %0 | ort +0.000, sd 0.050: %16 | ort +0.000, sd 0.087: %5 | ort +0.000, sd 0.200: %0 | ort +0.043, sd 0.050: %45 | ort +0.043, sd 0.087: %12 | ort +0.043, sd 0.200: %0 | ort +0.087, sd 0.050: %77 | ort +0.087, sd 0.087: %24 | ort +0.087, sd 0.200: %0
+   backtestten kötü mü (tek yönlü, H0: μ = 0.087): p = 0.000; şüpheci önselle sonsal ort -0.097 R, sd 0.083, P(μ > 0) = %12
+4) KARAR (2 işlem kuralı): DÜZELT: yürütme/eşlik sorunu — strateji değiştirilmez, motor/otomasyon incelenir
+P2-OYN30: kapanan işlem yok
+
+
+##[group]Run KORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh denetle tarihsel-sonuc-sanal_test .
+[36;1mKORUMA_ARSIV_HEDEF=sonuc scripts/veri_koruma.sh denetle tarihsel-sonuc-sanal_test .[0m
+[36;1mcp -r sonuc /tmp/sonuc[0m
+[36;1mrm -rf /tmp/sonuc/sonuc /tmp/sonuc/src; find /tmp/sonuc -name __pycache__ -prune -exec rm -rf {} +[0m
+[36;1mgit config user.name "tarihsel-bot"; git config user.email "tarihsel-bot@users.noreply.github.com"[0m
+[36;1mgit checkout -q --orphan ts && git rm -rq --cached . && git clean -fdxq[0m
+[36;1mcp -r /tmp/sonuc/. . && git add -f . && git commit -qm "sanal_entegrasyon $(date -u +%FT%H:%MZ)" || true[0m
+[36;1mgit push -f origin ts:tarihsel-sonuc-sanal_test[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+##[error]Koruma: tarihsel-sonuc-sanal_test verisi beklenmedik ölçüde küçüldü (önce 8833, şimdi 7597 bayt, eşik 0.9). Yazılmıyor.
+##[error]Process completed with exit code 1.
+Post job cleanup.
+[command]/usr/bin/git version
