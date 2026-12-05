@@ -2,6 +2,7 @@ name: Deneysel kripto uyarisi
 on:
   schedule:
     - cron: "7 */4 * * *"     # her 4 saatte bir, 4 s mum kapanışından 7 dk sonra (TSİ 03:07, 07:07, ...)
+    - cron: "41 */4 * * *"    # yedek (İbrahim onayı, 6 Ara): zamanlanmış çalışma atlanırsa aynı mum 34 dk sonra işlenir; v3 (sembol, aday, sinyal_ts) ve son_tepki_saati ile aynı sinyali ikinci kez yazmaz
   workflow_dispatch:
 permissions:
   contents: write
