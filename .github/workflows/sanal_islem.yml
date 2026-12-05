@@ -32,6 +32,9 @@ jobs:
         run: scripts/veri_koruma.sh getir sanal-islem-veri data/sanal_islem
       - run: python scripts/sanal_islem.py
       - run: python scripts/sanal_degerlendir.py
+      - name: İstisnai koşul izleme (betimsel; gerçek emir yok)
+        run: python scripts/kosul_izle.py
+        continue-on-error: true
       - name: Panel (yalnız okur)
         run: python scripts/sanal_ozet.py panel
         continue-on-error: true
