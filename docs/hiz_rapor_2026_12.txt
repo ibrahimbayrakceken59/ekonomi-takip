@@ -1,0 +1,12 @@
+L-dk) 5 dk'da ±%2,5 hareket + aynı kovada OI ≥ %1 düşüş; 2 dk gecikmeli ters giriş; maliyet ~%0,36
+  L− düşüş → long, h 15 dk: n 346, net ort %+0.20, medyan %+0.13, pozitif %54 | 2022–24 %+0.09 (n 299) · 2025–26 %+0.95 (n 47) | kontrol n 184 ort %-0.06 → fark %+0.27
+  L− düşüş → long, h 60 dk: n 332, net ort %+0.20, medyan %+0.11, pozitif %52 | 2022–24 %-0.07 (n 287) · 2025–26 %+1.92 (n 45) | kontrol n 156 ort %+0.55 → fark %-0.35
+  L+ yükseliş → short, h 15 dk: n 198, net ort %-0.55, medyan %-0.30, pozitif %42 | 2022–24 %-0.39 (n 168) · 2025–26 %-1.40 (n 30) | kontrol n 402 ort %-0.65 → fark %+0.10
+  L+ yükseliş → short, h 60 dk: n 184, net ort %-1.29, medyan %-0.66, pozitif %34 | 2022–24 %-0.97 (n 156) · 2025–26 %-3.06 (n 28) | kontrol n 367 ort %-0.81 → fark %-0.48
+B-dk) prim endeksi 1 dk ≥ θ; giriş 2 dk sonra (o dakikanın kapanış primi), çıkış prim ≤ %0,1 ya da 24 s; maliyet %0,50
+     tetik primi ort %0.94, 2 dk sonra giriş primi ort %0.02, eşik üstü süre medyan 1 dk, çıkışa kadar medyan 1 dk, coin 20
+  θ %0.5: n 2545, net ort %-0.14, medyan %-0.40, pozitif %24 | 2022–24 %-0.14 (n 2356) · 2025–26 %-0.05 (n 189)
+     tetik primi ort %1.73, 2 dk sonra giriş primi ort %0.17, eşik üstü süre medyan 1 dk, çıkışa kadar medyan 1 dk, coin 20
+  θ %1.0: n 814, net ort %+0.28, medyan %-0.29, pozitif %38 | 2022–24 %+0.26 (n 744) · 2025–26 %+0.47 (n 70)
+
+ADAYLAR: YOK

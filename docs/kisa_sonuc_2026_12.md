@@ -332,3 +332,15 @@ Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).
   4 s ATR: brüt 18,9 bp ≈ maliyet 19,6 bp; ham sinyalin brüt kenarı dönemle çöküyor: 2022–24 35 bp, 2025–26/6 −5,5 bp, 2026/7–11 +3 bp. Hedefi geniş çıkışlar (R4, TB)
   daha iyi → kenar kuyruklarda. Giriş zamanlaması ana neden değil (sıfır gecikmeyle sonraki mum açılışında bile 1 s'de kenar yok).
 - **K-NÖTR-1:** vade bazı, çapraz borsa anlık fark ve fonlama farkı — üçünde de aday yok (yukarıdaki ön kayıt sonuç bölümü).
+
+## Yöntem denetimi (6 Ara 02:00–04:00): hangi başarısızlık gerçek, hangisi yavaşlığımızdan?
+| Mekanizma | Çözünürlük / gecikme | Hüküm | Kanıt |
+|---|---|---|---|
+| 1 s trend | sonraki mum açılışı (sıfır gecikme) | **Gerçek avantaj yok** | brüt +1,8 bp, maliyet 19,7 bp |
+| BtcTurk listeleme primi | 1 dk; aktarma varsayımı 30–60 dk | **Gerçek yok** — önceden konumlanma (aktarma yok) ile de negatif | ilk dk satış medyan −%0,31, ilk 15 dk −%0,45; ilk dk hacmi medyan 13 bin TL |
+| Borsalar arası fonlama farkı | 8 s (ödeme sıklığı) | Gerçek yok | işlem başı fonlama +%0,064 < maliyet %0,20 |
+| Uç fonlama taşıması | tüm ödemeler | Küçük ama gerçek (+%0,30/olay); koşul 2025–26'da oluşmadı | K-KOŞUL-1 E |
+| Uç baz | 1 s → 1 dk | **Hız kaynaklı:** fırsat ~1 dk sürüyor; 2 dk gecikmeyle yok | K-HIZ-1 B |
+| Tasfiye sonrası tepki | 1 s → 1 dk | Saatlik "söndü" yargısı **yanlıştı**; dakikada 2025–26 pozitif ama seyrek, kanıt zayıf | K-HIZ-1 L |
+| Çapraz borsa anlık fark | 30 sn görüntü | Bizim ulaşabileceğimiz hızda yok; saniye altı farklar HFT alanı | K-NÖTR-1 B |
+| Polymarket | 1 sn | Hız yarışı: avantaj < 5 sn'de | K-KISA-1 |

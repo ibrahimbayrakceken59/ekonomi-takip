@@ -19,3 +19,12 @@ Aile 2. Aday çıkarsa gerçek spot ve perp 1 dk fiyatlarıyla doğrulanır.
 L: n ≥ 30, net ort ≥ %0,5, pozitif ≥ %55, 2025–26 ortalaması > 0, olay − kontrol > 0. B: n ≥ 30, net ort ≥ %0,3, pozitif ≥ %60, 2025–26 ortalaması > 0.
 Aday çıkarsa 24–72 saatlik sanal deney (E-HIZ-1): her 4 saatlik çalışmada son 4 saatin OKX 1 dk mum + 5 dk OI geçmişiyle olaylar sonradan tespit edilir ve aynı
 2 dk gecikmeli kuralla sanal işlenir (gerçek zamanlı altyapı gerektirmez; gerçek uygulama için hızlı yürütücü ayrı karar).
+
+## Sonuç (6 Aralık 2026 ~04:00 TSİ; `docs/hiz_rapor_2026_12.txt`) — ADAY YOK, ama iki önceki yargı düzeltildi
+- **B-dk (uç prim):** 1 dk çözünürlükte prim ≥ %0,5 olayları bol (n 2.545) ama eşik üstünde medyan **1 dakika** kalıyor; 2 dk sonra giriş primi ortalaması %0,02.
+  θ %1,0'da ortalama +%0,28 (uç olaylar), medyan −%0,29, pozitif %38. Hüküm: fırsat var ama saniye altı yürütme gerektiriyor → bizim kanalımız değil (K-KOŞUL-1'deki
+  "bir saatten kısa" doğruydu; gerçek süre ~1 dk).
+- **L-dk (tasfiye imzalı 5 dk hareket):** L− h15 +%0,20 (pozitif %54, kontrol −%0,06, fark +0,27); L− h60 +%0,20 (kontrol +%0,55 daha iyi). 2025–26'da L− h15 +%0,95 (n 47),
+  h60 +%1,92 (n 45). **K-KOŞUL-1'in saatlik verideki "2025–26'da söndü" sonucu çözünürlük kaynaklıydı ve geri çekilir**; ancak olay seyrek (6 coinde ~2/ay), isabet %52–54
+  ve kontrol farkı tutarsız → aday değil, 24–72 saatte geri bildirim üretemez.
+- L+ (sert yükseliş sonrası short) her çözünürlükte zararlı.
