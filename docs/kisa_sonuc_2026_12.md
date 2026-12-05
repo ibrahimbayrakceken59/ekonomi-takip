@@ -226,3 +226,11 @@ Mutabakat: kapanış özkaynağı (tüm işlemler kapandıktan sonra, son çık�
   farklı olması bundan (ör. VWAP IS: işlem ortalaması −15,8 bp, gün-t +2,2 — olayların çok olduğu günler negatif).
 - **Trend seçicisinin 2025'i:** sinyal düzeyinde seçilen trend sinyalleri 2025'te de pozitif (+0,060 R); portföy kaybı yol ve kuyruk bağımlılığı (ayrıntı
   /tmp çıktısı docs/rejim1c_2025.txt). Ayrı ileri deney K-REJIM-1c-ILERI açıldı.
+
+## K-AKIS-2 — tam işlem sistemleri, 1 dk veri (BTC/ETH/SOL, 33.724 işlem; ayrıntı docs/akis2_rapor_2026_12.txt)
+Giriş + teyit + yapısal stop + yarı kâr alma + hareketli stop + iptal + rejim, tek parametre setiyle önceden tanımlandı.
+- **10 testin hiçbiri geçmedi.** Maliyetten ÖNCE bile ortalama R ≈ 0 ya da negatif: süpürme dönüşü −0,07 R, kırılım + akış + OI + yeniden test −0,07 R,
+  sahte kırılım −0,005 R, tasfiye boşalması −0,11 R. Yapısal stoplar dar (medyan %0,6–1,1) olduğu için %0,16 maliyet işlem başına 0,18–0,33 R ediyor;
+  net −0,24 … −0,40 R. 1.000 $ portföyler sıfıra yakın eriyor. Rejim filtresi (R1) sonucu değiştirmiyor.
+- Emilim (S3) 47 ayda 1 işlem üretti: veri yetersiz.
+- 5 dk gecikme duyarlılığı çalıştırılmadı: sıfır gecikmeyle bile brüt kenar yok.
