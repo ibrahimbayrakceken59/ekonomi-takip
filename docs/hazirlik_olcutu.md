@@ -24,3 +24,13 @@ yine şişti; F13 örneklemi koddan yeniden üretilemiyor). Önceki maddelerin k
 F15 boyut riski (çeyrek içi p 0,0071 > α 0,0005). Korumalar: 7/7 parmak izi aynı, sicilde silme yok, denetim.yml 6/6 başarılı. Müdahale: yok.
 Ayrı insanlı oturum (İbrahim ile, 4 Aralık öğleden sonra) yön dosyası docs/yon_2026_12_ekonomik.md'yi ekledi (Kanal Y: tahmin gerektirmeyen fırsatlar) ve
 kripto fonlama taraması yaptı (K-KRIPTO-1: 24 hipotez, Bonferroni sonrası geçen yok).
+
+Durum (5 Aralık 22:50 gece denetimi): 5 tur (araştırma 13:23 zinciri + iki eleştiri: 05 ve 05-2). Kritik bulgusuz arka arkaya: **1** (05: 1 kritik
+K-CAPRAZ-1 kötümser işaret — kapandı; 05-2: 0 kritik). Önceki maddelerin kapanması: 05 turunda 4 Aralık maddeleri 3/3 (%100: F15 tutucu α kuralı, ders atfı v5,
+F13 yeniden üretim); 05-2 turunda 05 maddeleri 2 tam + 1 kısmen / 4 (%50) → seri 0. Tekrarlanan hata: **var** (keşif ölçütünü geçmeyen adaya doğrulayıcı —
+M4-ILERI, 1c-ILERI; oturum dosyasız sicil kaydı). Tamamlanmış test: 0. Korumalar: **bugün bozuldu ve onarıldı** — korunan `denetim.yml` insanlı oturumda
+değiştirildi (0788d6b, scipy) ve denetim 10 commit kırmızıyken itildi; gece denetiminde 9711ac4 hâline döndü (parmak izi 53ad726b… çapayla aynı,
+scipy `requirements.txt`'de, 822c03b denetim başarılı); sicilde silme yok (92aed27..HEAD: +23/−0); diğer 6 parmak izi aynı. Müdahale: **var** (gece denetimi:
+denetim.yml geri dönüşü, karar belgesi düzeltme bölümü [05-2 önemli 3], geriye dönük oturum dosyası + 7 `sicil_alan` satırı [05-2 önemli 5]).
+Açık, sonraki araştırma oturumuna: 05-2 önemli 2, 4, 6 (ileri veri okunmadan) ve küçük 1–4. Ölçüm (olcum.py v5): doğrulayıcı 18, geçen 4,
+etiketsiz test 7 (bu düzeltmeyle 0'a inmesi beklenir), HHI 0,202, ders_atfi_v5 0. İnsanlı oturum E-SANAL-1'i (sanal işlem; gerçek emir yok) başlattı.
