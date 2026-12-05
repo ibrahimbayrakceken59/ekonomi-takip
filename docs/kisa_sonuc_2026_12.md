@@ -206,3 +206,12 @@ Mutabakat: kapanış özkaynağı (tüm işlemler kapandıktan sonra, son çık�
 - USDTTRY: |sapma| ≥ %0,8 olduğunda orta fiyatla +%0,21/işlem (38 olay, 25 gün, 13/14 ay pozitif), ≥ %1,2'de +%0,52 (13 olay). Ama dakikanın kötü
   ucunda doldurulunca negatif (−%0,15 / −%0,04), olay günü ön kayıtlı 30'un altında; kapasite yılda ~5–8 bin TL. **Aday yok.**
 - v1.0 kodundaki işaret hatası USDTTRY e %0,8 kötümser değerini +%0,07 gösteriyordu; düzeltilmiş değer −%0,15.
+
+## K-AKIS-1 — profesyonel/algoritmik işlemci yöntemleri (16 yöntem + 5 kombinasyon, 40 test, 586 bin olay; ayrıntı docs/akis_rapor_2026_12.txt)
+- **Hiçbiri maliyet sonrası geçmedi** (BH 0/40). Çoğunda brüt getiri ≈ 0, net ≈ −10…−30 baz puan (gidiş-dönüş maliyet 16 bp).
+- Gerçek veriyle ölçülenler: taker akışı/CVD [akış] negatif; açık pozisyon + tasfiye vekili [OI] OOS'ta negatif; emir defteri dengesizliği [defter]
+  1 s ufukta brüt ≈ +2 bp, net −14 bp — literatürdeki etki saniye ölçeğinde, bizim gecikmemizde yok.
+- Mum türevi yöntemler (süpürme, kırılım, yeniden test, CHoCH, FVG, emir bloğu, POC) ya sıfır ya negatif. Saatlik kırılım devamı ve yeniden test
+  açık negatif: saatlik ölçekte kırılımlar ortalamada geri dönüyor. Sahte kırılım 24 s en yakın (OOS p 0,037) ama net yine −4 bp.
+- Emilim tanımı 30 ayda 2 olay üretti (test edilemedi); tanım ön kayıt gereği gevşetilmedi.
+- Çıkış yöntemleri (hareketli stop, kademeli kâr alma) ön kayıt gereği test edilmedi: zayıf girişi çıkışla kurtarma araması yapılmadı.
