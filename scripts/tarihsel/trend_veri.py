@@ -49,9 +49,12 @@ for s in ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT", "DOGEUSDT"]:
     with ThreadPoolExecutor(16) as ex:
         P = [x for x in ex.map(zip_df, urls) if x is not None]
     if P:
-        d = pd.concat(P, ignore_index=True); M.append(d)
+        d = pd.concat(P, ignore_index=True)
+        d["t"] = (pd.to_datetime(d["create_time"]).astype("int64") // 10**9).astype("int64")
+        for c in d.columns:
+            if c not in ("t", "create_time", "symbol"): d[c] = pd.to_numeric(d[c], errors="coerce").astype("float32")
+        d.drop(columns=["create_time"]).to_parquet(f"sonuc/trend/metrik_{s}.parquet", index=False, compression="zstd")
     log.append(f"metrik {s}: {len(P)}/{len(urls)} gün"); print(log[-1], flush=True)
-if M: pd.concat(M, ignore_index=True).to_parquet("sonuc/trend/metrik.parquet", index=False)
 
 # (b) BTC 1 dk
 for pazar, ad in (("futures/um", "perp"), ("spot", "spot")):
