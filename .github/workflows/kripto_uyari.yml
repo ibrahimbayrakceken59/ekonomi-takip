@@ -1,0 +1,35 @@
+name: Deneysel kripto uyarisi
+on:
+  schedule:
+    - cron: "7 */4 * * *"     # her 4 saatte bir, 4 s mum kapanışından 7 dk sonra (TSİ 03:07, 07:07, ...)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kripto-uyari
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pandas numpy
+      - name: Önceki defter
+        run: scripts/veri_koruma.sh getir kripto-uyari-veri data/kripto_uyari
+      - run: python scripts/kripto_uyari.py
+      - name: kripto-uyari-veri dalına yaz
+        run: |
+          scripts/veri_koruma.sh denetle kripto-uyari-veri data/kripto_uyari
+          cp -r data/kripto_uyari /tmp/ku
+          git config user.name "kripto-uyari-bot"; git config user.email "kripto-uyari-bot@users.noreply.github.com"
+          git checkout -q --orphan kv && git rm -rq --cached . && git clean -fdxq
+          mkdir -p data && cp -r /tmp/ku data/kripto_uyari && git add -f data/kripto_uyari && git commit -qm "Kripto uyarı $(date -u +%FT%H:%MZ)" || true
+          git push -f origin kv:kripto-uyari-veri
