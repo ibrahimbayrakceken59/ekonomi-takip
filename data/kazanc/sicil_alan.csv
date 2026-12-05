@@ -42,3 +42,12 @@ F22-FAALIYET,hisse kesiti,TR,hisse,Is Yatirim,1
 F23-META,arastirma meta,US,hisse faktor,OSAP,0
 F24-INSAAT,fiziksel urun fiyati,TR,insaat demiri/celik,EVDS+FRED,0
 K-KRIPTO-1,finansal piyasa zamanlama,GLOBAL,kripto,Binance toplu arsiv,0
+K-KISA-1-P,piyasa yapisi,GLOBAL,tahmin piyasasi/kripto,Polymarket+Binance,0
+K-KISA-1-TL,piyasa yapisi,GLOBAL,kripto,Binance toplu arsiv,0
+K-KISA-1-P1H,piyasa yapisi,GLOBAL,tahmin piyasasi/kripto,Polymarket+Binance,0
+K-TREND-1,finansal piyasa zamanlama,GLOBAL,kripto,Binance toplu arsiv,1
+K-TREND-2,finansal piyasa zamanlama,GLOBAL,kripto,Binance toplu arsiv,1
+K-TREND-3,finansal piyasa zamanlama,GLOBAL,kripto,Binance toplu arsiv,0
+K-REJIM-1,finansal piyasa zamanlama,GLOBAL,kripto,Binance toplu arsiv,1
+K-REJIM-1-ILERI,finansal piyasa zamanlama,GLOBAL,kripto,Binance canli,0
+K-CAPRAZ-1,piyasa yapisi,TR,kripto,BtcTurk+Binance,0

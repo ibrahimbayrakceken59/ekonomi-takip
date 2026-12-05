@@ -68,3 +68,51 @@ tavan, S için 1 sn gecikme), değişiklik yok.
   Geçer: p ≤ α_i (LORD++). Tanımlayıcı: varlık, fiyat kovası, ay kırılımı; pazar-kümeli bootstrap.
 - Yorum sınırı: geçse bile bu bir ÜST SINIRdır (başkasının gerçekleşmiş taker alımını kopyalamak; o likiditeye bizden önce
   davranılmıştı). Gerçekleştirilebilirlik için ileri dönem defter (order book) kaydı ayrıca gerekir.
+
+## K-CAPRAZ-1 — BtcTurk ↔ Binance aynı TRY paritesi, envanterli iki taraflı sapma (ön kayıt, 5 Aralık 2026 otonom oturum; veri çekilmeden)
+Durum: **tarama** (keşif; LORD++ α harcamaz). Aday çıkarsa bekletme (2026-07 – 11) için ayrı doğrulayıcı ön kayıt + sicil, veri çekilmeden.
+Betik: `scripts/tarihsel/capraz_btcturk.py` (veri çekme + analiz aynı dosyada, bu ön kayıtla aynı commit'te; sonradan değişirse yeni sürüm + gerekçe).
+Körlük: BtcTurk verisi sistemde hiç çekilmedi; Binance BTCTRY/USDTTRY 1 dk mumları T1'de (2024-01 – 2026-06) kullanıldı, ama
+BtcTurk tarafı olmadan bu sorunun sonuç değişkeni hesaplanamaz → körlük gerçek (D-veri-korlugu). Bekletme dönemi çekilmez.
+
+**Mekanizma.** Türkiye'de TRY ile kripto alım-satımı iki ayrı havuzda yapılıyor (yerli lisanslı borsa BtcTurk; Binance TRY pazarı).
+TRY giriş-çıkışı bankacılık saatleri/ortakları, borsa başına kullanıcı tabanı ve yerel talep şokları farklı. Sapma iki borsada
+**önceden envanter** (her iki tarafta TRY + BTC) tutan biri için transfer beklemeden alınabilir: ucuzda al, pahalıda sat; sapma kapanınca
+tersini yap. T1'den farkı: T1 aynı borsa içi üçgendi (aynı eşleştirme motoru, robotlar saniyede kapatıyor). Burada iki ayrı eşleştirme
+motoru ve iki ayrı TRY rampası var; katalog 91 ("borsalar arası fiyat farkı — maliyet nedeniyle uygulanamaz") transferli sürüm için
+yazılmış, ölçülmemiş bir yargıdır; envanterli sürüm transfer süresini ortadan kaldırır, yerine envanter (stok) riski ve sermaye bağlar.
+**Neden kapanmamış olabilir:** iki borsada aynı anda hesap + TRY bakiyesi + API gerekir; yerli piyasa yapıcıları büyük olasılıkla
+kapatıyor (beklenti: sapma ücretin altında). **Karşı taraf:** iki borsada geç kalan taker'lar. **Gerçekleştirme engelleri (ayrı):**
+Türkiye'de yerleşik birinin Binance TRY pazarına erişim/hukuki durumu (Binance TR ayrı kuruluş), BtcTurk gerçek ücret kademesi,
+TRY çekme ücretleri; bunlar testten bağımsız kontrol edilir, sonucu değiştirmez.
+
+**Literatür (iki arama, 5 Aralık):** Makarov & Schoar (2020, JFE, "Trading and arbitrage in cryptocurrency markets"): ülkeler arası
+büyük ve kalıcı primler (sermaye kontrolleri), **aynı ülke içindeki** borsalar arasında sapmalar çok daha küçük ve kısa ömürlü.
+Türkiye'de BtcTurk↔Binance TRY sapmasını ölçen yayın bulunamadı (arama: "BtcTurk Binance TRY bitcoin price difference arbitrage";
+yalnız borsa tanıtımları ve Kaiko'nun TRY hacim raporu). Beklenti bu yüzden düşük: ülke içi sapma ücretin altında olmalı.
+
+**Seriler (tek tek, sırayla):**
+1. Birincil: BTCTRY — BtcTurk `graph-api.btcturk.com/v1/klines/history` 1 dk, Binance `data.binance.vision` spot 1 dk aylık.
+2. İkincil: USDTTRY — aynı kaynaklar. (Birincil karar BTCTRY'dedir; USDTTRY yalnız tanı ve ikinci aday.)
+Yedek seçim kuralı: bir ay için BtcTurk 1 dk mum sayısı < %80 × 43.200 ise o ay dışlanır. Kalan ay < 6 ise 1 dk analiz yapılmaz,
+yalnız 60 dk betimleme (aday kararı verilmez; sonuç "veri yetersiz"). BtcTurk API'si GitHub Actions'tan erişilemezse sonuç
+"erişim yok" olarak yazılır, başka sembol/kaynak sonradan eklenmez.
+
+**Tanımlar (betikte birebir):** yalnız iki borsada da işlem olan dakikalar (v>0). d_t = ln c_BtcTurk − ln c_Binance; m_t = önceki
+1440 dakikanın medyanı (en az 720; t dahil değil); z_t = d_t − m_t. |z_t| > e iken açılır (pozisyon yokken), uygulama t+1..t+5
+içindeki ilk ortak dakikanın (o+h+l+c)/4 fiyatı; kapanış |d_s − m_açılış| ≤ %0,1 ya da 1440 dk dolunca, yine sonraki ortak dakika.
+Net = yön × (dx_açılış − dx_kapanış) − C. C birincil = 4 taker bacak = 2 × (%0,10 Binance + %0,20 BtcTurk) = %0,60 (ücretler
+varsayım; gerçek kademe bekletmeden önce resmî sayfadan kontrol edilir). Duyarlılık C %0,35. Kötümser fiyat: alınan bacak dakikanın
+tepesi, satılan dibi. Tek yön üst sınır (sapmayı yalnız açılışta yakalayıp envanteri bedava dengelemek) yalnız rapor.
+Izgara: e ∈ {%0,6, %0,8, %1,2} × 2 sembol = 6 hücre.
+
+**Aday ölçütü (her hücre, hepsi birden):** gün düzeyi t (olay günlerinin ortalama net'i üzerinden) > 3 (6 hücre için ≈ Bonferroni
+tek yönlü %0,1 civarı); kötümser net ortalaması > 0; ≥ 30 olay günü; olay olan ayların ≥ %60'ında ay ortalaması pozitif.
+Kapasite: açılış/kapanış dakikasındaki iki borsa TRY hacminin küçüğünün %10'u; yıllık TRY kapasite-ağırlıklı toplam raporlanır.
+
+**Güç:** olay başı net sd ≈ %0,3 (sentetik deneme), gün başı ~1–5 olay. Gerçek ortalama +%0,10 ise: 200 olay günüyle se ≈ %0,02 →
+beklenen t ≈ 5 (güç ≈ 0,95); 30 olay günüyle se ≈ %0,055 → t ≈ 1,8 (güç ≈ 0,1). Yani olay sıklığı düşükse test kör; sonuç
+"olumsuz" değil "yetersiz" yazılır (olay günü < 30 ise).
+
+**Ön inanç (sicile de yazıldı):** on_inanc 0,10 (BTCTRY'de en az bir e hücresi aday); on_etki: BTCTRY e %0,8 net ortalama ≈ −%0,3/işlem,
+|z| %99'luk dilimi ≈ %0,3–0,5.
