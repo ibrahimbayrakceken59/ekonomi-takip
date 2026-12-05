@@ -60,3 +60,9 @@ gerçek zamanlı izlemek ve saniye altı gecikme yarışına girmek: altyapımı
 2. Binance BTCTRY ↔ BtcTurk BTCTRY (envanterli, transfer gerektirmeyen iki taraflı arbitraj): sapma dağılımı vs iki borsanın taker
    ücreti; BtcTurk geçmiş mum uç noktası Actions'tan denenecek.
 3. E7 (fonlama öncesi saat) maker dolumu: Binance aggTrades ile "maker fiyatından dolum gerçekleşir miydi" testi.
+
+## K-TREND-1 — "sert düşüşte short trenine binmek" (20 perp, 2022-01 – 2026-06; ızgara veriden önce sabit)
+- 24 saatte %5/%8 düşüşten sonra short, 24/72 saat tutma: 4 hücrenin 4'ü negatif, işlem başı **−%0,44 ile −%1,04** (maliyet+fonlama
+  sonrası), isabet %42–49. BTC tek başına da negatif. Sert düşüşün ardından ortalama olarak tepki yükselişi geliyor.
+- Ayna (sert yükselişe long katılmak): ±%0,4, anlamlı değil.
+- Günlük zaman serisi momentumu (7/30 gün): 20 sembolde yıllık +%13–17 ama t 0,5–0,7; 2025'te −%65'lik yıl var. Kanıt değil.
