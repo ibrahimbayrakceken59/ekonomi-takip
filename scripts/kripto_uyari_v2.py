@@ -22,8 +22,9 @@ def get(yol, **p):
         try:
             r = S.get(f"{FA}/{yol}", params=p, timeout=20)
             if r.status_code == 200: return r.json()
-        except Exception:
-            pass
+            print("fapi", yol, r.status_code, r.text[:150])
+        except Exception as e:
+            print("fapi hata", yol, str(e)[:150])
         time.sleep(2)
     return None
 
