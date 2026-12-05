@@ -33,3 +33,14 @@ Fonlama kesitinin ayrıştırması (fiyat/fonlama, bacaklar, beta, eksik fiyat, 
 Tek sabit tanımlar: beta-nötr sürüm = bacak ağırlıkları önceki 30 günün haftalık betasının tersiyle ölçeklenip her bacak toplamı 1'e normalize;
 bileşik kalabalık skoru = z(7 g fonlama) + z(24 s baz) eşit ağırlık; oynaklık hedefi = yıllık %20, önceki 8 haftanın oynaklığına göre kaldıraç
 (en çok 5×). Kaldıraç düzeyleri 1×, 2×, 3×, 5×, yarım Kelly. Sonuçlar keşiftir; ileri testlerin kuralları değişmez.
+
+## K-OPSİYON-0 — kapı testi (ön kayıt, 5 Ara 2026, veri indirilmeden önce)
+Soru: Deribit zımni oynaklığı (DVOL, 30 gün) sonraki 30 günün gerçekleşen oynaklığını sistematik olarak aşıyor mu, ve bu fark kaba maliyetlerden sonra
+işlem-düzeyi (gerçek opsiyon fiyatlarıyla) çalışmaya değecek büyüklükte mi? Bu bir kapı testidir, kazanç iddiası değil.
+- Veri: DVOL günlük (BTC, ETH), Binance perp saatlik kapanıştan gerçekleşen oynaklık (saatlik log getiri, ×√8760), 2022-03 – 2026-10.
+- Ölçüler: VRP = DVOL − sonraki 30 g gerçekleşen (vol puanı); yaklaşık delta-hedge'li kısa straddle getirisi ≈ (IV² − RV²)/(2·IV) × (30/365) × vega-normalize
+  (Black-Scholes gamma P&L yaklaşımı, günlük hedge), maliyet: 1,5 vol puanı makas + hedge için günlük %0,05 × |Δdelta| yaklaşımı.
+  Kuyruk: en kötü %1 aylık sonuç, RV > IV olan ay oranı. Yarılar: 2022-03–2024-06 / 2024-07–2026-10.
+- KAPI: işlem-düzeyi çalışmaya geçiş ancak her iki yarıda da maliyet sonrası ortalama > 0 ve en kötü ay kaybı ≤ 3 × ortalama aylık kazanç × 10 ise.
+  Long opsiyon / kombinasyonlar: RV > IV rejimlerinin önceden (DVOL düzeyi, vade yapısı yok → yalnız DVOL değişimi ve fonlama) tahmin edilip edilemediği
+  betimsel olarak raporlanır; ayrı doğrulayıcı test yok.
