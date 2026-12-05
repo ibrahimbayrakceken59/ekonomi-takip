@@ -22,7 +22,7 @@ import io, json, os, time, zipfile, datetime as dt, numpy as np, pandas as pd, r
 from ekotakip import bildirim
 from kripto_v3 import cekirdek as K
 
-SURUM = "v3.2"
+SURUM = "v3.2.1"
 SEMBOL = ["BTC", "ETH", "BNB", "SOL", "XRP", "DOGE", "ADA", "AVAX", "LINK", "LTC", "DOT", "TRX", "BCH", "NEAR", "APT", "ARB", "OP", "SUI", "FIL", "ATOM"]
 SP = "https://data-api.binance.vision/api/v3"; FA = "https://fapi.binance.com/fapi/v1"
 KL = "data/kripto_uyari"; os.makedirs(KL, exist_ok=True)
@@ -147,6 +147,8 @@ D = pd.read_csv(DEF) if os.path.exists(DEF) else pd.DataFrame()
 for _k in ["gecikme_bekliyor", "durum", "portfoy", "giris_ts", "giris", "cikis_ts", "net_fiyat", "fon_gercek", "fon_durum", "risk", "nominal", "yon", "sembol",
            "aday", "sinyal_ts", "secildi", "gecikme_saat", "R_fiyat"]:
     if _k not in D: D[_k] = pd.Series(dtype=object if _k in ("durum", "portfoy", "fon_durum", "sembol", "aday") else float)
+for _k in ("durum", "portfoy", "fon_durum", "sembol", "aday", "cikis_nedeni", "gecikme_bekliyor"):
+    if _k in D: D[_k] = D[_k].astype(object)  # v3.2.1: tamamen boş okunan metin sütunu float64 olur → ilk kapanışta 'bekliyor' yazılamıyordu
 durum = json.load(open(DUR)) if os.path.exists(DUR) else {"gerceklesen": 1000.0, "raporlanan": [], "son_tepki_saati": None, "son_mtm_saati": None}
 
 # ---- 1) bekleyen girişler ve açık pozisyonlar ----
