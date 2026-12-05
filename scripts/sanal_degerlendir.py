@@ -44,6 +44,7 @@ def degerlendir(P_AD, P_DIZIN):
     durum = json.load(open(DUR)) if os.path.exists(DUR) else {}
     if not len(D) or "durum" not in D: return
     Kp = D[D.durum == "kapandi"].copy(); n = len(Kp)
+    if n == 0: print(f"{P_AD}: kapanan işlem yok"); return
     esikler = [e for e in (30, 100, 300) if n >= e and e not in durum.get("raporlanan", [])]
     if not esikler and os.environ.get("SANAL_DEGERLENDIR_ZORLA") != "1": return
     esik = max(esikler) if esikler else n
@@ -85,7 +86,7 @@ def degerlendir(P_AD, P_DIZIN):
     mal_oran = X.maliyet_bp.mean() / X.model_bp.mean()
     uy = X.dropna(subset=["R_bt"])
     fb = int((Kp.get("fon_durum", pd.Series(dtype=object)) == "bekliyor").sum())
-    out.append(f"   veri: 4 s yedekle denetlenen işlem {int((Kp.get('veri', pd.Series(dtype=object)) == '4s_yedek').sum())}, fonlaması bekleyen {fb}, kısmi dolum {int(Kp.get('kismi', pd.Series(dtype=bool)).fillna(False).astype(bool).sum())}")
+    out.append(f"   veri: 4 s yedekle denetlenen işlem {int((Kp.get('veri', pd.Series(dtype=object)) == '4s_yedek').sum())}, fonlaması bekleyen {fb}, kısmi dolum {int(Kp.get('kismi', pd.Series(dtype=object)).astype(str).isin(['True', '1', '1.0']).sum())}")
     out.append(f"2) Yürütme: maliyet ort {X.maliyet_bp.mean():.1f} bp = ücret 10 + giriş defter etkisi (ÖLÇÜLDÜ) {X.giris_bp.mean():.1f} + çıkış etkisi (TAHMİN, tetik anı defteri yok) {X.cikis_bp.mean():.1f}; "
                f"model {X.model_bp.mean():.1f} bp → oran {mal_oran:.2f}; stop kayması (dolum temeli − stop, aleyhe +; boşluklar dahil, ÖLÇÜLDÜ 1 dk) ort {X.stop_kayma_bp.mean():.1f} bp")
     out.append(f"   gecikme+mekân farkı (OKX dolum − Binance perp mum açılışı, aleyhe +) medyan {X.giris_gecikme_bp.median():.1f} bp")
