@@ -1,6 +1,6 @@
 """DENEYSEL kripto piyasa uyarısı — sürüm 2 (K-REJİM-1b; ön kayıt docs/on_kayit_trend_2026_12.md §K-REJİM-1b).
 DOĞRULANMIŞ İŞLEM SİNYALİ DEĞİLDİR; AL/SAT tavsiyesi değildir. Gerçek işlem yapmaz.
-v1'den farkları: vadeli (fapi) veri, 365 günlük oynaklık penceresi (eğitimle aynı formüller), seçilen VE reddedilen tüm sinyaller
+v1'den farkları: (vadeli mum verisi GitHub sunucularından bölge kısıtıyla 451 döndüğü için mumlar spot, fonlama vadeli), 365 günlük oynaklık penceresi (eğitimle aynı formüller), seçilen VE reddedilen tüm sinyaller
 deftere yazılır, giriş fiyatı bildirim anından sonraki ilk 1 dk vadeli mumun açılışı + %0,02, sonuç strateji kurallarıyla izlenir,
 1b portföy kuralı (1.000 $, %1 risk, sembol başına tek pozisyon, toplam risk ≤ %5, yön riski ≤ %3, nominal ≤ 3×) canlı uygulanır,
 10/30/100 tamamlanmış seçilmiş işlemde BETİMLEYİCİ ara rapor (kesin doğrulama değil).
@@ -9,7 +9,8 @@ import json, os, time, datetime as dt, numpy as np, pandas as pd, requests
 from ekotakip import bildirim
 
 SEMBOL = ["BTC", "ETH", "BNB", "SOL", "XRP", "DOGE", "ADA", "AVAX", "LINK", "LTC", "DOT", "TRX", "BCH", "NEAR", "APT", "ARB", "OP", "SUI", "FIL", "ATOM"]
-FA = "https://fapi.binance.com/fapi/v1"
+FA = "https://fapi.binance.com/fapi/v1"  # yalnız fonlama (fundingRate erişilebilir)
+SP = "https://data-api.binance.vision/api/v3"  # mumlar: vadeli klines GitHub sunucularından 451 (bölge kısıtı) → spot
 KL = "data/kripto_uyari"; os.makedirs(KL, exist_ok=True)
 DEF, DUR = f"{KL}/v2_defter.csv", f"{KL}/v2_durum.json"
 M = json.load(open("config/rejim_model_v2.json"))
@@ -17,10 +18,10 @@ YON_MAL, STOP_EK, KAYMA = 0.0008, 0.0005, 0.0002
 S = requests.Session(); SIMDI = time.time()
 
 
-def get(yol, **p):
+def get(yol, taban=None, **p):
     for d in range(3):
         try:
-            r = S.get(f"{FA}/{yol}", params=p, timeout=20)
+            r = S.get(f"{taban or FA}/{yol}", params=p, timeout=20)
             if r.status_code == 200: return r.json()
             print("fapi", yol, r.status_code, r.text[:150])
         except Exception as e:
@@ -32,15 +33,15 @@ def get(yol, **p):
 def mum(sembol, aralik, adet=None, bas=None):
     """Tamamlanmış vadeli mumlar. adet > 1500 ise geriye doğru sayfalar."""
     if bas is not None:
-        j = get("klines", symbol=sembol + "USDT", interval=aralik, startTime=int(bas * 1000), limit=1500)
+        j = get("klines", taban=SP, symbol=sembol + "USDT", interval=aralik, startTime=int(bas * 1000), limit=1000)
         parca = [j] if j else []
     else:
         parca, son = [], None
         kalan = adet
         while kalan > 0:
-            p = dict(symbol=sembol + "USDT", interval=aralik, limit=min(1500, kalan))
+            p = dict(symbol=sembol + "USDT", interval=aralik, limit=min(1000, kalan))
             if son: p["endTime"] = son
-            j = get("klines", **p)
+            j = get("klines", taban=SP, **p)
             if not j: break
             parca.insert(0, j); son = j[0][0] - 1; kalan -= len(j)
             if len(j) < p["limit"]: break
