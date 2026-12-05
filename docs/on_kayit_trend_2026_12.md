@@ -105,3 +105,19 @@ bildirim zamanından sonraki ilk 1 dk mumun açılışı + %0,02 kayma.
 Not (5 Aralık otonom oturum, eleştiri 2026-12-04 önemli 1): K-REJIM-1-ILERI ve K-REJIM-1b-ILERI sonuçlandırılırken `lord_alfa` ile birlikte
 tutucu α (F15-TALEP "gecmedi" sayılarak) raporlanır; uygulama kararı tutucu α ile verilir (`docs/on_kayit_kazanc_2026_12.md` başındaki kural 1).
 Sicil kararı ve test tanımı değişmez.
+
+---
+## Ek not (5 Aralık, eleştiri 2026-12-05 önemli 2 ve küçük 2 üzerine; ilk canlı ay kapanmadan, sonuç görülmeden)
+- **Dondurulmuş kod:** K-REJIM-1-ILERI → `3d67c8c` (`scripts/kazanc/k_rejim.py`, `config/rejim_model.json`).
+  K-REJIM-1b-ILERI → `26002a3` (`scripts/kazanc/k_rejim_1b.py`, `config/rejim_model_v2.json`).
+- **Zaman:** K-REJİM-1b ön kaydının içindeki "13:45" yanlıştır; esas olan commit saati `e6e7633` 13:28:49 +03. Analiz commit'i `26002a3`
+  13:33:43 +03, yani ön kayıttan sonra.
+- **K-REJIM-1-ILERI p tanımı:** dört trend adayı birleşik; ileri dönem işlemlerinde "seçilen − tümü" ortalama R farkı; takvim haftası blokları,
+  B = 5.000 bootstrap, tek yönlü p = P(fark ≤ 0). Karar tutucu α ile (on_kayit_kazanc kural 1).
+- **K-REJIM-1b-ILERI p tanımı (kesişim-birleşim):** p = max(p_i, p_ii, p_iii). Hepsi takvim haftası blokları, B = 5.000, tek yönlü:
+  (i) seçilen işlemlerin ortalama R'si ≤ 0; (ii) 1b sanal portföyünün haftalık MTM log getirilerinin ortalaması ≤ 0;
+  (iii) seçilen − atlanan ortalama R ≤ 0. Sicile bu p yazılır; karar tutucu α ile.
+- **Canlı veri kaynağı (sürüm notu, karar kuralını değiştirmez):** vadeli mum ve fonlama uç noktaları GitHub sunucularından 451 (bölge kısıtı)
+  döndüğü için canlı uyarı v2 mumları spot (data-api.binance.vision), fonlamayı günlük premium endeksi arşivinden vekille hesaplar.
+  Tarihsel karşılaştırma (5 sembol): fiyat tabanlı 5 değişkende spot–vadeli korelasyonu 0,999–1,0; hacim24 0,91–0,96; likidite 0,22–0,90;
+  alıcı payı 0,23–0,51; model kararının (al/alma) uyumu %91–95. İleri test kararları vadeli arşiv verisiyle (data.binance.vision) yeniden hesaplanır.
