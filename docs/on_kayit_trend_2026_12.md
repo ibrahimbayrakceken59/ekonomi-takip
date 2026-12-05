@@ -71,3 +71,33 @@ tahmin > 0 ise işlem alınır, değilse "işlem yapma". Eğitimde yalnız çık
 ortalama R'si > 0 (haftaya kümeli, tek yönlü). Ayrıca seçilenlerin kendi ortalaması > 0.
 **Tanımlayıcı:** her değişkenin tek başına walk-forward açıklayıcılığı (tahmin–gerçekleşen Spearman, BH %5); "işlem yapma"
 koşullarının sıklığı; seçilen işlemlerle 1.000 $ / %1 risk / toplam risk ≤ %5 portföy.
+
+---
+# K-REJİM-1b — güvenilirlik sürümü (5 Aralık 2026 13:45, yeni analizlerden önce)
+
+K-REJİM-1 ve onun ileri testi (K-REJIM-1-ILERI) DEĞİŞMEZ. Bu ayrı bir sürümdür. Düzeltilen sorunlar (GPT, 5 Ara):
+- v1 portföyünde 25.980 sinyalin yalnız 2.200'ü, 11.400 seçilmişin yalnız 2.314'ü alınmıştı (toplam risk %5 sınırı); "1.000 → 4.770 $"
+  bu küçük alt kümeden geliyor. v1'de aynı sembolde farklı stratejilerle eş zamanlı pozisyon açılabiliyordu.
+- v1 işlem listesinde reddedilen bir sinyal, o stratejinin sonraki sinyallerini yine de "engellemişti" (liste, her sinyalin alındığı
+  varsayımıyla üretilmişti).
+- Tepki adayında stop yoktu; R paydası (2×ATR) gerçek risk değildi (en kötü işlem −17 R).
+
+**1b tanımları:**
+- Her sinyal bağımsız simüle edilir (önceki sinyal alınmadıysa sonraki girişi engellemez). Trend adayları: K-TREND-3 kuralları aynen.
+  Tepki adayı: 2×ATR14(4 s) **gerçek stop** + 24 s süre çıkışı (saatlik mumlarla; aynı mumda stop önce).
+- Seçici: K-REJİM-1'in 9 değişkeni, ridge λ = 10, aylık genişleyen walk-forward (ilk tahmin 2023-07), eşik 0. Eğitim: bağımsız sinyal
+  işlemleri, çıkışı tahmin ayından önce olanlar.
+- Portföy (gerçekleştirilebilir): 1.000 $, işlem başı %1 risk, kronolojik; **sembol başına tek pozisyon (tüm stratejiler toplamı)**,
+  toplam açık risk ≤ %5, aynı yöndeki toplam risk ≤ %3, nominal ≤ 3×. Reddedilen sinyal hiçbir şeyi engellemez. Tüm atlama nedenleri sayılır.
+  Düşüş: saatlik piyasa değerlemesiyle (açık pozisyonlar dahil).
+- Raporlanacak: yıllık/aylık getiri; 10/100/1.000 alınmış işlem pencereleri; maliyet ×0,5/×1,5/×2; işlem sayısı.
+- Karşılaştırmalar (seçicinin ilave bilgi üretip üretmediği): (a) aynı ay içinde aynı sayıda rastgele seçim (500 tekrar),
+  (b) basit oynaklık filtresi: oynaklık yüzdeliği < 0,5 ise al, (c) seçici portföyün saatlik net yön maruziyetini 20 coin eşit ağırlıklı
+  endekse uygulayan portföy (yalnız piyasa yönü), (d) filtresiz portföy.
+- Dondurma etkisi: 2024-12'de dondurulmuş model 2025-01 – 2026-11'e uygulanır, aylık yeniden eğitilenle karşılaştırılır.
+
+**İleri test ek ölçütleri (K-REJIM-1b-ILERI, 2026-12-05 – 2027-11-30):** v1 kararı değişmez; buna ek olarak ayrı kayıt:
+(i) seçilen işlemlerin maliyet sonrası ortalama R > 0 (haftalık blok bootstrap, tek yönlü), (ii) 1b portföy kuralıyla gerçekleştirilebilir
+getiri > 0, (iii) seçilen − atlanan > 0. Ara raporlar 10/30/100 tamamlanmış seçilmiş canlı işlemde yalnız betimleyici.
+Canlı uyarı v2: vadeli (fapi) veri, 365 günlük oynaklık penceresi, tüm sinyaller (seçilen ve reddedilen) kaydedilir, giriş fiyatı
+bildirim zamanından sonraki ilk 1 dk mumun açılışı + %0,02 kayma.
