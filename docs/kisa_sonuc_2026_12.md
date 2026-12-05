@@ -322,3 +322,13 @@ Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).
 | Halka arz (F13, doğrulanmış) | Mekanizma geçerli ama **Eylül 2026'dan beri arz yok**; 2026 arzlarının çoğu bugün arz fiyatının %40–70 altında → R1 (tavan bitince sat) disiplini şart | halkarz.com, borsa.doviz.com |
 | Kripto fonlama taşıması | K-KRIPTO-1'de zaten negatif; tekrarlanmadı | sicil |
 | BtcTurk yeni listeleme primi (K-LİSTE-1) | Aday değil: prim dakikalar içinde kapanıyor, 2025–26'da yok | `docs/on_kayit_liste_2026_12.md` sonuç |
+
+## 6 Aralık gece: neden pozisyon yok, kısa zaman dilimi tanısı, K-NÖTR-1
+- **Canlı sistemde pozisyon olmamasının nedenleri:** (sinyal) 5 Ara'da 4 trend stratejisi 20 coinde yalnız 08:00 mumunda 3 tetik üretti, 12:00 ve 20:00 mumlarında 0;
+  (model) 3 tetiğin 2'si seçildi (TRX D55 short, NEAR EMAX short), 1'i reddedildi; (teknik) sanal motor 14:19 UTC'de başladı → 08:00 sinyalleri ön kayıt gereği alınmadı;
+  GitHub 16:07 zamanlanmış çalışmasını başlatmadı (16:00 mumu kayboldu); v3 20:14'te ilk kapanışta `fon_durum` sütun türü yüzünden çöktü → v3.2.1 düzeltmesi, elle çalıştırma başarılı.
+  Yedek zamanlama (aynı mumu 34 dk sonra işleyen ikinci cron) önerildi; iş akışı değişikliği otomatik izin denetiminde reddedildi → kullanıcı onayı bekliyor.
+- **Kısa zaman dilimi tanısı (K-TREND-3, 1,88 milyon işlem):** 1 s ATR: brüt +1,8 bp/işlem, maliyet 19,7 bp → sorun **tahmin gücü** (maker ücretle bile maliyet > brüt).
+  4 s ATR: brüt 18,9 bp ≈ maliyet 19,6 bp; ham sinyalin brüt kenarı dönemle çöküyor: 2022–24 35 bp, 2025–26/6 −5,5 bp, 2026/7–11 +3 bp. Hedefi geniş çıkışlar (R4, TB)
+  daha iyi → kenar kuyruklarda. Giriş zamanlaması ana neden değil (sıfır gecikmeyle sonraki mum açılışında bile 1 s'de kenar yok).
+- **K-NÖTR-1:** vade bazı, çapraz borsa anlık fark ve fonlama farkı — üçünde de aday yok (yukarıdaki ön kayıt sonuç bölümü).

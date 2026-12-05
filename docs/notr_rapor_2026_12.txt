@@ -1,0 +1,40 @@
+A) Vade bazı — spot al (satış tarafı, 1.000 $ yürüyüş) + vadeli sat (alış tarafı); maliyet %0,30; vadeye kadar kilitli
+  Deribit BTC-6DEC26: 0 gün | orta baz yıllık %-1786.6 | gerçekleştirilebilir net %-4.38 → yıllık %-3771.4 | doluluk 1.00
+  Deribit BTC-7DEC26: 1 gün | orta baz yıllık %-383.7 | gerçekleştirilebilir net %-6.34 → yıllık %-1625.2 | doluluk 1.00
+  Deribit BTC-8DEC26: 2 gün | orta baz yıllık %-2674.0 | gerçekleştirilebilir net %-37.08 → yıllık %-5583.3 | doluluk 1.00
+  Deribit BTC-9DEC26: 3 gün | orta baz yıllık %-197.7 | gerçekleştirilebilir net %-4.46 → yıllık %-475.2 | doluluk 1.00
+  Deribit BTC-11DEC26: 5 gün | orta baz yıllık %-34.9 | gerçekleştirilebilir net %-0.90 → yıllık %-60.3 | doluluk 1.00
+  Deribit BTC-18DEC26: 12 gün | orta baz yıllık %-15.1 | gerçekleştirilebilir net %-1.66 → yıllık %-48.9 | doluluk 1.00
+  Deribit BTC-25DEC26: 19 gün | orta baz yıllık %-5.7 | gerçekleştirilebilir net %-0.63 → yıllık %-11.9 | doluluk 1.00
+  Deribit BTC-29JAN27: 54 gün | orta baz yıllık %-2.5 | gerçekleştirilebilir net %-0.91 → yıllık %-6.1 | doluluk 1.00
+  Deribit BTC-26FEB27: 82 gün | orta baz yıllık %-2.2 | gerçekleştirilebilir net %-1.42 → yıllık %-6.3 | doluluk 1.00
+  Deribit BTC-26MAR27: 110 gün | orta baz yıllık %-0.2 | gerçekleştirilebilir net %-0.52 → yıllık %-1.7 | doluluk 1.00
+  Deribit BTC-25JUN27: 201 gün | orta baz yıllık %1.9 | gerçekleştirilebilir net %+0.10 → yıllık %+0.2 | doluluk 1.00
+  Deribit BTC-24SEP27: 292 gün | orta baz yıllık %2.3 | gerçekleştirilebilir net %+0.93 → yıllık %+1.2 | doluluk 1.00
+  Deribit ETH-6DEC26: 0 gün | orta baz yıllık %nan | gerçekleştirilebilir net %+nan → yıllık %+nan | doluluk 0.00
+  Deribit ETH-7DEC26: 1 gün | orta baz yıllık %-34.6 | gerçekleştirilebilir net %-0.57 → yıllık %-147.4 | doluluk 0.00
+  Deribit ETH-8DEC26: 2 gün | orta baz yıllık %-14.7 | gerçekleştirilebilir net %-0.54 → yıllık %-81.0 | doluluk 0.00
+  Deribit ETH-9DEC26: 3 gün | orta baz yıllık %nan | gerçekleştirilebilir net %+nan → yıllık %+nan | doluluk 0.00
+  Deribit ETH-11DEC26: 5 gün | orta baz yıllık %-9.7 | gerçekleştirilebilir net %-0.52 → yıllık %-34.9 | doluluk 1.00
+  Deribit ETH-18DEC26: 12 gün | orta baz yıllık %-10.0 | gerçekleştirilebilir net %-2.27 → yıllık %-66.7 | doluluk 1.00
+  Deribit ETH-25DEC26: 19 gün | orta baz yıllık %-1.5 | gerçekleştirilebilir net %-0.59 → yıllık %-11.1 | doluluk 1.00
+  Deribit ETH-29JAN27: 54 gün | orta baz yıllık %0.9 | gerçekleştirilebilir net %-0.44 → yıllık %-3.0 | doluluk 1.00
+  Deribit ETH-26FEB27: 82 gün | orta baz yıllık %0.5 | gerçekleştirilebilir net %-1.26 → yıllık %-5.6 | doluluk 1.00
+  Deribit ETH-26MAR27: 110 gün | orta baz yıllık %1.3 | gerçekleştirilebilir net %-0.28 → yıllık %-0.9 | doluluk 1.00
+  Deribit ETH-25JUN27: 201 gün | orta baz yıllık %2.3 | gerçekleştirilebilir net %+0.10 → yıllık %+0.2 | doluluk 1.00
+  Deribit ETH-24SEP27: 292 gün | orta baz yıllık %2.6 | gerçekleştirilebilir net %+0.74 → yıllık %+0.9 | doluluk 1.00
+  ADAY (≤120 gün, net yıllık ≥ %10, tam doluluk): 0 → YOK
+
+B) Çapraz borsa perp — 20 görüntü × 20 coin × 12 yönlü borsa çifti; maliyet eşiği %0,24
+  uygulanabilir fark (A'da sat − B'de al, 1.000 $): medyan %-0.044, %99 %0.089, en büyük %0.135; > eşik oranı %0.00
+  orta fiyat farkı |medyan| %0.017 (kâğıt üstü; uygulanabilir değil)
+  ADAY (≥ %1 görüntü ve ≥ 3 ardışık): YOK
+  ortalama uygulanabilir farkı en yüksek 5 çift: BNB MEXC>Bitget %0.124, BNB MEXC>Gate %0.101, BNB MEXC>OKX %0.087, TRX OKX>Bitget %0.073, TRX MEXC>Bitget %0.065
+
+C) Borsalar arası fonlama farkı, 2026-09-01 – 11-30, 273 pencere (8 s); fonlama serisi 60, fiyat serisi 60
+  θ %20: işlem 60, ort süre 1.5 gün; işlem başı (nominal %) fonlama +0.064, fiyat farkı değişimi +0.000, maliyet −0,200 → net -0.136; pozitif %10; sermaye (2× nominal) üzerinden yıllık net %-16.9
+     çiftlere göre net ort %: Binance-Gate -0.171 (n 23), Binance-OKX -0.137 (n 19), OKX-Gate -0.090 (n 18)
+  θ %40: işlem 9, ort süre 1.7 gün; işlem başı (nominal %) fonlama +0.229, fiyat farkı değişimi -0.019, maliyet −0,200 → net +0.010; pozitif %33; sermaye (2× nominal) üzerinden yıllık net %+1.0
+     çiftlere göre net ort %: Binance-Gate -0.216 (n 5), Binance-OKX +0.194 (n 3), OKX-Gate +0.588 (n 1)
+  ADAY (θ %20: n ≥ 20, net > 0, pozitif ≥ %60, yıllık ≥ %10): YOK
+  betimsel: pencere başı fonlama farkı |ort| yıllık medyan %4.9, en büyük ['TRX OKX-Gate %14', 'TRX Binance-OKX %13', 'ATOM Binance-OKX %12']

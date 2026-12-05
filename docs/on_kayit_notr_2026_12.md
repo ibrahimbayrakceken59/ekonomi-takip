@@ -26,3 +26,14 @@ borsalar arası fiyat farkının açılıştakine göre değişimi (1 s kapanı�
 ## Ortak
 Aday çıkarsa: ayrı sanal deney (E-NÖTR-1), aynı fiyat ve maliyet tanımlarıyla, OKX/Gate/Bitget herkese açık verisiyle; gerçek emir yok.
 Aday çıkmazsa: neden somut olarak gösterilir (fark yok / maliyete gidiyor / kalıcı değil). Türkiye'den bu borsalara erişim ve borsa riski ayrıca not edilir.
+
+## Sonuç (6 Aralık 2026 ~02:40 TSİ; `docs/notr_rapor_2026_12.txt`, `scripts/kazanc/k_notr.py`) — **ÜÇ AİLEDE DE ADAY YOK**
+- **A (vade bazı):** OKX'te USDT uzlaşmalı vadeli yok (yalnız kripto teminatlı); Deribit BTC/ETH vadelileri **ters yapıda** (piyasa düşüşte): BTC 25 Ara orta baz yıllık −%5,7,
+  29 Oca −%2,5, 26 Mar −%0,2; ancak Haz/Eyl 2027 +%1,9/+%2,3. Gerçekleştirilebilir (spot satış tarafı, vadeli alış tarafı, %0,30 maliyet) net yıllık en iyi +%1,2 → %5 engelin
+  çok altında. Ters taşıma (spot sat + vadeli al) yalnız elinde BTC/ETH tutan için anlamlı; ödünç spot yok → kapsam dışı.
+- **B (çapraz borsa anlık fark):** 1.600 (coin, borsa, görüntü) → 6.320 yönlü çift gözlemi. 1.000 $ yürüyüşle uygulanabilir fark medyan −%0,044 (karşı tarafların makasını
+  geçmek zararlı), %99 dilimi %0,089, en büyük %0,135 (BNB MEXC>Bitget). Eşiği (%0,24) aşan gözlem **0**. Orta fiyat farkı medyanı %0,017 — kâğıt üstü fark bile maliyetin onda biri.
+- **C (fonlama farkı):** 60 (coin, borsa çifti) serisi, 273 pencere. Fark yıllık |ortalama| medyanı %4,9 (en büyük TRX OKX–Gate %14). θ %20: 60 işlem, işlem başı fonlama geliri
+  +%0,064 ama 4 bacak maliyeti %0,20 → net −%0,136, pozitif %10. θ %40: 9 işlem, net +%0,01. Fark kısa sürüyor (ortalama 1,5 gün) ve maliyeti karşılayacak kadar büyük değil.
+- Okuma: büyük borsalar arası fiyatlama bu ölçekte (1.000 $, taker) sıkı; fonlama ve baz farkları düşüş piyasasında küçük. Yön tahmini gerektirmeyen bu üç mekanizma şu an para
+  üretmiyor. Sanal deney açılmaz. Koşul değişirse (boğa piyasasında yüksek pozitif baz/fonlama) A ve C yeniden ölçülebilir: betikler hazır, veri tek çalışmada çekiliyor.
