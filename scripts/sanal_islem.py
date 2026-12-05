@@ -13,7 +13,7 @@ except Exception:
 
 SURUM = "s1.0"; DENEY = "E-SANAL-1"; K = 1.0; UCRET = 0.0005; KILL = -0.35
 TREND = ["D20-4s-A-TR", "D55-4s-A-TR", "EMAX-4s-A-TR", "PB-4s-A-TR"]
-KL = "data/sanal_islem"; os.makedirs(KL, exist_ok=True)
+KL = os.environ.get("SANAL_DIZIN", "data/sanal_islem"); os.makedirs(KL, exist_ok=True)
 DEF, DUR, ANL, KIT, TNL = (f"{KL}/{a}" for a in ("defter.csv", "durum.json", "anlik.csv", "kitap.csv", "testnet.csv"))
 V3 = os.environ.get("V3_DEFTER", "/tmp/kuv/data/kripto_uyari/v3_defter.csv")
 OKX = "https://www.okx.com/api/v5"; BTN = "https://testnet.binancefuture.com"

@@ -8,7 +8,7 @@ try:
     from ekotakip import bildirim
 except Exception:
     bildirim = None
-KL = "data/sanal_islem"; DEF, DUR, ANL = f"{KL}/defter.csv", f"{KL}/durum.json", f"{KL}/anlik.csv"
+KL = os.environ.get("SANAL_DIZIN", "data/sanal_islem"); DEF, DUR, ANL = f"{KL}/defter.csv", f"{KL}/durum.json", f"{KL}/anlik.csv"
 V3 = os.environ.get("V3_DEFTER", "/tmp/kuv/data/kripto_uyari/v3_defter.csv")
 MU_BT, SE_BT_N = 0.087, 1.61           # backtest (1b motoru, cüzdan boyutu, 4 trend, alınan 1.267 işlem): ort net R, işlem sd
 MU0, TAU = 0.5 * MU_BT, MU_BT          # şüpheci önsel: backtestin yarısı, sd = backtest
