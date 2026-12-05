@@ -1,0 +1,9 @@
+metrik BTCUSDT: 1830/1830 gün
+metrik ETHUSDT: 1830/1830 gün
+metrik SOLUSDT: 1830/1830 gün
+metrik XRPUSDT: 1830/1830 gün
+metrik BNBUSDT: 1830/1830 gün
+metrik DOGEUSDT: 1830/1830 gün
+btc 1m perp: 9 gün
+btc 1m spot: 10 gün
+aralık 1 s: 60 dosya
