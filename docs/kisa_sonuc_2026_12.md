@@ -93,3 +93,25 @@ yalnız BTC | stop %4, kâr al yok: 229 işlem (2022-01→2026-06), long 125/sho
 yalnız BTC | stop %4, kâr al %8: 282 işlem (2022-01→2026-06), long 143/short 139, isabet %42, işlem başı ort %-0.25 (long %-0.13, short %-0.37), çıkış: stop 131, süre 104, kâr al 47
    risk %1 (pozisyon sermayenin 0.25×'i): 10.000 $ → tüm dönem sonu 8,254 $ (yıllık %-4.2), en derin düşüş %-23 | 10 işlem sonra: medyan 9,946 $, kötü %5 9,318 $, iyi %5 10,454 $, zarar olasılığı %56 | 100 işlem sonra: medyan 9,266 $, kötü %5 8,781 $, iyi %5 9,699 $, zarar olasılığı %99
    risk %2 (pozisyon sermayenin 0.50×'i): 10.000 $ → tüm dönem sonu 6,570 $ (yıllık %-9.0), en derin düşüş %-43 | 10 işlem sonra: medyan 9,882 $, kötü %5 8,675 $, iyi %5 10,907 $, zarar olasılığı %56 | 100 işlem sonra: medyan 8,456 $, kötü %5 7,621 $, iyi %5 9,276 $, zarar olasılığı %99```
+
+## K-TREND-3 — dinamik iki yönlü trend takibi (152 strateji, 20 perp, 2022-01 – 2026-11, 1,88 milyon işlem)
+Ön kayıt `docs/on_kayit_trend_2026_12.md`; özet tablo `data/kazanc/trend3_ozet.csv`; olay `docs/olay_2026_12_03.md`.
+- Çoklu test: OOS1'de BH %5 ile geçen **0**. IS'te en iyi 5 → OOS1'de 4'ü negatif (en küçük p 0,195). Pozitif beklenti: IS 66/152,
+  OOS1 32/152, OOS2 38/152; üç dönemde de pozitif 12 (hepsi küçük, anlamsız; çoğu D55-4s-A ailesi).
+- 1 s ailesi ort. −0,058 R (açık zarar), 4 s ailesi +0,026 R. ATR stop sabit %'den iyi (−0,006 vs −0,035 R). Risk/ödül 1:1 → 1:4:
+  isabet %51 → %23, beklenti −0,051 → 0,000 R; OOS1'de hepsi ≈ −0,05 R.
+- Filtreler (OI, alıcı payı, fonlama, hacim, BTC rejimi): hiçbiri iki doğrulama döneminde birden iyileştirmiyor.
+- Rejim (tüm stratejiler ort.): yatay +0,05 R, ayı −0,15, boğa −0,07; düşük oynaklık +0,06, yüksek −0,12. Short tarafı 137/152'de
+  long'dan iyi. Bunlar sonradan görülen örüntüler; doğrulanmamış.
+- 1.000 $, %1 risk, toplam risk ≤ %5: 152 stratejinin son sermaye medyanı 179 $ (%75'lik 859 $, %90'lık 1.472 $).
+  1.000 işlemde %25 kayıp olasılığı medyanı %83, %50 kayıp %50.
+- Aynı mumda stop+hedef belirsizliği: iyimser varsayım ortalama yalnız +0,007 R ekliyor (sonucu değiştirmiyor).
+
+## 2–4 Aralık olayı — hüküm
+- Kurallar short sinyalini üretti: PB-1s 2 Ara 17:00 (59.824), D20-1s 3 Ara 01:00 (59.139), D20/D55-4s 3 Ara 11:00 (56.143).
+  Erken girişler hareketli stopla +%9–10, trend bozulma çıkışıyla +%19–24 (5 Ara 02:59 değerlemesi). Dipten sonra gelen sinyaller
+  (3 Ara 13:00, 16:00) tepkide −%1,6 … −%4,2.
+- Aynı sinyal + aynı koşullar (ayı rejimi, OI artıyor, hacim > 1,5×) 2022–2026'da BTC'de 54 kez (D20-1s): ortalama −%0,06,
+  isabet %30; 24 saat sonra düşüş sürdü %19, fiyat girişin üstüne döndü %59.
+- Kaçırmanın nedeni: (1) sistemde canlı kripto sinyal hattı yok; (2) asıl neden, bu olayı yakalayan kuralların zaman içinde
+  maliyet sonrası pozitif beklentisi gösterilemiyor. Canlı izleme olsaydı bu olay kazanılırdı, benzer 50+ olayda geri verilirdi.
