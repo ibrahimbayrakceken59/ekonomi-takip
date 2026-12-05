@@ -1,25 +1,25 @@
-K-AKIS-2 (gecikme +0 dk): işlem 33,724; BH geçen 0/10; aday 0
+K-AKIS-2 (gecikme +0 dk): işlem 33,190; BH geçen 0/10; aday 0
 Not: R ortalaması tüm işlemlerden; t/p eşit ağırlıklı günlük ortalamalardan (iki ayrı ölçüt).
           sistem rejim  n_IS   R_IS  isabet_IS   t_IS  p_IS  tp1_IS  n_OOS  R_OOS  isabet_OOS  t_OOS  p_OOS  tp1_OOS  BH_OOS  ADAY
-      S1_supurme    R0  5058 -0.337      0.437 -4.361 1.000   0.498   5417 -0.439       0.396 -8.474  1.000    0.497   False False
-      S1_supurme    R1  4336 -0.331      0.436 -4.047 1.000   0.502   4855 -0.456       0.388 -9.303  1.000    0.495   False False
- S2_kirilim_test    R0   674 -0.461      0.328 -5.541 1.000   0.329   1043 -0.356       0.337 -5.447  1.000    0.339   False False
- S2_kirilim_test    R1   521 -0.473      0.322 -5.609 1.000   0.322    785 -0.381       0.318 -6.209  1.000    0.318   False False
+      S1_supurme    R0  5058 -0.338      0.437 -4.392 1.000   0.498   5417 -0.439       0.396 -8.479  1.000    0.497   False False
+      S1_supurme    R1  4309 -0.330      0.437 -4.145 1.000   0.503   4813 -0.453       0.390 -9.188  1.000    0.497   False False
+ S2_kirilim_test    R0   674 -0.459      0.328 -5.503 1.000   0.329   1043 -0.355       0.337 -5.423  1.000    0.339   False False
+ S2_kirilim_test    R1   521 -0.470      0.322 -5.565 1.000   0.322    785 -0.380       0.318 -6.185  1.000    0.318   False False
        S3_emilim    R0     0    NaN        NaN    NaN   NaN     NaN      1 -1.864       0.000    NaN    NaN    0.000   False False
        S3_emilim    R1     0    NaN        NaN    NaN   NaN     NaN      1 -1.864       0.000    NaN    NaN    0.000   False False
-S4_sahte_kirilim    R0  2474 -0.235      0.471 -3.122 0.999   0.488   2705 -0.249       0.468 -3.089  0.999    0.515   False False
-S4_sahte_kirilim    R1  2158 -0.230      0.474 -2.832 0.998   0.493   2434 -0.264       0.463 -3.624  1.000    0.514   False False
-      S5_tasfiye    R0   561 -0.305      0.301 -9.382 1.000   0.000    180 -0.229       0.383 -4.102  1.000    0.000   False False
-      S5_tasfiye    R1   394 -0.322      0.289 -8.090 1.000   0.000    127 -0.282       0.370 -3.618  1.000    0.000   False False
+S4_sahte_kirilim    R0  2474 -0.235      0.471 -3.145 0.999   0.488   2705 -0.249       0.468 -3.091  0.999    0.515   False False
+S4_sahte_kirilim    R1  2148 -0.230      0.474 -2.850 0.998   0.494   2406 -0.256       0.466 -3.543  1.000    0.517   False False
+      S5_tasfiye    R0   364 -0.319      0.464 -6.694 1.000   0.000    137 -0.220       0.504 -3.303  0.999    0.000   False False
+      S5_tasfiye    R1   238 -0.344      0.466 -5.831 1.000   0.000     96 -0.319       0.458 -3.346  0.999    0.000   False False
 
 Portföy (1.000 $, %1 risk, toplam ≤ %3, sembol başına tek; bileşik; yıl sonu özkaynak):
   S1_supurme R0: 1.000 $ → 0 $; 2023:2 2024:0 2025:0 2026:0
   S1_supurme R1: 1.000 $ → 0 $; 2023:8 2024:0 2025:0 2026:0
-  S2_kirilim_test R0: 1.000 $ → 2 $; 2023:427 2024:66 2025:7 2026:2
-  S2_kirilim_test R1: 1.000 $ → 5 $; 2023:541 2024:101 2025:13 2026:5
+  S2_kirilim_test R0: 1.000 $ → 2 $; 2023:428 2024:67 2025:7 2026:2
+  S2_kirilim_test R1: 1.000 $ → 6 $; 2023:545 2024:102 2025:14 2026:6
   S3_emilim R0: 1.000 $ → 986 $; 2025:986
   S3_emilim R1: 1.000 $ → 986 $; 2025:986
-  S4_sahte_kirilim R0: 1.000 $ → 0 $; 2023:110 2024:4 2025:0 2026:0
-  S4_sahte_kirilim R1: 1.000 $ → 0 $; 2023:180 2024:12 2025:1 2026:0
-  S5_tasfiye R0: 1.000 $ → 125 $; 2023:302 2024:186 2025:147 2026:125
-  S5_tasfiye R1: 1.000 $ → 208 $; 2023:415 2024:289 2025:223 2026:208
+  S4_sahte_kirilim R0: 1.000 $ → 0 $; 2023:131 2024:6 2025:1 2026:0
+  S4_sahte_kirilim R1: 1.000 $ → 0 $; 2023:152 2024:8 2025:1 2026:0
+  S5_tasfiye R0: 1.000 $ → 246 $; 2023:456 2024:324 2025:269 2026:246
+  S5_tasfiye R1: 1.000 $ → 351 $; 2023:596 2024:463 2025:361 2026:351

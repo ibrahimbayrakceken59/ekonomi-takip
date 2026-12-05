@@ -1,4 +1,6 @@
-"""K-AKIS-2 (ön kayıt: docs/on_kayit_akis2_2026_12.md). Beş tam işlem sistemi × 2 rejim, 1 dk veri (BTC/ETH/SOL), parametreler ön kayıttaki tek değerler.
+"""K-AKIS-2 (ön kayıt: docs/on_kayit_akis2_2026_12.md). SÜRÜM 1.1 (5 Ara, GPT incelemesi): günlük σ yalnız tamamlanmış günlerden; S5 hedefi
+girişte zaten geçilmişse işlem açılmaz; yarı kâr alma sonrası fonlama kalan yarıya göre.
+ Beş tam işlem sistemi × 2 rejim, 1 dk veri (BTC/ETH/SOL), parametreler ön kayıttaki tek değerler.
 Girdi: /tmp/dk/dakika/<SEMBOL>_<YIL>.parquet, /tmp/tr/trend/metrik_<SEMBOL>.parquet, fonlama /tmp/tk/kripto + /tmp/ek. Çıktı: /tmp/akis2/"""
 import os, sys, glob, numpy as np, pandas as pd
 from numba import njit
@@ -17,26 +19,26 @@ def yol(t, o, h, l, c, i0, yon, E, stop, Rd, tp_k, trail, maxdk, hedef_tam):
     """1 dk mumlarla tek işlem. Dönüş: (çıkış_dk_idx, net_getiri_oransal_brut_maliyetsiz, stop_ile_cikis_payi, tp_vuruldu)
     Yarı kâr: tp_k > 0 ise E + yon·tp_k·Rd'de yarısı kapanır, stop E'ye çekilir, kalan hareketli stop (trail mesafesi, 5 dk kapanışlarında güncellenir).
     hedef_tam > 0 ise o fiyatta TAMAMI kapanır (S5). Aynı dakikada stop ve hedef → stop."""
-    n = len(o); st = stop; tp_ok = False; uc = E; parca1 = 0.0; k = i0
+    n = len(o); st = stop; tp_ok = False; uc = E; parca1 = 0.0; k = i0; k_tp = -1
     tp = E + yon * tp_k * Rd if tp_k > 0 else np.nan
     while k < n and k - i0 < maxdk:
         if k > i0 and ((yon == 1 and o[k] <= st) or (yon == -1 and o[k] >= st)):
             X = o[k]; kalan = yon * (X / E - 1)
-            return k, (0.5 * parca1 + 0.5 * kalan) if tp_ok else kalan, 1.0 if not tp_ok else 0.5, tp_ok
+            return k, (0.5 * parca1 + 0.5 * kalan) if tp_ok else kalan, 1.0 if not tp_ok else 0.5, tp_ok, k_tp
         sv = (yon == 1 and l[k] <= st) or (yon == -1 and h[k] >= st)
         if sv:
             kalan = yon * (st / E - 1)
-            return k, (0.5 * parca1 + 0.5 * kalan) if tp_ok else kalan, 1.0 if not tp_ok else 0.5, tp_ok
+            return k, (0.5 * parca1 + 0.5 * kalan) if tp_ok else kalan, 1.0 if not tp_ok else 0.5, tp_ok, k_tp
         if hedef_tam > 0 and ((yon == 1 and h[k] >= hedef_tam) or (yon == -1 and l[k] <= hedef_tam)):
-            return k, yon * (hedef_tam / E - 1), 0.0, False
+            return k, yon * (hedef_tam / E - 1), 0.0, False, k_tp
         if (not tp_ok) and tp_k > 0 and ((yon == 1 and h[k] >= tp) or (yon == -1 and l[k] <= tp)):
-            tp_ok = True; parca1 = yon * (tp / E - 1); st = E
+            tp_ok = True; parca1 = yon * (tp / E - 1); st = E; k_tp = k
         if tp_ok and trail > 0 and (t[k] // 60) % 5 == 4:  # 5 dk kapanışı
             uc = max(uc, c[k]) if yon == 1 else min(uc, c[k])
             st = max(st, uc - trail) if yon == 1 else min(st, uc + trail)
         k += 1
     k = min(k, n - 1); kalan = yon * (c[k] / E - 1)
-    return k, (0.5 * parca1 + 0.5 * kalan) if tp_ok else kalan, 0.0, tp_ok
+    return k, (0.5 * parca1 + 0.5 * kalan) if tp_ok else kalan, 0.0, tp_ok, k_tp
 
 
 def yukle(s):
@@ -62,7 +64,7 @@ def sistemler(s, D):
     hv = pd.Series(h).rolling(1425, min_periods=1000).max().shift(15).to_numpy()
     pos = {tt: i for i, tt in enumerate(t)}
     gun = D.c.resample("D").last() if False else pd.Series(c, index=pd.to_datetime(t, unit="s")).resample("D").last()
-    sig_d = np.log(gun).diff().rolling(30).std()
+    sig_d = np.log(gun).diff().rolling(30).std(); sig_d.index = sig_d.index + pd.Timedelta(days=1)  # v1.1: gün bitince bilinir
     H4 = topla(D, 240); ema50 = H4.c.ewm(span=50, adjust=False).mean(); egim = np.sign(ema50.diff()); egim.index = egim.index + 14400
     m = pd.read_parquet(f"/tmp/tr/trend/metrik_{s}.parquet", columns=["t", "sum_open_interest"]).drop_duplicates("t").set_index("t").sort_index()["sum_open_interest"].astype(float)
 
@@ -136,7 +138,7 @@ def sistemler(s, D):
     # S5 tasfiye boşalması
     for i in range(len(T15)):
         T = T15[i]; a = A(T); o0, o1 = oi(T), oi(T + 900)
-        if not (np.isfinite(a) and np.isfinite(o0) and np.isfinite(o1)) or o1 / o0 - 1 > -0.015: continue
+        if not (np.isfinite(a) and np.isfinite(o0) and np.isfinite(o1)) or o0 <= 0 or o1 / o0 - 1 > -0.015: continue
         hare = c15[i] - o15[i]
         if abs(hare) <= a: continue
         yon = 1 if hare < 0 else -1  # düşüşte long dönüş
@@ -164,8 +166,10 @@ for s in ("BTCUSDT", "ETHUSDT", "SOLUSDT"):
             if i0 is None: continue
             E = o[i0]; Rd = abs(E - stop)
             if Rd <= 0 or (yon == 1 and stop >= E) or (yon == -1 and stop <= E): continue
-            k, brut, stop_pay, tpok = yol(t, o, h, l, c, i0, yon, E, stop, Rd, tpk, trail, maxdk, hedef)
-            fon = -yon * (fc[np.searchsorted(ft, t[k])] - fc[np.searchsorted(ft, t[i0])])
+            if hedef > 0 and ((yon == 1 and E >= hedef) or (yon == -1 and E <= hedef)): continue  # v1.1: hedef girişte geçilmiş → işlem yok
+            k, brut, stop_pay, tpok, ktp = yol(t, o, h, l, c, i0, yon, E, stop, Rd, tpk, trail, maxdk, hedef)
+            F = lambda a, b: fc[np.searchsorted(ft, t[b])] - fc[np.searchsorted(ft, t[a])]
+            fon = -yon * (F(i0, ktp) + 0.5 * F(ktp, k) if (tpok and ktp >= 0) else F(i0, k))  # v1.1: yarı kâr sonrası yarım pozisyon
             net = brut - 2 * YM - SE * stop_pay + fon
             ISL.append((ad, rej, s, t[i0], t[k], yon, net, net / (Rd / E), Rd / E, tpok))
             serbest[ad] = t[k] + 60
