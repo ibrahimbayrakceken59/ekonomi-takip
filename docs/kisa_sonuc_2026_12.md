@@ -262,3 +262,29 @@ Doğrulama iddiası yok; tümü keşif. Rapor: `docs/kesit2_rapor_2026_12.txt`, 
 - **1 yıllık bootstrap:** trend 1× medyan +30% (1.000→1.297 $, 10.000→12.967 $), en kötü %10 −9%, zarar olasılığı %18. 50/50 2× medyan +46%, en kötü %10 −39%.
 - **Karar:** uygulanabilir aday trend seçici, 1–1,4× (yarım Kelly), tercihen volatilite hedefli. Fonlama kesiti rejime bağlı; M4 ileri testi sonuçlanmadan kaldıraç gerekçesiz. Pozisyon başına ≥3× izole kaldıraç likidasyon riski nedeniyle reddedilir. 2025–26'ya dayanan rakamlar sonradan seçilmiştir.
 - **Opsiyon verisi:** Deribit herkese açık API'si Actions'tan erişilebilir (DVOL 2022'den beri saatlik, vadesi geçmiş enstrümanlar, history.deribit.com geçmiş işlemler + IV). Opsiyon araştırması bir sonraki adım (ön kayıtla).
+
+## K-KESİT-2 v1.1 düzeltmeleri (5 Ara 2026, GPT incelemesi)
+- Likidasyonda sıfır ağırlıklı coinler dışlandı, mum uçları kullanıldı: izole 3× %18,7, 5× %51,6 hafta (v1: %16 / %51). Mark fiyat kullanılmadı (son fiyat fitilleri daha uç → muhafazakâr).
+  Çapraz teminatta (brüt 2k×) k ≤ 2 likidasyon yok, k = 3'te 2/246 hafta.
+- Beta: eşit nominal −0,15; bacak ölçekli beta-nötr (Σwβ = 0, Vasicek büzme) −0,08; strateji betası hedge'li +0,00 → IS −0,16, OOS +1,07 %/hf. Getiri betadan kaynaklanmıyor.
+- **Birim hatası:** fonlama farkı sinyali saatlik ortalamadır (ödemeler arası sıfırlar dahil). 8 saatlik fark 1,2–2,9 bp (v1'de 0,2–0,4 bp yazılmıştı). Fonlama getirisi hesabı zaten gerçek ödemelerden; değişmedi.
+- Devir kayan ağırlıklara göre: 1,76 (v1 1,64), maliyet %7,3/yıl. Fonlama kesiti düşüşü: haftalık −%69, saatlik −%72, saatlik uç −%74.
+- Oynaklık hedefi: %37'lik sonuç haftalık getiriyi çarpma yaklaşımıydı. Ortalama kaldıraç 0,83×; kaldıraç > 1,4 haftaların payı %6. 8 haftalık tahmin gürültülü
+  (tahmin/gerçekleşen medyan 1,09) ve sistemin doğal oynaklığı %33 → %20 hedef tutturulamadı. Üst sınır 1,4×: %34,2, düşüş −%19; üst 1×: %31,7, −%17 →
+  fayda kaldıraçtan değil, yüksek oynaklıkta küçülmeden.
+
+## K-BOYUT-1 (keşif) — gerçek kronolojik motorda boyutlandırma
+Rapor: `docs/boyut_rapor_2026_12.txt`, `docs/uygulama_rapor_2026_12.txt`. Ölçek k geçmiş veriyle; risk, toplam/yön riski ve nominal tavanı k ile ölçeklenir; saatlik kapanış ve fitil MTM.
+- Sabit 0,5× 1.616 $ (−%19) · 1× 2.359 $ (−%34) · 1,4× 2.991 $ (−%43) · 2× 3.970 $ (−%57) · 3× 5.062 $ (−%70, 2 yılda %50 düşüş olasılığı %58).
+- Oynaklık %20: 2.020 $, −%20 (haftalık yaklaşımın %37'si gerçek motorda %22,8). Oynaklık %30 üst 1,4×: 2.847 $, −%31, Sharpe 1,02 — en iyi risk/getiri, fark küçük ve seçim sonrası.
+- Yarım Kelly (genişleyen tahmin): 1.016 $ — tahmin hatası; reddedildi. Düşüşe göre azaltma: 1.573 $ — reddedildi.
+- Çapraz teminat likidasyonu 3×'e kadar hiç yok. İşlem içi en büyük ters hareket %13,8; izole 5×'te likidasyon yok, 10×'te %1,1.
+- **Uygulanabilirlik:** orijinal çıkış stopu her 4 saatte günceller. Borsa trailing stopuyla (girişte sabit oran): 1.707 $; maliyet ×2'de 698 $.
+- Karar ve erken karar analizi: `docs/karar_2026_12_05.md`.
+
+## K-OPSİYON-0 (kapı testi)
+Rapor: `docs/opsiyon0_rapor_2026_12.txt`. Kısa ATM straddle, günlük delta hedge, IV = DVOL (ve DVOL−2).
+- BTC: VRP +6,4 puan; net +%1,35 S/ay (Sharpe 1,10), yarı 2 +%0,69; DVOL−2'de yarı 2 +%0,23, 2026 ≈ 0. En kötü ay −%16 S. Kapı GEÇTİ (yalnız BTC).
+- ETH: yarı 2 negatif, GEÇMEDİ. Long opsiyon: son 7 gün DVOL artışı sonrasında kısa straddle en iyi → RV > IV öngörüsü yok.
+- Değerlendirme: prim daralıyor. Asgari kontrat 0,1 BTC (~4.200 $ dayanak) ve −%16'lık kuyruk ayı nedeniyle 1.000 $ için uygun değil. Gerçek
+  fiyatlı işlem-düzeyi çalışma yalnız 10.000 $ ölçeğinde ve sınırlı riskli yapılarla (kanat alımı) anlamlı. Öncelik: trend pilotundan sonra.
