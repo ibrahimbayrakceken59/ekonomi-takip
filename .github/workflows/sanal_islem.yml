@@ -1,0 +1,42 @@
+name: Sanal islem (E-SANAL-1)
+on:
+  workflow_run:
+    workflows: ["Deneysel kripto uyarisi"]   # v3 bittikten hemen sonra; v3 değiştirilmez
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sanal-islem
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      BINANCE_TESTNET_KEY: ${{ secrets.BINANCE_TESTNET_KEY }}      # isteğe bağlı; yoksa testnet aynası kapalı
+      BINANCE_TESTNET_SECRET: ${{ secrets.BINANCE_TESTNET_SECRET }}
+      PYTHONPATH: src
+      V3_DEFTER: /tmp/kuv/data/kripto_uyari/v3_defter.csv
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pandas numpy scipy
+      - name: v3 defteri (salt okunur)
+        run: git fetch -q origin kripto-uyari-veri --depth=1 && mkdir -p /tmp/kuv && git archive FETCH_HEAD | tar -x -C /tmp/kuv
+      - name: Önceki sanal defter
+        run: scripts/veri_koruma.sh getir sanal-islem-veri data/sanal_islem
+      - run: python scripts/sanal_islem.py
+      - run: python scripts/sanal_degerlendir.py
+      - name: sanal-islem-veri dalına yaz
+        run: |
+          scripts/veri_koruma.sh denetle sanal-islem-veri data/sanal_islem
+          cp -r data/sanal_islem /tmp/si
+          git config user.name "sanal-islem-bot"; git config user.email "sanal-islem-bot@users.noreply.github.com"
+          git checkout -q --orphan sv && git rm -rq --cached . && git clean -fdxq
+          mkdir -p data && cp -r /tmp/si data/sanal_islem && git add -f data/sanal_islem && git commit -qm "Sanal işlem $(date -u +%FT%H:%MZ)" || true
+          git push -f origin sv:sanal-islem-veri

@@ -1,29 +1,30 @@
 K-BOYUT-1 — 4 trend seçici, sinyal 20,477, dönem 2023-07 – 2026-11, başlangıç 1.000 $. Maliyet işlem başı %0,16 + stopta %0,05; gerçek fonlama.
-kural | 1.000 $ → son | yıllık | 2025–26 yıllık | ort k | işlem | MTM düşüş (saatlik kapanış / saatlik uç / haftalık) | maliyet $ | fonlama $ | en yüksek nominal/özkaynak | çapraz likidasyon saati | 1 yıl bootstrap medyan / %10 kötü / zarar olas. / %50 düşüş olas.
-  sabit 0.5×: 1,616 $ | %+15.1 | %+17.0 | 0.50 | 1,267 | %-19 / %-19 / %-13 | 478 | -35 | 1.5× | 0 | %+14 / %-6 / %20 / %0 | Sharpe 0.91
-  sabit 1×: 2,359 $ | %+28.5 | %+32.1 | 1.00 | 1,267 | %-34 / %-34 / %-25 | 1,098 | -89 | 3.0× | 0 | %+26 / %-15 / %22 / %0 | Sharpe 0.92
-  sabit 1.4×: 2,991 $ | %+37.8 | %+42.5 | 1.40 | 1,267 | %-43 / %-43 / %-34 | 1,683 | -145 | 4.3× | 0 | %+34 / %-21 / %25 / %4 | Sharpe 0.92
-  sabit 2×: 3,970 $ | %+49.7 | %+56.4 | 2.00 | 1,268 | %-57 / %-57 / %-45 | 2,689 | -251 | 6.1× | 0 | %+47 / %-29 / %25 / %20 | Sharpe 0.94
-  sabit 3×: 5,062 $ | %+60.7 | %+69.6 | 3.00 | 1,265 | %-70 / %-71 / %-60 | 4,351 | -441 | 9.3× | 0 | %+57 / %-48 / %30 / %58 | Sharpe 0.95
-  oynaklık %20, üst 1×: 2,115 $ | %+24.5 | %+31.4 | 0.67 | 1,303 | %-20 / %-20 / %-15 | 717 | -57 | 3.0× | 0 | %+24 / %-6 / %16 / %0 | Sharpe 1.02
-  oynaklık %20, üst 1.4×: 2,020 $ | %+22.8 | %+29.9 | 0.67 | 1,306 | %-20 / %-20 / %-15 | 703 | -56 | 3.2× | 0 | %+21 / %-8 / %18 / %0 | Sharpe 0.97
-  oynaklık %20, üst 5×: 2,020 $ | %+22.8 | %+29.9 | 0.67 | 1,306 | %-20 / %-20 / %-15 | 703 | -56 | 3.2× | 0 | %+23 / %-6 / %17 / %0 | Sharpe 0.97
-  oynaklık %30, üst 1.4×: 2,847 $ | %+35.8 | %+47.3 | 0.99 | 1,299 | %-31 / %-31 / %-26 | 1,093 | -83 | 4.3× | 0 | %+32 / %-12 / %20 / %0 | Sharpe 1.02
-  oynaklık %30, üst 2×: 2,358 $ | %+28.5 | %+33.5 | 1.00 | 1,300 | %-31 / %-31 / %-26 | 1,077 | -80 | 4.5× | 0 | %+27 / %-15 / %22 / %0 | Sharpe 0.88
-  yarım Kelly (genişleyen, üst 3×): 1,016 $ | %+0.5 | %+0.7 | 1.06 | 1,254 | %-41 / %-41 / %-37 | 771 | -65 | 4.3× | 0 | %-1 / %-33 / %52 / %3 | Sharpe 0.19
-  çeyrek Kelly (üst 2×): 1,037 $ | %+1.1 | %+4.7 | 0.60 | 1,258 | %-29 / %-29 / %-26 | 447 | -31 | 2.6× | 0 | %+1 / %-21 / %48 / %0 | Sharpe 0.16
-  düşüşe göre azaltma (1×, %30'da taban 0.25): 1,573 $ | %+14.2 | %+16.4 | 0.72 | 1,264 | %-23 / %-23 / %-18 | 653 | -53 | 2.3× | 0 | %+12 / %-15 / %30 / %0 | Sharpe 0.67
-  düşüşe göre azaltma (1.4×): 1,610 $ | %+15.0 | %+20.0 | 0.86 | 1,261 | %-28 / %-28 / %-23 | 770 | -63 | 3.0× | 0 | %+14 / %-19 / %33 / %0 | Sharpe 0.62
+kural | 1.000 $ → son | yıllık | 2025–26 yıllık | ort k | işlem | MTM düşüş (saatlik kapanış / saatlik uç / haftalık) | maliyet $ | fonlama $ | en yüksek nominal/özkaynak | çapraz likidasyon saati (uç özkaynak ≤ Σ nominal×MMR) | 1 yıl bootstrap medyan / %10 kötü / zarar olas. / %50 düşüş olas.
+  sabit 0.5×: 1,270 $ | %+7.2 | %+3.7 | 0.50 | 1,348 | %-26 / %-25 / %-23 | 463 | -35 | 1.5× | 0 | %+7 / %-14 / %34 / %0 | Sharpe 0.48
+  sabit 1×: 1,550 $ | %+13.7 | %+7.4 | 1.00 | 1,349 | %-45 / %-44 / %-42 | 960 | -77 | 3.1× | 0 | %+11 / %-28 / %37 / %3 | Sharpe 0.53
+  sabit 1.4×: 1,923 $ | %+21.1 | %+9.3 | 1.40 | 1,347 | %-57 / %-56 / %-54 | 1,489 | -126 | 4.3× | 0 | %+19 / %-35 / %36 / %12 | Sharpe 0.63
+  sabit 2×: 1,700 $ | %+16.8 | %+1.8 | 2.00 | 1,352 | %-71 / %-70 / %-68 | 1,889 | -154 | 6.1× | 0 | %+14 / %-47 / %41 / %41 | Sharpe 0.56
+  sabit 3×: 1,372 $ | %+9.7 | %-11.5 | 3.00 | 1,356 | %-85 / %-84 / %-82 | 2,378 | -186 | 9.2× | 0 | %+3 / %-69 / %49 / %82 | Sharpe 0.58
+  oynaklık %20, üst 1×: 2,171 $ | %+25.5 | %+23.6 | 0.67 | 1,332 | %-24 / %-23 / %-21 | 764 | -62 | 2.9× | 0 | %+25 / %-9 / %19 / %0 | Sharpe 1.00
+  oynaklık %20, üst 1.4×: 2,309 $ | %+27.8 | %+27.7 | 0.67 | 1,327 | %-24 / %-23 / %-21 | 765 | -62 | 3.2× | 0 | %+25 / %-9 / %18 / %0 | Sharpe 1.04
+  oynaklık %20, üst 5×: 2,309 $ | %+27.8 | %+27.7 | 0.67 | 1,327 | %-24 / %-23 / %-21 | 765 | -62 | 3.2× | 0 | %+27 / %-7 / %17 / %0 | Sharpe 1.04
+  oynaklık %30, üst 1.4×: 3,474 $ | %+44.0 | %+48.3 | 0.99 | 1,339 | %-31 / %-30 / %-28 | 1,319 | -119 | 4.3× | 0 | %+40 / %-10 / %16 / %0 | Sharpe 1.13
+  oynaklık %30, üst 2×: 3,581 $ | %+45.3 | %+50.8 | 1.00 | 1,340 | %-31 / %-30 / %-28 | 1,335 | -124 | 4.9× | 0 | %+40 / %-11 / %17 / %0 | Sharpe 1.13
+  yarım Kelly (genişleyen, üst 3×): 1,056 $ | %+1.6 | %+3.7 | 1.06 | 1,274 | %-49 / %-49 / %-44 | 751 | -64 | 4.3× | 0 | %+0 / %-36 / %50 / %7 | Sharpe 0.23
+  çeyrek Kelly (üst 2×): 1,010 $ | %+0.3 | %+3.6 | 0.61 | 1,262 | %-29 / %-29 / %-27 | 449 | -30 | 2.4× | 0 | %+0 / %-23 / %50 / %0 | Sharpe 0.12
+  düşüşe göre azaltma (1×, %30'da taban 0.25): 1,040 $ | %+1.2 | %-4.5 | 0.53 | 1,353 | %-26 / %-26 / %-25 | 461 | -30 | 2.0× | 0 | %+0 / %-20 / %49 / %0 | Sharpe 0.16
+  düşüşe göre azaltma (1.4×): 1,055 $ | %+1.6 | %-4.2 | 0.64 | 1,351 | %-31 / %-30 / %-29 | 552 | -37 | 2.5× | 0 | %+2 / %-23 / %47 / %0 | Sharpe 0.18
 
 Maliyet duyarlılığı (maliyet çarpanı 1 / 1.5 / 2):
-  sabit 1×: 2,359 $ / 1,676 $ / 1,157 $
-  sabit 1.4×: 2,991 $ / 1,851 $ / 1,112 $
-  oynaklık %20, üst 1.4×: 2,020 $ / 1,766 $ / 1,290 $
+  sabit 1×: 1,550 $ / 979 $ / 602 $
+  sabit 1.4×: 1,923 $ / 891 $ / 461 $
+  oynaklık %20, üst 1.4×: 2,309 $ / 1,783 $ / 1,425 $
 
 İzole teminat için işlem içi en büyük ters hareket (MAE, saatlik fitil), sabit 1× portföyünde alınan işlemler:
-  stop mesafesi medyan %4.1, %90 %7.0; MAE medyan %2.2, %99 %9.3, en kötü %13.8; MAE > stop (boşluk) oranı %0.0, MAE/stop en kötü 1.00
-  pozisyon başı izole 3×: likidasyon eşiği %32.3 → eşiği aşan işlem %0.00
-  pozisyon başı izole 5×: likidasyon eşiği %19.0 → eşiği aşan işlem %0.00
-  pozisyon başı izole 10×: likidasyon eşiği %9.0 → eşiği aşan işlem %1.10
-  pozisyon başı izole 20×: likidasyon eşiği %4.0 → eşiği aşan işlem %24.39
-  pozisyon nominali / özkaynak: medyan 0.24×, %95 0.72×; risk/işlem = %1 → 1.000 $'da işlem başı risk 10 $, nominal medyan 306 $
+  stop mesafesi medyan %4.0, %90 %7.0; MAE medyan %2.1, %99 %9.0, en kötü %13.8; MAE > stop (boşluk) oranı %0.0, MAE/stop en kötü 1.00
+  pozisyon başı izole 3× (Binance formülü, sembol MMR): likide olan işlem 0/1349 (%0.00)
+  pozisyon başı izole 5× (Binance formülü, sembol MMR): likide olan işlem 0/1349 (%0.00)
+  pozisyon başı izole 10× (Binance formülü, sembol MMR): likide olan işlem 18/1349 (%1.33)
+  pozisyon başı izole 20× (Binance formülü, sembol MMR): likide olan işlem 352/1349 (%26.09)
+  pozisyon nominali / özkaynak: medyan 0.25×, %95 0.71×; risk/işlem = %1 → 1.000 $'da işlem başı risk 10 $, nominal medyan 273 $
+Dondurulmuş 1b motoru MTM çift sayım etkisi (sabit 1×, aynı işlemler değil: v1.1 MTM özkaynakla boyutlar): eski MTM düşüş %-34.1, son 2,359 $ | v1.1 düşüş %-45.2, son 1,550 $; saatlik mutlak fark medyan 137.1 $, en büyük 1235 $
