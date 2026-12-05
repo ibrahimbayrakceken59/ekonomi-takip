@@ -1,0 +1,31 @@
+$ scripts/sanal_islem.py
+E-SANAL-1 s1.0: yeni sinyal 2, alınan 2, açık 0, kapanan toplam 0, cüzdan 1,000.00, MTM 1,000.00, testnet kapalı
+
+
+
+GİRİŞ SONUCU:
+  sembol durum   neden         giris  giris_orta  giris_etki_bp          stop  stop_pct   nominal  miktar      atr_okx
+0    BTC  acik  alindi  43615.669965   43613.250       0.554869  38782.409080  0.110815   87.2265   0.002  2416.630442
+1    ETH  acik  alindi   1329.000000    1329.005       0.037622   1452.868003  0.093204  106.3204   0.080    61.934001
+
+$ scripts/sanal_islem.py
+E-SANAL-1 s1.0: yeni sinyal 0, alınan 0, açık 2, kapanan toplam 2, cüzdan 995.58, MTM 995.56, testnet kapalı
+
+
+
+YÖNETİM/ÇIKIŞ SONUCU:
+  sembol    durum         giris          stop            uc  cikis_temel         cikis cikis_tip  fon_okx       net         R      son_mum4
+0    BTC     acik  43615.669965  38782.409080  43615.669965          NaN           NaN       NaN      NaN       NaN       NaN  1.796472e+09
+1    ETH     acik   1329.000000   1452.868003   1329.000000          NaN           NaN       NaN      NaN       NaN       NaN  1.796472e+09
+2    BTC  kapandi  52493.400000  51968.466000  52493.400000   51968.4660  51968.406377      stop      0.0 -0.011001 -1.100114  1.796299e+09
+3    SOL  kapandi     64.140000     64.781400     64.140000      64.7814     64.787142      stop      0.0 -0.011090 -1.108952  1.796299e+09
+
+$ scripts/sanal_degerlendir.py
+E-SANAL-1 değerlendirme — 2 kapanan işlem (eşik 2), 2026-12-05 14:23 UTC
+1) Sinyal eşliği (tetik, model öncesi; spot canlı ↔ perp arşiv): ortak 0, yalnız arşiv 13, yalnız canlı 0, Jaccard %0 (eksik arşivli sembol 0)
+2) Yürütme: ölçülen maliyet ort 11.4 bp (ücret 10 + giriş defter etkisi 1.4), model 21.0 bp → oran 0.55; gecikme+mekan farkı (OKX dolum − Binance perp mum açılışı, aleyhe +) medyan 1.8 bp
+   aynı işlemlerin Binance perp arşivinde backtest çıkışı: 1 işlem, sanal ort R -1.109, backtest ort R -1.037, fark ort -0.072 R (sd nan), işaret uyumu %100
+3) Net performans: ort R -1.105 (%90 GA -1.112 … -1.097, haftaya kümeli se 0.004), isabet %0; cüzdan 1.000 → 996 $; MTM düşüş %-0 (fitil %-0)
+   backtestten kötü mü (tek yönlü, H0: μ = 0.087): p = 0.000; şüpheci önselle sonsal ort -1.102 R, sd 0.004, P(μ > 0) = %0
+4) KARAR (2 işlem kuralı): DÜZELT: yürütme/eşlik sorunu — strateji değiştirilmez, motor/otomasyon incelenir
+
