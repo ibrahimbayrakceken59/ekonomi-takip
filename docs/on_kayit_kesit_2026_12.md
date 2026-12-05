@@ -20,3 +20,9 @@ M6 **Anormal hacim (ilgi / yüksek hacim primi):** son 7 gün hacmi / önceki 90
 M7 **Bilgi yayılımı (günlük):** BTC'nin günlük getirisi |r| > 2 × (30 g σ) olan günlerin ertesi 01:00'de: o gün β × BTC hareketinin GERİSİNDE kalan
    5 coin hareket yönünde long/short, önünde kalan 5 coin ters; 24 saat tutma. (Haber/şok bilgisinin coinlere yavaş yayılması.)
 Gerçek işlem yok; harcama yok.
+
+## Sonuç (analizden sonra eklendi) ve ileri test
+Aday yok. M4 (fonlama kesiti) OOS'ta BH'yi geçti (haftalık net +%1,19, t 2,55) ama IS'te negatif (−%0,47); yıllar: 2022 −%32, 2023 −%51, 2024 +%19,
+2025 +%59, 2026 +%79. **İleri test (K-KESIT-1-M4-ILERI):** kural birebir aynı (k_kesit.py bu commit), 2026-12-07 – 2027-11-29 haftaları, veri
+data.binance.vision arşivlerinden (fonlama aylık arşiv yayımlanınca) aylık hesaplanır; canlı uyarıya eklenmez. Güç notu: OOS'taki etki ve oynaklıkla
+52 haftada beklenen t ≈ 1,9; tek başına kesin karar için zayıf, sonuç "yetersiz" olabilir. Karar tutucu α ile.

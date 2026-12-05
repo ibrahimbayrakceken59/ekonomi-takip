@@ -1,0 +1,16 @@
+K-KESİT-1 sonuçları (haftalık net = maliyet ve fonlama sonrası; t Newey-West 4 gecikme)
+       mekanizma  n_IS  net_ort_%_IS  brut_ort_%_IS  yillik_%_IS   t_IS  p_IS  isabet_IS  n_OOS  net_ort_%_OOS  brut_ort_%_OOS  yillik_%_OOS  t_OOS  p_OOS  isabet_OOS  devir_ort  BH_OOS  ADAY
+     M1_momentum   148         0.583          0.697       21.383  1.037 0.151      0.520     98         -0.242          -0.117       -20.135 -0.471  0.681       0.480      1.481   False False
+      M2_tersine   148        -0.860         -0.632      -43.420 -1.565 0.940      0.493     98          0.645           0.879        23.098  0.688  0.246       0.500      2.885   False False
+M3_artik_tersine   148        -1.199         -0.975      -52.338 -2.332 0.989      0.453     98          0.612           0.846        22.669  0.744  0.229       0.520      2.854   False False
+      M4_fonlama   148        -0.466         -0.347      -27.691 -1.050 0.852      0.486     98          1.188           1.337        74.341  2.552  0.006       0.622      1.642    True False
+          M5_baz   148        -0.069          0.090      -11.451 -0.158 0.563      0.493     95          0.524           0.674        23.973  1.155  0.126       0.526      1.941   False False
+M6_anormal_hacim   148         0.800          0.920       33.028  1.588 0.057      0.561     98          0.302           0.433         3.604  0.638  0.263       0.500      1.558   False False
+      M7_yayilim    76        -0.912         -0.592          NaN -2.844 0.997      0.316     56         -0.039           0.281           NaN -0.111  0.544       0.536      4.000   False False
+  M1_momentum yıllık bileşik net: 2022:%-11 2023:%+128 2024:%-14 2025:%-21 2026:%-17
+  M2_tersine yıllık bileşik net: 2022:%-25 2023:%-46 2024:%-51 2025:%-16 2026:%+76
+  M3_artik_tersine yıllık bileşik net: 2022:%-40 2023:%-62 2024:%-47 2025:%-13 2026:%+68
+  M4_fonlama yıllık bileşik net: 2022:%-32 2023:%-51 2024:%+19 2025:%+59 2026:%+79
+  M5_baz yıllık bileşik net: 2022:%-27 2023:%-43 2024:%+70 2025:%+15 2026:%+29
+  M6_anormal_hacim yıllık bileşik net: 2022:%+13 2023:%+33 2024:%+50 2025:%+33 2026:%-19
+  M7_yayilim yıllık bileşik net: 2022:%-4 2023:%-26 2024:%-32 2025:%-15 2026:%+13

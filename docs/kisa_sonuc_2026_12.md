@@ -234,3 +234,17 @@ Giriş + teyit + yapısal stop + yarı kâr alma + hareketli stop + iptal + reji
   net −0,24 … −0,40 R. 1.000 $ portföyler sıfıra yakın eriyor. Rejim filtresi (R1) sonucu değiştirmiyor.
 - Emilim (S3) 47 ayda 1 işlem üretti: veri yetersiz.
 - 5 dk gecikme duyarlılığı çalıştırılmadı: sıfır gecikmeyle bile brüt kenar yok.
+
+### Düzeltmeler (5 Ara, GPT 15:52)
+- K-AKIS-2 v1.1: günlük σ artık yalnız tamamlanmış günlerden (önce günün kapanışı aynı gün içinde kullanılıyordu); S5 hedefi girişte geçilmişse işlem
+  açılmıyor (534 işlem düştü); yarı kâr alma sonrası fonlama yarım pozisyonla. Sonuç değişmedi: 0/10, tüm sistemler negatif.
+- 2025 için doğru ifade: "en düşük trend verimliliği" (0,17); en oynak yıl değildi (oynaklık %42, 2024 %53).
+- 4 trendli portföyde işlem sırası: 2.359 $ rastgele sıraların %91'lik diliminde; 200 rastgele sıranın medyanı 1.951 $ (%5 1.427, %95 2.530, en düşük 1.205);
+  hiçbiri 1.000 $'ın altına inmedi.
+
+## K-KESİT-1 — coinler arası ekonomik mekanizmalar (haftalık, piyasa-nötr; ayrıntı docs/kesit_rapor_2026_12.txt)
+- Aday yok. Fonlama kesiti (en yüksek fonlamalı 5 coin short, en düşük 5 long) 2025–26'da haftalık net +%1,19 (t 2,55, BH geçti) ama 2022–23'te
+  belirgin zarar (IS −%0,47/hafta). Kalabalık kaldıraçlı pozisyonların sonradan kötü performansı (K-REJİM seçicisinde de fonlama katsayısı hep negatifti)
+  2024 sonrası belirginleşmiş olabilir; ya da şans. Ayrı ileri test açıldı.
+- Anormal hacim (ilgi) iki dönemde de pozitif ama anlamsız (IS +%0,80/hafta p 0,06; OOS +%0,30 p 0,26).
+- Momentum, kısa vadeli tersine dönüş, BTC'den arındırılmış artık tersine dönüş, baz kesiti ve şok yayılımı: dönemler arasında işaret değiştiriyor, kenar yok.
