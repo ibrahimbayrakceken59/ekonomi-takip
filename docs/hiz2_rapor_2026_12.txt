@@ -1,0 +1,6 @@
+θ %0.75: n 1223, net ort %+1.18, medyan %+0.94, pozitif %71, en kötü %-34.1; dolum→koruma endeks kayması ort %-0.48; süre medyan 2 dk | 2022–24 %+1.31 (n 1151) · 2025–26 %-0.82 (n 72, medyan %-0.38) → aday değil
+   yıllara göre: 2022: %+1.38 (n 593), 2023: %+1.46 (n 487), 2024: %-0.33 (n 71), 2025: %-1.92 (n 43), 2026: %+0.81 (n 29)
+   coinlere göre: BNB: %+0.85 (n 112), BTC: %+1.31 (n 93), DOGE: %+1.00 (n 274), ETH: %+0.79 (n 174), SOL: %+1.48 (n 323), XRP: %+1.37 (n 247)
+θ %1.50: n 332, net ort %+2.31, medyan %+2.19, pozitif %80, en kötü %-33.0; dolum→koruma endeks kayması ort %-0.65; süre medyan 2 dk | 2022–24 %+2.60 (n 305) · 2025–26 %-0.89 (n 27, medyan %+0.48) → aday değil
+   yıllara göre: 2022: %+2.72 (n 152), 2023: %+2.74 (n 144), 2024: %-1.80 (n 9), 2025: %-1.80 (n 20), 2026: %+1.72 (n 7)
+   coinlere göre: BNB: %+2.20 (n 26), BTC: %+2.70 (n 18), DOGE: %+1.94 (n 77), ETH: %+1.11 (n 35), SOL: %+2.82 (n 91), XRP: %+2.56 (n 85)

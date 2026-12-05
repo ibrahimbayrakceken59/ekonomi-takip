@@ -42,3 +42,9 @@ Tür: tarama, aile 2 (θ ∈ {%0,75, %1,5}). Veri: Binance perp 1 dk + prim ende
 - Bilinen iyimserlik: kuyruk önceliği (o seviyede başka emirler) ve prim endeksinin "etki fiyatı" tanımı (son işlem değil) dolumu abartabilir → aday çıkarsa
   canlı sanal deneyde OKX gerçek işlem verisiyle (o dakikada bu fiyatın üstünde işlem gerçekleşmiş mi) doğrulanır.
 - Aday: n ≥ 30, net ort ≥ %0,3, pozitif ≥ %60, 2025–26 ortalaması > 0.
+
+## K-HIZ-2 sonuç (6 Aralık 2026 ~04:30 TSİ; `docs/hiz2_rapor_2026_12.txt`) — ADAY DEĞİL
+Önceden konulmuş limit emir hız sorununu çözüyor: θ %0,75'te n 1.223, net +%1,18 (pozitif %71); θ %1,5'te n 332, +%2,31 (pozitif %80). Ancak olayların %94'ü 2022–23'te
+(θ %0,75: 2022 n 593, 2023 n 487, 2024 n 71, 2025 n 43, 2026 n 29) ve son dönem negatif (2025–26: −%0,82 / −%0,89). En kötü işlem −%34: dolum ile koruma arasındaki
+1 dakikada endeksin sert ters hareketi (ters seçim). Okuma: 2022–23'teki uç prim sıçramaları (LUNA, FTX dönemi, daha ince defterler) artık nadir; mekanizma "hız" değil
+"koşul" sorunu. Olası veri yöntemi değişikliği (Binance prim endeksi hesabı) dışlanmadı.
