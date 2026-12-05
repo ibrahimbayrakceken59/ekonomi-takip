@@ -89,12 +89,36 @@ def ozellik(g1):
 
 def fon_ort(sembol):
     j = get("fundingRate", symbol=sembol + "USDT", limit=9)
-    return float(np.mean([float(x["fundingRate"]) for x in j])) if j else None
+    if j: return float(np.mean([float(x["fundingRate"]) for x in j]))
+    return fon_vekil(sembol)
+
+
+def fon_vekil(sembol):
+    """fapi bölge kısıtıyla (451) erişilemezse: data.binance.vision günlük premium endeksi (1 gün gecikmeli) ile Binance formülü
+    fonlama ≈ P + clamp(%0,01 − P, ±%0,05), son 3 günün ortalaması."""
+    import io, zipfile
+    v = []
+    for gun in range(1, 6):
+        d = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=gun)).strftime("%Y-%m-%d")
+        u = f"https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/{sembol}USDT/1h/{sembol}USDT-1h-{d}.zip"
+        try:
+            r = S.get(u, timeout=30)
+            if r.status_code != 200: continue
+            z = zipfile.ZipFile(io.BytesIO(r.content)); x = pd.read_csv(z.open(z.namelist()[0]), header=None)
+            if not str(x.iloc[0, 0]).isdigit(): x = x.iloc[1:]
+            v.extend(x.iloc[:, 4].astype(float).tolist())
+        except Exception:
+            continue
+        if len(v) >= 72: break
+    if not v: return None
+    P = np.array(v[-72:]); return float(np.mean(P + np.clip(0.0001 - P, -0.0005, 0.0005)))
 
 
 def fon_toplam(sembol, t0, t1):
     j = get("fundingRate", symbol=sembol + "USDT", startTime=int(t0 * 1000), endTime=int(t1 * 1000), limit=1000)
-    return float(sum(float(x["fundingRate"]) for x in j)) if j else 0.0
+    if j: return float(sum(float(x["fundingRate"]) for x in j))
+    f = fon_vekil(sembol)  # erişilemezse vekil × ödeme sayısı (8 saatte bir)
+    return (f or 0.0) * max(1, int((t1 - t0) // 28800))
 
 
 D = pd.read_csv(DEF) if os.path.exists(DEF) else pd.DataFrame()
