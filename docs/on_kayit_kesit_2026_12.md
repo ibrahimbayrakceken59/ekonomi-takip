@@ -26,3 +26,10 @@ Aday yok. M4 (fonlama kesiti) OOS'ta BH'yi geçti (haftalık net +%1,19, t 2,55)
 2025 +%59, 2026 +%79. **İleri test (K-KESIT-1-M4-ILERI):** kural birebir aynı (k_kesit.py bu commit), 2026-12-07 – 2027-11-29 haftaları, veri
 data.binance.vision arşivlerinden (fonlama aylık arşiv yayımlanınca) aylık hesaplanır; canlı uyarıya eklenmez. Güç notu: OOS'taki etki ve oynaklıkla
 52 haftada beklenen t ≈ 1,9; tek başına kesin karar için zayıf, sonuç "yetersiz" olabilir. Karar tutucu α ile.
+
+---
+## K-KESİT-2 (keşif, 5 Aralık 2026; doğrulama iddiası YOK — veri görüldü)
+Fonlama kesitinin ayrıştırması (fiyat/fonlama, bacaklar, beta, eksik fiyat, likidasyon), trend seçicisiyle ilişkisi ve kaldıraç/sermaye yönetimi.
+Tek sabit tanımlar: beta-nötr sürüm = bacak ağırlıkları önceki 30 günün haftalık betasının tersiyle ölçeklenip her bacak toplamı 1'e normalize;
+bileşik kalabalık skoru = z(7 g fonlama) + z(24 s baz) eşit ağırlık; oynaklık hedefi = yıllık %20, önceki 8 haftanın oynaklığına göre kaldıraç
+(en çok 5×). Kaldıraç düzeyleri 1×, 2×, 3×, 5×, yarım Kelly. Sonuçlar keşiftir; ileri testlerin kuralları değişmez.
