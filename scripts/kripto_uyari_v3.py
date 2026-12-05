@@ -294,6 +294,8 @@ for r in yeni:
         satir.append(f"• {r['sembol']} {r['aday']} {'LONG' if r['yon'] > 0 else 'SHORT'} koşulu: tespit {r['fiyat_tespit']:,.4g}, stop mesafesi "
                      f"%{r['stop_pct_tahmini']*100:.1f}, skor {r['skor']:+.2f} R (tarihsel seçilen ort. {gm['secilen_R']:+.2f} R)")
 gonderildi = False
+if bilgi and durum.get("son_bilgi_mumu") == int(G4['BTC'].index[-1]) and not satir: bilgi = []  # aynı 4 s mumu için tekrar etme
+if bilgi: durum["son_bilgi_mumu"] = int(G4['BTC'].index[-1])
 if satir or bilgi:
     red = sum(1 for r in yeni if not r["secildi"]); atl = sum(1 for r in yeni if r["secildi"] and r["portfoy"] != "alindi")
     gonderildi = bildirim.gonder("🧪 DENEYSEL piyasa uyarısı v3 — doğrulanmış işlem sinyali DEĞİL, AL/SAT tavsiyesi değil.\n"
