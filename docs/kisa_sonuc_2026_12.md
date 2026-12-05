@@ -215,3 +215,14 @@ Mutabakat: kapanış özkaynağı (tüm işlemler kapandıktan sonra, son çık�
   açık negatif: saatlik ölçekte kırılımlar ortalamada geri dönüyor. Sahte kırılım 24 s en yakın (OOS p 0,037) ama net yine −4 bp.
 - Emilim tanımı 30 ayda 2 olay üretti (test edilemedi); tanım ön kayıt gereği gevşetilmedi.
 - Çıkış yöntemleri (hareketli stop, kademeli kâr alma) ön kayıt gereği test edilmedi: zayıf girişi çıkışla kurtarma araması yapılmadı.
+
+### Düzeltme ve notlar (5 Ara, GPT incelemesi)
+- **Skor sıralama hatası:** k_rejim_1b_ab.py negatif skorları metne çevirip sıraladığı için pozitif skorlarda küçük skor önce geliyordu (0,10/0,30/0,90 ile
+  yeniden üretildi; tests/test_sira.py). Düzeltilmiş sayısal sıralama, aynı değerleme tarihinde (30 Kasım MTM):
+  mevcut sıra 1.701 $ | ham skor (yüksek önce) 1.326 $ | strateji içi, yalnız geçmiş aylarla ölçeklenmiş skor 1.246 $ | rastgele sıra (100) medyan 1.488 $
+  [%5 1.097 – %95 2.126]; mevcut sıra rastgele dağılımın %79'luk diliminde. **Yüksek skora öncelik vermek yardımcı olmuyor**, rastgeleden kötü.
+- **K-AKIS-1 hücre sayısı:** teorik 42 hücrenin 2'si K1 (süpürme + emilim) — 0 olay, **veri yetersiz**; emilim tek başına 30 ayda 2 olay (test edilemedi).
+- **İki ölçüt:** raporlanan net getiri tüm işlemlerin ortalaması; test istatistiği eşit ağırlıklı günlük ortalamalardan. Bazı satırlarda işaretlerin
+  farklı olması bundan (ör. VWAP IS: işlem ortalaması −15,8 bp, gün-t +2,2 — olayların çok olduğu günler negatif).
+- **Trend seçicisinin 2025'i:** sinyal düzeyinde seçilen trend sinyalleri 2025'te de pozitif (+0,060 R); portföy kaybı yol ve kuyruk bağımlılığı (ayrıntı
+  /tmp çıktısı docs/rejim1c_2025.txt). Ayrı ileri deney K-REJIM-1c-ILERI açıldı.

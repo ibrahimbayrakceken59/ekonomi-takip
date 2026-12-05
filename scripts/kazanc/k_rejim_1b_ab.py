@@ -58,18 +58,22 @@ out.append(f"  Seçilenler içinde (skor>0): Spearman {stats.spearmanr(x.tahmin,
            " | ".join(f"{a} ort skor {y.tahmin.mean():+.3f}, ort R {y.R.mean():+.3f}" for a, y in x.groupby("strat")))
 # öncelik karşılaştırması
 ayni = SEC.groupby("t_giris").size(); out.append(f"  Aynı saatte birden fazla seçilmiş sinyal olan saat oranı: %{(ayni > 1).mean()*100:.1f} (sinyallerin %{(SEC.t_giris.map(ayni) > 1).mean()*100:.1f}'i)")
+import sys; sys.path.insert(0, "/home/claude/repo/scripts/kazanc")
+from sira import sira_anahtari, gecmis_olcek  # v2 (5 Ara): metin sıralama hatası düzeltildi; tests/test_sira.py
+SEC = SEC.copy()
+SEC["skor_olcekli"] = gecmis_olcek(SEC.assign(ay=SEC.ay.astype(str)))  # ölçek yalnız önceki ayların tahminlerinden
 sira_mevcut = SEC.strat.astype(str) + "|" + SEC.sembol.astype(str)
-sira_skor = (-SEC.tahmin).map(lambda v: f"{v:+012.6f}")  # yüksek skor önce
-sira_skor_n = (-(SEC.tahmin / SEC.groupby("strat").tahmin.transform("std"))).map(lambda v: f"{v:+012.6f}")  # strateji içi ölçekli skor
-for ad, s in (("mevcut (strateji adı sırası)", sira_mevcut), ("ham skor sırası", sira_skor), ("strateji içi ölçekli skor sırası", sira_skor_n)):
+for ad, s in (("mevcut (strateji adı sırası, eşitlikte sembol)", sira_mevcut), ("ham skor (yüksek önce, sayısal)", sira_anahtari(SEC, "tahmin")),
+              ("strateji içi geçmiş ölçekli skor (yüksek önce)", sira_anahtari(SEC.assign(s_=SEC.skor_olcekli.fillna(SEC.tahmin)), "s_"))):
     o = ozet(SEC, sira=s)
-    out.append(f"  öncelik {ad}: {o['son_mtm']:,.0f} $ (yıllık %{o['yillik']*100:+.1f}, düşüş %{o['dd']*100:.0f}), alınan {o['islem']:,}")
+    out.append(f"  öncelik {ad}: 30 Kas MTM {o['son_mtm']:,.0f} $ (yıllık %{o['yillik']*100:+.1f}, düşüş %{o['dd']*100:.0f}), alınan {o['islem']:,}")
 son = []
 for b in range(100):
-    s = pd.Series(rng.random(len(SEC)), index=SEC.index).map(lambda v: f"{v:.8f}")
-    son.append(g["portfoy"](SEC.assign(strat=s), mtm=False)["son"])
+    s = pd.Series(rng.random(len(SEC)), index=SEC.index)
+    son.append(ozet(SEC, sira=sira_anahtari(SEC.assign(rs=s), "rs"))["son_mtm"])
 son = np.array(son)
-out.append(f"  öncelik rastgele (100 tekrar, kapanış özkaynağı): medyan {np.median(son):,.0f} $ [%5 {np.percentile(son,5):,.0f} – %95 {np.percentile(son,95):,.0f}]")
+out.append(f"  öncelik rastgele (100 tekrar, aynı değerleme: 30 Kas MTM): medyan {np.median(son):,.0f} $ [%5 {np.percentile(son,5):,.0f} – %95 {np.percentile(son,95):,.0f}]; "
+           f"mevcut sıranın yüzdelik konumu %{(son < ozet(SEC)['son_mtm']).mean()*100:.0f}")
 
 # mutabakat 1.746 / 1.754
 r = o5["r"]; A = r["islem"]; kes = KES.value // 10**9

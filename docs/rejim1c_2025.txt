@@ -1,0 +1,57 @@
+Seçilmiş trend sinyalleri (sinyal düzeyi, portföy yolu yok): yıl × yön ortalama R (n)
+       mean         size      
+yon      -1      1    -1     1
+yil                           
+2023 -0.094  0.111  1849   545
+2024  0.090 -0.005  2721  1058
+2025  0.029  0.124  4872  2343
+2026  0.230  0.127  4402  2687
+
+Seçilmiş: yıl × BTC 30 g rejimi ortalama R (n)
+        mean                size            
+rejim    ayı  yatay   boğa   ayı yatay  boğa
+yil                                         
+2023  -0.053  0.038 -0.288   401  1479   514
+2024   0.058  0.027  0.157   487  2339   953
+2025  -0.062  0.081  0.092  1151  4933  1131
+2026   0.266  0.250 -0.138  1384  4561  1144
+
+Yıla göre: isabet, ort. kazanan R, ort. kaybeden R, stop oranı (neden 0/1), tutma günü medyanı, seçim oranı, tümü R, atlanan R
+  2023: isabet %34, kazanan +1.32, kaybeden -0.75, stop %100, tutma 2.0 g, seçim %35 | seçilen -0.047, tümü -0.022, atlanan -0.008
+  2024: isabet %37, kazanan +1.52, kaybeden -0.78, stop %100, tutma 2.2 g, seçim %26 | seçilen +0.064, tümü +0.050, atlanan +0.045
+  2025: isabet %37, kazanan +1.52, kaybeden -0.80, stop %100, tutma 2.2 g, seçim %49 | seçilen +0.060, tümü -0.050, atlanan -0.157
+  2026: isabet %37, kazanan +1.87, kaybeden -0.80, stop %100, tutma 2.2 g, seçim %54 | seçilen +0.191, tümü +0.017, atlanan -0.186
+
+Kazanç kuyruğu: yıl başına >3R işlem oranı ve katkısı (seçilen)
+  2023: >3R %3.6, bunların toplamı 415 R, geri kalanın toplamı -528 R
+  2024: >3R %5.3, bunların toplamı 910 R, geri kalanın toplamı -670 R
+  2025: >3R %5.1, bunların toplamı 1710 R, geri kalanın toplamı -1280 R
+  2026: >3R %7.8, bunların toplamı 2942 R, geri kalanın toplamı -1590 R
+
+BTC piyasası (günlük): yıl getirisi, yıllık oynaklık, 30 g trend verimliliği ortalaması (|30 g net| / Σ|günlük|)
+  2023: getiri %+155, oynaklık %44, trend verimliliği 0.26
+  2024: getiri %+112, oynaklık %53, trend verimliliği 0.21
+  2025: getiri %-7, oynaklık %42, trend verimliliği 0.17
+  2026: getiri %-41, oynaklık %46, trend verimliliği 0.23
+
+Seçilmiş sinyallerin ortalama özellikleri yıla göre (z yerine ham)
+      oyn_yuzdelik  oyn_degisim  trend_verim  hacim24  fon3g_y  btc30_y  alici24_y
+yil                                                                               
+2023        0.2104       0.8157       0.0368   0.9485     -0.0  -0.0041     0.0133
+2024        0.4171       0.8463       0.0347   0.9553     -0.0   0.0174     0.0141
+2025        0.3827       0.8706       0.0386   0.9896     -0.0   0.0477     0.0146
+2026        0.2378       0.9125       0.0402   1.0721      0.0   0.0589     0.0156
+
+2025 ayları (seçilen trend sinyali ort R, n; BTC aylık getiri)
+  01: +0.106 (n 473); BTC ay %+nan
+  02: +0.214 (n 492); BTC ay %-17.7
+  03: -0.177 (n 506); BTC ay %-2.1
+  04: +0.158 (n 546); BTC ay %+14.1
+  05: +0.237 (n 727); BTC ay %+11.1
+  06: -0.130 (n 709); BTC ay %+2.4
+  07: +0.555 (n 560); BTC ay %+8.0
+  08: -0.307 (n 658); BTC ay %-6.5
+  09: -0.133 (n 685); BTC ay %+5.3
+  10: +0.397 (n 584); BTC ay %-3.9
+  11: +0.589 (n 437); BTC ay %-17.6
+  12: -0.368 (n 838); BTC ay %-3.0

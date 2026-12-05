@@ -136,3 +136,13 @@ Sicil kararı ve test tanımı değişmez.
 - `config/rejim_model_v2.json` içindeki "canlı v2 de vadeli veri kullanır" notu yanlıştır; dosya dondurulmuş (26002a3) olduğu için değiştirilmedi.
 - Rastgele karşılaştırma: ön kayıt 500 tekrar diyordu, ilk raporda 200 tekrar koşuldu (hata). 500 tekrarla yeniden koşuldu: medyan 532 $
   (%5 295 – %95 926); 500'ün hiçbiri seçiciye (1.746 $) ulaşmadı.
+
+---
+## K-REJİM-1c (5 Aralık 2026; ayrı ileri deney, beşli deney DEĞİŞMEZ)
+Gerekçe (keşif, kanıt değil): tarihsel 1b'de 4 trend adayıyla portföy 2.359 $, maliyet ×2'de 1.157 $; tepki portföyde −269 $. Bu sonuç SONRADAN görüldüğü
+için doğrulama değildir. K-REJIM-1c-ILERI: aynı model katsayıları (`config/rejim_model_v2.json`, 26002a3), aynı 1b portföy kuralı, yalnız D20/D55/EMAX/PB
+4 s A-TR; dönem 2026-12-05 – 2027-11-30; E-ARSIV-VADELI verisiyle sonradan hesaplanır (canlı uyarı değişmez). p tanımı 1b-ILERI ile aynı
+(üç tek yönlü p'nin en büyüğü, takvim haftası blok bootstrap, B = 5.000). Karar tutucu α ile.
+2025 mekanizma notu: sinyal düzeyinde seçilen trend sinyalleri 2025'te de pozitifti (+0,060 R; tümü −0,050, atlanan −0,157). Portföy kaybı, portföyün
+seçilmiş sinyallerin küçük bir kısmını (sıra ve kapasiteyle) alması ve kazancın >3R kuyruk işlemlerine bağlı olmasından geliyor; BTC'nin 2025 trend
+verimliliği dört yılın en düşüğüydü (0,17). Yeni filtre türetilmedi.

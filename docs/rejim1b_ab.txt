@@ -1,0 +1,26 @@
+A) Portföy alt kümeleri (seçilen sinyaller, 1b kuralları, MTM; KEŞİF — sonradan seçilmiş alt kümeler kanıt değil)
+  5 strateji (mevcut): sinyal 53,289, alınan 2,336 → 1,754 $ (yıllık %+17.9, MTM düşüş %-39); maliyet ×1,5 1,143 $, ×2 714 $ | yıllar 2023:-14% 2024:+67% 2025:-15% 2026:+45%
+      atlama: alındı 2,336, sembolde açık pozisyon 14,257, toplam risk %5 17,250, yön riski %3 19,446, nominal 3× 0
+  4 trend: sinyal 20,477, alınan 1,267 → 2,359 $ (yıllık %+28.5, MTM düşüş %-34); maliyet ×1,5 1,676 $, ×2 1,157 $ | yıllar 2023:-16% 2024:+65% 2025:-10% 2026:+90%
+      atlama: alındı 1,267, sembolde açık pozisyon 4,423, toplam risk %5 4,919, yön riski %3 9,868, nominal 3× 0
+  PB + EMAX: sinyal 12,495, alınan 1,178 → 2,029 $ (yıllık %+23.0, MTM düşüş %-32); maliyet ×1,5 1,447 $, ×2 989 $ | yıllar 2023:-14% 2024:+57% 2025:+11% 2026:+35%
+      atlama: alındı 1,178, sembolde açık pozisyon 2,402, toplam risk %5 3,424, yön riski %3 5,491, nominal 3× 0
+  yalnız tepki: sinyal 32,812, alınan 1,874 → 722 $ (yıllık %-9.1, MTM düşüş %-45); maliyet ×1,5 575 $, ×2 454 $ | yıllar 2023:-24% 2024:-9% 2025:+14% 2026:-9%
+      atlama: alındı 1,874, sembolde açık pozisyon 13,114, toplam risk %5 5,407, yön riski %3 12,417, nominal 3× 0
+  Boşalan kapasite: 4 trend portföyü 5'liden 391 ek trend işlemi aldı (bunların toplam katkısı +863 $, ort net %+0.61); 5'lide alınıp 4'lüde alınmayan trend işlemi 251 (katkı +583 $)
+  Ek trend işlemlerinin yıllara göre katkısı: 2023:-156$ 2024:+257$ 2025:+154$ 2026:+608$
+
+B) Skor büyüklüğü – gerçekleşen R (walk-forward tahminleri, örneklem dışı)
+  D20-4s-A-TR: Spearman +0.028; gerçekleşen/tahmin eğimi +0.55; beşte birler (tahmin→gerçekleşen R): -0.37→-0.18 -0.14→-0.04 -0.04→+0.00 +0.04→+0.03 +0.17→+0.19
+  D55-4s-A-TR: Spearman +0.056; gerçekleşen/tahmin eğimi +0.45; beşte birler (tahmin→gerçekleşen R): -0.38→-0.22 -0.15→-0.12 -0.06→+0.00 +0.02→+0.05 +0.14→+0.07
+  EMAX-4s-A-TR: Spearman +0.028; gerçekleşen/tahmin eğimi +0.59; beşte birler (tahmin→gerçekleşen R): -0.27→-0.15 -0.09→+0.01 +0.00→+0.03 +0.09→+0.12 +0.21→+0.15
+  PB-4s-A-TR: Spearman +0.014; gerçekleşen/tahmin eğimi +0.44; beşte birler (tahmin→gerçekleşen R): -0.27→-0.14 -0.11→-0.05 -0.03→+0.05 +0.05→+0.15 +0.16→+0.05
+  TEPKI-24s: Spearman +0.108; gerçekleşen/tahmin eğimi +0.77; beşte birler (tahmin→gerçekleşen R): -0.11→-0.09 -0.07→-0.13 -0.03→-0.08 +0.01→+0.03 +0.07→+0.03
+  Seçilenler içinde (skor>0): Spearman -0.055; stratejiler arası: D20-4s-A-TR ort skor +0.103, ort R +0.106 | D55-4s-A-TR ort skor +0.094, ort R +0.063 | EMAX-4s-A-TR ort skor +0.123, ort R +0.120 | PB-4s-A-TR ort skor +0.099, ort R +0.089 | TEPKI-24s ort skor +0.050, ort R +0.028
+  Aynı saatte birden fazla seçilmiş sinyal olan saat oranı: %66.5 (sinyallerin %91.1'i)
+  öncelik mevcut (strateji adı sırası, eşitlikte sembol): 30 Kas MTM 1,701 $ (yıllık %+16.8, düşüş %-34), alınan 2,324
+  öncelik ham skor (yüksek önce, sayısal): 30 Kas MTM 1,326 $ (yıllık %+8.6, düşüş %-33), alınan 2,376
+  öncelik strateji içi geçmiş ölçekli skor (yüksek önce): 30 Kas MTM 1,246 $ (yıllık %+6.7, düşüş %-38), alınan 2,381
+  öncelik rastgele (100 tekrar, aynı değerleme: 30 Kas MTM): medyan 1,488 $ [%5 1,097 – %95 2,126]; mevcut sıranın yüzdelik konumu %79
+
+Mutabakat: kapanış özkaynağı (tüm işlemler kapandıktan sonra, son çıkış 2026-12-02) 1,745.93 $ = 1.000 + Σ nominal×net (+745.93). MTM serisinin 30 Kasım 23:00 değeri 1,754.26 $ = 1.000 + o ana kadar kapanan 2334 işlem (+711.96) + açık 2 pozisyonun değerlemesi (+42.30). Açık pozisyonların sonradan gerçekleşen katkısı +33.97 $. Fark = açık pozisyonların 30 Kasım değerlemesi − sonradan gerçekleşen değerleri.
