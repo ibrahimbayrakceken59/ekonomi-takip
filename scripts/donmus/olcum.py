@@ -10,10 +10,13 @@ Sürüm 3 (3 Aralık 2026 ikinci oturum, eleştiri 2026-12-03 önemli 2 ve küç
 v2 alanları ('ders_atfi_v2', 'kritik_bulgu') karşılaştırma için korunur.
 Sürüm 4 (4 Aralık 2026, eleştiri 2026-12-03-2 önemli 2): sicilde tur "iptal" satırları (sicil.kaydet ile; ilgili = iptal edilen kimlik).
 'dogrulayici_test_v4' iptal edilmiş kimlikleri saymaz; 'iptal_edilen' ayrı sayılır; 'dogrulayici_sonuclanan' yalnız gecti/gecmedi.
-'etiketsiz_test' ve alan HHI iptal satırlarını dışlar (test değiller). v1–v3 alanları korunur; dogrulayici_test (v1) değişmeden kalır."""
+'etiketsiz_test' ve alan HHI iptal satırlarını dışlar (test değiller). v1–v3 alanları korunur; dogrulayici_test (v1) değişmeden kalır.
+Sürüm 5 (5 Aralık 2026, eleştiri 2026-12-04 önemli 2): 'ders_atfi_v5' v3 satırlarından yalnız (i) "ders olmasaydı" ifadesini içeren
+(karşı-olgusal yazılmış) ve (ii) bir eleştiri maddesine atıf yapmayan ("eleştiri 20…", "elestiri/20…") satırları sayar — eleştiriye uyum ders
+etkisi sayılmaz. 'tarama_on_inancli': on_inanc alanı olan tarama kayıtları (Brier için ileride). v1–v4 alanları korunur."""
 import json, glob, re, datetime as dt, subprocess
 import pandas as pd
-SURUM = 4
+SURUM = 5
 S = [json.loads(l) for l in open("data/kazanc/sicil.jsonl")]
 A = pd.read_csv("data/kazanc/sicil_alan.csv").set_index("id")
 D = pd.DataFrame(S).join(A, on="id")
@@ -43,6 +46,13 @@ def _ders_etkisi_atfi_v3(f):
     satirlar = [l for l in m.group(1).splitlines() if re.search(r"(?i)karar değişikliği:", l)]
     return len(set(re.findall(r"D-[a-z0-9-]+", "\n".join(satirlar))) & _onceki_dersler(f))
 ders_atfi_v3 = sum(_ders_etkisi_atfi_v3(f) for f in oturum)
+def _ders_etkisi_atfi_v5(f):
+    m = re.search(r"(?ms)^##\s*Ders etkisi\s*$(.*?)(?=^##\s|\Z)", open(f).read())
+    if not m: return 0
+    satirlar = [l for l in m.group(1).splitlines() if re.search(r"(?i)karar değişikliği:", l) and re.search(r"(?i)ders olmasaydı", l)
+                and not re.search(r"(?i)ele[sş]tiri[ /]+20\d\d", l)]
+    return len(set(re.findall(r"D-[a-z0-9-]+", "\n".join(satirlar))) & _onceki_dersler(f))
+ders_atfi_v5 = sum(_ders_etkisi_atfi_v5(f) for f in oturum)
 kritik = sum(len(re.findall(r"(?im)^\s*[-*].*kritik", open(f).read())) for f in elest)
 def _kritik_v3(f):
     m = re.search(r"(?im)^kritik_sayisi:\s*(\d+)", open(f).read())
@@ -57,7 +67,8 @@ satir = {"tarih": str(dt.date.today()), "dogrulayici_test": int(len(dog)), "gece
          "alan_cesitliligi_hhi": hhi(Dt.alan.dropna()), "ulke_sayisi": int(Dt.ulke.dropna().nunique()),
          "olu_bolgede_test_son10": int(Dt.tail(10).alan.isin(olu).sum()),
          "ders_sayisi": sum(1 for l in open("data/kazanc/dersler.jsonl") if l.strip()), "olcum_surumu": SURUM,
-         "oturum": len(oturum), "oturumlarda_ders_atfi": ders_atfi, "ders_atfi_v2": ders_atfi_v2, "ders_atfi_v3": ders_atfi_v3,
+         "oturum": len(oturum), "oturumlarda_ders_atfi": ders_atfi, "ders_atfi_v2": ders_atfi_v2, "ders_atfi_v3": ders_atfi_v3, "ders_atfi_v5": ders_atfi_v5,
+         "tarama_on_inancli": int(((D.tur == "tarama") & D.get("on_inanc", pd.Series(index=D.index, dtype=float)).notna()).sum()),
          "arac_notu_sayisi": sum(1 for l in open("data/kazanc/arac_notlari.jsonl") if l.strip()) if __import__("os").path.exists("data/kazanc/arac_notlari.jsonl") else 0, "otonom_oturum": otonom, "elestiri": len(elest), "kritik_bulgu": kritik, "kritik_bulgu_v3": kritik_v3,
          "canli_defter_ay": None}
 try:

@@ -101,3 +101,7 @@ K-REJİM-1 ve onun ileri testi (K-REJIM-1-ILERI) DEĞİŞMEZ. Bu ayrı bir sür�
 getiri > 0, (iii) seçilen − atlanan > 0. Ara raporlar 10/30/100 tamamlanmış seçilmiş canlı işlemde yalnız betimleyici.
 Canlı uyarı v2: vadeli (fapi) veri, 365 günlük oynaklık penceresi, tüm sinyaller (seçilen ve reddedilen) kaydedilir, giriş fiyatı
 bildirim zamanından sonraki ilk 1 dk mumun açılışı + %0,02 kayma.
+
+Not (5 Aralık otonom oturum, eleştiri 2026-12-04 önemli 1): K-REJIM-1-ILERI ve K-REJIM-1b-ILERI sonuçlandırılırken `lord_alfa` ile birlikte
+tutucu α (F15-TALEP "gecmedi" sayılarak) raporlanır; uygulama kararı tutucu α ile verilir (`docs/on_kayit_kazanc_2026_12.md` başındaki kural 1).
+Sicil kararı ve test tanımı değişmez.

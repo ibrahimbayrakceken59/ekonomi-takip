@@ -1,5 +1,16 @@
 # Kazanç araştırması — keşif protokolü ve ön kayıt (Aralık 2026)
 
+> **Kurallar (5 Aralık 2026, eleştiri 2026-12-04 önemli 1 ve küçük 3):**
+> 1. *Tutucu α.* Sonradan denetimde "boyut riski" alan bir keşif (şu an: F15-TALEP) sicilde "gecti" kalır, ama LORD++ servetini
+>    büyütür. Bundan sonraki her doğrulayıcı test için iki eşik birlikte raporlanır: `lord_alfa` (sicil kararı) ve **tutucu α**
+>    (= aynı hesap, boyut riski alan keşifler "gecmedi" sayılarak; kod: `sicil.oku()` kopyasında F15-TALEP durumu "gecmedi" yapılıp
+>    `sicil.lord_alfa`). **Raporlarda ve gölge defter/uygulama kararlarında tutucu α bağlayıcıdır**: p tutucu α ile lord_alfa arasında
+>    kalırsa sicil "gecti" yazar ama belge "boyut riski sonrası geçmedi; uygulamaya alınmaz" der. 5 Aralık'taki değerler (sıra 14):
+>    lord_alfa 0,000777, tutucu 0,000609. Açık doğrulayıcılar K-REJIM-1-ILERI ve K-REJIM-1b-ILERI (veri henüz oluşmadı) bu kurala tabidir.
+> 2. *İptal.* Kayıtlı bir doğrulayıcı test yalnız sicile `sicil.kaydet(id=..., tur="iptal", ilgili=<id>, durum="iptal", ...)` ile yazılmış
+>    tarihli bir iptal satırıyla iptal edilir; düz yazıdaki "iptal" beyanı geçersizdir. Ölçüm/özet araçları `tur == "iptal"` satırlarını açık
+>    iş saymaz (F24-INSAAT-IPTAL satırının durumu tarihsel olarak "kayitli" kalır; sicil geçmişi düzeltilmez).
+
 Bu belge kilitli deneylerden (config/kilit.json, Ocak 2027 makro testi, D1–D5) ayrıdır ve onları değiştirmez.
 Amaç: küçük sermayeli bir bireyin, yüksek frekans ve ayrıcalıklı veri olmadan uygulayabileceği,
 maliyet sonrası ekonomik değer üreten kuralları bulmak. Sistem işlem yapmaz.
@@ -760,7 +771,7 @@ görüldü (F13/F15 sonuçları biliniyor); körlük iddiası yok, yalnız yönt
 
 ### F13/F15 boyut denetimi — sonuç (4 Aralık 2026; `scripts/kazanc/f13_f15_boyut.py`, `data/kazanc/f13_f15_boyut.json`, B 200000)
 - **Plandan sapma (1):** R1, `origin/tarihsel-sonuc` dalındaki `tablo.csv` ile yeniden üretilemedi (dalda yalnız 95 arzda kişi başı tahsis var →
-  n 94); F13 ekindeki genişletilmiş örneklem yalnız depodaki çıktıda (`data/kazanc/f13_arzlar.csv`, ffed690). Bu dosya kullanıldı: n 135,
+  n 94); F13 ekindeki genişletilmiş örneklem yalnız depodaki çıktıda (`data/kazanc/f13_arzlar.csv`, ffed690 — 5 Aralık notu: commit tam geçmişte var, F13 sonucuyla aynı commit; eleştirmen sığ klonda görememiş). Bu dosya kullanıldı: n 135,
   ort %65,47, medyan %44,35 ve F15 n 126, ρ 0,455 birebir yeniden üretildi. (Genişletme kodu depoda yok — yeniden üretilebilirlik açığı.)
 - **Plandan sapma (2), güç hesabı:** tam örneklem ρ'su çeyrek içi permütasyonda sıfır etrafında değil, çeyrekler arası bileşen etrafında dağılır
   (boş ortalama 0,350, sd 0,043, %99,9 kantil 0,480). Plandaki "sd ≈ 0,089" yanlış çerçeveydi; karar istatistiği ve kuralı değişmedi.
@@ -771,5 +782,11 @@ görüldü (F13/F15 sonuçları biliniyor); körlük iddiası yok, yalnız yönt
   ρ: ay 0,22, çeyrek 0,24 (tam örneklem 0,455); 13 çeyreğin ortalamaları arasında ρ 0,43; ay kümeli bootstrap %99,9 aralığı 0,01–0,72.
   Yorum: ilişkinin yaklaşık yarısı dönem etkisi (sıcak piyasada hem katılım hem getiri yüksek); dönem içi ilişki olağan düzeyde var
   (p ≈ 0,007) ama LORD++ α'sında kanıtlanmadı. **Sicil değişmez** (F15-TALEP "gecti" kalır); bu not raporlarda F15'in yanında anılır.
+  (5 Aralık, eleştiri 2026-12-04 küçük 1:) dönem etkisinin payı dönem tanımına bağlı: arındırılmış ρ yıl 0,337 / çeyrek 0,236 / ay 0,219 →
+  tam örneklemin %26–%52'si dönem etkisi; yıl tabakasında p α'nın altında. "Yarıya yakın" kesin değil, bu aralık olarak okunmalı.
+- **F13 yeniden üretimi (5 Aralık, eleştiri 2026-12-04 önemli 3):** `scripts/kazanc/f13_tahsis.py` tablo.csv'de boş kişi başı tahsisi
+  sayfalar.json'daki "Yurt İçi Bireysel / Yurtiçi Bireysel / Yurt İçi Gerçek Kişi" satırından (bireysel lot ÷ bireysel kişi × fiyat)
+  türetir; ardından `f13_ipo.py`. Sonuç: `data/kazanc/f13_arzlar.csv`'nin 186 satırının **186'sı birebir** (kisi_tl, R1, R0, tavan_gun farkı 0);
+  ek 1 satır (DNISI, 2020 — test penceresi dışı). Pencere (2023-01 – 2026-11): n 135, ort %65,47, medyan %44,35 — aynı. Açık kapandı.
 - Ekonomik sonuç: F13'ün kişi başı kazanç tahmini etkilenmez. F15'e dayanacak "yüksek talepte daha uzun tut" kuralı için beklenti yarıya
   yakın düşürülmeli; böyle bir test açılırsa birincil yöntem dönem içi tabakalama olur (D-zaman-kumesi).
