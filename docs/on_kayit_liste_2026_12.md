@@ -31,3 +31,10 @@ Aday çıkmazsa: yön kapanır, nedeni (prim yok / aktarma süresinde kayboluyor
 ## Bilinen sınırlar
 Para yatırma kanalının listeleme anında açık olduğu varsayılır (değilse fırsat yok sayılmalı; raporda belirtilir). Türkiye'de yerleşik kişinin küresel borsaya
 erişimi ayrı konu (Binance TR / OKX TR gibi lisanslı alternatifler). Ağ yoğunluğunda aktarma 60 dk'yı aşabilir.
+
+## Sonuç (6 Aralık 2026 ~01:45 TSİ; `docs/liste_rapor_2026_12.txt`, `scripts/kazanc/k_liste.py`) — **ADAY DEĞİL**
+99 olay (Binance'te önceden işlem gören coinin BtcTurk TRY listelemesi; 29 listeleme küresel olarak da ilk kez olduğu için dışarıda). Prim medyanı: +1 dk %0,9,
++15 dk %0,2, +1 s %0,1, sonrası ≈ 0 (ortalamalar %1–2, uç olaylarla). İlk saat en yüksek prim medyanı %2,6; ilk saat hacmi medyanı 12 milyon TL (derinlik sorun değil).
+Strateji θ %5, Δ 60 dk: n 37, net ortalama +%4,2, **medyan −%0,2, pozitif %49** (ölçüt ≥ %60), 2023–24 +%7,2 (n 21) / 2025–26 +%0,4 (n 16).
+Okuma: prim gerçek ama dakikalar içinde kapanıyor; 60 dakikalık aktarma süresinden sonra olayların yarısı zararda. Ortalamayı birkaç uç olay taşıyor (GAL %207 —
+olası token geçişi/veri sorunu; incelenmedi çünkü karar medyan ve isabetle veriliyor). 2025'ten beri avantaj fiilen yok. Yön kapanır; canlı izleme açılmaz.

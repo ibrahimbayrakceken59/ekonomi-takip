@@ -1,0 +1,19 @@
+K-LİSTE-1 — olay (Binance'te önceden işlem gören, verisi olan): 99; Binance'te önceden olmayan listeleme: 29
+Prim p(t) = BtcTurk / (Binance × USDTTRY) − 1:
+  +1 dk: ort %+2.28, medyan %+0.88, n 99
+  +15 dk: ort %+2.34, medyan %+0.24, n 99
+  +1 s: ort %+1.66, medyan %+0.06, n 99
+  +4 s: ort %+1.14, medyan %-0.05, n 99
+  +24 s: ort %+1.09, medyan %-0.02, n 99
+  +72 s: ort %+1.03, medyan %-0.05, n 91
+  ilk saat en yüksek: ort %+6.97, medyan %+2.64, n 99
+  ilk saat hacmi (TL) medyan 11,948,728, %25 5,099,392
+Strateji (ilk 24 s'te p ≥ θ ilk dakika; Binance yüksekten al, Δ dk sonra BtcTurk düşükten sat; maliyet %0,42 + kayma):
+  θ %3, Δ 30 dk: n 64, net ort %+2.81, medyan %-0.33, pozitif %42, en kötü %-10.0 | 2023–24: %+5.68 (n 33) | 2025–26: %-0.25 (n 31)
+  θ %3, Δ 60 dk: n 64, net ort %+2.49, medyan %-0.25, pozitif %47, en kötü %-11.1 | 2023–24: %+5.00 (n 33) | 2025–26: %-0.19 (n 31)
+  θ %5, Δ 30 dk: n 37, net ort %+5.04, medyan %-0.31, pozitif %46, en kötü %-10.0 | 2023–24: %+8.87 (n 21) | 2025–26: %+0.01 (n 16)
+  θ %5, Δ 60 dk: n 37, net ort %+4.23, medyan %-0.18, pozitif %49, en kötü %-11.1 | 2023–24: %+7.16 (n 21) | 2025–26: %+0.39 (n 16)
+  θ %10, Δ 30 dk: n 20, net ort %+6.91, medyan %+0.26, pozitif %55, en kötü %-10.0 | 2023–24: %+13.73 (n 10) | 2025–26: %+0.08 (n 10)
+  θ %10, Δ 60 dk: n 20, net ort %+6.62, medyan %+0.72, pozitif %55, en kötü %-11.1 | 2023–24: %+12.52 (n 10) | 2025–26: %+0.72 (n 10)
+ADAY ÖLÇÜTÜ (θ %5, Δ 60): n 37 ≥ 15, ort ≥ %2, pozitif ≥ %60, iki yarı > 0, ilk saat hacmi medyan ≥ 1 mn TL → ADAY DEĞİL
+En büyük ilk saat primleri: GAL %207, RARE %21, TRUMP %21, ZRO %21, POL %20, STRK %20, PNUT %19, LINEA %19

@@ -313,3 +313,12 @@ eksik dakika (kapsama < %95 → bekle; 24 s sonra 4 s yedek), kısmi dolum, baş
 birim testli; s1.0 formülü yanlıştı); önsel duyarlılık tablosu; P2 oynaklık hedefli izleme portföyü (ayrı defter `data/sanal_islem/oyn30`).
 Entegrasyon testinde aynı yapay BTC pozisyonu s1.0'da stoptan (−1,10 R), s1.1'de dakika açılışındaki boşluktan (−1,63 R; kötümser −2,45 R) kapandı.
 Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).
+
+## Kısa geri bildirimli fırsat taraması (5–6 Aralık gece; GPT 23:07 isteği)
+| Aday | Sonuç | Kanıt |
+|---|---|---|
+| Dolar/TL vadeli ile sentetik TL mevduatı | Avantaj yok: 31 Aralık vadeli 52,13 / spot ~50,9 → yıllık ~%30–32; VİOP döviz kazancı bireyde %10 stopaj, döviz alımında binde 2 vergi. Mevduat 3 ay ort. %42,5 × (1 − 0,175) ≈ %35 net | foreks, TCMB/fintables, Borsa İstanbul vergilendirme sayfası |
+| BIST 30 spot + endeks vadeli satış (vergisiz sentetik TL) | Avantaj yok: 1 Ara %2,9 / 30 gün (~%35 yıllık), 3 Ara ~%31,5; mevduat net ~%35 ile aynı; sepet kurma maliyeti eklenince negatif | borsagundem, endeks24 kapanışları |
+| Halka arz (F13, doğrulanmış) | Mekanizma geçerli ama **Eylül 2026'dan beri arz yok**; 2026 arzlarının çoğu bugün arz fiyatının %40–70 altında → R1 (tavan bitince sat) disiplini şart | halkarz.com, borsa.doviz.com |
+| Kripto fonlama taşıması | K-KRIPTO-1'de zaten negatif; tekrarlanmadı | sicil |
+| BtcTurk yeni listeleme primi (K-LİSTE-1) | Aday değil: prim dakikalar içinde kapanıyor, 2025–26'da yok | `docs/on_kayit_liste_2026_12.md` sonuç |
