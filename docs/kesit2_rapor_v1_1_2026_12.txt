@@ -1,0 +1,60 @@
+SÜRÜM v1.1. Hafta 246; eksik fiyatlı pozisyon-hafta 0; ortalama devir (kayan ağırlıklara göre) 1.76 → yıllık maliyet ≈ %7.3
+
+1) Ayrıştırma — yıla göre haftalık ortalama (%). Fonlama farkı: short bacak − long bacak, 8 saatlik ödeme cinsinden (skor saatlik ortalama ×8) ve gerçek ödemelerden
+  2022: fiyat -1.04, fonlama +0.367, maliyet -0.12, net -0.79 | long−piy -0.42, short−piy +0.62 | fon farkı (sinyal, 8 s) 2.9 bp, (o haftanın ödemeleri, ödeme başına) 1.7 bp
+  2023: fiyat -1.32, fonlama +0.289, maliyet -0.13, net -1.16 | long−piy -0.31, short−piy +1.01 | fon farkı (sinyal, 8 s) 1.7 bp, (o haftanın ödemeleri, ödeme başına) 1.4 bp
+  2024: fiyat +0.36, fonlama +0.228, maliyet -0.14, net +0.44 | long−piy +0.20, short−piy -0.16 | fon farkı (sinyal, 8 s) 1.5 bp, (o haftanın ödemeleri, ödeme başına) 1.1 bp
+  2025: fiyat +0.93, fonlama +0.202, maliyet -0.15, net +0.98 | long−piy +0.11, short−piy -0.82 | fon farkı (sinyal, 8 s) 1.4 bp, (o haftanın ödemeleri, ödeme başına) 1.0 bp
+  2026: fiyat +1.41, fonlama +0.161, maliyet -0.16, net +1.41 | long−piy +0.70, short−piy -0.71 | fon farkı (sinyal, 8 s) 1.2 bp, (o haftanın ödemeleri, ödeme başına) 0.8 bp
+  IS 2022–24: net -0.48%/hafta = fiyat -0.64 + fonlama +0.290 − maliyet 0.13; short bacak piyasadan +0.48, long bacak -0.16
+  OOS 2025–26: net +1.18%/hafta = fiyat +1.15 + fonlama +0.183 − maliyet 0.16; short bacak piyasadan -0.77, long bacak +0.39
+
+2) Piyasa nötrlüğü (gerçekleşen, haftalık net ~ EW piyasa)
+  eşit nominal: β tümü -0.15, β IS -0.19, β OOS -0.05; IS -0.48%/hf, OOS +1.18%/hf; yıllar 2022:-0.79 2023:-1.16 2024:+0.44 2025:+0.98 2026:+1.41
+  beta-nötr bacak ölçekli (ex-ante Σwβ=0): β tümü -0.08, β IS -0.10, β OOS -0.03; IS -0.27%/hf, OOS +1.09%/hf; yıllar 2022:-0.86 2023:-0.94 2024:+0.86 2025:+1.00 2026:+1.20
+  strateji betası hedge'li: β tümü +0.00, β IS -0.02, β OOS +0.07; IS -0.16%/hf, OOS +1.07%/hf; yıllar 2022:-0.97 2023:-0.61 2024:+0.94 2025:+0.82 2026:+1.37
+  Bileşik kalabalık: IS -0.05%/hf, OOS +0.91%/hf
+
+3) Likidasyon (mum uçları; yalnız ağırlığı sıfır olmayan coinler). Mark price verisi kullanılmadı: son işlem fiyatı fitilleri mark fiyattan daha uçtur → muhafazakâr.
+  tek coinin hafta içi en büyük ters hareketi: medyan %20, %95 %48, en kötü %151
+  izole 1×: eşik %100 → aşan hafta %1.6
+  izole 2×: eşik %50 → aşan hafta %4.9
+  izole 3×: eşik %33 → aşan hafta %18.7
+  izole 5×: eşik %20 → aşan hafta %51.6
+  çapraz teminat, portföy ölçeği k (brüt nominal 2k×; her saatte her pozisyon kendi aleyhine uçta, haftalık yeniden teminat):
+    k=1: likidasyon haftası 0/246; en kötü hafta içi uç kayıp %37
+    k=1.5: likidasyon haftası 0/246; en kötü hafta içi uç kayıp %56
+    k=2: likidasyon haftası 0/246; en kötü hafta içi uç kayıp %74
+    k=3: likidasyon haftası 2/246; en kötü hafta içi uç kayıp %111
+  düşüş (1×): haftalık kapanış %-69, saatlik kapanış %-72, saatlik uç (muhafazakâr) %-74
+
+4) Trend seçicisi (4 trend, 1b portföy MTM) ile fonlama kesiti, ortak haftalar 177 (2023-07 – 2026-11)
+  korelasyon +0.10; trend ρ(piyasa) -0.15, fonlama ρ(piyasa) -0.31
+  BTC'nin en kötü %10 haftaları: trend +6.53%, fonlama +3.81% | en iyi %10: trend +2.49%, fonlama -2.07%
+  trend: yıllık %+29.6, oynaklık %33, Sharpe 0.94, max düşüş %-26, son 2.42× | trend düşüşü: haftalık %-25, saatlik MTM %-34
+  fonlama kesiti: yıllık %+9.2, oynaklık %39, Sharpe 0.43, max düşüş %-62, son 1.35×
+  50/50 (haftalık yeniden dengeleme): yıllık %+22.5, oynaklık %27, Sharpe 0.89, max düşüş %-40, son 1.99×
+  fonlama 2025–26: yıllık %+73.8, oynaklık %35, Sharpe 1.74, max düşüş %-18, son 2.83× | trend 2025–26: yıllık %+34.3, oynaklık %37, Sharpe 0.96, max düşüş %-25, son 1.74×
+
+5) Kaldıraç (haftalık getiriyi L ile çarpma yaklaşımı; trend için risk/işlem = L × %1, nominal tavanı L × 3×). 2 yıllık yolda %50 kayıp olasılığı blok bootstrap (8 hafta)
+  trend: tam Kelly ≈ 2.8×, yarım ≈ 1.4× | 1×: yıllık %+30, düşüş %-26, P(%50 kayıp, 2 yıl) %0 | 2×: yıllık %+53, düşüş %-48, P(%50 kayıp, 2 yıl) %7 | 3×: yıllık %+67, düşüş %-65, P(%50 kayıp, 2 yıl) %25 | 5×: yıllık %+59, düşüş %-87, P(%50 kayıp, 2 yıl) %54
+  fonlama (tüm dönem): tam Kelly ≈ 0.7×, yarım ≈ 0.3× | 1×: yıllık %+2, düşüş %-69, P(%50 kayıp, 2 yıl) %20 | 2×: yıllık %-12, düşüş %-94, P(%50 kayıp, 2 yıl) %54 | 3×: yıllık %-49, düşüş %-100, P(%50 kayıp, 2 yıl) %72 | 5×: yıllık %-84, düşüş %-100, P(%50 kayıp, 2 yıl) %89
+  fonlama (yalnız 2025–26): tam Kelly ≈ 4.9×, yarım ≈ 2.5× | 1×: yıllık %+74, düşüş %-18, P(%50 kayıp, 2 yıl) %0 | 2×: yıllık %+170, düşüş %-34, P(%50 kayıp, 2 yıl) %1 | 3×: yıllık %+277, düşüş %-47, P(%50 kayıp, 2 yıl) %8 | 5×: yıllık %+442, düşüş %-71, P(%50 kayıp, 2 yıl) %33
+  50/50: tam Kelly ≈ 3.3×, yarım ≈ 1.7× | 1×: yıllık %+22, düşüş %-40, P(%50 kayıp, 2 yıl) %2 | 2×: yıllık %+40, düşüş %-66, P(%50 kayıp, 2 yıl) %20 | 3×: yıllık %+48, düşüş %-83, P(%50 kayıp, 2 yıl) %36 | 5×: yıllık %+19, düşüş %-98, P(%50 kayıp, 2 yıl) %58
+  oynaklık hedefi %20, üst 5.0× — trend: yıllık %+37.0, oynaklık %30, Sharpe 1.19, max düşüş %-20, son 2.92×; ort. kaldıraç 0.83×, kaldıraç>1.4 olan hafta %6
+  oynaklık hedefi %20, üst 1.4× — trend: yıllık %+34.2, oynaklık %29, Sharpe 1.15, max düşüş %-19, son 2.73×; ort. kaldıraç 0.79×, kaldıraç>1.4 olan hafta %0
+  oynaklık hedefi %20, üst 1.0× — trend: yıllık %+31.7, oynaklık %28, Sharpe 1.13, max düşüş %-17, son 2.55×; ort. kaldıraç 0.74×, kaldıraç>1.4 olan hafta %0
+  oynaklık hedefi %20, üst 5.0× — fonlama: yıllık %-6.1, oynaklık %27, Sharpe -0.10, max düşüş %-69, son 0.74×; ort. kaldıraç 0.71×, kaldıraç>1.4 olan hafta %4
+  oynaklık hedefi %20, üst 1.4× — fonlama: yıllık %-2.7, oynaklık %26, Sharpe 0.03, max düşüş %-63, son 0.88×; ort. kaldıraç 0.68×, kaldıraç>1.4 olan hafta %0
+  oynaklık hedefi %20, üst 1.0× — fonlama: yıllık %-0.3, oynaklık %25, Sharpe 0.12, max düşüş %-59, son 0.99×; ort. kaldıraç 0.66×, kaldıraç>1.4 olan hafta %0
+  oynaklık hedefi %20, üst 5.0× — 50/50: yıllık %+19.8, oynaklık %25, Sharpe 0.84, max düşüş %-36, son 1.85×; ort. kaldıraç 0.93×, kaldıraç>1.4 olan hafta %5
+  oynaklık hedefi %20, üst 1.4× — 50/50: yıllık %+20.2, oynaklık %25, Sharpe 0.85, max düşüş %-36, son 1.87×; ort. kaldıraç 0.92×, kaldıraç>1.4 olan hafta %0
+  oynaklık hedefi %20, üst 1.0× — 50/50: yıllık %+17.9, oynaklık %23, Sharpe 0.82, max düşüş %-36, son 1.75×; ort. kaldıraç 0.86×, kaldıraç>1.4 olan hafta %0
+  TANI (trend, üst 5×): kaldıraç–sonraki |getiri| korelasyonu +0.04; kaldıraç>1.4 haftalarda getiri ort %+1.30, std %3.12 (diğer haftalar ort %+0.55, std %4.67); tahmini (8 hf) oynaklık ort %30, gerçekleşen %33; tahmin/gerçekleşen (sonraki 8 hf) oran medyanı 1.09
+
+6) Ekonomik değer (tarihsel; yarı/tam örneklem içi, doğrulanmış DEĞİL). Medyan 1 yıllık sonuç, %10 kötü senaryo (blok bootstrap 52 hafta)
+  trend 1×: 1 yıl medyan %+30 (1.000 $ → 1,297 $; 10.000 $ → 12,967 $), %10 kötü %-9, zarar olasılığı %18
+  fonlama 1× (tüm dönem): 1 yıl medyan %+6 (1.000 $ → 1,064 $; 10.000 $ → 10,644 $), %10 kötü %-45, zarar olasılığı %44
+  fonlama 1× (2025–26): 1 yıl medyan %+73 (1.000 $ → 1,726 $; 10.000 $ → 17,263 $), %10 kötü %+15, zarar olasılığı %4
+  50/50 1×: 1 yıl medyan %+24 (1.000 $ → 1,243 $; 10.000 $ → 12,432 $), %10 kötü %-19, zarar olasılığı %24
+  50/50 2×: 1 yıl medyan %+45 (1.000 $ → 1,451 $; 10.000 $ → 14,506 $), %10 kötü %-39, zarar olasılığı %28

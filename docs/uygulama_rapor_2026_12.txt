@@ -1,0 +1,21 @@
+K-BOYUT-1 ek (keşif): UYGULANABİLİR ÇIKIŞ. Orijinal trend çıkışı her 4 s mumda 3×ATR(o anki) chandelier stop günceller → elle uygulanamaz.
+Varyant: girişte borsaya verilebilen emirler — STOP_MARKET (2×ATR, değişmez) + TRAILING_STOP_MARKET (geri çekilme oranı = 3×ATR_giriş/E,
+%0,1–%10 aralığına kırpılır; borsa sınırı). Tepe fiyattan oran kadar geri çekilince çıkar. Sinyaller, rejim modeli, maliyetler, portföy aynı.
+Ayrıca orijinal çıkışla aynı motor. Çıktı: /tmp/uygulama/rapor.txt
+
+orijinal (ATR chandelier, 4 s güncelleme): sinyal 20,477
+  sabit 1×, maliyet ×1.0: 2,359 $ (yıllık %+28.5), düşüş %-34, işlem 1,267, isabet %37, ort. süre 56 s; yıllar 2023:-16% 2024:+65% 2025:-11% 2026:+91%
+  sabit 1×, maliyet ×1.5: 1,676 $ (yıllık %+16.3), düşüş %-36, işlem 1,257, isabet %36, ort. süre 56 s; yıllar 2023:-22% 2024:+51% 2025:-15% 2026:+67%
+  sabit 1×, maliyet ×2.0: 1,157 $ (yıllık %+4.4), düşüş %-43, işlem 1,255, isabet %36, ort. süre 56 s; yıllar 2023:-27% 2024:+40% 2025:-24% 2026:+47%
+  oynaklık %30 üst 1.4×, maliyet ×1.0: 2,847 $ (yıllık %+35.8), düşüş %-31, işlem 1,299, isabet %37, ort. süre 56 s; yıllar 2023:-16% 2024:+62% 2025:-3% 2026:+116%
+  oynaklık %30 üst 1.4×, maliyet ×1.5: 1,919 $ (yıllık %+21.0), düşüş %-36, işlem 1,295, isabet %36, ort. süre 56 s; yıllar 2023:-19% 2024:+40% 2025:-13% 2026:+93%
+  oynaklık %30 üst 1.4×, maliyet ×2.0: 1,488 $ (yıllık %+12.3), düşüş %-38, işlem 1,294, isabet %35, ort. süre 56 s; yıllar 2023:-23% 2024:+45% 2025:-22% 2026:+70%
+  sinyal düzeyi ort R +0.093, ort net %+0.333
+uygulanabilir (borsa trailing stop, girişte sabit oran): sinyal 21,792
+  sabit 1×, maliyet ×1.0: 1,707 $ (yıllık %+16.9), düşüş %-42, işlem 1,202, isabet %36, ort. süre 52 s; yıllar 2023:-6% 2024:+56% 2025:-22% 2026:+49%
+  sabit 1×, maliyet ×1.5: 1,075 $ (yıllık %+2.1), düşüş %-47, işlem 1,190, isabet %35, ort. süre 52 s; yıllar 2023:-14% 2024:+42% 2025:-31% 2026:+27%
+  sabit 1×, maliyet ×2.0: 698 $ (yıllık %-10.0), düşüş %-51, işlem 1,182, isabet %34, ort. süre 52 s; yıllar 2023:-26% 2024:+30% 2025:-36% 2026:+13%
+  oynaklık %30 üst 1.4×, maliyet ×1.0: 2,073 $ (yıllık %+23.8), düşüş %-30, işlem 1,211, isabet %37, ort. süre 52 s; yıllar 2023:-7% 2024:+75% 2025:+4% 2026:+23%
+  oynaklık %30 üst 1.4×, maliyet ×1.5: 1,608 $ (yıllık %+14.9), düşüş %-32, işlem 1,204, isabet %36, ort. süre 54 s; yıllar 2023:-13% 2024:+59% 2025:-6% 2026:+23%
+  oynaklık %30 üst 1.4×, maliyet ×2.0: 1,134 $ (yıllık %+3.7), düşüş %-40, işlem 1,197, isabet %36, ort. süre 56 s; yıllar 2023:-17% 2024:+49% 2025:-15% 2026:+7%
+  sinyal düzeyi ort R +0.076, ort net %+0.333

@@ -1,0 +1,40 @@
+K-OPSİYON-0 kapı testi (ön kayıt: docs/on_kayit_kesit_2026_12.md §K-OPSİYON-0). Kısa 30 g ATM straddle, IV = DVOL (ve DVOL−2 puan:
+DVOL varyans-swap benzeri olduğundan ATM IV'den genelde yüksektir), Black-Scholes delta ile günlük hedge, vadeye kadar tutulur.
+Getiri: dayanak nominalinin %'si. Maliyet: giriş makası 1,5 vol puanı × vega, Deribit opsiyon ücreti %0,03×S (fiyatın %12,5'i tavanı) ×2 bacak,
+uzlaşma %0,015×S×2, hedge %0,05 × |Δdelta| × S. Çıktı: /tmp/opsiyon0/rapor.txt
+
+BTC, IV = DVOL: gün 1697, çakışmasız ay 57
+  VRP (IV − sonraki RV) ort +6.4 puan, medyan +7.1; RV > IV olan gün %28
+  kısa straddle delta-hedge: prim ort %12.2 S, brüt ort %+1.97 S/ay, maliyet %0.62, net ort %+1.35, medyan %+1.31; aylık (çakışmasız) Sharpe 1.10, en kötü ay %-16.0 S, en kötü %1 %-6.7
+    yarı 1 (2022-03–2024-06): net ort %+2.01 S/ay, VRP +10.2 puan, kayıplı gün %32
+    yarı 2 (2024-07–): net ort %+0.69 S/ay, VRP +2.7 puan, kayıplı gün %38
+  yıllar: 2022:+3.60 2023:+0.86 2024:+1.27 2025:+0.93 2026:+0.34
+  son 7 g DVOL değişimi çeyreklerine göre net (long opsiyon için RV>IV tahmini?): Ç1:+1.46 Ç2:+0.94 Ç3:+0.96 Ç4:+2.04
+  KAPI: GEÇTİ
+
+BTC, IV = DVOL − 2 puan: gün 1697, çakışmasız ay 57
+  VRP (IV − sonraki RV) ort +4.4 puan, medyan +5.1; RV > IV olan gün %32
+  kısa straddle delta-hedge: prim ort %11.8 S, brüt ort %+1.53 S/ay, maliyet %0.62, net ort %+0.91, medyan %+0.84; aylık (çakışmasız) Sharpe 0.70, en kötü ay %-16.7 S, en kötü %1 %-7.2
+    yarı 1 (2022-03–2024-06): net ort %+1.58 S/ay, VRP +8.2 puan, kayıplı gün %36
+    yarı 2 (2024-07–): net ort %+0.23 S/ay, VRP +0.7 puan, kayıplı gün %42
+  yıllar: 2022:+3.19 2023:+0.42 2024:+0.82 2025:+0.45 2026:-0.09
+  son 7 g DVOL değişimi çeyreklerine göre net (long opsiyon için RV>IV tahmini?): Ç1:+1.02 Ç2:+0.51 Ç3:+0.52 Ç4:+1.58
+  KAPI: GEÇTİ
+
+ETH, IV = DVOL: gün 1697, çakışmasız ay 57
+  VRP (IV − sonraki RV) ort +4.3 puan, medyan +5.1; RV > IV olan gün %35
+  kısa straddle delta-hedge: prim ort %15.3 S, brüt ort %+1.25 S/ay, maliyet %0.62, net ort %+0.63, medyan %+0.65; aylık (çakışmasız) Sharpe 0.27, en kötü ay %-19.0 S, en kötü %1 %-12.1
+    yarı 1 (2022-03–2024-06): net ort %+1.31 S/ay, VRP +8.1 puan, kayıplı gün %38
+    yarı 2 (2024-07–): net ort %-0.05 S/ay, VRP +0.5 puan, kayıplı gün %48
+  yıllar: 2022:+2.49 2023:+1.02 2024:+0.08 2025:-0.57 2026:+0.44
+  son 7 g DVOL değişimi çeyreklerine göre net (long opsiyon için RV>IV tahmini?): Ç1:+0.85 Ç2:+0.21 Ç3:-0.07 Ç4:+1.51
+  KAPI: GEÇMEDİ
+
+ETH, IV = DVOL − 2 puan: gün 1697, çakışmasız ay 57
+  VRP (IV − sonraki RV) ort +2.3 puan, medyan +3.1; RV > IV olan gün %40
+  kısa straddle delta-hedge: prim ort %14.9 S, brüt ort %+0.81 S/ay, maliyet %0.62, net ort %+0.19, medyan %+0.23; aylık (çakışmasız) Sharpe -0.07, en kötü ay %-19.5 S, en kötü %1 %-12.8
+    yarı 1 (2022-03–2024-06): net ort %+0.86 S/ay, VRP +6.1 puan, kayıplı gün %43
+    yarı 2 (2024-07–): net ort %-0.48 S/ay, VRP -1.5 puan, kayıplı gün %52
+  yıllar: 2022:+2.10 2023:+0.52 2024:-0.37 2025:-1.00 2026:+0.03
+  son 7 g DVOL değişimi çeyreklerine göre net (long opsiyon için RV>IV tahmini?): Ç1:+0.41 Ç2:-0.21 Ç3:-0.50 Ç4:+1.04
+  KAPI: GEÇMEDİ
