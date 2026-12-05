@@ -200,3 +200,9 @@ B) Skor büyüklüğü – gerçekleşen R (walk-forward tahminleri, örneklem d
   öncelik rastgele (100 tekrar, kapanış özkaynağı): medyan 1,499 $ [%5 993 – %95 2,086]
 
 Mutabakat: kapanış özkaynağı (tüm işlemler kapandıktan sonra, son çıkış 2026-12-02) 1,745.93 $ = 1.000 + Σ nominal×net (+745.93). MTM serisinin 30 Kasım 23:00 değeri 1,754.26 $ = 1.000 + o ana kadar kapanan 2334 işlem (+711.96) + açık 2 pozisyonun değerlemesi (+42.30). Açık pozisyonların sonradan gerçekleşen katkısı +33.97 $. Fark = açık pozisyonların 30 Kasım değerlemesi − sonradan gerçekleşen değerleri.```
+
+## K-CAPRAZ-1 — BtcTurk ↔ Binance aynı TRY paritesi (v1.1, eleştiri kritik 1 düzeltildikten sonra; ayrıntı docs/capraz_ozet_v1_1.txt)
+- BTCTRY (BtcTurk 1 dk kapsamı yeterli 12 ay): her eşikte negatif (net −%0,21 … −%0,38/işlem, 4 taker bacak %0,60 sonrası).
+- USDTTRY: |sapma| ≥ %0,8 olduğunda orta fiyatla +%0,21/işlem (38 olay, 25 gün, 13/14 ay pozitif), ≥ %1,2'de +%0,52 (13 olay). Ama dakikanın kötü
+  ucunda doldurulunca negatif (−%0,15 / −%0,04), olay günü ön kayıtlı 30'un altında; kapasite yılda ~5–8 bin TL. **Aday yok.**
+- v1.0 kodundaki işaret hatası USDTTRY e %0,8 kötümser değerini +%0,07 gösteriyordu; düzeltilmiş değer −%0,15.

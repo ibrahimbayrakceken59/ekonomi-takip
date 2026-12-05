@@ -1,0 +1,17 @@
+K-CAPRAZ-1 v1.1 (yerel yeniden hesap) 2026-12-05T12:01Z
+BTCTRY: BtcTurk 1 dk kapsamı ≥%80 olan ay 12/30
+## BTCTRY: ortak işlemli dakika 442053; d ort -0.00036 medyan -0.00030; |z| p50 0.00078 p99 0.00384 p999 0.00710
+e 0.006: olay 222, gün 120, net ort -0.00382 medyan -0.00427 pozitif 0.095, gün-t -21.57; net_dusuk ort -0.00132; kötümser ort -0.00933; tek yön üst sınır ort 0.00070; süre medyan 9 dk; BtcTurk pahalı payı 0.51; kapasite-ağırlıklı TRY toplam -21,400 (yıllık -8,580); pozitif ay 0/12; ADAY False
+   aylar: 2024-01 -0.0043, 2024-02 -0.0038, 2024-03 -0.0036, 2024-04 -0.0050, 2024-05 -0.0033, 2024-07 -0.0051, 2024-08 -0.0035, 2024-11 -0.0029, 2024-12 -0.0040, 2025-01 -0.0039, 2025-03 -0.0038, 2025-05 -0.0042
+e 0.008: olay 99, gün 68, net ort -0.00294 medyan -0.00384 pozitif 0.253, gün-t -7.81; net_dusuk ort -0.00044; kötümser ort -0.01005; tek yön üst sınır ort 0.00162; süre medyan 12 dk; BtcTurk pahalı payı 0.53; kapasite-ağırlıklı TRY toplam -8,012 (yıllık -3,212); pozitif ay 1/12; ADAY False
+   aylar: 2024-01 -0.0050, 2024-02 -0.0009, 2024-03 -0.0030, 2024-04 -0.0081, 2024-05 +0.0016, 2024-07 -0.0047, 2024-08 -0.0025, 2024-11 -0.0021, 2024-12 -0.0020, 2025-01 -0.0023, 2025-03 -0.0034, 2025-05 -0.0032
+e 0.012: olay 34, gün 28, net ort -0.00205 medyan -0.00454 pozitif 0.294, gün-t -2.49; net_dusuk ort 0.00045; kötümser ort -0.00902; tek yön üst sınır ort 0.00268; süre medyan 6 dk; BtcTurk pahalı payı 0.47; kapasite-ağırlıklı TRY toplam -630 (yıllık -252); pozitif ay 3/10; ADAY False
+   aylar: 2024-01 +0.0043, 2024-02 -0.0043, 2024-03 +0.0022, 2024-04 -0.0058, 2024-05 +0.0009, 2024-07 -0.0056, 2024-08 -0.0020, 2024-11 -0.0004, 2024-12 -0.0039, 2025-03 -0.0015
+USDTTRY: BtcTurk 1 dk kapsamı ≥%80 olan ay 30/30
+## USDTTRY: ortak işlemli dakika 1260168; d ort -0.00013 medyan -0.00003; |z| p50 0.00045 p99 0.00275 p999 0.00568
+e 0.006: olay 86, gün 52, net ort -0.00068 medyan -0.00063 pozitif 0.349, gün-t -3.22; net_dusuk ort 0.00182; kötümser ort -0.00384; tek yön üst sınır ort 0.00337; süre medyan 16 dk; BtcTurk pahalı payı 0.47; kapasite-ağırlıklı TRY toplam 1,261 (yıllık 506); pozitif ay 5/24; ADAY False
+   aylar: 2024-01 +0.0000, 2024-03 +0.0004, 2024-04 -0.0005, 2024-05 +0.0022, 2024-06 -0.0013, 2024-07 -0.0025, 2024-08 +0.0008, 2024-09 -0.0047, 2024-10 -0.0026, 2024-11 -0.0011, 2024-12 -0.0011, 2025-01 -0.0001, 2025-02 -0.0003, 2025-03 -0.0010, 2025-04 -0.0004, 2025-05 -0.0023, 2025-07 -0.0014, 2025-08 +0.0003, 2025-09 -0.0008, 2025-10 -0.0035, 2025-11 -0.0014, 2025-12 -0.0012, 2026-03 -0.0060, 2026-04 -0.0018
+e 0.008: olay 38, gün 25, net ort 0.00212 medyan 0.00269 pozitif 0.868, gün-t 4.23; net_dusuk ort 0.00462; kötümser ort -0.00148; tek yön üst sınır ort 0.00613; süre medyan 14 dk; BtcTurk pahalı payı 0.55; kapasite-ağırlıklı TRY toplam 20,953 (yıllık 8,401); pozitif ay 13/14; ADAY False
+   aylar: 2024-01 +0.0033, 2024-03 +0.0055, 2024-05 +0.0021, 2024-06 +0.0018, 2024-08 +0.0024, 2024-10 -0.0050, 2024-11 +0.0006, 2024-12 +0.0019, 2025-01 +0.0016, 2025-02 +0.0026, 2025-03 +0.0021, 2025-04 +0.0028, 2025-07 +0.0028, 2026-04 +0.0048
+e 0.012: olay 13, gün 11, net ort 0.00520 medyan 0.00559 pozitif 0.923, gün-t 6.73; net_dusuk ort 0.00770; kötümser ort -0.00042; tek yön üst sınır ort 0.00923; süre medyan 17 dk; BtcTurk pahalı payı 0.38; kapasite-ağırlıklı TRY toplam 13,602 (yıllık 5,454); pozitif ay 10/10; ADAY False
+   aylar: 2024-01 +0.0047, 2024-03 +0.0080, 2024-08 +0.0060, 2024-11 +0.0066, 2025-01 +0.0058, 2025-02 +0.0069, 2025-03 +0.0008, 2025-04 +0.0047, 2025-07 +0.0056, 2026-04 +0.0048

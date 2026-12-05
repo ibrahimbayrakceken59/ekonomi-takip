@@ -162,7 +162,11 @@ if os.environ.get("CAPRAZ_YEREL"):  # v1.1: veri çekmeden daldaki mumlarla yeni
     YK = os.environ["CAPRAZ_YEREL"]; ozet = [f"K-CAPRAZ-1 v1.1 (yerel yeniden hesap) {dt.datetime.utcnow():%FT%H:%MZ}"]
     for s_ in SEMBOLLER:
         B = pd.read_parquet(f"{YK}/mum_btcturk_{s_}.parquet"); N = pd.read_parquet(f"{YK}/mum_binance_{s_}.parquet")
-        ozet += analiz(s_, B, N)
+        ayb = pd.to_datetime(B.index, unit="s").strftime("%Y-%m").value_counts()
+        tam = (ayb >= 0.8 * 43200).reindex(AYLAR, fill_value=False)  # ön kayıt: kapsamı ≥ %80 olan aylar (v1.0 ile aynı kural)
+        ozet.append(f"{s_}: BtcTurk 1 dk kapsamı ≥%80 olan ay {int(tam.sum())}/{len(AYLAR)}")
+        keep = pd.to_datetime(B.index, unit="s").strftime("%Y-%m").isin(tam[tam].index)
+        ozet += analiz(s_, B[keep], N)
     open(f"{O}/ozet_v1_1.txt", "w").write("\n".join(ozet)); print("\n".join(ozet)); raise SystemExit
 ozet = [f"K-CAPRAZ-1 {dt.datetime.utcnow():%FT%H:%MZ}; keşif {BAS} – {SON}; C birincil {C_BIRINCIL}, düşük {C_DUSUK}"]
 for s in SEMBOLLER:
