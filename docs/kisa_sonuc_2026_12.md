@@ -288,3 +288,21 @@ Rapor: `docs/opsiyon0_rapor_2026_12.txt`. Kısa ATM straddle, günlük delta hed
 - ETH: yarı 2 negatif, GEÇMEDİ. Long opsiyon: son 7 gün DVOL artışı sonrasında kısa straddle en iyi → RV > IV öngörüsü yok.
 - Değerlendirme: prim daralıyor. Asgari kontrat 0,1 BTC (~4.200 $ dayanak) ve −%16'lık kuyruk ayı nedeniyle 1.000 $ için uygun değil. Gerçek
   fiyatlı işlem-düzeyi çalışma yalnız 10.000 $ ölçeğinde ve sınırlı riskli yapılarla (kanat alımı) anlamlı. Öncelik: trend pilotundan sonra.
+
+## K-BOYUT-1 v1.1 (5 Ara 2026, GPT incelemesi) — düzeltilmiş muhasebe
+- Çıkış saatinde çift sayım: gerçekleşmemiş getiri çıkış saatinden önce biter, gerçekleşen çıkış saatinden başlar. Dondurulmuş 1b motorunda (ileri testler)
+  bu hata MTM düşüşünü etkiliyor; motor DEĞİŞTİRİLMEDİ, etkisi ölçüldü: sabit 1× aynı işlemlerle düşüş −%34 → −%28,8.
+- Likidasyon: sembol MMR (BTC %0,4, ETH %0,5, diğer %1,5 muhafazakâr), çapraz: fitil özkaynağı ≤ Σ nominal × MMR; izole: Binance formülü
+  LP = E(1 ∓ 1/L)/(1 ∓ MMR). Sonuç: çapraz 3×'e kadar likidasyon yok; izole 3×/5× 0, 10× %1,3, 20× %26 işlem.
+- **MTM özkaynakla boyutlandırma sonucu büyük ölçüde değiştirdi:** sabit 1× 2.359 $ → 1.550 $ (düşüş −%45); 1,4× 1.923 $; 2× 1.700 $;
+  oynaklık %30 üst 1,4× 3.474 $ (−%31). Başlangıç tarihi 0–28 gün kaydırılınca da (gerçekleşen 2.359–2.559 $, MTM 1.550–1.695 $) fark sürüyor.
+  Neden: sınırlı risk bütçesine hangi işlemlerin girdiği. Ortak 922 işlem ort +0,066 R; yalnız gerçekleşen-boyutta alınan 345 işlem +0,141 R,
+  yalnız MTM-boyutta alınan 427 işlem +0,011 R. Yani portföy sonucu işlem seçim yoluna çok duyarlı; tek bir backtest rakamı (2.359 $) olduğundan kesin görünüyordu.
+  Her iki kural da uygulanabilir (cüzdan bakiyesi / marj bakiyesi). Ön kayıtlı 1b kuralı cüzdan bakiyesidir; sanal aşama onu kullanır.
+- İşlem düzeyi: alınan işlemlerin ort net R'si +0,05 (MTM) / +0,09 (cüzdan), sd 1,6 R, maliyet 0,065 R/işlem. Avantaj küçük, gürültü büyük.
+
+## E-SANAL-1 başlatıldı (5 Ara 2026)
+Ön kayıt `docs/on_kayit_sanal_2026_12.md`. Motor `scripts/sanal_islem.py` + `src/sanal/motor.py` (birim testler: sim_tek ve v3 isaret ile birebir),
+değerlendirme `scripts/sanal_degerlendir.py`, iş akışı `sanal_islem.yml` (v3 bitince), veri dalı `sanal-islem-veri`.
+Uçtan uca test (geçici klasör): giriş (OKX defter yürüyüşü, Binance miktar adımı), 1 dk stop tarama, çıkış dolumu, OKX fonlaması, Binance perp arşivi eşliği çalıştı.
+Kanıt notu: 100 işlemde standart hata ≈ 0,17 R → küçük avantaj kanıtlanamaz; karar kuralı zarar testi + şüpheci önselle sonsal olasılık.
