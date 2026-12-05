@@ -1,0 +1,22 @@
+A: 24 vadeli sözleşme
+B: 1580 satır
+C BTC: fonlama 829, mum 6769
+C ETH: fonlama 829, mum 6769
+C BNB: fonlama 829, mum 6769
+C SOL: fonlama 829, mum 6769
+C XRP: fonlama 829, mum 6769
+C DOGE: fonlama 829, mum 6769
+C ADA: fonlama 829, mum 6769
+C AVAX: fonlama 829, mum 6769
+C LINK: fonlama 829, mum 6769
+C LTC: fonlama 829, mum 6769
+C DOT: fonlama 829, mum 6769
+C TRX: fonlama 829, mum 6769
+C BCH: fonlama 829, mum 6769
+C NEAR: fonlama 829, mum 6769
+C APT: fonlama 829, mum 6769
+C ARB: fonlama 829, mum 6769
+C OP: fonlama 829, mum 6769
+C SUI: fonlama 829, mum 6769
+C FIL: fonlama 829, mum 6769
+C ATOM: fonlama 829, mum 6769
