@@ -115,3 +115,40 @@ yalnız BTC | stop %4, kâr al %8: 282 işlem (2022-01→2026-06), long 143/shor
   isabet %30; 24 saat sonra düşüş sürdü %19, fiyat girişin üstüne döndü %59.
 - Kaçırmanın nedeni: (1) sistemde canlı kripto sinyal hattı yok; (2) asıl neden, bu olayı yakalayan kuralların zaman içinde
   maliyet sonrası pozitif beklentisi gösterilemiyor. Canlı izleme olsaydı bu olay kazanılırdı, benzer 50+ olayda geri verilirdi.
+
+## K-REJİM-1 ve 1b — koşula göre sinyal seçimi (ayrıntı: docs/olay_2026_12_03.md, ön kayıt docs/on_kayit_trend_2026_12.md)
+```
+K-REJİM-1b: bağımsız sinyal sayısı (2023-07 – 2026-11, tahminli) 150,614; adaylara göre: TEPKI-24s 101,677, PB-4s-A-TR 24,405, D20-4s-A-TR 13,554, D55-4s-A-TR 7,111, EMAX-4s-A-TR 3,867
+Tepki adayı gerçek stopla: R < −1 oranı %3.1, en kötü R -1.32 (boşluk + maliyet)
+
+Sinyal düzeyi (her sinyal bağımsız; portföy kısıtı yok): tümü / seçilen / atlanan ortalama R
+  D20-4s-A-TR: n 13,554, seçilen %40 | -0.001 / +0.106 / -0.073
+  D55-4s-A-TR: n 7,111, seçilen %36 | -0.043 / +0.063 / -0.102
+  EMAX-4s-A-TR: n 3,867, seçilen %51 | +0.033 / +0.120 / -0.058
+  PB-4s-A-TR: n 24,405, seçilen %43 | +0.010 / +0.089 / -0.049
+  TEPKI-24s: n 101,677, seçilen %32 | -0.048 / +0.028 / -0.084
+  hepsi: -0.032 / +0.053 / -0.078
+
+Portföy 1b (sembol başına tek pozisyon, toplam risk ≤ %5, yön riski ≤ %3, nominal ≤ 3×; MTM):
+  filtresiz: alınan işlem 2,631, 1.000 $ → 623 $ (yıllık %-12.9), MTM max düşüş %-56, alınan işlem ort net %-0.152
+    sinyal 150,614 → alındı 2,631, sembolde açık pozisyon 35,001, toplam risk %5 96,817, yön riski %3 16,165, nominal 3× 0
+  seçilen: alınan işlem 2,336, 1.000 $ → 1,754 $ (yıllık %+17.9), MTM max düşüş %-39, alınan işlem ort net %+0.099
+    sinyal 53,289 → alındı 2,336, sembolde açık pozisyon 14,257, toplam risk %5 17,250, yön riski %3 19,446, nominal 3× 0
+  seçilen portföyde alınan işlemler: isabet %46, ort net %+0.099, long 1048 / short 1288; strateji dağılımı: TEPKI-24s 1209, PB-4s-A-TR 692, D20-4s-A-TR 276, EMAX-4s-A-TR 150, D55-4s-A-TR 9
+  seçilen yıllık getiri: 2023: %-14.5 2024: %+67.2 2025: %-15.1 2026: %+44.5
+  aylık: pozitif ay 22/41, medyan %+2.5, en kötü %-10.9, en iyi %+26.5
+  filtresiz yıllık: 2023: %-29.5 2024: %+4.5 2025: %-36.1 2026: %+32.4; pozitif ay 17/41
+  10 alınan işlem pencereleri (2,327): medyan 999 $, %5 952, %95 1,071, zarar olasılığı %51
+  100 alınan işlem pencereleri (2,237): medyan 1,030 $, %5 865, %95 1,230, zarar olasılığı %41
+  1000 alınan işlem pencereleri (1,337): medyan 1,305 $, %5 985, %95 1,788, zarar olasılığı %7
+  maliyet ×0.5: seçilen 3,502 $ (düşüş %-30) | filtresiz 1,258 $
+  maliyet ×1.5: seçilen 1,143 $ (düşüş %-42) | filtresiz 368 $
+  maliyet ×2.0: seçilen 714 $ (düşüş %-48) | filtresiz 264 $
+
+Karşılaştırmalar (aynı portföy kuralı):
+  (a) rastgele aynı sayı (200 tekrar): sinyal ort R -0.036 (seçici +0.053); portföy son sermaye medyan 565 $ [%5 333 – %95 929]; seçici 1,746 $ → rastgelelerin %0.0'i seçiciye eşit/üstün
+  (b) oynaklık yüzdeliği < 0,5: sinyal 65,638, ort R -0.030; portföy 953 $ (düşüş %-40)
+  (c) seçicinin saatlik net yön maruziyeti × 20 coin eşit ağırlıklı endeks: 1,320 $ (düşüş %-32); ortalama net maruziyet -0.03×, ortalama brüt 0.39×
+  (d) filtresiz: 623 $
+
+Dondurma etkisi (2025-01 – 2026-11): aylık yeniden eğitim seçilen R +0.096 (n 25,623) | 2024 sonunda dondurulmuş seçilen R +0.088 (n 25,768) | tümü -0.036; iki modelin karar uyumu %93```
