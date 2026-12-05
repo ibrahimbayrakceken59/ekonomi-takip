@@ -1,0 +1,56 @@
+$ scripts/sanal_islem.py
+E-SANAL-1 s1.1 P1: yeni 2, alınan 2, açık 0, kapanan 0, cüzdan 1,000.00, MTM 1,000.00, veri sorunu 0, fiyat eksik 0
+E-SANAL-1 s1.1 P2-OYN30: yeni 2, alınan 2, açık 0, kapanan 0, cüzdan 1,000.00, MTM 1,000.00, veri sorunu 0, fiyat eksik 0
+testnet aynası kapalı; olay 0
+
+
+
+GİRİŞ SONUCU:
+  sembol durum   neden     giris  giris_orta  giris_etki_bp          stop  stop_pct   nominal  miktar      atr_okx
+0    BTC  acik  alindi  43154.90   43154.850       0.011586  38321.639115  0.111998   86.3097   0.002  2416.630442
+1    ETH  acik  alindi   1324.49    1324.495       0.037750   1448.358003  0.093521  105.9596   0.080    61.934001
+
+P2 GİRİŞ:
+  sembol durum   neden         k   sigma    sigma_kaynak    nominal      risk
+0    BTC  acik  alindi  0.806885  0.3718  tohum_backtest  69.047760  7.733217
+1    ETH  acik  alindi  0.806885  0.3718  tohum_backtest  86.092175  8.051420
+
+$ scripts/sanal_islem.py
+E-SANAL-1 s1.1 P1: yeni 0, alınan 0, açık 2, kapanan 2, cüzdan 994.51, MTM 994.63, veri sorunu 0, fiyat eksik 0
+E-SANAL-1 s1.1 P2-OYN30: yeni 0, alınan 0, açık 2, kapanan 0, cüzdan 1,000.00, MTM 1,000.07, veri sorunu 0, fiyat eksik 0
+testnet aynası kapalı; olay 0
+
+
+
+YÖNETİM/ÇIKIŞ SONUCU:
+  sembol    durum     giris          stop        uc  cikis_temel         cikis cikis_tip  cikis_etki_bp cikis_maliyet_kaynak         R  R_kotumser fon_durum       pnl  cuzdan_sonra  maliyet_usd    stop_son veri
+0    BTC     acik  43154.90  38321.639115  43154.90          NaN           NaN       NaN            NaN                  NaN       NaN         NaN       NaN       NaN           NaN          NaN         NaN  NaN
+1    ETH     acik   1324.49   1448.358003   1324.49          NaN           NaN       NaN            NaN                  NaN       NaN         NaN       NaN       NaN           NaN          NaN         NaN  NaN
+2    BTC  kapandi  52493.40  51968.466000  52493.40   51688.3000  51688.240125    bosluk       0.011584   tahmin_anlik_kitap -1.633831   -2.448789     tamam -3.267661    996.732339     0.220232  51968.4660  1dk
+3    SOL  kapandi     64.14     64.781400     64.14      64.7814     64.787208      stop       0.896620   tahmin_anlik_kitap -1.109056   -1.247204     tamam -2.218112    994.514227     0.237932     64.7814  1dk
+
+$ scripts/sanal_degerlendir.py
+E-SANAL-1 P1 değerlendirme — 2 kapanan işlem (eşik 2), 2026-12-05 14:37 UTC
+1) Sinyal eşliği (tetik, model öncesi; spot canlı ↔ perp arşiv): ortak 0, yalnız arşiv 13, yalnız canlı 0, Jaccard %0 (eksik arşivli sembol 0)
+   veri: 4 s yedekle denetlenen işlem 0, fonlaması bekleyen 0, kısmi dolum 0
+2) Yürütme: maliyet ort 11.5 bp = ücret 10 + giriş defter etkisi (ÖLÇÜLDÜ) 1.0 + çıkış etkisi (TAHMİN, tetik anı defteri yok) 0.5; model 21.0 bp → oran 0.55; stop kayması (dolum temeli − stop, aleyhe +; boşluklar dahil, ÖLÇÜLDÜ 1 dk) ort 27.0 bp
+   gecikme+mekân farkı (OKX dolum − Binance perp mum açılışı, aleyhe +) medyan 1.8 bp
+   aynı işlemlerin Binance perp arşivinde backtest çıkışı: 1 işlem, sanal ort R -1.109, backtest ort R -1.037, fark ort -0.072 R (sd nan), işaret uyumu %100
+3) Net performans: ort R -1.371 (%90 GA -1.803 … -0.940, haftaya kümeli se 0.262), isabet %0; cüzdan 1.000 → 995 $; MTM düşüş %-1 (fitil %-1)
+   kötümser çıkış (tetik dakikasının aleyhe ucu) ile ort R -1.848; toplam maliyet 0 $, toplam risk 4 $
+   önsel duyarlılığı P(μ>0): düz %0 | ort +0.000, sd 0.050: %16 | ort +0.000, sd 0.087: %5 | ort +0.000, sd 0.200: %0 | ort +0.043, sd 0.050: %45 | ort +0.043, sd 0.087: %12 | ort +0.043, sd 0.200: %0 | ort +0.087, sd 0.050: %77 | ort +0.087, sd 0.087: %24 | ort +0.087, sd 0.200: %0
+   backtestten kötü mü (tek yönlü, H0: μ = 0.087): p = 0.000; şüpheci önselle sonsal ort -0.097 R, sd 0.083, P(μ > 0) = %12
+4) KARAR (2 işlem kuralı): DÜZELT: yürütme/eşlik sorunu — strateji değiştirilmez, motor/otomasyon incelenir
+
+/home/runner/work/ekonomi-takip/ekonomi-takip/scripts/sanal_degerlendir.py:88: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  out.append(f"   veri: 4 s yedekle denetlenen işlem {int((Kp.get('veri', pd.Series(dtype=object)) == '4s_yedek').sum())}, fonlaması bekleyen {fb}, kısmi dolum {int(Kp.get('kismi', pd.Series(dtype=bool)).fillna(False).astype(bool).sum())}")
+Traceback (most recent call last):
+  File "/home/runner/work/ekonomi-takip/ekonomi-takip/scripts/sanal_degerlendir.py", line 131, in <module>
+    degerlendir(_ad, _d)
+  File "/home/runner/work/ekonomi-takip/ekonomi-takip/scripts/sanal_degerlendir.py", line 85, in degerlendir
+    mal_oran = X.maliyet_bp.mean() / X.model_bp.mean()
+               ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py", line 6299, in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'maliyet_bp'
