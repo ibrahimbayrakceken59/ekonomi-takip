@@ -222,7 +222,8 @@ for s in SEMBOL:
     if g1 is None or g4 is None or len(g1) < 2900 or len(g4) < 120: continue
     fon, fon_kay = fon_karar(s)
     a4s = atr_seri(g4)
-    adaylar = [(f"{k_}-4s-A-TR", d_, int(g4.index[-1] + 14400), g1) for k_, d_ in isaret(g4).items() if d_ != 0]
+    t4 = int(g4.index[-1] + 14400)
+    adaylar = [(f"{k_}-4s-A-TR", d_, t4, g1[g1.index < t4]) for k_, d_ in isaret(g4).items() if d_ != 0]  # özellikler sinyal anına göre
     for h in range(int(son_tepki) + 3600, int(son_saat) + 1, 3600):  # aradaki TÜM saatlerin tepki sinyalleri
         gk = g1[g1.index < h]
         if len(gk) < 2900: continue
