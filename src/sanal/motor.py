@@ -147,3 +147,51 @@ def posterior(xbar, se, mu0, tau):
     from scipy.stats import norm
     p = 1 / tau ** 2 + 1 / se ** 2; m = (mu0 / tau ** 2 + xbar / se ** 2) / p; sd = p ** -0.5
     return m, sd, float(1 - norm.cdf(0, m, sd))
+
+
+def bitisik(dakikalar, t0):
+    """t0'dan başlayan kesintisiz dakika dizisi (ilk eksik dakikada durur) — oluşmakta olan mumda eksik dakika atlanmasın diye"""
+    out = []; beklenen = int(t0)
+    for x in sorted(dakikalar):
+        if x[0] < beklenen: continue
+        if x[0] != beklenen: break
+        out.append(x); beklenen += 60
+    return out
+
+
+def pozisyon_adim(yon, giris_ts, stop, uc, son4, bas, m4, atr, dk, simdi, esik=0.95, yedek_sn=86400):
+    """Bir çalışmadaki açık pozisyon adımı (saf). m4: TAMAMLANMIŞ 4 s mumlar [(tb,o,h,l,c)], atr aynı uzunlukta; dk: dakikalar.
+    son4: işlenmiş son 4 s mumun bitişi (başta giriş mumunun başlangıcı); bas: stop taramasının ulaştığı zaman.
+    Kurallar: giriş dakikası (işlem öncesi fiyatlar içerir) taramaya ve iz süren güncellemeye GİRMEZ; giriş mumunda iz süren stop giriş sonrası
+    TÜM dakikaların uçlarıyla (önceki çalışmada taranmış olanlar dahil); diğer mumlarda 4 s mumun tamamı. Tamamlanmış mumda kapsama < esik → bekle
+    (yedek_sn sonra 4 s yedek). Oluşmakta olan mumda yalnız kesintisiz dakikalar taranır.
+    Dönüş dict(cikis=(t, temel, bosluk, en_kotu, stop) | None, stop, uc, son4, bas, yedek, tamam)."""
+    g_dk = int(giris_ts) // 60 * 60 + 60
+    bas = max(int(bas), g_dk); cikis = None; yedek = False; tamam = True
+    for q, (tb, o_, h_, l_, c_) in enumerate(m4):
+        if tb < son4: continue
+        w0, w1 = max(tb, bas), tb + 14400
+        giris_mumu = tb <= giris_ts < w1
+        if w0 < w1:
+            if kapsama(dk, w0, w1) < esik:
+                if simdi - w1 < yedek_sn: tamam = False; break
+                yedek = True
+                if not giris_mumu and ((yon > 0 and o_ <= stop) or (yon < 0 and o_ >= stop)): cikis = (tb, o_, True, o_, stop); break
+                if (yon > 0 and l_ <= stop) or (yon < 0 and h_ >= stop): cikis = (tb, stop, False, l_ if yon > 0 else h_, stop); break
+            else:
+                z = stop_tara(stop, yon, [x for x in dk if w0 <= x[0] < w1])
+                if z: cikis = z + (stop,); break
+        if giris_mumu:
+            sonra = [x for x in dk if g_dk <= x[0] < w1]
+            if g_dk < w1 and kapsama(dk, g_dk, w1) < esik and not yedek:
+                tamam = False; break
+            if sonra: uc, stop = iz_guncelle(uc, stop, yon, max(x[2] for x in sonra), min(x[3] for x in sonra), float(atr[q]))
+        else:
+            uc, stop = iz_guncelle(uc, stop, yon, h_, l_, float(atr[q]))
+        son4 = w1; bas = max(bas, w1)
+    if cikis is None and tamam:
+        ard = bitisik(dk, max(son4, bas))
+        z = stop_tara(stop, yon, ard)
+        if z: cikis = z + (stop,)
+        elif ard: bas = ard[-1][0] + 60
+    return dict(cikis=cikis, stop=stop, uc=uc, son4=son4, bas=bas, yedek=yedek, tamam=tamam)

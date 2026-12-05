@@ -4,7 +4,8 @@ Yürütme: OKX USDT perpetual gerçek emir defteri (giriş: anlık defterde take
 Portföyler (aynı sinyaller, ayrı defterler):
   P1  — ön kayıtlı: k = 1, risk %1 × cüzdan bakiyesi (karar kuralları bu portföye uygulanır)
   P2  — oynaklık hedefi %30, üst 1,4×, risk %1·k × MTM özkaynak (K-BOYUT-1 v1.1 kuralı; yalnız izleme, ayrı)
-s1.1 (5 Ara 2026, canlı veri öncesi): çıkış dolumu TAHMİNDİR (tetik anının defteri ölçülemez; sembolün kayıtlı defter görüntülerinin medyan etkisi)
+s1.2 (5 Ara ~18:00): pozisyon adımı saf fonksiyonda (motor.pozisyon_adim, birim testli) — giriş dakikası taramaya girmez; kısmen taranmış giriş mumunda
+iz süren stop giriş sonrası tüm dakikalarla. s1.1 (5 Ara 2026, canlı veri öncesi): çıkış dolumu TAHMİNDİR (tetik anının defteri ölçülemez; sembolün kayıtlı defter görüntülerinin medyan etkisi)
 ve kötümser sınır (tetik dakikasının aleyhe ucu) ayrıca kaydedilir; girişten önceki dakikalar iz süren stopa girmez; girişten sonraki boşlukta
 stoptan dolum varsayılmaz; kısmi dolum, eksik dakika verisi, başarısız fiyat/fonlama sorguları ayrı yönetilir."""
 import hashlib, hmac, json, os, sys, time, urllib.parse, numpy as np, pandas as pd, requests
@@ -14,7 +15,7 @@ try:
 except Exception:
     bildirim = None
 
-SURUM = "s1.1"; DENEY = "E-SANAL-1"; UCRET = 0.0005; KILL = -0.35; KAPSAMA = 0.95; YEDEK_SN = 24 * 3600
+SURUM = "s1.2"; DENEY = "E-SANAL-1"; UCRET = 0.0005; KILL = -0.35; KAPSAMA = 0.95; YEDEK_SN = 24 * 3600
 TREND = ["D20-4s-A-TR", "D55-4s-A-TR", "EMAX-4s-A-TR", "PB-4s-A-TR"]
 KOK = os.environ.get("SANAL_DIZIN", "data/sanal_islem"); os.makedirs(KOK, exist_ok=True)
 KIT, TNL = f"{KOK}/kitap.csv", f"{KOK}/testnet.csv"
@@ -187,31 +188,12 @@ def calistir(P):
         m4, ok4 = mum4(s, son4 - 14400 * 120, SON_DK)
         if not ok4 or not m4: veri_sorun += 1; OLAY.append(f"{P['ad']}:4s_mum_yok:{s}"); continue
         atr = M.atr_seri(*zip(*[x[1:] for x in m4]))
-        dk, okd = okx_mum(ins, "1m", bas, SON_DK)
+        g_dk = gt // 60 * 60 + 60
+        dk, okd = okx_mum(ins, "1m", min(bas, g_dk) if son4 <= gt else bas, SON_DK)  # giriş mumu bitmediyse giriş sonrası TÜM dakikalar (iz süren için)
         if not okd: veri_sorun += 1; OLAY.append(f"{P['ad']}:1dk_sorgu_basarisiz:{s}"); continue
-        cikis = None; yedek = False; son_tarama = bas; tamam = True
-        for q, (tb, o_, h_, l_, c_) in enumerate(m4):
-            if tb < son4: continue
-            w0, w1 = max(tb, bas), tb + 14400
-            dmum = [x for x in dk if w0 <= x[0] < w1]
-            if M.kapsama(dk, w0, w1) < KAPSAMA:
-                if SIMDI - w1 < YEDEK_SN: tamam = False; break  # eksik dakika: bu mumdan itibaren bekle, sonraki çalışmada yeniden dene
-                yedek = True; OLAY.append(f"{P['ad']}:4s_yedek:{s}:{tb}")  # 24 saattir eksik: backtest gibi 4 s mumla denetim
-                if not (tb <= gt < w1) and ((yon > 0 and o_ <= st) or (yon < 0 and o_ >= st)): cikis = (tb, o_, True, o_, st); break
-                if (yon > 0 and l_ <= st) or (yon < 0 and h_ >= st): cikis = (tb, st, False, l_ if yon > 0 else h_, st); break
-            else:
-                z = M.stop_tara(st, yon, dmum)
-                if z: cikis = z + (st,); break
-            if tb <= gt < w1:  # giriş mumu: iz süren stop yalnız giriş SONRASI dakikaların uçlarıyla
-                sonra = [x for x in dmum if x[0] >= gt // 60 * 60 + 60]
-                if not sonra: tamam = False; break
-                h_, l_ = max(x[2] for x in sonra), min(x[3] for x in sonra)
-            uc, st = M.iz_guncelle(uc, st, yon, h_, l_, float(atr[q])); son4 = w1; son_tarama = w1
-        if cikis is None and tamam:  # tüm tamamlanmış mumlar işlendi → oluşmakta olan mumun dakikaları
-            dmum = [x for x in dk if x[0] >= max(son4, bas)]
-            z = M.stop_tara(st, yon, dmum)
-            if z: cikis = z + (st,)
-            elif dmum: son_tarama = dmum[-1][0] + 60
+        z = M.pozisyon_adim(yon, gt, st, uc, son4, bas, m4, atr, dk, SIMDI, KAPSAMA, YEDEK_SN)
+        cikis, st, uc, son4, son_tarama, yedek, tamam = z["cikis"], z["stop"], z["uc"], z["son4"], z["bas"], z["yedek"], z["tamam"]
+        if yedek: OLAY.append(f"{P['ad']}:4s_yedek:{s}")
         if cikis:
             t_, temel, bosluk, enkotu, st_ = cikis
             etki, kaynak = cikis_etki_tahmini(s, -yon, float(r.nominal))

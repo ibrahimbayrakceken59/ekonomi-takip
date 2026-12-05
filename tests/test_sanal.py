@@ -101,3 +101,53 @@ def test_posterior():
 def test_onsel_duyarlilik():
     d = M.onsel_duyarlilik(0.0, 0.17)
     assert d[("duz", None)] == 0.5 and d[(0.0, 0.087)] == 0.5 and d[(0.087, 0.05)] > d[(0.087, 0.20)] > 0.5
+
+
+def _dk(t0, fiyatlar):
+    """fiyatlar: [(o,h,l,c)] t0'dan dakikalık"""
+    return [(t0 + 60 * i, *p) for i, p in enumerate(fiyatlar)]
+
+
+def test_giris_dakikasi_stop_tetiklemez():
+    tb = 14400 * 100; gt = tb + 600 + 30        # giriş 10. dakikanın 30. saniyesi
+    dk = _dk(tb, [(100, 100.5, 99.5, 100)] * 10 + [(100, 100.2, 90.0, 100)] + [(100, 100.3, 99.8, 100)] * 50)  # 10. dk (giriş dakikası) dibi 90
+    z = M.pozisyon_adim(1, gt, 95.0, 100.0, tb, gt // 60 * 60, [], [], dk, tb + 3600)
+    assert z["cikis"] is None and z["tamam"]              # giriş dakikasının 90'lık dibi (işlem öncesi olabilir) tetiklemedi
+    dk2 = dk[:12] + [(tb + 720, 100, 100, 94.0, 95)] + dk[13:]
+    z = M.pozisyon_adim(1, gt, 95.0, 100.0, tb, gt // 60 * 60, [], [], dk2, tb + 3600)
+    assert z["cikis"][0] == tb + 720 and z["cikis"][1] == 95.0    # giriş sonrası dakika tetikler
+
+
+def test_kismen_taranmis_giris_mumu_iz_suren():
+    tb = 14400 * 100; gt = tb + 60 * 5
+    # giriş sonrası ilk 100 dakikada tepe 110 (önceki çalışmada tarandı), sonraki dakikalarda en fazla 104
+    dk = _dk(tb, [(100, 100, 100, 100)] * 6 + [(105, 110, 104, 106)] + [(103, 104, 102, 103)] * 233)
+    m4 = [(tb, 100, 110, 99, 103)]; atr = [2.0]
+    onceki = tb + 60 * 120                                  # önceki çalışma 120. dakikaya kadar taradı
+    z = M.pozisyon_adim(1, gt, 90.0, 100.0, tb, onceki, m4, atr, dk, tb + 14400 + 600)
+    assert z["uc"] == 110 and z["stop"] == 104 and z["son4"] == tb + 14400   # taranmış kısmın tepesi de iz süren hesaba girdi
+    # giriş öncesi dakikalardaki tepe (120) iz süren hesaba GİRMEZ
+    dk3 = _dk(tb, [(100, 120, 100, 100)] * 5 + [(100, 100, 100, 100)] + [(103, 104, 102, 103)] * 234)
+    z = M.pozisyon_adim(1, gt, 90.0, 100.0, tb, gt // 60 * 60, [(tb, 100, 120, 99, 103)], atr, dk3, tb + 14400 + 600)
+    assert z["uc"] == 104 and z["stop"] == 98
+
+
+def test_kismen_taranmis_normal_mum_tum_mum_ucunu_kullanir_ve_tekrar_taramaz():
+    tb0 = 14400 * 100; gt = tb0 + 60; tb = tb0 + 14400
+    dk = _dk(tb0, [(100, 101, 99, 100)] * 480)
+    dk[240 + 10] = (tb + 600, 100, 100, 93.0, 100)          # 2. mumun 10. dakikasında 93 (önceki çalışmada tarandı; stop 92 iken tetiklenmedi)
+    m4 = [(tb0, 100, 101, 99, 100), (tb, 100, 101, 93, 100)]; atr = [2.0, 2.0]
+    z = M.pozisyon_adim(1, gt, 92.0, 100.0, tb, tb + 60 * 120, m4, atr, dk, tb + 14400 + 300)
+    assert z["cikis"] is None and z["uc"] == 101 and z["stop"] == 95.0 and z["son4"] == tb + 14400
+
+
+def test_eksik_dakika_bekler_ve_olusan_mum_bitisik():
+    tb = 14400 * 100; gt = tb + 60
+    dk = [x for x in _dk(tb, [(100, 101, 99, 100)] * 240) if not (tb + 3000 <= x[0] < tb + 4200)]  # 20 dk eksik (%8)
+    z = M.pozisyon_adim(1, gt, 90.0, 100.0, tb, gt // 60 * 60, [(tb, 100, 101, 99, 100)], [2.0], dk, tb + 14400 + 600)
+    assert not z["tamam"] and z["son4"] == tb and z["stop"] == 90.0      # mum işlenmedi, iz süren güncellenmedi
+    z = M.pozisyon_adim(1, gt, 90.0, 100.0, tb, gt // 60 * 60, [(tb, 100, 101, 99, 100)], [2.0], dk, tb + 14400 + 90000)
+    assert z["tamam"] and z["yedek"] and z["son4"] == tb + 14400           # 24 s sonra 4 s yedek
+    olusan = [x for x in _dk(tb, [(100, 101, 99, 100)] * 30) if x[0] != tb + 600]
+    z = M.pozisyon_adim(1, gt, 90.0, 100.0, tb, gt // 60 * 60, [], [], olusan, tb + 1800)
+    assert z["bas"] == tb + 600                                            # eksik dakikada durdu, sonrası atlanmadı

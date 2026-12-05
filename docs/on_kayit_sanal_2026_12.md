@@ -50,3 +50,15 @@ Alınan 1.267 işlem (2023-07 – 2026-11): ort net R +0,087, işlem sd 1,61, ay
 - **P2 (izleme):** aynı sinyallerle ayrı defter; oynaklık hedefi %30, üst 1,4×, risk %1·k × MTM özkaynak; σ = P1 günlük MTM getirisinin son 60 gün oynaklığı
   (20 günden azsa backtest tohumu 0,372). Karar yalnız P1 ile verilir; P2 boyut kuralı karşılaştırmasıdır.
 - Her kapanan işlemde: net, pnl ($), cüzdan_sonra, maliyet_usd, risk_usd, R, R_kötümser, fonlama durumu, veri kaynağı kaydedilir.
+
+## s1.2 eki (5 Ara 2026 ~18:00 TSİ, ilk gerçek sanal işlemden ÖNCE; GPT incelemesi)
+- **Pilot maliyet ölçüsü = toplam yürütme farkı:** ücret + giriş defter etkisi (ölçülen) + stop kayması (dolum temeli ile stop arasındaki aleyhe fark,
+  boşluklar dahil, 1 dk ile ölçülen) + çıkış defter etkisi (tahmin). Model 21 bp (16 + stop 5) ile karşılaştırılır.
+- **Veri tamlığı şartı:** şunlardan biri varsa PİLOT ÖNERİSİ ÜRETİLMEZ ("VERİ EKSİK — kanıt yetersiz"): fonlaması bekleyen işlem; cüzdan ya da son MTM özkaynağı yok;
+  son 7 günde eksik MTM; Binance perp arşivi eksik sembol; arşivde yürütme eşliği hesaplanamayan işlem; boş sinyal eşliği penceresi; ölçülemeyen stop kayması.
+  30 işlem denetiminde de eksik veri "DÜZELT" sayılır. DURDUR koşulları veri eksikken de uygulanır.
+- **Pozisyon adımı** saf fonksiyonda (`motor.pozisyon_adim`), birim testli: giriş dakikası (işlem öncesi fiyatlar içerebilir) stop taramasına ve iz süren
+  güncellemeye girmez; giriş mumu önceki çalışmada kısmen tarandıysa iz süren stop giriş sonrası TÜM dakikaların uçlarıyla hesaplanır (s1.1'de yalnız taranmamış
+  kısım kullanılıyordu — hata); diğer kısmen taranmış mumlarda iz süren 4 s mumun tamamıyla, stop taraması yalnız taranmamış kısımla; oluşmakta olan mumda
+  yalnız kesintisiz dakikalar taranır (eksik dakika atlanmaz).
+- Bilinen sınır: giriş dakikasının giriş SONRASI kısmı da taranmaz (en fazla < 1 dk; stop ≥ 2 ATR uzakta).

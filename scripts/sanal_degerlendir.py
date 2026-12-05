@@ -81,14 +81,15 @@ def degerlendir(P_AD, P_DIZIN):
         cikis_bp = float(getattr(r, "cikis_etki_bp", abs(r.cikis / r.cikis_temel - 1) * 1e4))
         st_k = r.yon * (r.stop_son - r.cikis_temel) / r.stop_son * 1e4 if hasattr(r, "stop_son") and r.stop_son == r.stop_son else np.nan
         sat.append(dict(R=r.R, R_bt=bt, giris_gecikme_bp=r.yon * (r.giris / E_bt - 1) * 1e4 if np.isfinite(E_bt) else np.nan, giris_bp=r.giris_etki_bp, cikis_bp=cikis_bp,
-                        stop_kayma_bp=st_k, maliyet_bp=10 + r.giris_etki_bp + cikis_bp, model_bp=MODEL_MAL_BP + 5, t=r.giris_ts))
+                        stop_kayma_bp=st_k, maliyet_bp=10 + r.giris_etki_bp + cikis_bp + (st_k if np.isfinite(st_k) else 0.0), model_bp=MODEL_MAL_BP + 5, t=r.giris_ts))
     X = pd.DataFrame(sat)
     mal_oran = X.maliyet_bp.mean() / X.model_bp.mean()
     uy = X.dropna(subset=["R_bt"])
     fb = int((Kp.get("fon_durum", pd.Series(dtype=object)) == "bekliyor").sum())
     out.append(f"   veri: 4 s yedekle denetlenen işlem {int((Kp.get('veri', pd.Series(dtype=object)) == '4s_yedek').sum())}, fonlaması bekleyen {fb}, kısmi dolum {int(Kp.get('kismi', pd.Series(dtype=object)).astype(str).isin(['True', '1', '1.0']).sum())}")
-    out.append(f"2) Yürütme: maliyet ort {X.maliyet_bp.mean():.1f} bp = ücret 10 + giriş defter etkisi (ÖLÇÜLDÜ) {X.giris_bp.mean():.1f} + çıkış etkisi (TAHMİN, tetik anı defteri yok) {X.cikis_bp.mean():.1f}; "
-               f"model {X.model_bp.mean():.1f} bp → oran {mal_oran:.2f}; stop kayması (dolum temeli − stop, aleyhe +; boşluklar dahil, ÖLÇÜLDÜ 1 dk) ort {X.stop_kayma_bp.mean():.1f} bp")
+    out.append(f"2) Toplam yürütme farkı ort {X.maliyet_bp.mean():.1f} bp = ücret 10 + giriş defter etkisi (ÖLÇÜLDÜ) {X.giris_bp.mean():.1f} + "
+               f"stop kayması (dolum temeli − stop, aleyhe +; boşluklar dahil, 1 dk ile ÖLÇÜLDÜ) {X.stop_kayma_bp.mean():.1f} + çıkış defter etkisi (TAHMİN) {X.cikis_bp.mean():.1f}; "
+               f"model (ücret+makas+kayma 16 + stop 5) {X.model_bp.mean():.1f} bp → oran {mal_oran:.2f}")
     out.append(f"   gecikme+mekân farkı (OKX dolum − Binance perp mum açılışı, aleyhe +) medyan {X.giris_gecikme_bp.median():.1f} bp")
     out.append(f"   aynı işlemlerin Binance perp arşivinde backtest çıkışı: {len(uy)} işlem, sanal ort R {uy.R.mean():+.3f}, backtest ort R {uy.R_bt.mean():+.3f}, "
                f"fark ort {(uy.R-uy.R_bt).mean():+.3f} R (sd {(uy.R-uy.R_bt).std():.2f}), işaret uyumu %{(np.sign(uy.R)==np.sign(uy.R_bt)).mean()*100:.0f}")
@@ -110,17 +111,29 @@ def degerlendir(P_AD, P_DIZIN):
     out.append("   önsel duyarlılığı P(μ>0): düz %{:.0f} | ".format(p_duz * 100) + " | ".join(f"ort {m0:+.3f}, sd {t0:.3f}: %{v*100:.0f}" for (m0, t0), v in dz.items() if m0 != "duz"))
     out.append(f"   backtestten kötü mü (tek yönlü, H0: μ = {MU_BT}): p = {p_zarar:.3f}; şüpheci önselle sonsal ort {m:+.3f} R, sd {sd:.3f}, P(μ > 0) = %{p_pos*100:.0f}")
 
-    # 4) ön kayıtlı karar
+    # 4) veri tamlığı (s1.2): eksikse pilot önerisi ÜRETİLMEZ
+    eksikler = []
+    if fb > 0: eksikler.append(f"fonlaması bekleyen {fb} işlem")
+    if not np.isfinite(durum.get("cuzdan", np.nan)): eksikler.append("cüzdan değeri yok")
+    if A is None or not len(A) or not np.isfinite(A.mtm.iloc[-1]): eksikler.append("son MTM özkaynağı yok")
+    elif A[A.ts >= A.ts.max() - 7 * 86400].mtm.isna().any(): eksikler.append(f"son 7 günde {int(A[A.ts >= A.ts.max() - 7 * 86400].mtm.isna().sum())} eksik MTM özkaynağı")
+    if eksik > 0: eksikler.append(f"Binance perp arşivi eksik sembol {eksik}")
+    if len(uy) < n: eksikler.append(f"arşivde yürütme eşliği hesaplanamayan işlem {n - len(uy)}")
+    if not len(arsiv | canli): eksikler.append("sinyal eşliği penceresi boş")
+    if X.stop_kayma_bp.isna().any(): eksikler.append(f"stop kayması ölçülemeyen işlem {int(X.stop_kayma_bp.isna().sum())}")
+    out.append("   veri tamlığı: " + ("TAM" if not eksikler else "EKSİK — " + "; ".join(eksikler)))
+    # 5) ön kayıtlı karar
     if esik < 100:
-        ok = esl >= 0.90 and mal_oran <= 1.5 and (not np.isfinite(dd) or dd > -0.35)
-        karar = "DEVAM (operasyonel denetim geçti); performans için KANIT YETERSİZ — 30 işlem karar için çok az" if ok else "DÜZELT: yürütme/eşlik sorunu — strateji değiştirilmez, motor/otomasyon incelenir"
+        ok = esl >= 0.90 and mal_oran <= 1.5 and (not np.isfinite(dd) or dd > -0.35) and not eksikler
+        karar = "DEVAM (operasyonel denetim geçti); performans için KANIT YETERSİZ — 30 işlem karar için çok az" if ok else "DÜZELT: yürütme/eşlik/veri sorunu — strateji değiştirilmez, motor/otomasyon incelenir"
     else:
         if p_zarar <= 0.05 or p_pos < 0.5 or mal_oran > 1.75 or (np.isfinite(dd) and dd <= -0.35): karar = "DURDUR: canlı sonuç backtestle uyumsuz ya da maliyet/düşüş sınırı aşıldı"
+        elif eksikler: karar = "VERİ EKSİK — pilot önerisi üretilmedi; KANIT YETERSİZ, gerçek işlem yapılmamalı (eksikler yukarıda)"
         elif mal_oran <= 1.25 and esl >= 0.90 and p_zarar > 0.10 and p_pos >= 0.75 and p_duz >= 0.60:
             karar = "PİLOT ÖNERİLİR (1.000 $, 0,5×) — kanıt pilot için yeterli; gerçek sermaye için DEĞİL. Kullanıcı onayı gerekir"
         else: karar = "KANIT YETERSİZ — gerçek işlem yapılmamalı; sanal aşama sürüyor (300 işleme kadar)"
     if P_AD != "P1": karar = "İZLEME portföyü — karar P1'e göre verilir; bu sonuç yalnız boyut kuralı karşılaştırması içindir"
-    out.append(f"4) KARAR ({esik} işlem kuralı): {karar}")
+    out.append(f"5) KARAR ({esik} işlem kuralı): {karar}")
     metin = "\n".join(out); print(metin)
     os.makedirs(f"{KL}/raporlar", exist_ok=True); open(f"{KL}/raporlar/degerlendirme_{n}.txt", "w").write(metin)
     if esikler:
