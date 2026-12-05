@@ -11,12 +11,35 @@ def test_defter_yuru_agirlikli():
 
 def test_stop_tara_bosluk_ve_temas():
     dk = [(0, 100, 101, 99.5, 100), (60, 100, 100, 97, 98), (120, 95, 96, 94, 95)]
-    assert M.stop_tara(98, 1, dk) == (60, 98, False)
-    assert M.stop_tara(96, 1, dk) == (120, 95, True)
-    # giriş mumu içinde boşluk sayılmaz → stop fiyatı (açılış zaten ötede olsa da backtest gibi)
-    assert M.stop_tara(96, 1, dk, giris_mumu_bitis=10_000) == (120, 96, False)
-    assert M.stop_tara(102, -1, [(0, 100, 101, 99, 100), (60, 103, 104, 102, 103)]) == (60, 103, True)
+    assert M.stop_tara(98, 1, dk) == (60, 98, False, 97)
+    assert M.stop_tara(96, 1, dk) == (120, 95, True, 94)       # boşluk: stoptan garantili dolum YOK
+    assert M.stop_tara(102, -1, [(0, 100, 101, 99, 100), (60, 103, 104, 102, 103)]) == (60, 103, True, 104)
     assert M.stop_tara(90, 1, dk) is None
+    # eksik dakika sonrası açılış stopun ötesindeyse boşluk sayılır
+    assert M.stop_tara(99, 1, [(0, 100, 100.5, 99.5, 100), (300, 98, 99, 97.5, 98)])[2] is True
+
+
+def test_kapsama_ve_etki():
+    dk = [(t, 1, 1, 1, 1) for t in range(0, 3600, 60) if t not in (600, 1200)]
+    assert abs(M.kapsama(dk, 0, 3600) - 58 / 60) < 1e-12
+    g = [(300, 1.0), (1000, 2.0), (3000, 3.0), (10000, 6.0)]
+    assert M.etki_tahmini(g, 1000) == 2.0 and M.etki_tahmini(g, 100) == 1.0 and M.etki_tahmini(g, 50000) == 6.0
+    assert 2.0 < M.etki_tahmini(g, 2000) < 3.0
+
+
+def test_kume_se_esit_olmayan_haftalar():
+    import pandas as pd
+    rng = np.random.default_rng(1)
+    R = rng.normal(0.1, 1, 57); g = np.r_[np.zeros(30), np.ones(2), np.full(10, 2), np.full(15, 3)]
+    # bağımsız referans: OLS sabit terim, küme-sağlam (CR1, statsmodels'in küçük örneklem düzeltmesiyle karşılaştırılabilir biçimde elle)
+    e = R - R.mean(); G = 4; n = len(R)
+    ref = np.sqrt(G / (G - 1) * sum(e[g == k].sum() ** 2 for k in range(4))) / n
+    assert abs(M.kume_se(R, g) - ref) < 1e-12
+    # eski (hatalı) formül farklı sonuç verir: haftalık toplamların varyansı
+    ws = pd.Series(R).groupby(g).sum(); eski = np.sqrt(ws.var() * len(ws)) / n
+    assert abs(eski - ref) > 1e-3
+    # tek gözlemli kümelerde bağımsız se'ye yakın
+    R2 = rng.normal(0, 1, 400); assert abs(M.kume_se(R2, np.arange(400)) / (R2.std(ddof=1) / 20) - 1) < 0.01
 
 
 def test_iz_guncelle_yalniz_lehte():
@@ -73,3 +96,8 @@ def test_backtest_cikis_sim_tek_ile_ayni():
 def test_posterior():
     m, sd, p = M.posterior(0.0, 1e6, 0.044, 0.087)
     assert abs(m - 0.044) < 1e-6 and abs(p - 0.6935) < 0.01
+
+
+def test_onsel_duyarlilik():
+    d = M.onsel_duyarlilik(0.0, 0.17)
+    assert d[("duz", None)] == 0.5 and d[(0.0, 0.087)] == 0.5 and d[(0.087, 0.05)] > d[(0.087, 0.20)] > 0.5

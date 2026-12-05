@@ -33,3 +33,20 @@ Alınan 1.267 işlem (2023-07 – 2026-11): ort net R +0,087, işlem sd 1,61, ay
 - Gerçek sermaye (pilot sonrası, > 1.000 $): pilotta ≥ 100 gerçek işlemle aynı ölçüler ve birleşik (sanal + pilot) sonsal P(μ>0) ≥ 0,90.
   Bu, ortalama R backtest düzeyinde kalırsa birkaç yüz ek işlem gerektirir; tarih sözü verilmez.
 - Kurallar sonuç görüldükten sonra değiştirilmez; değişiklik yeni sürüm + zaman damgasıyla ayrı deney olur.
+
+## s1.1 eki (5 Ara 2026 ~17:45 TSİ, ilk gerçek sanal işlemden ÖNCE; GPT incelemesi)
+- **Çıkış maliyeti TAHMİNDİR:** stop tetiklendiği andaki defter ölçülemez (motor 4 saatte bir çalışır). Çıkış etkisi, sembolün kayıtlı defter görüntülerinin
+  (her çalışmada alınan) medyan etkisinden nominale göre ara değerle tahmin edilir ve `cikis_maliyet_kaynak` ile etiketlenir. Giriş etkisi ÖLÇÜLÜR.
+  Ayrıca kötümser sınır: tetik dakikasının aleyhe ucundan dolum → `R_kotumser`; değerlendirmede ikisi birlikte raporlanır.
+- **Giriş öncesi hareket:** giriş mumunda iz süren stop yalnız giriş SONRASI dakikaların uçlarıyla güncellenir.
+- **Boşluk:** girişten sonra herhangi bir dakikanın açılışı stopun ötesindeyse (eksik dakika sonrası dahil) temel dolum = o açılış; stoptan garantili dolum yok.
+- **Eksik veri:** bir 4 s mumda dakika kapsaması < %95 ise o mum işlenmez, sonraki çalışmada yeniden denenir; 24 saat sonra hâlâ eksikse backtest gibi 4 s mumla
+  denetlenir ve `veri = 4s_yedek` işaretlenir. Mark fiyat alınamazsa son dakika kapanışı; o da yoksa MTM boş bırakılır (durdurma ve tepe güncellenmez).
+  Fonlama sorgusu başarısızsa `fon_durum = bekliyor`, sonraki çalışmalarda tamamlanır ve cüzdana eklenir. Kısmi dolum: < %50 ise alınmaz, aksi hâlde dolan kısım.
+- **Kümeli standart hata:** CR1, farklı büyüklükte haftalar için V = G/(G−1)·Σ_g(Σ_i∈g(R_i − R̄))²/n² (s1.0'daki haftalık toplamların varyansı formülü
+  eşit olmayan haftalarda yanlıştı; birim testle bağımsız hesapla karşılaştırıldı).
+- **Önsel duyarlılığı:** değerlendirmede P(μ>0) ortalama {0; 0,0435; 0,087} × sd {0,05; 0,087; 0,20} ve düz önsel için raporlanır.
+  Karar kuralına ek koşul: PİLOT için düz önselle de P(μ>0) ≥ 0,60 (canlı verinin kendisi de olumlu yönde olmalı).
+- **P2 (izleme):** aynı sinyallerle ayrı defter; oynaklık hedefi %30, üst 1,4×, risk %1·k × MTM özkaynak; σ = P1 günlük MTM getirisinin son 60 gün oynaklığı
+  (20 günden azsa backtest tohumu 0,372). Karar yalnız P1 ile verilir; P2 boyut kuralı karşılaştırmasıdır.
+- Her kapanan işlemde: net, pnl ($), cüzdan_sonra, maliyet_usd, risk_usd, R, R_kötümser, fonlama durumu, veri kaynağı kaydedilir.

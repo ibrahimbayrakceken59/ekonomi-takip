@@ -27,17 +27,44 @@ def etki_bp(seviyeler, nominal_usd, orta):
     return abs(v / orta - 1) * 1e4
 
 
-def stop_tara(stop, yon, dakikalar, giris_mumu_bitis=None):
-    """dakikalar: [(t, o, h, l, c), ...] zaman sıralı. Stop tetiklenirse (t, temel_dolum, bosluk) döner, yoksa None.
-    Boşluk: dakika açılışı stopun ötesinde (giriş mumu içinde backtest boşluk saymaz; burada da 4 s giriş mumu bitene kadar boşluk = stop fiyatı)."""
+def stop_tara(stop, yon, dakikalar):
+    """dakikalar: [(t, o, h, l, c), ...] zaman sıralı (eksik dakikalar olabilir). Stop-market emri borsada durur:
+    dakika açılışı stopun ötesindeyse (önceki dakikadan beri boşluk ya da eksik veri) temel dolum = açılış; değilse fiyat stopa değerse temel = stop.
+    Dönüş (t, temel, bosluk, dakika_en_kotu) ya da None. dakika_en_kotu = tetik dakikasının aleyhe ucu (kötümser dolum sınırı).
+    v1.1: giriş mumu istisnası kaldırıldı — 1 dk çözünürlükte girişten sonraki boşluk gerçek boşluktur."""
     for t, o, h, l, c in dakikalar:
         if yon > 0:
-            if o <= stop and (giris_mumu_bitis is None or t >= giris_mumu_bitis): return t, o, True
-            if l <= stop: return t, stop, False
+            if o <= stop: return t, o, True, min(o, l)
+            if l <= stop: return t, stop, False, l
         else:
-            if o >= stop and (giris_mumu_bitis is None or t >= giris_mumu_bitis): return t, o, True
-            if h >= stop: return t, stop, False
+            if o >= stop: return t, o, True, max(o, h)
+            if h >= stop: return t, stop, False, h
     return None
+
+
+def kapsama(dakikalar, t0, t1):
+    """[t0, t1) aralığında beklenen dakikaların bulunma oranı"""
+    beklenen = max(1, (int(t1) - int(t0)) // 60)
+    return sum(1 for x in dakikalar if t0 <= x[0] < t1) / beklenen
+
+
+def etki_tahmini(gecmis, nominal):
+    """gecmis: [(nominal_usd, etki_bp), ...] aynı sembolün kayıtlı defter görüntülerinden (medyanlar). log-nominalde doğrusal ara değer, uçlarda sabit."""
+    g = sorted((float(n), float(e)) for n, e in gecmis if np.isfinite(e))
+    if not g: return np.nan
+    x = np.log([n for n, _ in g]); y = [e for _, e in g]
+    return float(np.interp(np.log(max(nominal, 1e-9)), x, y))
+
+
+def kume_se(R, grup):
+    """ortalamanın küme-sağlam standart hatası (CR1), kümeler farklı büyüklükte olabilir:
+    V = G/(G−1) · Σ_g (Σ_{i∈g} (R_i − R̄))² / n²"""
+    import pandas as pd
+    R = pd.Series(np.asarray(R, dtype=float)); g = pd.Series(np.asarray(grup))
+    n = len(R); G = g.nunique()
+    if n < 2 or G < 2: return np.nan
+    e = (R - R.mean()).groupby(g.values).sum()
+    return float(np.sqrt(G / (G - 1) * (e ** 2).sum()) / n)
 
 
 def iz_guncelle(uc, stop, yon, h, l, atr):
@@ -102,6 +129,17 @@ def backtest_cikis(yon, E, stop0, mumlar, atr):
         if (yon == 1 and l <= st) or (yon == -1 and h >= st): return t, st, "stop"
         uc, st = iz_guncelle(uc, st, yon, h, l, atr[k])
     return None
+
+
+def onsel_duyarlilik(xbar, se):
+    """P(μ>0) farklı önseller altında: ortalama {0, backtestin yarısı, backtest} × sd {0,05, 0,087, 0,20} ve düz önsel (= Φ(x̄/se))"""
+    from scipy.stats import norm
+    sat = {}
+    for mu0 in (0.0, 0.0435, 0.087):
+        for tau in (0.05, 0.087, 0.20):
+            sat[(mu0, tau)] = posterior(xbar, se, mu0, tau)[2]
+    sat[("duz", None)] = float(norm.cdf(xbar / se)) if se > 0 else np.nan
+    return sat
 
 
 def posterior(xbar, se, mu0, tau):
