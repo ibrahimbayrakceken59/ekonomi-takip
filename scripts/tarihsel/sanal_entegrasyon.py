@@ -4,7 +4,7 @@
 3) zorunlu değerlendirme → Binance perp arşivi eşliği, maliyet, sonsal karar yolu."""
 import os, sys, json, time, subprocess, shutil, pandas as pd, numpy as np
 O = "sonuc/sanal_test"; T = "/tmp/sanal_test"; shutil.rmtree(T, ignore_errors=True); os.makedirs(T); os.makedirs(O, exist_ok=True)
-env = dict(os.environ, SANAL_DIZIN=T, V3_DEFTER=f"{T}/v3.csv", PYTHONPATH="src", TELEGRAM_BOT_TOKEN="", BINANCE_TESTNET_KEY="")
+env = dict(os.environ, SANAL_BAYAT_SN="20000", SANAL_DIZIN=T, V3_DEFTER=f"{T}/v3.csv", PYTHONPATH="src", TELEGRAM_BOT_TOKEN="", BINANCE_TESTNET_KEY="")
 now = time.time(); t4 = int(now // 14400 * 14400)
 pd.DataFrame([dict(surum="v3.2", sinyal_ts=t4, sembol="BTC", aday="D20-4s-A-TR", yon=1, skor=0.1, secildi=True, fiyat_tespit=np.nan, atr_giris=np.nan),
               dict(surum="v3.2", sinyal_ts=t4, sembol="ETH", aday="PB-4s-A-TR", yon=-1, skor=0.1, secildi=True, fiyat_tespit=np.nan, atr_giris=np.nan)]).to_csv(f"{T}/v3.csv", index=False)

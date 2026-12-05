@@ -136,8 +136,8 @@ def tn(yontem, yol, **p):
 
 
 # ---------- 1) açık pozisyonlar: stop tarama, iz süren güncelleme, çıkış ----------
-for c in ("durum", "sembol", "aday", "neden", "cikis_tip"):
-    if c not in D: D[c] = pd.Series(dtype=object)
+for c in ("durum", "sembol", "aday", "neden", "cikis_tip", "deney", "surum"):
+    D[c] = D[c].astype(object) if c in D else pd.Series(dtype=object)
 son_dk = int(SIMDI // 60 * 60)
 for i in D.index[D.durum == "acik"]:
     r = D.loc[i]; s = r.sembol; yon = int(r.yon); ins = inst[s][0]
@@ -202,7 +202,7 @@ if os.path.exists(V3):
         sat = dict(surum=SURUM, deney=DENEY, sinyal_ts=tsig, sembol=s, aday=r.aday, yon=yon, skor=r.skor, v3_fiyat=r.fiyat_tespit, v3_atr=r.atr_giris,
                    gecikme_dk=round((SIMDI - tsig) / 60, 1), durum="reddedildi")
         if durum["durduruldu"]: sat["neden"] = "durduruldu"; yeni.append(sat); continue
-        if SIMDI - tsig > 3600: sat["neden"] = "bayat_sinyal"; yeni.append(sat); continue
+        if SIMDI - tsig > float(os.environ.get("SANAL_BAYAT_SN", 3600)): sat["neden"] = "bayat_sinyal"; yeni.append(sat); continue
         if s not in inst: sat["neden"] = "okx_enstruman_yok"; yeni.append(sat); continue
         ins, ctv = inst[s]
         m4 = okx_mum(ins, "4H", tsig - 14400 * 150, tsig)

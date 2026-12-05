@@ -58,7 +58,7 @@ t_bas = int(durum.get("baslangic_ts", D.sinyal_ts.min())) // 14400 * 14400 + 144
 arsiv = set(); eksik = 0
 for sem in sorted(set(V.sembol)):
     g = arsiv_4s(sem, t_bas - 14400 * 140, t_bit)
-    if g is None or len(g) < 150: eksik += 1; continue
+    if g is None or len(g) < 141: eksik += 1; continue
     for i in range(140, len(g)):
         tsig = int(g.t.iloc[i]) + 14400
         if tsig < t_bas or tsig > t_bit: continue
