@@ -28,3 +28,17 @@ Aday çıkarsa 24–72 saatlik sanal deney (E-HIZ-1): her 4 saatlik çalışmada
   h60 +%1,92 (n 45). **K-KOŞUL-1'in saatlik verideki "2025–26'da söndü" sonucu çözünürlük kaynaklıydı ve geri çekilir**; ancak olay seyrek (6 coinde ~2/ay), isabet %52–54
   ve kontrol farkı tutarsız → aday değil, 24–72 saatte geri bildirim üretemez.
 - L+ (sert yükseliş sonrası short) her çözünürlükte zararlı.
+
+---
+# K-HIZ-2 — Önceden konulmuş limit emirle uç prim yakalama (ön kayıt, 6 Aralık 2026 ~04:15 TSİ; hesap kodu sonuç görülmeden)
+Gerekçe: K-HIZ-1 B-dk, primin ~1 dk sürdüğünü ve 2 dk gecikmeli **piyasa emriyle** yakalanamadığını gösterdi. Hız yarışı yerine önceden konumlanma: perp'te
+endeks × (1 + θ) seviyesinde **duran satış limit emri** (maker); prim sıçrayınca dolar, ardından spot alınarak korunur, prim kapanınca iki bacak kapatılır.
+Tür: tarama, aile 2 (θ ∈ {%0,75, %1,5}). Veri: Binance perp 1 dk + prim endeksi 1 dk (BTC, ETH, BNB, SOL, XRP, DOGE; 2022-01 – 2026-11).
+- Endeks (spot vekili) I = perp kapanış / (1 + prim kapanış). Dolum: m dakikasında prim **yükseği** ≥ θ → satış F = I(m açılışı yaklaşık: önceki dakika kapanış endeksi) × (1 + θ)
+  (dakika içi endeks yükselişi dolum fiyatını artırırdı → muhafazakâr).
+- Koruma: m+1 dakikası kapanışında spot al (I × (1 + %0,05 kayma)); dolumla koruma arası endeks hareketi zarara dahil (ters seçim riski).
+- Çıkış: prim kapanışı ≤ %0,1 olan ilk dakika (en erken m+2) ya da 24 s: perp al (kapanış × 1,0005), spot sat (I × 0,9995).
+- Maliyet: perp maker %0,02 + perp taker %0,05 + spot taker %0,10 × 2 = %0,27, artı yukarıdaki kaymalar. Coin başına pozisyon süresince yeni dolum yok.
+- Bilinen iyimserlik: kuyruk önceliği (o seviyede başka emirler) ve prim endeksinin "etki fiyatı" tanımı (son işlem değil) dolumu abartabilir → aday çıkarsa
+  canlı sanal deneyde OKX gerçek işlem verisiyle (o dakikada bu fiyatın üstünde işlem gerçekleşmiş mi) doğrulanır.
+- Aday: n ≥ 30, net ort ≥ %0,3, pozitif ≥ %60, 2025–26 ortalaması > 0.
