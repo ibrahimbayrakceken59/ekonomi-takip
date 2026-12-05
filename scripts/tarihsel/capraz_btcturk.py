@@ -4,6 +4,9 @@ sapma açıldığında ucuzdan alıp pahalıya satarak, sapma kapanınca ters i�
 Kaynaklar: BtcTurk graph-api klines (1 dk), Binance data.binance.vision aylık 1 dk mumlar. Gerçek işlem yok; anahtar gerekmez.
 Çıktı: sonuc/capraz/{log.txt, ozet.txt, olay_<sembol>.parquet, mum_<borsa>_<sembol>.parquet}
 Analiz kuralları ön kayıtta; bu dosya ön kayıtla birlikte veri çekilmeden commit edildi, sonradan değiştirilmez (değişirse yeni sürüm + gerekçe).
+SÜRÜM 1.1 (5 Aralık 2026, eleştiri 2026-12-05 kritik 1 ve küçük 1; v1.0 sonucu OKUNMADAN): (a) BtcTurk ucuzken (s < 0) kötümser net işareti
+düzeltildi — ön kayıt tanımına dönüş ("alınan bacak tepeden, satılan dipten"); (b) m_t ön kayıttaki gibi önceki 1440 DAKİKA (zamana dayalı
+pencere), satır sayısı değil. Veri yeniden çekilmez: CAPRAZ_YEREL=<klasör> ile daldaki mum_*.parquet dosyalarından yeniden hesaplanır.
 """
 import io, os, time, zipfile, datetime as dt
 import requests, numpy as np, pandas as pd
@@ -84,12 +87,21 @@ def btcturk(sembol, cozunurluk=1):
     return d
 
 
+def kotumser(s, lb_a, hb_a, ln_a, hn_a, lb_k, hb_k, ln_k, hn_k):
+    """Kötümser brüt (log): alınan bacak dakikanın tepesi, satılan dibi. s>0 BtcTurk pahalı, s<0 BtcTurk ucuz. (v1.1)"""
+    if s > 0:   # aç: BtcTurk sat (l_b), Binance al (h_n); kapa: BtcTurk al (h_b), Binance sat (l_n)
+        return (np.log(lb_a) - np.log(hn_a)) + (np.log(ln_k) - np.log(hb_k))
+    # aç: BtcTurk al (h_b), Binance sat (l_n); kapa: BtcTurk sat (l_b), Binance al (h_n)
+    return (np.log(ln_a) - np.log(hb_a)) + (np.log(lb_k) - np.log(hn_k))
+
+
 def analiz(sembol, B, N):
     """B: BtcTurk, N: Binance (1 dk). Kurallar ön kayıtta."""
     j = B.join(N, lsuffix="_b", rsuffix="_n", how="inner")
     j = j[(j.v_b > 0) & (j.v_n > 0)]
     d = np.log(j.c_b) - np.log(j.c_n)
-    m = d.rolling(1440, min_periods=720).median().shift(1)
+    dz = pd.Series(d.to_numpy(), index=pd.to_datetime(d.index, unit="s"))
+    m = pd.Series(dz.rolling("1440min", min_periods=720, closed="left").median().to_numpy(), index=d.index)  # v1.1: önceki 1440 dakika, t hariç
     z = d - m
     sat = [f"## {sembol}: ortak işlemli dakika {len(j)}; d ort {d.mean():.5f} medyan {d.median():.5f}; |z| p50 {z.abs().median():.5f} "
            f"p99 {z.abs().quantile(.99):.5f} p999 {z.abs().quantile(.999):.5f}"]
@@ -121,10 +133,7 @@ def analiz(sembol, B, N):
             dx_a = np.log(orta_b[a]) - np.log(orta_n[a]); dx_k = np.log(orta_b[k]) - np.log(orta_n[k])
             brut = s * (dx_a - dx_k)
             # kötümser: açılış ve kapanışta alınan bacak dakikanın tepesinden, satılan dibinden
-            if s > 0:   # BtcTurk pahalı: aç = BtcTurk sat (l), Binance al (h); kapa = BtcTurk al (h), Binance sat (l)
-                kot = (np.log(lb[a]) - np.log(hn[a])) - (np.log(hb[k]) - np.log(ln_[k]))
-            else:
-                kot = (np.log(ln_[a]) - np.log(hb[a])) - (np.log(lb[k]) - np.log(hn[k]))
+            kot = kotumser(s, lb[a], hb[a], ln_[a], hn[a], lb[k], hb[k], ln_[k], hn[k])
             tek = s * dx_a - C_BIRINCIL / 2
             olay.append({"e": e, "t_tespit": T[i], "t_ac": T[a], "t_kapa": T[k], "yon": s, "z": zz[i], "brut": brut,
                          "net": brut - C_BIRINCIL, "net_dusuk": brut - C_DUSUK, "net_kotumser": kot - C_BIRINCIL,
@@ -149,6 +158,12 @@ def analiz(sembol, B, N):
     return sat
 
 
+if os.environ.get("CAPRAZ_YEREL"):  # v1.1: veri çekmeden daldaki mumlarla yeniden hesap
+    YK = os.environ["CAPRAZ_YEREL"]; ozet = [f"K-CAPRAZ-1 v1.1 (yerel yeniden hesap) {dt.datetime.utcnow():%FT%H:%MZ}"]
+    for s_ in SEMBOLLER:
+        B = pd.read_parquet(f"{YK}/mum_btcturk_{s_}.parquet"); N = pd.read_parquet(f"{YK}/mum_binance_{s_}.parquet")
+        ozet += analiz(s_, B, N)
+    open(f"{O}/ozet_v1_1.txt", "w").write("\n".join(ozet)); print("\n".join(ozet)); raise SystemExit
 ozet = [f"K-CAPRAZ-1 {dt.datetime.utcnow():%FT%H:%MZ}; keşif {BAS} – {SON}; C birincil {C_BIRINCIL}, düşük {C_DUSUK}"]
 for s in SEMBOLLER:
     N = binance(s)
