@@ -152,3 +152,22 @@ Karşılaştırmalar (aynı portföy kuralı):
   (d) filtresiz: 623 $
 
 Dondurma etkisi (2025-01 – 2026-11): aylık yeniden eğitim seçilen R +0.096 (n 25,623) | 2024 sonunda dondurulmuş seçilen R +0.088 (n 25,768) | tümü -0.036; iki modelin karar uyumu %93```
+
+### K-REJİM-1b ek ölçümler (madde 6 ve 10; strateji seçimi için kanıt değil)
+```
+(10) Seçici portföy (1b), stratejilere göre toplam net katkı ($; bileşik değil, işlem anındaki nominal × net):
+              islem    kazanc  isabet  ort_net     pay
+strat                                                 
+D20-4s-A-TR     276   -6.6560  0.3297  -0.0024 -0.0089
+D55-4s-A-TR       9   35.6614  0.3333  -0.0080  0.0478
+EMAX-4s-A-TR    150  348.5150  0.4200   0.0049  0.4672
+PB-4s-A-TR      692  637.5959  0.3714   0.0032  0.8548
+TEPKI-24s      1209 -269.1857  0.5393   0.0000 -0.3609
+  trend toplam +1015 $ (1127 işlem) | tepki toplam -269 $ (1209 işlem) | toplam +746 $
+
+(6) Tepki sinyalleri (tarihsel, bağımsız): 101,677; v2'nin yakalayabildiği (sinyal kapanışı 4 s çalıştırma saatinde) %24.8; seçilenlerde %25.0. Yakalanan seçilen ort R +0.036 | kaçan seçilen +0.026
+  seçilen tepki, giriş 0 saat gecikmeli: ort R +0.026 (fonlama hariç, n 32,812)
+  seçilen tepki, giriş 1 saat gecikmeli: ort R +0.018 (fonlama hariç, n 32,812)
+  seçilen tepki, giriş 2 saat gecikmeli: ort R +0.011 (fonlama hariç, n 32,812)
+  seçilen tepki, giriş 3 saat gecikmeli: ort R +0.004 (fonlama hariç, n 32,812)```
+Rastgele karşılaştırma 500 tekrar (ön kayıt): medyan 532 $, %5 295 – %95 926 $; hiçbiri seçiciye ulaşmadı.

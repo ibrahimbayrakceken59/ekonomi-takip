@@ -214,7 +214,7 @@ for k in (0.5, 1.5, 2.0):
 out.append("\nKarşılaştırmalar (aynı portföy kuralı):")
 son_rs, R_rs = [], []
 sayi = W.groupby(["strat", "ay"]).al.sum()
-for b in range(200):
+for b in range(int(os.environ.get("REJIM_TEKRAR", 500))):  # ön kayıt: 500 (ilk çalıştırmada yanlışlıkla 200)
     secim = []
     for (ad, ay), x in W.groupby(["strat", "ay"]):
         n = int(sayi.loc[(ad, ay)])
@@ -222,7 +222,7 @@ for b in range(200):
     X = W.loc[np.concatenate(secim)]
     r = portfoy(X, mtm=False); son_rs.append(r["son"]); R_rs.append(X.R.mean())
 son_rs = np.array(son_rs)
-out.append(f"  (a) rastgele aynı sayı (200 tekrar): sinyal ort R {np.mean(R_rs):+.3f} (seçici {SEC.R.mean():+.3f}); portföy son sermaye medyan {np.median(son_rs):,.0f} $ "
+out.append(f"  (a) rastgele aynı sayı ({len(son_rs)} tekrar): sinyal ort R {np.mean(R_rs):+.3f} (seçici {SEC.R.mean():+.3f}); portföy son sermaye medyan {np.median(son_rs):,.0f} $ "
            f"[%5 {np.percentile(son_rs,5):,.0f} – %95 {np.percentile(son_rs,95):,.0f}]; seçici {R1['son']:,.0f} $ → rastgelelerin %{(son_rs >= R1['son']).mean()*100:.1f}'i seçiciye eşit/üstün")
 V = W[W.oyn_yuzdelik < 0.5]; rv = portfoy(V); ev = rv["mtm"][rv["mtm"].index < pd.Timestamp("2026-12-01")]
 out.append(f"  (b) oynaklık yüzdeliği < 0,5: sinyal {len(V):,}, ort R {V.R.mean():+.3f}; portföy {ev.iloc[-1]:,.0f} $ (düşüş %{(ev/ev.cummax()-1).min()*100:.0f})")

@@ -121,3 +121,18 @@ Sicil kararı ve test tanımı değişmez.
   döndüğü için canlı uyarı v2 mumları spot (data-api.binance.vision), fonlamayı günlük premium endeksi arşivinden vekille hesaplar.
   Tarihsel karşılaştırma (5 sembol): fiyat tabanlı 5 değişkende spot–vadeli korelasyonu 0,999–1,0; hacim24 0,91–0,96; likidite 0,22–0,90;
   alıcı payı 0,23–0,51; model kararının (al/alma) uyumu %91–95. İleri test kararları vadeli arşiv verisiyle (data.binance.vision) yeniden hesaplanır.
+
+---
+## Canlı uyarı v3 ve iki ayrı deney (5 Aralık 2026; commit saati esas)
+- **E-ARSIV-VADELI = K-REJIM-1b-ILERI:** kararı yalnız bu deney verir. Veri: data.binance.vision vadeli arşivi (aylık/günlük, gecikmeli), aynı
+  tarihsel kurallar ve sinyal evreni (her saat/4 s sinyali, sinyal mumunun ardından gelen açılışta giriş). Önceden yazılı p tanımı aynen.
+- **E-CANLI-SPOT = kripto_uyari_v3.py:** yalnız betimleyici; "bildirim aldıktan sonra değerlendirilebilir mi" sorusu. Spot mumlar, giriş bildirim
+  BAŞARIYLA gönderildikten sonraki ilk 1 dk açılışı (reddedilenler aynı karar anı), fonlama ayrı sütunda gerçek ödemelerden. 4 s'te bir çalıştığı
+  için tepki sinyalleri 0–3 saat gecikmeli olabilir; gecikme ≤ 1 s olanlar ("eş zamanlı") ile diğerleri ayrı raporlanır. İki deneyin sonuçları birleştirilmez.
+- v2 (5 Ara 13:33–14:40 arası, 2 sanal pozisyon) durduruldu; defteri değiştirilmeden korunur. v2'de bulunan hatalar: giriş öncesi mum kısmı stop
+  hesabına giriyordu; geçmiş ATR yoksa güncel ATR kullanılıyordu; bildirim zamanı gönderim değil hesap anıydı; kayma iki kez sayılıyordu (%0,02 giriş +
+  maliyet içinde); R paydası tespit fiyatına göreydi; fonlama vekili ödeme zamanlarını temsil etmiyordu; özkaynak yalnız kapanmış işlemlerle güncelleniyordu.
+  Bunların küçük kontrollü testleri `tests/test_kripto_v3.py` (8 test).
+- `config/rejim_model_v2.json` içindeki "canlı v2 de vadeli veri kullanır" notu yanlıştır; dosya dondurulmuş (26002a3) olduğu için değiştirilmedi.
+- Rastgele karşılaştırma: ön kayıt 500 tekrar diyordu, ilk raporda 200 tekrar koşuldu (hata). 500 tekrarla yeniden koşuldu: medyan 532 $
+  (%5 295 – %95 926); 500'ün hiçbiri seçiciye (1.746 $) ulaşmadı.
