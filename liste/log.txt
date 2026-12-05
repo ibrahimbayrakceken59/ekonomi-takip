@@ -1,0 +1,129 @@
+BtcTurk TRY çiftleri: 193
+0G: t0 2025-11-06 12:01:00 dakika 2085 bn eksik 0
+2Z: t0 2025-10-16 12:01:00 dakika 916 bn eksik 0
+ACM: t0 2023-07-27 12:03:00 dakika 3968 bn eksik 0
+AERO: Binance'te listelemeden önce yok
+AFC: Binance'te listelemeden önce yok
+AIOZ: Binance'te listelemeden önce yok
+AIXBT: t0 2025-03-20 12:04:00 dakika 1544 bn eksik 0
+ALLO: t0 2026-06-18 12:02:00 dakika 748 bn eksik 0
+ALT: t0 2026-11-05 12:01:00 dakika 187 bn eksik 0
+ANIME: t0 2025-01-30 12:06:00 dakika 3092 bn eksik 0
+ARB: t0 2023-04-06 12:00:00 dakika 2313 bn eksik 0
+ARKM: t0 2024-08-29 12:03:00 dakika 707 bn eksik 0
+ARPA: t0 2023-07-13 12:00:00 dakika 2732 bn eksik 0
+ARX: Binance'te listelemeden önce yok
+ASR: t0 2023-08-04 12:01:00 dakika 1364 bn eksik 0
+ATH: Binance'te listelemeden önce yok
+ATM: t0 2023-07-27 12:02:00 dakika 1381 bn eksik 0
+AVNT: t0 2025-10-16 12:02:00 dakika 931 bn eksik 0
+AXL: t0 2024-08-29 12:03:00 dakika 667 bn eksik 0
+BAR: t0 2023-07-27 12:03:00 dakika 1759 bn eksik 0
+BARD: t0 2026-03-14 00:07:00 dakika 504 bn eksik 0
+BEAM: Binance'te listelemeden önce yok
+BILL: Binance'te listelemeden önce yok
+BIO: t0 2025-09-18 12:00:00 dakika 2776 bn eksik 0
+BLUR: Binance'te listelemeden önce yok
+BONK: t0 2024-04-04 12:01:00 dakika 3841 bn eksik 0
+CFG: t0 2026-05-07 12:01:00 dakika 1512 bn eksik 0
+CITY: t0 2023-07-27 12:00:00 dakika 2353 bn eksik 0
+EIGEN: t0 2024-11-21 12:02:00 dakika 3377 bn eksik 0
+ENA: t0 2024-12-19 12:02:00 dakika 3244 bn eksik 0
+ERA: t0 2025-07-31 12:01:00 dakika 1651 bn eksik 0
+ETHFI: t0 2024-12-05 12:01:00 dakika 2578 bn eksik 0
+FB: Binance'te listelemeden önce yok
+FIDA: t0 2025-07-31 12:01:00 dakika 1845 bn eksik 0
+FLOKI: t0 2023-08-17 12:02:00 dakika 1759 bn eksik 0
+FLR: Binance'te listelemeden önce yok
+GAL: t0 2023-08-03 12:01:00 dakika 3069 bn eksik 0
+GLMR: t0 2024-09-12 12:03:00 dakika 1037 bn eksik 0
+GMT: t0 2024-10-10 12:08:00 dakika 657 bn eksik 0
+GRAM: Binance'te listelemeden önce yok
+GRASS: Binance'te listelemeden önce yok
+GRVT: Binance'te listelemeden önce yok
+H: Binance'te listelemeden önce yok
+HBAR: t0 2024-08-22 12:01:00 dakika 1961 bn eksik 0
+HNT: Binance'te listelemeden önce yok
+HYPE: Binance'te listelemeden önce yok
+INJ: t0 2023-06-22 12:01:00 dakika 1864 bn eksik 0
+INTER: Binance'te listelemeden önce yok
+IO: t0 2025-02-20 12:05:00 dakika 1603 bn eksik 0
+JASMY: t0 2023-08-11 12:01:00 dakika 2056 bn eksik 0
+JTO: t0 2025-03-13 12:01:00 dakika 1010 bn eksik 0
+JUP: t0 2024-04-04 12:01:00 dakika 2873 bn eksik 0
+JUV: t0 2023-07-27 12:02:00 dakika 2473 bn eksik 0
+KAITO: t0 2025-03-13 12:00:00 dakika 1462 bn eksik 0
+KAVA: t0 2024-09-12 12:01:00 dakika 781 bn eksik 0
+KITE: t0 2025-12-11 12:01:00 dakika 1027 bn eksik 0
+KSM: t0 2024-08-22 12:03:00 dakika 1284 bn eksik 0
+LAYER: t0 2025-06-19 12:02:00 dakika 1909 bn eksik 0
+LDO: t0 2023-07-20 12:01:00 dakika 1597 bn eksik 0
+LINEA: t0 2025-09-25 12:01:00 dakika 2956 bn eksik 0
+LIT: Binance'te listelemeden önce yok
+MAGIC: t0 2023-07-20 12:02:00 dakika 825 bn eksik 0
+MANTRA: t0 2026-03-05 12:55:00 dakika 3507 bn eksik 0
+ME: t0 2024-12-19 12:03:00 dakika 2256 bn eksik 0
+MELANIA: Binance'te listelemeden önce yok
+MEME: t0 2024-12-26 12:01:00 dakika 2682 bn eksik 0
+MET: t0 2025-12-04 12:00:00 dakika 998 bn eksik 0
+MIRA: t0 2025-10-02 12:01:00 dakika 2472 bn eksik 0
+MNT: Binance'te listelemeden önce yok
+MON: Binance'te listelemeden önce yok
+MORPHO: Binance'te listelemeden önce yok
+MOVE: t0 2024-12-19 12:01:00 dakika 3715 bn eksik 0
+NAP: Binance'te listelemeden önce yok
+NEAR: t0 2024-08-08 12:04:00 dakika 827 bn eksik 0
+NIL: t0 2026-11-05 12:00:00 dakika 330 bn eksik 0
+NMR: t0 2023-08-17 12:02:00 dakika 370 bn eksik 0
+OGN: t0 2023-06-22 12:02:00 dakika 1352 bn eksik 0
+ONDO: Binance'te listelemeden önce yok
+OP: t0 2024-09-05 12:05:00 dakika 860 bn eksik 0
+ORCA: t0 2026-05-07 11:57:00 dakika 857 bn eksik 0
+PENGU: t0 2025-02-20 12:00:00 dakika 3175 bn eksik 0
+PEPE: t0 2023-08-10 12:01:00 dakika 3766 bn eksik 0
+PHA: t0 2026-10-08 11:59:00 dakika 358 bn eksik 0
+PLUME: t0 2026-11-05 11:58:00 dakika 331 bn eksik 0
+PNUT: t0 2024-12-05 12:02:00 dakika 3841 bn eksik 0
+POL: t0 2024-11-08 12:03:00 dakika 3009 bn eksik 0
+PSG: t0 2023-07-27 12:03:00 dakika 1438 bn eksik 0
+PUMP: Binance'te listelemeden önce yok
+PYTH: t0 2024-04-04 12:00:00 dakika 1889 bn eksik 0
+RAD: t0 2023-07-13 12:01:00 dakika 1466 bn eksik 0
+RARE: t0 2024-09-26 12:01:00 dakika 1927 bn eksik 0
+RAY: t0 2025-06-26 12:03:00 dakika 656 bn eksik 0
+RE: t0 2026-08-20 11:56:00 dakika 711 bn eksik 0
+RED: t0 2026-04-24 12:01:00 dakika 760 bn eksik 0
+RENDER: t0 2024-08-28 14:17:00 dakika 2093 bn eksik 0
+RUNE: t0 2024-09-19 12:03:00 dakika 859 bn eksik 0
+S: t0 2025-02-12 14:06:00 dakika 2978 bn eksik 0
+SAHARA: t0 2025-12-11 12:02:00 dakika 950 bn eksik 0
+SEI: t0 2025-10-23 12:02:00 dakika 864 bn eksik 0
+SENT: t0 2026-02-05 12:03:00 dakika 1251 bn eksik 0
+SKY: t0 2025-11-06 12:03:00 dakika 700 bn eksik 0
+SPK: t0 2025-08-19 12:04:00 dakika 1288 bn eksik 0
+STRK: t0 2024-03-07 12:01:00 dakika 3429 bn eksik 0
+SUI: t0 2025-10-23 12:01:00 dakika 1289 bn eksik 0
+SUPER: t0 2024-03-07 12:00:00 dakika 3293 bn eksik 0
+SUSHI: t0 2023-07-20 12:01:00 dakika 1526 bn eksik 0
+T: t0 2023-02-03 12:00:00 dakika 3616 bn eksik 0
+TIA: t0 2024-08-15 12:02:00 dakika 1640 bn eksik 0
+TRA: Binance'te listelemeden önce yok
+TRB: t0 2026-04-24 12:07:00 dakika 391 bn eksik 0
+TRUMP: t0 2025-01-20 14:00:00 dakika 4316 bn eksik 0
+TURBO: t0 2025-05-08 12:03:00 dakika 3077 bn eksik 0
+VANA: t0 2024-12-26 12:01:00 dakika 3173 bn eksik 0
+VIRTUAL: t0 2025-05-08 12:02:00 dakika 2339 bn eksik 0
+VVV: Binance'te listelemeden önce yok
+W: t0 2024-11-21 12:02:00 dakika 2276 bn eksik 0
+WAL: t0 2026-06-18 12:06:00 dakika 1409 bn eksik 0
+WCT: t0 2025-06-19 12:02:00 dakika 1915 bn eksik 0
+WIF: t0 2024-08-01 12:01:00 dakika 1811 bn eksik 0
+WLD: t0 2024-09-19 12:03:00 dakika 890 bn eksik 0
+WLFI: t0 2025-09-18 12:03:00 dakika 2759 bn eksik 0
+XAUT: Binance'te listelemeden önce yok
+XPL: t0 2025-10-02 12:00:00 dakika 2557 bn eksik 0
+ZK: t0 2024-10-03 12:03:00 dakika 1151 bn eksik 0
+ZKC: t0 2025-09-25 12:00:00 dakika 1133 bn eksik 0
+ZORA: Binance'te listelemeden önce yok
+ZRO: t0 2024-09-26 12:03:00 dakika 2731 bn eksik 0
+ZRX: t0 2023-08-11 12:00:00 dakika 1223 bn eksik 0
