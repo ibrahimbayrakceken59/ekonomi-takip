@@ -1,0 +1,25 @@
+name: Sanal islem gunluk ozet
+on:
+  schedule:
+    - cron: "52 17 * * *"     # 20:52 TSİ başlar; betik 21:00'ı bekleyip gönderir (zamanlayıcı gecikmesi olabilir)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ozet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pandas numpy
+      - name: Sanal veri (salt okunur)
+        run: |
+          if git fetch -q origin sanal-islem-veri --depth=1; then mkdir -p /tmp/sv && git archive FETCH_HEAD | tar -x -C /tmp/sv && rm -rf data/sanal_islem && mkdir -p data && cp -r /tmp/sv/data/sanal_islem data/; fi
+      - run: python scripts/sanal_ozet.py gunluk

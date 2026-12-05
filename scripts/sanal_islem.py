@@ -10,6 +10,7 @@ ve kötümser sınır (tetik dakikasının aleyhe ucu) ayrıca kaydedilir; giri�
 stoptan dolum varsayılmaz; kısmi dolum, eksik dakika verisi, başarısız fiyat/fonlama sorguları ayrı yönetilir."""
 import hashlib, hmac, json, os, sys, time, urllib.parse, numpy as np, pandas as pd, requests
 from sanal import motor as M
+from sanal import metin as T
 try:
     from ekotakip import bildirim
 except Exception:
@@ -26,6 +27,7 @@ PORTFOYLER = [dict(ad="P1", dizin=KOK, kural="sabit", k=1.0, ozkaynak="cuzdan"),
 OKX = "https://www.okx.com/api/v5"; BTN = "https://testnet.binancefuture.com"
 S = requests.Session(); SIMDI = time.time(); SON_DK = int(SIMDI // 60 * 60)
 OLAY = []  # veri sorunları
+BILDIR = []  # açılış/kapanış bildirimleri (yalnız bilgi; kararları etkilemez)
 
 
 def get(url, **p):
@@ -202,7 +204,9 @@ def calistir(P):
             fon = okx_fon(ins, gt, t_)
             fon_d = "tamam" if fon is not None else "bekliyor"; fon_ = fon or 0.0
             net = M.net_getiri(yon, float(r.giris), f_, UCRET, fon_); net_k = M.net_getiri(yon, float(r.giris), f_k, UCRET, fon_)
-            pnl = float(r.nominal) * net; durum["cuzdan"] += pnl
+            pnl = float(r.nominal) * net; oz_once = durum["cuzdan"]; durum["cuzdan"] += pnl
+            BILDIR.append(T.kapanis(P["ad"], s, yon, float(r.giris), f_, pnl, float(r.nominal), oz_once, net / float(r.stop_pct), (t_ - gt) / 3600,
+                                    "bosluk" if bosluk else "stop", fon is None, True))
             mal = float(r.nominal) * (2 * UCRET + float(r.giris_etki_bp) / 1e4 + etki / 1e4)
             D.loc[i, ["durum", "cikis_ts", "cikis_temel", "cikis", "cikis_kotumser", "cikis_etki_bp", "cikis_maliyet_kaynak", "cikis_tip", "fon_okx", "fon_durum",
                       "net", "pnl", "R", "R_kotumser", "maliyet_usd", "cuzdan_sonra", "veri", "stop_son"]] = [
@@ -288,6 +292,7 @@ def calistir(P):
                        okx_sinyal_kapanis=m4[-1][4], atr_okx=atr, stop=st, stop_pct=dist / f_, uc=f_, nominal=nom, miktar=miktar, risk=risk, risk_usd=risk,
                        cuzdan_karar=durum["cuzdan"], son_mum4=tsig, son_kontrol_ts=int(SIMDI) // 60 * 60, doluluk=dol, kismi=dol < 0.999)
             acik.append(dict(sembol=s, yon=yon, risk=risk, nominal=nom)); yeni.append(sat)
+            BILDIR.append(T.acilis(P["ad"], s, yon, f_, nom, miktar, oz, sum(a["nominal"] for a in acik), st, risk))
             if P["ad"] == "P1" and TK:
                 tn("POST", "/fapi/v1/order", symbol=s + "USDT", side="BUY" if yon > 0 else "SELL", type="MARKET", quantity=f"{miktar:.10g}")
                 tn("POST", "/fapi/v1/order", symbol=s + "USDT", side="SELL" if yon > 0 else "BUY", type="STOP_MARKET", stopPrice=fyt(s, st), closePosition="true")
@@ -306,4 +311,9 @@ if kitap_satir: pd.concat([KGEC, pd.DataFrame(kitap_satir)]).to_csv(KIT, index=F
 if tnl: pd.concat([ok_csv(TNL), pd.DataFrame(tnl)]).to_csv(TNL, index=False)
 if OLAY:
     pd.concat([ok_csv(f"{KOK}/olaylar.csv"), pd.DataFrame({"ts": SIMDI, "olay": OLAY})]).to_csv(f"{KOK}/olaylar.csv", index=False)
-print(f"testnet aynası {'açık' if TK else 'kapalı'}; olay {len(OLAY)}")
+if BILDIR and bildirim:
+    try:
+        bildirim.gonder("🧪 SANAL İŞLEM — gerçek emir değildir\n\n" + "\n\n".join(BILDIR))
+    except Exception as e:
+        print("bildirim gönderilemedi:", e)
+print(f"testnet aynası {'açık' if TK else 'kapalı'}; olay {len(OLAY)}; bildirim {len(BILDIR)}")
