@@ -25,3 +25,19 @@ Aday çıkarsa: E-KOŞUL-1 olay tetiklemeli sanal izleme (OKX herkese açık fon
 
 ## Betimsel (karar değil): mevcut trend bulgusunun geçersizleştiği koşullar
 K-TREND-3 4 s ATR işlemlerinin brüt getirisi oynaklık ve trend rejimine göre (işlem kayıtlarındaki `rejim_oyn`, `rejim_trend`).
+
+## Sonuç (6 Aralık 2026 ~03:10 TSİ; `docs/kosul_rapor_2026_12.txt`) — **ADAY YOK (8/8)**, ama koşul haritası net
+| Hücre | n | Net ort. | Pozitif | 2022–24 / 2025–26 | Neden aday değil |
+|---|---|---|---|---|---|
+| E uç fonlama ≥ %0,10 | 26 | +%0,30 | %69 | +%0,30 / **olay yok** | ort < %0,5; 2025–26'da tetik hiç oluşmadı |
+| E ≥ %0,20 | 1 | −%0,17 | — | — | olay yok |
+| B uç baz ≥ %0,5 | 6 | −%0,41 | %0 | — | baz bir saatten kısa sürüyor; 1 s sonra giriş anı baz −%0,02 |
+| B ≥ %1,0 | 1 | −%0,47 | — | — | olay yok |
+| L− tasfiye imzalı düşüş, h 4 | 207 | +%0,34 | %51 | +%0,46 / −%0,28 | isabet ve son dönem |
+| L− h 24 | 193 | **+%1,59** | %58 | +%1,88 / +%0,16 | isabet %58 < %60; 2025–26'da sönmüş (kontrol +%0,73, fark +0,86) |
+| L+ tasfiye imzalı yükseliş, h 4 / 24 | 104 / 90 | −%0,46 / −%1,23 | %42 / %44 | — | negatif |
+Okuma: istisnai koşulların üçü (uç fonlama, tasfiye sonrası tepki, ayrıca F13 halka arz ve ham 4 s trend) **2022–24'te kazandırıyordu, 2025–26'da sönmüş ya da hiç oluşmuyor**.
+Ortak açıklama adayı: arbitraj sermayesinin büyümesi (fonlama taşıması yapan büyük fonlar, daha hızlı tasfiye karşı tarafı). Uç baz olayları saatlik çözünürlükte
+yakalanamayacak kadar kısa. Negatif uç baz (FTX çöküşü, SOL 2022-11-09 −%24) yalnız elinde spot tutan ya da ödünç alabilen için fırsat; kapsam dışı.
+Betimsel: 4 s ATR trend brüt getirisi **yüksek oynaklıkta** −4…−102 bp (ayı −102), düşük oynaklıkta +7…+84 bp → mevcut trend bulgusu yüksek oynaklıkta geçersizleşiyor;
+oynaklık hedefli boyutun (P2) neden daha iyi göründüğüyle tutarlı. Bugün BTC sert düşüş sonrası yüksek oynaklıkta → P1 için olumsuz koşul.

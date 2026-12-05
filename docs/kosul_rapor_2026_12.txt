@@ -1,0 +1,28 @@
+E) Uç fonlama taşıması (spot al + perp sat; tek ödeme ≥ θ; çıkış son ödeme < %0,03 ya da 30 gün; maliyet %0,50)
+     (fonlama ort %+0.68, baz değişimi ort %+0.11, süre medyan 88 s, coin 18)
+  θ_f %0.10: n 26, net ort %+0.30, medyan %+0.40, pozitif %69, en kötü %-0.4 | 2022–24 %+0.30 (n 26) · 2025–26 %+nan (n 0) → aday değil
+     (fonlama ort %+0.13, baz değişimi ort %+0.19, süre medyan 16 s, coin 1)
+  θ_f %0.20: n 1, net ort %-0.17, medyan %-0.17, pozitif %0, en kötü %-0.2 | 2022–24 %-0.17 (n 1) · 2025–26 %+nan (n 0) → aday değil
+B) Uç baz yakınsaması (spot al + perp sat; baz ≥ θ_b; çıkış baz ≤ %0,1 ya da 7 gün; fonlama dahil; maliyet %0,50)
+     (giriş anı baz ort %-0.02, baz yakınsama kazancı ort %+0.11, fonlama %-0.02, süre medyan 2 s)
+  θ_b %0.5: n 6, net ort %-0.41, medyan %-0.45, pozitif %0, en kötü %-0.5 | 2022–24 %-0.40 (n 5) · 2025–26 %-0.44 (n 1) → aday değil
+     (giriş anı baz ort %-0.05, baz yakınsama kazancı ort %+0.03, fonlama %+0.00, süre medyan 2 s)
+  θ_b %1.0: n 1, net ort %-0.47, medyan %-0.47, pozitif %0, en kötü %-0.5 | 2022–24 %-0.47 (n 1) · 2025–26 %+nan (n 0) → aday değil
+  betimsel: negatif uç baz (≤ −%0,5) saat sayısı 290, coin 20; en uç: SOLUSDT 2022-11-09 20 %-23.9, SOLUSDT 2022-11-09 18 %-22.7, SOLUSDT 2022-11-09 17 %-21.0, SOLUSDT 2022-11-09 16 %-20.1
+L) Tasfiye imzalı sert saatlik hareket sonrası tepki (saatlik perp getirisi ±%4 VE aynı saatte OI ≥ %2 düşüş; kontrol: OI düşüşü < %0,5; maliyet %0,36)
+  L− (sert düşüş → long), h 4: n 207, net ort %+0.34, medyan %+0.12, pozitif %51, en kötü %-11.6 | 2022–24 %+0.46 (n 174) · 2025–26 %-0.28 (n 33) | kontrol n 196 ort %+0.26 → fark %+0.08 → aday değil
+  L− (sert düşüş → long), h 24: n 193, net ort %+1.59, medyan %+0.95, pozitif %58, en kötü %-21.7 | 2022–24 %+1.88 (n 161) · 2025–26 %+0.16 (n 32) | kontrol n 151 ort %+0.73 → fark %+0.86 → aday değil
+  L+ (sert yükseliş → short), h 4: n 104, net ort %-0.46, medyan %-0.81, pozitif %42, en kötü %-15.0 | 2022–24 %-0.20 (n 89) · 2025–26 %-2.03 (n 15) | kontrol n 329 ort %-0.78 → fark %+0.31 → aday değil
+  L+ (sert yükseliş → short), h 24: n 90, net ort %-1.23, medyan %-1.63, pozitif %44, en kötü %-25.2 | 2022–24 %-1.47 (n 77) · 2025–26 %+0.19 (n 13) | kontrol n 272 ort %-1.30 → fark %+0.07 → aday değil
+Betimsel — 4 s ATR trend brüt getiri (bp) rejime göre (oynaklık × trend):
+  oynaklık ?, trend ayı: +0.8 bp (n 1,376)
+  oynaklık ?, trend yatay: -57.2 bp (n 5,658)
+  oynaklık ?, trend boğa: +107.3 bp (n 1,436)
+  oynaklık düşük, trend ayı: +6.7 bp (n 10,500)
+  oynaklık düşük, trend yatay: +84.4 bp (n 69,410)
+  oynaklık düşük, trend boğa: +25.3 bp (n 28,886)
+  oynaklık yüksek, trend ayı: -102.4 bp (n 22,386)
+  oynaklık yüksek, trend yatay: -4.0 bp (n 35,018)
+  oynaklık yüksek, trend boğa: -40.0 bp (n 21,200)
+
+ADAYLAR: YOK
