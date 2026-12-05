@@ -145,7 +145,7 @@ def onsel_duyarlilik(xbar, se):
 def posterior(xbar, se, mu0, tau):
     """normal-normal: (sonsal ort, sonsal sd, P(μ>0))"""
     from scipy.stats import norm
-    p = 1 / tau ** 2 + 1 / se ** 2; m = (mu0 / tau ** 2 + xbar / se ** 2) / p; sd = p ** -0.5
+    se = max(float(se), 1e-9); p = 1 / tau ** 2 + 1 / se ** 2; m = (mu0 / tau ** 2 + xbar / se ** 2) / p; sd = p ** -0.5
     return m, sd, float(1 - norm.cdf(0, m, sd))
 
 
@@ -159,28 +159,45 @@ def bitisik(dakikalar, t0):
     return out
 
 
+def ilk_eksik(dakikalar, t0, t1):
+    """[t0, t1) içinde verisi olmayan ilk dakika (yoksa None)"""
+    var = {x[0] for x in dakikalar if t0 <= x[0] < t1}
+    for t in range(int(t0) // 60 * 60, int(t1), 60):
+        if t >= t0 and t not in var: return t
+    return None
+
+
 def pozisyon_adim(yon, giris_ts, stop, uc, son4, bas, m4, atr, dk, simdi, esik=0.95, yedek_sn=86400):
     """Bir çalışmadaki açık pozisyon adımı (saf). m4: TAMAMLANMIŞ 4 s mumlar [(tb,o,h,l,c)], atr aynı uzunlukta; dk: dakikalar.
     son4: işlenmiş son 4 s mumun bitişi (başta giriş mumunun başlangıcı); bas: stop taramasının ulaştığı zaman.
     Kurallar: giriş dakikası (işlem öncesi fiyatlar içerir) taramaya ve iz süren güncellemeye GİRMEZ; giriş mumunda iz süren stop giriş sonrası
-    TÜM dakikaların uçlarıyla (önceki çalışmada taranmış olanlar dahil); diğer mumlarda 4 s mumun tamamı. Tamamlanmış mumda kapsama < esik → bekle
-    (yedek_sn sonra 4 s yedek). Oluşmakta olan mumda yalnız kesintisiz dakikalar taranır.
-    Dönüş dict(cikis=(t, temel, bosluk, en_kotu, stop) | None, stop, uc, son4, bas, yedek, tamam)."""
+    TÜM dakikaların uçlarıyla; diğer mumlarda 4 s mumun tamamı. Oluşmakta olan mumda yalnız kesintisiz dakikalar taranır.
+    Tamamlanmış mumda: kapsama < esik → bekle (yedek_sn sonra devam). Mevcut dakikalar tetiklemediyse ve taranan pencerede EKSİK dakika varken 4 s mumun
+    ucu stopa ulaştıysa tetik eksik dakikadadır → çıkış ilk eksik dakikada (s1.3; kapsama ≥ esik olsa bile), temel = stop (mum açılışında boşluk varsa açılış),
+    kötümser = mum ucu, eksik_tetik işaretlenir. Giriş mumunda mum ucu giriş öncesine ait olabilir → muhafazakâr olarak tetik sayılır; çıkış zamanı girişten önce olamaz.
+    Dönüş dict(cikis=(t, temel, bosluk, en_kotu, stop) | None, stop, uc, son4, bas, yedek, tamam, eksik_tetik)."""
     g_dk = int(giris_ts) // 60 * 60 + 60
-    bas = max(int(bas), g_dk); cikis = None; yedek = False; tamam = True
+    bas = max(int(bas), g_dk); cikis = None; yedek = False; tamam = True; eksik_tetik = False
     for q, (tb, o_, h_, l_, c_) in enumerate(m4):
         if tb < son4: continue
         w0, w1 = max(tb, bas), tb + 14400
         giris_mumu = tb <= giris_ts < w1
         if w0 < w1:
-            if kapsama(dk, w0, w1) < esik:
+            kap = kapsama(dk, w0, w1)
+            if kap < esik:
                 if simdi - w1 < yedek_sn: tamam = False; break
                 yedek = True
-                if not giris_mumu and ((yon > 0 and o_ <= stop) or (yon < 0 and o_ >= stop)): cikis = (tb, o_, True, o_, stop); break
-                if (yon > 0 and l_ <= stop) or (yon < 0 and h_ >= stop): cikis = (tb, stop, False, l_ if yon > 0 else h_, stop); break
-            else:
-                z = stop_tara(stop, yon, [x for x in dk if w0 <= x[0] < w1])
-                if z: cikis = z + (stop,); break
+            z = stop_tara(stop, yon, [x for x in dk if w0 <= x[0] < w1])
+            if z: cikis = z + (stop,); break
+            t_eks = ilk_eksik(dk, w0, w1)
+            ucf = l_ if yon > 0 else h_
+            if t_eks is not None and ((yon > 0 and ucf <= stop) or (yon < 0 and ucf >= stop)):
+                eksik_tetik = True
+                if not giris_mumu and w0 == tb and t_eks == tb and ((yon > 0 and o_ <= stop) or (yon < 0 and o_ >= stop)):
+                    cikis = (tb, o_, True, ucf, stop)
+                else:
+                    cikis = (max(t_eks, g_dk), stop, False, ucf, stop)
+                break
         if giris_mumu:
             sonra = [x for x in dk if g_dk <= x[0] < w1]
             if g_dk < w1 and kapsama(dk, g_dk, w1) < esik and not yedek:
@@ -194,4 +211,4 @@ def pozisyon_adim(yon, giris_ts, stop, uc, son4, bas, m4, atr, dk, simdi, esik=0
         z = stop_tara(stop, yon, ard)
         if z: cikis = z + (stop,)
         elif ard: bas = ard[-1][0] + 60
-    return dict(cikis=cikis, stop=stop, uc=uc, son4=son4, bas=bas, yedek=yedek, tamam=tamam)
+    return dict(cikis=cikis, stop=stop, uc=uc, son4=son4, bas=bas, yedek=yedek, tamam=tamam, eksik_tetik=eksik_tetik)

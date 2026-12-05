@@ -151,3 +151,21 @@ def test_eksik_dakika_bekler_ve_olusan_mum_bitisik():
     olusan = [x for x in _dk(tb, [(100, 101, 99, 100)] * 30) if x[0] != tb + 600]
     z = M.pozisyon_adim(1, gt, 90.0, 100.0, tb, gt // 60 * 60, [], [], olusan, tb + 1800)
     assert z["bas"] == tb + 600                                            # eksik dakikada durdu, sonrası atlanmadı
+
+
+def test_eksik_dakikadaki_stop_kacmaz():
+    tb0 = 14400 * 100; gt = tb0 + 60; tb = tb0 + 14400
+    dk = _dk(tb0, [(100, 101, 99, 100)] * 480)
+    dk = [x for x in dk if x[0] != tb + 1200]               # 2. mumda 1 dakika eksik (kapsama %99,6) — fiyat o dakikada stopa (95) inmiş
+    m4 = [(tb0, 100, 101, 99, 100), (tb, 100, 101, 94.0, 100)]; atr = [2.0, 2.0]
+    z = M.pozisyon_adim(1, gt, 95.0, 100.0, tb, tb, m4, atr, dk, tb + 14400 + 300)
+    assert z["cikis"] is not None and z["cikis"][0] == tb + 1200 and z["cikis"][1] == 95.0 and z["cikis"][3] == 94.0
+    assert z["eksik_tetik"]
+
+
+def test_giris_mumunda_yedek_cikis_girisi_gecmez():
+    tb = 14400 * 100; gt = tb + 3600                        # giriş mumun 60. dakikasında
+    dk = [x for x in _dk(tb, [(100, 101, 99, 100)] * 240) if x[0] < tb + 3700]   # giriş sonrası dakikaların çoğu eksik
+    m4 = [(tb, 100, 101, 90.0, 100)]                         # mum dibi 90 (girişten önce mi sonra mı bilinmiyor)
+    z = M.pozisyon_adim(1, gt, 95.0, 100.0, tb, gt // 60 * 60, m4, [2.0], dk, tb + 14400 + 90000)
+    assert z["cikis"] is not None and z["cikis"][0] >= gt // 60 * 60 + 60 and z["yedek"]

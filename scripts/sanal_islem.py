@@ -4,7 +4,7 @@ Yürütme: OKX USDT perpetual gerçek emir defteri (giriş: anlık defterde take
 Portföyler (aynı sinyaller, ayrı defterler):
   P1  — ön kayıtlı: k = 1, risk %1 × cüzdan bakiyesi (karar kuralları bu portföye uygulanır)
   P2  — oynaklık hedefi %30, üst 1,4×, risk %1·k × MTM özkaynak (K-BOYUT-1 v1.1 kuralı; yalnız izleme, ayrı)
-s1.2 (5 Ara ~18:00): pozisyon adımı saf fonksiyonda (motor.pozisyon_adim, birim testli) — giriş dakikası taramaya girmez; kısmen taranmış giriş mumunda
+s1.3 (5 Ara ~18:10): eksik dakikada stop tetiği kaçmaz (mum ucu ile denetim), giriş mumunda yedek çıkış girişten önce olamaz. s1.2 (5 Ara ~18:00): pozisyon adımı saf fonksiyonda (motor.pozisyon_adim, birim testli) — giriş dakikası taramaya girmez; kısmen taranmış giriş mumunda
 iz süren stop giriş sonrası tüm dakikalarla. s1.1 (5 Ara 2026, canlı veri öncesi): çıkış dolumu TAHMİNDİR (tetik anının defteri ölçülemez; sembolün kayıtlı defter görüntülerinin medyan etkisi)
 ve kötümser sınır (tetik dakikasının aleyhe ucu) ayrıca kaydedilir; girişten önceki dakikalar iz süren stopa girmez; girişten sonraki boşlukta
 stoptan dolum varsayılmaz; kısmi dolum, eksik dakika verisi, başarısız fiyat/fonlama sorguları ayrı yönetilir."""
@@ -15,7 +15,7 @@ try:
 except Exception:
     bildirim = None
 
-SURUM = "s1.2"; DENEY = "E-SANAL-1"; UCRET = 0.0005; KILL = -0.35; KAPSAMA = 0.95; YEDEK_SN = 24 * 3600
+SURUM = "s1.3"; DENEY = "E-SANAL-1"; UCRET = 0.0005; KILL = -0.35; KAPSAMA = 0.95; YEDEK_SN = 24 * 3600
 TREND = ["D20-4s-A-TR", "D55-4s-A-TR", "EMAX-4s-A-TR", "PB-4s-A-TR"]
 KOK = os.environ.get("SANAL_DIZIN", "data/sanal_islem"); os.makedirs(KOK, exist_ok=True)
 KIT, TNL = f"{KOK}/kitap.csv", f"{KOK}/testnet.csv"
@@ -194,6 +194,7 @@ def calistir(P):
         z = M.pozisyon_adim(yon, gt, st, uc, son4, bas, m4, atr, dk, SIMDI, KAPSAMA, YEDEK_SN)
         cikis, st, uc, son4, son_tarama, yedek, tamam = z["cikis"], z["stop"], z["uc"], z["son4"], z["bas"], z["yedek"], z["tamam"]
         if yedek: OLAY.append(f"{P['ad']}:4s_yedek:{s}")
+        if z["eksik_tetik"]: OLAY.append(f"{P['ad']}:eksik_dakika_tetik:{s}")
         if cikis:
             t_, temel, bosluk, enkotu, st_ = cikis
             etki, kaynak = cikis_etki_tahmini(s, -yon, float(r.nominal))
@@ -206,7 +207,7 @@ def calistir(P):
             D.loc[i, ["durum", "cikis_ts", "cikis_temel", "cikis", "cikis_kotumser", "cikis_etki_bp", "cikis_maliyet_kaynak", "cikis_tip", "fon_okx", "fon_durum",
                       "net", "pnl", "R", "R_kotumser", "maliyet_usd", "cuzdan_sonra", "veri", "stop_son"]] = [
                 "kapandi", t_, temel, f_, f_k, etki, kaynak, "bosluk" if bosluk else "stop", fon_, fon_d, net, pnl, net / float(r.stop_pct),
-                net_k / float(r.stop_pct), mal, durum["cuzdan"], "4s_yedek" if yedek else "1dk", st_]
+                net_k / float(r.stop_pct), mal, durum["cuzdan"], ("eksik_dakika_tetik" if z["eksik_tetik"] else "4s_yedek" if yedek else "1dk"), st_]
             if P["ad"] == "P1" and TK: tn("POST", "/fapi/v1/order", symbol=s + "USDT", side="SELL" if yon > 0 else "BUY", type="MARKET", quantity=f"{float(r.miktar):.10g}", reduceOnly="true")
         else:
             if P["ad"] == "P1" and TK and st != float(r.stop):

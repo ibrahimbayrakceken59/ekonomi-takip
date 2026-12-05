@@ -62,3 +62,12 @@ Alınan 1.267 işlem (2023-07 – 2026-11): ort net R +0,087, işlem sd 1,61, ay
   kısım kullanılıyordu — hata); diğer kısmen taranmış mumlarda iz süren 4 s mumun tamamıyla, stop taraması yalnız taranmamış kısımla; oluşmakta olan mumda
   yalnız kesintisiz dakikalar taranır (eksik dakika atlanmaz).
 - Bilinen sınır: giriş dakikasının giriş SONRASI kısmı da taranmaz (en fazla < 1 dk; stop ≥ 2 ATR uzakta).
+
+## s1.3 eki (5 Ara 2026 ~18:15 TSİ, ilk gerçek sanal işlemden ÖNCE; GPT incelemesi)
+- **Eksik dakikada stop:** kapsama ≥ %95 olsa bile taranan pencerede eksik dakika varken mevcut dakikalar tetiklemediyse ve 4 s mumun ucu stopa ulaştıysa
+  tetik eksik dakikadadır: çıkış ilk eksik dakikada, temel = stop (pencere mum başında başlıyor, ilk dakika eksik ve mum açılışı stopun ötesindeyse açılış),
+  kötümser = mum ucu, `veri = eksik_dakika_tetik`. Giriş mumunda mum ucu giriş öncesine ait olabilir; muhafazakâr olarak tetik sayılır.
+- **Yedek çıkış zamanı:** giriş mumunda çıkış zamanı girişten sonraki ilk dakikadan önce olamaz.
+- **Eşik değerlendirmesi veri bekler:** 30/100/300 değerlendirmesi her zaman İLK 30/100/300 kapanan işlemle yapılır. Veri eksikse (fonlama, arşiv gecikmesi,
+  MTM, yürütme eşliği) eşik "bekleyen" olur, kısa bir bildirim gider ve her çalışmada otomatik yeniden denenir; veri tamamlanınca rapor ve karar gönderilir.
+  10 gün içinde tamamlanmazsa "VERİ EKSİK" olarak kesinleşir (pilot önerisi yok). Son işlemlerin Binance arşivi henüz yayımlanmadıysa bu da eksik sayılır.
