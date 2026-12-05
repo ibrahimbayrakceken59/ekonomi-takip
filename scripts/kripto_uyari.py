@@ -109,7 +109,7 @@ if len(D):
                      f"isabet %{g['secilen_isabet']*100:.0f}; olumsuz dediğinde {g['atlanan_R']:+.2f} R.")
     D.loc[D.skor > 0, "gonderildi"] = bool(mesaj)
     pd.concat([eski, D], ignore_index=True).to_csv(yol, index=False)
-if mesaj:
+if mesaj and not os.environ.get("KRIPTO_UYARI_V1_SESSIZ"):  # 5 Ara: v2 devreye girdi; v1 defteri aynen sürer, yalnız mesajı kapalı
     bildirim.gonder("🧪 DENEYSEL piyasa uyarısı — doğrulanmış işlem sinyali DEĞİL, AL/SAT tavsiyesi değil.\n"
                     "Model ileri dönemde sınanıyor (K-REJİM-1); geçmiş sonuçlar yarı örneklem dışıdır.\n\n" + "\n".join(mesaj[:15]))
 print(f"{len(D)} yeni kayıt, {len(mesaj)} mesaj satırı")

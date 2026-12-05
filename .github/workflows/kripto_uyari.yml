@@ -25,6 +25,8 @@ jobs:
       - name: Önceki defter
         run: scripts/veri_koruma.sh getir kripto-uyari-veri data/kripto_uyari
       - run: python scripts/kripto_uyari.py
+        env: { KRIPTO_UYARI_V1_SESSIZ: "1" }
+      - run: python scripts/kripto_uyari_v2.py
       - name: kripto-uyari-veri dalına yaz
         run: |
           scripts/veri_koruma.sh denetle kripto-uyari-veri data/kripto_uyari
