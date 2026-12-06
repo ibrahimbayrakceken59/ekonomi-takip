@@ -290,6 +290,7 @@ Rapor: `docs/opsiyon0_rapor_2026_12.txt`. Kısa ATM straddle, günlük delta hed
   fiyatlı işlem-düzeyi çalışma yalnız 10.000 $ ölçeğinde ve sınırlı riskli yapılarla (kanat alımı) anlamlı. Öncelik: trend pilotundan sonra.
 
 ## K-BOYUT-1 v1.1 (5 Ara 2026, GPT incelemesi) — düzeltilmiş muhasebe
+- Not (6 Ara, eleştiri 05-2 küçük 4): sicildeki `K-BOYUT-1` satırının `not` alanı v1.0 (hatalı) sayılarını taşır (2.359 $, −%34, 1,4× 2.991 $); sicil düzeltilemez, geçerli değerler bu bölümdekilerdir.
 - Çıkış saatinde çift sayım: gerçekleşmemiş getiri çıkış saatinden önce biter, gerçekleşen çıkış saatinden başlar. Dondurulmuş 1b motorunda (ileri testler)
   bu hata MTM düşüşünü etkiliyor; motor DEĞİŞTİRİLMEDİ, etkisi ölçüldü: sabit 1× aynı işlemlerle düşüş −%34 → −%28,8.
 - Likidasyon: sembol MMR (BTC %0,4, ETH %0,5, diğer %1,5 muhafazakâr), çapraz: fitil özkaynağı ≤ Σ nominal × MMR; izole: Binance formülü
