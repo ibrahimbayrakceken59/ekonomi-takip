@@ -379,3 +379,9 @@ Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).
 **Ortak özellik:** zamanı önceden bellidir. Bu yüzden sürekli izleme altyapısı gerektirmez; yalnız olay penceresinde çalışan kısa işler yeterlidir.
 
 **Sıra:** E-HIZ-3 sürerken ön kayıtla tek bir tarihsel tarama yapılır. En kolay veri BIST endeks değişimleri ve Deribit vade sonudur.
+
+## K-SIKLIK-1 (6 Ara akşam, GPT 19:12): işlem sıklığı – net kazanç
+**Hüküm:** güçlü alternatif yok; sıklık artırılmaz. P1 kuralı (32 işlem/ay, net +%0,30/işlem, 23 ay OOS +%70, düşüş −%34) zaman ve risk başına en iyisi.
+- Model süzgecini kaldırmak, strateji eklemek, 1 saatlik zaman dilimi, risk sınırlarını gevşetmek: hepsi OOS'ta zarar.
+- Sınır aday arzı değil risk bütçesi: adayların %95–100'ü açık pozisyonlar yüzünden reddediliyor. Eklenen işlemler hem maliyeti karşılamıyor (brüt ≈ 0) hem de iyi işlemlerin yerini alıyor.
+- Ayrıntı: `docs/siklik_rapor_2026_12.txt`.

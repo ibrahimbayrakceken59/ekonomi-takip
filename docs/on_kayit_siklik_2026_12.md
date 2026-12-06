@@ -1,4 +1,4 @@
-# K-SIKLIK-1 — İşlem sıklığı ile net ekonomik kazanç ilişkisi (ön kayıt, 6 Aralık 2026 ~19:40 TSİ; getiri hesaplanmadan)
+# K-SIKLIK-1 — İşlem sıklığı ile net ekonomik kazanç ilişkisi (ön kayıt, 6 Aralık 2026 19:17 TSİ commit 9e8510e; getiri hesaplanmadan)
 
 Onay ve istek: GPT notu (6 Ara 19:12 TSİ). P1, P2 ve E-HIZ-3'e dokunulmaz. Güçlü bir alternatif çıkarsa ayrı bir sanal portföyde başlatılır. Gerçek emir yok.
 
@@ -118,3 +118,42 @@ Bir basamaktan sonrakine aylık net kazançtaki değişim üç parçaya ayrılı
 - `scripts/kazanc/k_siklik.py`. Çıktı: `docs/siklik_rapor_2026_12.txt`.
 - Kod bu ön kayıtla birlikte veya sonra commit edilir. Hesap kodun commit'inden sonra çalıştırılır.
 - Veri önceden yerelde hazırdı (eleştiri 06 küçük 2 gereği açıkça yazılıyor).
+
+## Kod notu (sonuç sonrası)
+İlk çalıştırma rapor yazımında bir sütun adı hatasıyla durdu (`itertuples` noktalı sütun adını değiştiriyor). Düzeltme yalnız rapor biçimini etkiledi; hesap aynı.
+
+## Sonuç (6 Aralık 2026 ~20:00 TSİ; `docs/siklik_rapor_2026_12.txt`) — GÜÇLÜ ALTERNATİF YOK, sıklık artırılmaz
+
+**Temel çizgi (P1 kuralı)**
+- Ayda 32 işlem, işlem başına net +%0,30 (+0,095 R).
+- 23 ayda 1.000 $ → +700 $; aynı kurallarla 10.000 $ → +7.000 $.
+- MTM düşüşü −%34. Maliyet ×1,5'te +412 $, ×2'de +122 $. OOS-a ve OOS-b'nin ikisi de pozitif.
+
+**Sıklık artırma yolları**
+- Bütün sıklık artırma yolları OOS'ta zarar etti:
+
+| Yol | Ay/işlem | Net (1.000 $) | En derin düşüş |
+|---|---|---|---|
+| Model süzgecini kaldırmak | 37 | −132 $ | — |
+| Strateji eklemek | 28–65 | −255…−693 $ | — |
+| Yalnız 1 s | 68–103 | ≈ −850 $ | −%89 |
+| Risk sınırlarını gevşetmek | 132–259 | −709…−997 $ | −%76…−%99,8 |
+
+- Ayda 100'ün üzeri, standart risk sınırlarıyla hiçbir ailede ulaşılamaz. Bunun nedeni aday eksikliği değil, risk bütçesidir: açık pozisyonlar dolu olduğu için adayların %95–100'ü reddediliyor.
+
+**Neden ayrıştırması (F1 30→60)**
+
+Eklenen 542 işlemin brüt kenarı −%0,03, yani işlem başına maliyet %0,21'in altında. Bu işlemler, risk bütçesini işgal ederek brüt kenarı +%0,57 (R +0,15) olan 420 iyi işlemi yerinden etti.
+
+Kazancın düşmesi üç etkinin toplamıdır:
+1. Marjinal kalite: süzgeçsiz ve 1 s işlemlerde brüt kenar ≈ 0.
+2. Sabit maliyet: işlem başına ~%0,19–0,21.
+3. Kapasite: kötü işlemler iyi işlemlerin yerini alıyor. En büyük etki budur.
+
+**Coin evreni (6 → 10 → 20)**
+- Ayda 25 → 28 → 32 işlem; net +359 → +186 → +700 $. Tekdüze değil.
+- 20 coinin ötesi için kanıt yok.
+
+**Dayanıklılık**
+- Temel çizginin kazancı yatay piyasa (BTC 30 gün ±%10) ve düşük oynaklıktan geliyor.
+- Yüksek oynaklıkta katkı −%15, güçlü boğada −%5.

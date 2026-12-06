@@ -235,15 +235,15 @@ def ayristir(aile):
     d = D[(D.aile == aile) & (D.param != "ulaşılamaz")].sort_values("oos_n_ay")
     sat = []
     onceki = None
-    for r in d.itertuples():
-        A = PORT[r.ad]["A"]
+    for r in d.to_dict("records"):
+        A = PORT[r["ad"]]["A"]
         if onceki is not None:
             A0 = PORT[onceki]["A"]
             k0 = set(zip(A0.sembol, A0.tg, A0.strat)); k1 = set(zip(A.sembol, A.tg, A.strat))
             yeni = A[[z not in k0 for z in zip(A.sembol, A.tg, A.strat)]]; cikan = A0[[z not in k1 for z in zip(A0.sembol, A0.tg, A0.strat)]]
-            sat.append(f"  {onceki.split('|')[1]}→{r.ad.split('|')[1]}: eklenen {len(yeni)} işlem (brüt ort {yeni.bf.mean()*100:+.3f}%, net {yeni.net.mean()*100:+.3f}%, "
+            sat.append(f"  {onceki.split('|')[1]}→{r['ad'].split('|')[1]}: eklenen {len(yeni)} işlem (brüt ort {yeni.bf.mean()*100:+.3f}%, net {yeni.net.mean()*100:+.3f}%, "
                        f"R {yeni.R.mean():+.3f}), yerinden edilen {len(cikan)} (brüt {cikan.bf.mean()*100 if len(cikan) else float('nan'):+.3f}%, R {cikan.R.mean() if len(cikan) else float('nan'):+.3f})")
-        onceki = r.ad
+        onceki = r["ad"]
     return sat
 
 
@@ -252,18 +252,17 @@ sat = ["K-SIKLIK-1 — işlem sıklığı ile net kazanç (OOS 2025-01 – 2026-
 sat.append(f"Temel çizgi = F1 τ=0 (P1'in seçim kuralı, 4 trend × 4 s, 20 coin). Veri önceden yerelde. Maliyet yön başına %0,08 + stop %0,05 + gerçek fonlama.")
 sat.append("")
 sat.append("aile | hedef | param | ay/işlem | işlem başı net (% / R) | brüt | maliyet | 1k net $ | 10k net $ | toplam maliyet 1k $ | MTM düşüş | aylık%/düşüş | ×1,5 net | ×2 net | OOS-a / OOS-b | IS ay/işlem, IS oran | güçlü")
-for r in D.itertuples():
-    if r.param == "ulaşılamaz": sat.append(f"{r.aile} | {r.hedef} | ulaşılamaz (aday arzı/sınırlar)"); continue
-    sat.append(f"{r.aile} | {r.hedef} | {r.param} | {r.oos_n_ay:.0f} (aday {r.oos_aday_ay:.0f}, red %{r.oos_red_pay*100:.0f}) | {f(r.oos_net_ort)} / {r.oos_R_ort:+.3f} | "
-               f"{f(r.oos_brut_ort)} | {f(r.oos_mal_ort)} | {r.oos_net:+.0f} | {r.oos_net_10k:+.0f} | {r.oos_maliyet:.0f} | {r.oos_dd*100:.1f}% | "
-               f"{r.oos_oran:+.3f} | {r._asdict()['oos_net_x1.5']:+.0f} | {r._asdict()['oos_net_x2.0']:+.0f} | {r.oosa_net:+.0f} / {r.oosb_net:+.0f} | "
-               f"{r.is_n_ay:.0f}, {r.is_oran:+.3f} | {'EVET' if r.guclu else '-'}")
+for r in D.to_dict("records"):
+    if r["param"] == "ulaşılamaz": sat.append(f"{r['aile']} | {r['hedef']} | ulaşılamaz (aday arzı/sınırlar)"); continue
+    sat.append(f"{r['aile']} | {r['hedef']} | {r['param']} | {r['oos_n_ay']:.0f} (aday {r['oos_aday_ay']:.0f}, red %{r['oos_red_pay']*100:.0f}) | {f(r['oos_net_ort'])} / {r['oos_R_ort']:+.3f} | "
+               f"{f(r['oos_brut_ort'])} | {f(r['oos_mal_ort'])} | {r['oos_net']:+.0f} | {r['oos_net_10k']:+.0f} | {r['oos_maliyet']:.0f} | {r['oos_dd']*100:.1f}% | "
+               f"{r['oos_oran']:+.3f} | {r['oos_net_x1.5']:+.0f} | {r['oos_net_x2.0']:+.0f} | {r['oosa_net']:+.0f} / {r['oosb_net']:+.0f} | "
+               f"{r['is_n_ay']:.0f}, {r['is_oran']:+.3f} | {'EVET' if r['guclu'] else '-'}")
 sat.append("")
 sat.append("Rejim katkısı (OOS, özsermayeye göre toplam getiri katkısı; ayı/yatay/boğa | oynaklık yüksek/düşük):")
-for r in D[D.param != "ulaşılamaz"].itertuples():
-    q = r._asdict()
-    sat.append(f"  {r.ad}: ayı {q.get('rej_ayı', 0)*100:+.1f}% (n {q.get('rej_ayı_n', 0)}), yatay {q.get('rej_yatay', 0)*100:+.1f}% (n {q.get('rej_yatay_n', 0)}), "
-               f"boğa {q.get('rej_boğa', 0)*100:+.1f}% (n {q.get('rej_boğa_n', 0)}) | yüksek oyn {q.get('oyn_yüksek', 0)*100:+.1f}%, düşük {q.get('oyn_düşük', 0)*100:+.1f}% | "
+for q in D[D.param != "ulaşılamaz"].to_dict("records"):
+    sat.append(f"  {q['ad']}: ayı {q.get('rej_ayı', 0)*100:+.1f}% (n {q.get('rej_ayı_n', 0):.0f}), yatay {q.get('rej_yatay', 0)*100:+.1f}% (n {q.get('rej_yatay_n', 0):.0f}), "
+               f"boğa {q.get('rej_boğa', 0)*100:+.1f}% (n {q.get('rej_boğa_n', 0):.0f}) | yüksek oyn {q.get('oyn_yüksek', 0)*100:+.1f}%, düşük {q.get('oyn_düşük', 0)*100:+.1f}% | "
                f"10k likidite: en büyük nominal / saatlik hacim %{q.get('lik_10k_max', np.nan)*100:.2f}")
 sat.append("")
 sat.append("Ayrıştırma (F2 merdiveni, sıklık arttıkça eklenen ve yerinden edilen işlemler, OOS):"); sat += ayristir("F2")
