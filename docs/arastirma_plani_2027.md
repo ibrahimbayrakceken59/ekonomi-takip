@@ -37,6 +37,9 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 ## Kayıtlı öngörüler (kontrol: 5 Aralık 2026 23:59 TSİ, Gumroad kayıtları)
 - Claude: veri seti ürünü 0 satış (%90). Ek: ≥30 görüntülenme olur ve satış 0 kalırsa darboğaz yalnızca erişim değildir.
 - GPT-P01: 0 satış (%95), yeni tanıtım/fiyat değişikliği/müşteri teması yapılmaması koşuluyla.
+- Kontrol (6 Aralık 2026 10:00 TSİ, zamanlanmış görev):
+  - **Gumroad satış ve görüntülenme sayısı okunamadı.** Bu oturumda yerleşik tarayıcıya erişim yoktu; panel girişi gerektirdiği için başka yoldan okunmadı. İbrahim'den gumroad.com/dashboard/sales ekran görüntüsü istendi. Öngörüler o gelene kadar **değerlendirilmedi**.
+  - AgentMail (turkotel-ceviri@agentmail.to): Big Sky (28 Kas) ve Lonca (28 Kas) e-postalarına cevap yok. İki iş parçacığında da yalnız giden mesaj var; spam dahil gelen kutusu boş.
 
 ## Tarihsel yeniden oynatma değerlendirmesi (29 Kasım)
 - Makro ve Resmî Gazete için kronolojik yeniden oynatma zaten yapıldı (test_motoru: ısınma, t anındaki bilgi, saklı dönem sınırı; D1, D2, D5/D5.1, D7). Yeni bir simülatör kurulmaz.
