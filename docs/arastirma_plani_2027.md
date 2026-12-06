@@ -38,7 +38,9 @@ R1–R7 bir uygulama taahhüdü değil, araştırma önceliğidir. Her aşamadan
 - Claude: veri seti ürünü 0 satış (%90). Ek: ≥30 görüntülenme olur ve satış 0 kalırsa darboğaz yalnızca erişim değildir.
 - GPT-P01: 0 satış (%95), yeni tanıtım/fiyat değişikliği/müşteri teması yapılmaması koşuluyla.
 - Kontrol (6 Aralık 2026 10:00 TSİ, zamanlanmış görev):
-  - **Gumroad satış ve görüntülenme sayısı okunamadı.** Bu oturumda yerleşik tarayıcıya erişim yoktu; panel girişi gerektirdiği için başka yoldan okunmadı. İbrahim'den gumroad.com/dashboard/sales ekran görüntüsü istendi. Öngörüler o gelene kadar **değerlendirilmedi**.
+  - **Sonuç (İbrahim, 6 Aralık 15:43 TSİ): 0 satış.** Üç öngörü de doğru çıktı. Hata puanları (0 satış için, küçük olan iyi): GPT 0,0025; Claude 0,01; Gemini 0,0225.
+  - Görüntülenme sayısı bildirilmedi. Bu yüzden "≥30 görüntülenme ve 0 satış → darboğaz yalnız erişim değil" ayrımı **değerlendirilemedi**.
+  - Hüküm: sonuç beklenen yönde ve öngörüler bu gözlemden yeni bir şey öğrenmedi. Ürün kendi başına satış üretmiyor. Ürüne yeni emek harcanmaz; tanıtım yapılmadıkça 0 satış varsayılır.
   - AgentMail (turkotel-ceviri@agentmail.to): Big Sky (28 Kas) ve Lonca (28 Kas) e-postalarına cevap yok. İki iş parçacığında da yalnız giden mesaj var; spam dahil gelen kutusu boş.
 
 ## Tarihsel yeniden oynatma değerlendirmesi (29 Kasım)
