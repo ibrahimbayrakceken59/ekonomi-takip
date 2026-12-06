@@ -34,3 +34,29 @@ scipy `requirements.txt`'de, 822c03b denetim başarılı); sicilde silme yok (92
 denetim.yml geri dönüşü, karar belgesi düzeltme bölümü [05-2 önemli 3], geriye dönük oturum dosyası + 7 `sicil_alan` satırı [05-2 önemli 5]).
 Açık, sonraki araştırma oturumuna: 05-2 önemli 2, 4, 6 (ileri veri okunmadan) ve küçük 1–4. Ölçüm (olcum.py v5): doğrulayıcı 18, geçen 4,
 etiketsiz test 7 (bu düzeltmeyle 0'a inmesi beklenir), HHI 0,202, ders_atfi_v5 0. İnsanlı oturum E-SANAL-1'i (sanal işlem; gerçek emir yok) başlattı.
+
+Durum (6 Aralık gece denetimi; saat için commit'e bakınız): 3 tur (araştırma 13:23 zinciri + iki eleştiri: 06 ve 06-2).
+
+| Ölçüt | Durum |
+|---|---|
+| 1. Kritik bulgusuz arka arkaya | **3** (05-2, 06, 06-2 hepsi 0 kritik) → **sağlandı** |
+| 2. Önceki maddelerin kapanması | 06 turunda 05-2 maddeleri 3 tam + 3 kısmen (%50); 06-2 turunda 06 maddeleri 1 tam + 1 kısmen + 1 açık / 3 (%33) → seri 0 |
+| 3. Aynı hata türünün tekrarı | **Var:** oturum dosyasız sicil kaydı (3. tekrar, gece insanlı oturum); belgelerde elle saat hatası (3. tekrar); ayrıştırma yapılmadan genel ders (K-SIKLIK-1) |
+| 4. Tamamlanmış doğrulayıcı test | 0 |
+| 5. Korumalar | 7/7 parmak izi aynı; sicilde silme yok (92aed27..HEAD yalnız ekleme); denetim.yml son 6 çalışma başarılı |
+| 6. İnsan müdahalesi | **Var:** gece denetimi 06-2 önemli 1–3'ü ve 06 önemli 2–3'ü düzeltti |
+
+**Gece denetiminin düzelttikleri**
+- K-SIKLIK-1: red nedenleri ve $ ayrıştırması eklendi (sonuç aynı); temel çizginin OOS olmadığı notu; aşırı genelleme düzeltildi; ders D-siklik-kume yazıldı.
+- 06 önemli 2'nin mekanik testi: `tests/test_oturum_kapsami.py`.
+- 06 önemli 3: 1b-ILERI Ek not 3 (ileri veri okunmadan).
+
+**Ölçüm (olcum.py v5):** doğrulayıcı 18, geçen 4, etiketsiz 0, HHI 0,193, ders 15, ders_atfi_v5 2.
+
+**E-HIZ-3:** 2 pencere işlendi, 0 eksik.
+
+**Açık maddeler (sonraki araştırma oturumu için):**
+- 06 küçük 1 ve 06-2 küçük 2: yeniden üretilebilirlik (girdi özetleri / veri dalı);
+- 05-2 önemli 1: protokole "denetim kırmızıyken itilmez" kuralı;
+- 05 küçük 4;
+- 03-2 önemli 1 ve 3 (panel).
