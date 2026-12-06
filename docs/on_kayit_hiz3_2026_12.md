@@ -1,0 +1,155 @@
+# E-HIZ-3 — Önceden konulmuş vadeli satış limit emri + spot koruma, OKX'teki tüm USDT vadeli sözleşmeler, 72 saatlik sanal deney
+
+Ön kayıt: 6 Aralık 2026 ~03:30 TSİ (00:30 UTC). Olay verisi çekilmeden yazıldı. Önceki tek çağrı yalnız API biçim yoklamasıydı:
+`scripts/tarihsel/okx_bicim_yoklama.py`, yalnız BTC, olay sayımı ve prim hesabı yok.
+
+Onay: İbrahim (GPT notu, 6 Ara 03:17 TSİ) deneyi başlattı ve koşulları belirledi. Gerçek emir ve harcama yok. P1, P2 ve diğer deneyler değişmez.
+
+Tür: sanal deney. Aile büyüklüğü 1: tek birincil kural kararı belirler. Diğer kollar duyarlılık olarak raporlanır.
+
+## Gerekçe
+
+K-HIZ-2'de bu mekanizma 6 büyük coinde 2022–23'te güçlüydü (+%1,2…2,3), 2025–26'da negatifti (−%0,8, n ≈ 27). Olay sayısı %93 azalmıştı.
+
+Uç prim olayları asıl olarak defteri ince küçük coinlerde olur ve bunlar hiç sınanmadı. Bu deney o boşluğu ucuz ve geriye dönük olmayan biçimde ölçer.
+
+## Evren ve veri (yalnız herkese açık OKX uç noktaları)
+
+**Evren**
+- Çalışma anında `state=live` olan tüm USDT teminatlı SWAP sözleşmeleri (yoklamada 544).
+- Spot karşılığı: `uly`, örneğin `ABC-USDT`, canlı SPOT listesinde varsa "korunabilir". Yoksa "spotsuz"; bu coinler ayrı değerlendirilir, portföye girmez.
+
+**Pencereler**
+- Her pencere 4 saattir: W_k = [T0 + 4s·k, T0 + 4s·(k+1)).
+- T0 = 6 Aralık 2026 04:00 UTC, yani ön kayıttan sonraki ilk 4 saatlik sınır.
+- 18 pencere = 72 saat. Son pencere 9 Aralık 04:00 UTC'de biter.
+- Bir pencere, bitişinden en az 4 saat 5 dakika sonra işlenir. Bu 4 saat, pozisyonların izlenip kapatılması içindir.
+- Kaçırılan bir çalışma sonraki çalışmada telafi edilir; bunun için 1 dk mumların 24 saatlik erişim sınırı içinde kalınmalıdır. Telafi edilemeyen pencere "eksik" yazılır, sonuçtan çıkarılmaz ve raporda gösterilir.
+
+**Veri**
+- Vadeli 1 dk mum, endeks 1 dk mum: pencereden 4 saat önce başlayıp işleme anına kadar.
+- Spot 1 dk mum: önceki 4 saat (likidite süzgeci) ve tutma süresi.
+- İşlem geçmişi (`history-trades`): yalnız aday dakikalar ve korumanın kurulduğu aralık için.
+- Fonlama geçmişi: yalnız pozisyon açılan coinler için.
+
+## Sanal emir (fiyat ve miktar gelecek görülmeden belirlenir)
+
+- θ = **%1,0** (birincil). Duyarlılık için %0,75 ve %1,5.
+- Dakika t'nin emir fiyatı: L_t = I(t−1) kapanışı × (1+θ), tickSz'ye yukarı yuvarlanır. I = OKX endeksi. L_t yalnız t'den önce bilinen veriye dayanır.
+- Emir yalnız-yapıcıdır (post-only). Vadeli kapanışı C(t−1) ≥ L_t ise o dakika emir konmaz, çünkü emir karşı tarafı alırdı.
+- Miktar Q (kontrat) = taban((q / L_t) / ctVal, lotSz). q, pencere başındaki sermayeden belirlenir (aşağıda). Q < minSz ise emir yok.
+- Dolum varsa kalan emir iptal edilir. O coinde pozisyon kapanana kadar yeni emir konmaz.
+
+## Dolum senaryoları (garantili dolum yok)
+
+- **Teorik (yalnız sayım):** dakika yükseği ≥ L_t ise tam dolum. Kapasite sınırı yok. Yalnız "teorik fırsat sayısı" olarak raporlanır.
+- **Temel (birincil):**
+  - Yalnız fiyatı **L_t'nin üzerinde** (eşit değil) gerçekleşen işlemler sayılır. Fiyat-zaman önceliğinde, L_t'nin üzerinde işlem olduysa L_t'deki tüm satış emirleri tükenmiştir.
+  - Dolum = min(Q, bu işlemlerin toplam hacmi). Kısmi dolum minSz altındaysa dolum yok.
+  - Dolum fiyatı L_t. Dolum anı, L_t'yi aşan ilk işlemin zamanıdır.
+- **Kötümser:**
+  - Dolum = min(Q, 0,25 × L_t'nin üzerindeki hacim). Sıranın önünde başkaları olduğu ve bizim emrimizin piyasayı caydırdığı varsayılır.
+  - Dolum anı, L_t'yi aşan son işlemin zamanıdır.
+- İşlem geçmişi sayfa sınırı yüzünden dakikanın tamamı okunamazsa yalnız okunan işlemler sayılır. Bu ihtiyatlı yöndedir.
+
+## Koruma (spot alış)
+
+**Gecikme**
+- d ∈ {5 sn, **60 sn (birincil)**, 120 sn, 300 sn}.
+
+**Fiyat**
+- Koruma fiyatı, [dolum + d, dolum + d + 10 sn] aralığındaki spot işlemlerin **en yükseğidir**.
+- Bu aralıkta işlem yoksa, sonraki ilk işlem fiyatı × 1,001 alınır.
+- İşlem geçmişi okunamazsa, o dakikanın spot mum yükseği alınır.
+
+**Likidite süzgeci (önceden)**
+- Emir konacak coin, pencereden önceki 4 saatte spot 1 dk hacim medyanı ≥ 20 × q olmalıdır. Bu bilgi pencereden önce bellidir.
+
+**Likidite denetimi (sonradan)**
+- Koruma dakikasının spot hacmi ≥ 5 × koruma tutarı olmalıdır.
+- Değilse işlem yine sayılır, ama "spot sığ" işaretlenir ve koruma fiyatı [koruma dakikası, +2 dk] mum yükseklerinin en yükseğine çekilir. Ayrıca ayrı raporlanır.
+
+Koruma kurulana kadarki fiyat riski böylece fiyatların içinde yer alır.
+
+## Çıkış ve maliyet
+
+**Çıkış kuralı**
+- Korumadan sonraki dakikalarda vadeli kapanışı / endeks kapanışı − 1 ≤ %0,1 olan ilk dakika tetikler. En geç 230 dakika tutulur.
+- Çıkış, tetikten sonraki dakikada yapılır: vadeli o dakikanın **yükseğinden** geri alınır, spot o dakikanın **düşüğünden** satılır.
+
+**Komisyon (OKX temel kademe)**
+
+| Bacak | Oran |
+|---|---|
+| Vadeli giriş (yapıcı) | %0,02 |
+| Vadeli çıkış (alıcı) | %0,05 |
+| Spot alış | %0,10 |
+| Spot satış | %0,10 |
+
+**Fonlama**
+- Tutma süresi içindeki her fonlama anında gerçek oran × vadeli tutarı eklenir. Pozitif oranda kısa taraf alır, negatifte öder.
+
+**Getiri tanımı**
+- Net getiri = (vadeli P&L + spot P&L + fonlama − komisyonlar) / (Q·ctVal·L_t).
+
+## Portföy (1.000 $, kronolojik, aynı sermaye iki kez kullanılmaz)
+
+**Slotlar**
+- 20 slot. Her slot pencere başında q = özsermaye / (20 × 1,2) ayırır.
+- 1,2 katsayısı = spot alış tutarı + 5× kaldıraçla vadeli teminatı (q/5).
+- Bir slotun ayırdığı tutar, ancak pozisyonu kapanınca serbest kalır.
+- Önceki pencereden taşan açık pozisyon, kapanana kadar slotunu tutar.
+
+**Slot ataması**
+- Atama her pencere başında yapılır.
+- Aday coinler: korunabilir ve likidite süzgecini geçen coinler.
+- Sıralama, pencereden önceki 4 saatte "vadeli yükseği > I(t−1)×(1+θ/2)" olan dakika sayısına göredir. Eşitlikte en yüksek prim kullanılır.
+- En üstteki coinler, taşan pozisyonlardan kalan slotları alır.
+
+**Hesaplama**
+- Özsermaye yalnız kapanan işlemlerle değişir.
+- Her (θ, gecikme, senaryo) kolu kendi portföyünü ayrı hesaplar.
+
+**Spotsuz coinler**
+- Ayrı tablo: teorik sayı ve temel dolumla korumasız açığa satışın getirisi. Portföye girmez.
+
+## Ön eleme ölçütü (kesin kârlılık kanıtı değildir)
+
+**Ölçüt**
+- Birincil kol: θ %1,0, temel dolum, 60 sn koruma.
+- 72 saatin sonunda üç koşulun hepsi aranır:
+  - uygulanabilir işlem ≥ 20;
+  - net ortalama ≥ %0,3 (tutara göre);
+  - kârlı işlem ≥ %60.
+- Ek olarak aynı θ ve gecikmede kötümser kolun net ortalaması > 0 olmalıdır.
+
+**Sonuç**
+- Geçerse daha uzun bir sanal deney önerilir: süre ve ölçüt ayrıca ön kayıtla belirlenir. Gerçek para kararı yine ayrıdır.
+- Geçmezse yön kapanır. Daha düşük θ veya başka coin kümesiyle "kurtarma" yapılmaz.
+
+## Rapor (72 saat sonunda, Telegram ve `docs/hiz3_rapor_2026_12.txt`)
+
+**Birincil kol**
+- uygulanabilir işlem sayısı;
+- başlangıç ve bitiş sermayesi;
+- net kazanç ($ ve %);
+- en kötü tek işlem;
+- portföyün en derin düşüşü;
+- isabet oranı.
+
+**Karşılaştırma ve ek tablolar**
+- Teorik fırsat sayısı, kapasite sınırsız temel dolum sayısı ve uygulanabilir sayı yan yana gösterilir.
+- Gecikme ve senaryo tablosu.
+- θ duyarlılığı.
+- Spot sığ ve spotsuz coinler ayrı gösterilir.
+- Eksik pencereler.
+
+## Kod
+
+**Dosyalar**
+- Betik: `scripts/hiz3.py`.
+- İş akışı: `.github/workflows/hiz3.yml`. 4 saatte bir çalışır, ayrıca elle tetiklenebilir. Veri `hiz3-veri` dalına yazılır.
+- İş akışı yalnız okur; emir uç noktası çağırmaz ve anahtar kullanmaz. Tek istisna Telegram raporudur.
+
+**Değişiklik kuralı**
+- Kod hatası düzeltmeleri bu dosyaya ek olarak yazılır. Kural değişikliği yapılmaz.

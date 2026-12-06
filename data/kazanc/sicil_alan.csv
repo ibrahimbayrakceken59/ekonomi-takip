@@ -67,3 +67,4 @@ K-NOTR-1,piyasa yapisi,GLOBAL,kripto,OKX Gate Bitget MEXC Deribit canli + Binanc
 K-KOSUL-1,piyasa yapisi,GLOBAL,kripto,Binance toplu arsiv,1
 K-HIZ-1,piyasa yapisi,GLOBAL,kripto,Binance toplu arsiv (1 dk),0
 K-HIZ-2,piyasa yapisi,GLOBAL,kripto,Binance toplu arsiv (1 dk),1
+E-HIZ-3,piyasa yapisi,GLOBAL,kripto,OKX herkese açık API (1 dk + işlem geçmişi),0
