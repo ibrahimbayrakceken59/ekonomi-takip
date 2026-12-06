@@ -142,13 +142,17 @@ SINIR = {"candles": Sinir(15), "index-candles": Sinir(8), "history-trades": Sini
 CAGRI = {"n": 0, "hata": 0}
 
 
+_YEREL = threading.local()
+
+
 def al(yol, p):
     import requests
+    if not hasattr(_YEREL, "s"): _YEREL.s = requests.Session()
     tur = next((k for k in SINIR if f"/{k}" in yol), "diger")
     for k in range(5):
         SINIR[tur].bekle(); CAGRI["n"] += 1
         try:
-            r = requests.get(B + yol, params=p, timeout=25)
+            r = _YEREL.s.get(B + yol, params=p, timeout=25)
             if r.status_code == 429: time.sleep(2 + 2 * k); continue
             j = r.json()
             if j.get("code") == "0": return j["data"]
@@ -251,7 +255,7 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
         return inst, mumlar(inst, "swap", bas, son), mumlar(m["uly"], "index", bas, son), \
             (mumlar(m["uly"], "spot", bas, ws) if m["uly"] in spotlar else {})
     t_bas = time.time()
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(16) as ex:
         veri = {i: (a, b, c) for i, a, b, c in ex.map(getir, coinler)}
     log(f"  mumlar: {time.time() - t_bas:.0f} sn, çağrı {CAGRI['n']}")
     sira, olay, ozet = [], [], {"coin": len(coinler), "verili": 0}
@@ -322,7 +326,7 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
                         satirlar.append(satir)
         return satirlar, eksik
     eksik_isl = 0
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(12) as ex:
         for st, ek in ex.map(coin_isle, list(coin_dk)):
             olay += st; eksik_isl += ek
     log(f"  olay satırı {len(olay)}, coin {len(coin_dk)}, çağrı {CAGRI['n']} (hata {CAGRI['hata']}), toplam {time.time() - t_bas:.0f} sn")
