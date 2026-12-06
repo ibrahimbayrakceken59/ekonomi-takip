@@ -1,0 +1,24 @@
+[    0s] E-HIZ-3: şimdi 2026-12-06 01:42:12.892000, işlenecek pencere 1
+[    1s]   evren: 544 USDT vadeli, spot karşılığı olan 219
+[   59s] ilerleme: çağrı 1000 (candles)
+[  117s] ilerleme: çağrı 2000 (candles)
+[  147s] ilerleme: çağrı 2500 (index-candles)
+[  177s] ilerleme: çağrı 3000 (candles)
+[  207s]   mumlar: 206 sn, çağrı 3485
+[  208s]   pencere 2026-12-05 16:00:00: coin 544/544, geçme dakikası 2601
+[  209s] ilerleme: çağrı 3500 (history-trades)
+[  269s] ilerleme: çağrı 4000 (history-trades)
+[  330s] ilerleme: çağrı 4500 (history-trades)
+[  450s] ilerleme: çağrı 5500 (history-trades)
+[  508s] ilerleme: çağrı 6000 (history-trades)
+[  568s] ilerleme: çağrı 6500 (history-trades)
+[  626s] ilerleme: çağrı 7000 (history-trades)
+[  686s] ilerleme: çağrı 7500 (history-trades)
+[  806s] ilerleme: çağrı 8500 (history-trades)
+[  864s] ilerleme: çağrı 9000 (history-trades)
+[  921s] ilerleme: çağrı 9500 (history-trades)
+[  980s] ilerleme: çağrı 10000 (history-trades)
+[ 1040s] ilerleme: çağrı 10500 (history-trades)
+[ 1097s] ilerleme: çağrı 11000 (history-trades)
+[ 1157s] ilerleme: çağrı 11500 (history-trades)
+[ 1200s] BÜTÇE AŞILDI (20 dk): çağrı {'n': 11863, 'hata': 0}
