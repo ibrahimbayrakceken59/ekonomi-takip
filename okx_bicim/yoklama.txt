@@ -1,0 +1,51 @@
+### swap_listesi [200] code=0 n=559 usdt=544 canli=544 örnek_alanlar=['alias', 'auctionEndTime', 'baseCcy', 'category', 'contTdSwTime', 'ctMult', 'ctType', 'ctVal', 'ctValCcy', 'expTime', 'floatPxLmtPct', 'freq', 'futureSettlement', 'groupId', 'initPxLmtPct', 'instCategory', 'instFamily', 'instId', 'instIdCode', 'instType', 'lever', 'listTime', 'longPosRemainingQuota', 'lotSz', 'maxIcebergSz', 'maxLmtAmt', 'maxLmtSz', 'maxMktAmt', 'maxMktSz', 'maxPlatOICoinLmt', 'maxPlatOILmt', 'maxPxLmtPct', 'maxStopSz', 'maxTriggerSz', 'maxTwapSz', 'method', 'minSz', 'openType', 'optType', 'posLmtAmt', 'posLmtPct', 'preMktSwTime', 'quoteCcy', 'rpiMinLevel', 'rpiMinPxBand', 'ruleType', 'seriesId', 'settleCcy', 'shortPosRemainingQuota', 'state', 'stk', 'tickSz', 'tradeQuoteCcyList', 'uly', 'upcChg']
+ilk=[{'instId': 'BTC-USD-SWAP', 'ctVal': '100', 'ctValCcy': 'USD', 'minSz': '0.1', 'lotSz': '0.1', 'tickSz': '0.1', 'settleCcy': 'BTC', 'state': 'live', 'uly': 'BTC-USD'}]
+son=
+
+### spot_listesi [200] code=0 n=1258 usdt=498 canli=498 örnek_alanlar=['alias', 'auctionEndTime', 'baseCcy', 'category', 'contTdSwTime', 'ctMult', 'ctType', 'ctVal', 'ctValCcy', 'expTime', 'floatPxLmtPct', 'freq', 'futureSettlement', 'groupId', 'initPxLmtPct', 'instCategory', 'instFamily', 'instId', 'instIdCode', 'instType', 'lever', 'listTime', 'longPosRemainingQuota', 'lotSz', 'maxIcebergSz', 'maxLmtAmt', 'maxLmtSz', 'maxMktAmt', 'maxMktSz', 'maxPlatOICoinLmt', 'maxPlatOILmt', 'maxPxLmtPct', 'maxStopSz', 'maxTriggerSz', 'maxTwapSz', 'method', 'minSz', 'openType', 'optType', 'posLmtAmt', 'posLmtPct', 'preMktSwTime', 'quoteCcy', 'ruleType', 'seriesId', 'settleCcy', 'shortPosRemainingQuota', 'state', 'stk', 'tickSz', 'tradeQuoteCcyList', 'uly', 'upcChg']
+ilk=[{'instId': 'BTC-PLN', 'ctVal': '', 'ctValCcy': '', 'minSz': '0.00001', 'lotSz': '0.00000001', 'tickSz': '1', 'settleCcy': '', 'state': 'live', 'uly': ''}]
+son=
+
+### swap_mum_300 [200] code=0 n=300
+ilk=[['1796516460000', '43251.7', '43274.5', '43122.6', '43250.4', '12228.62', '122.2862', '5279241.15843', '0'], ['1796516400000', '43322.9', '43322.9', '43251.6', '43251.6', '5762.84', '57.6284', '2495298.736', '1']]
+son=[['1796498520000', '43196.1', '43285', '43196.1', '43260.9', '5407.33', '54.0733', '2338202.05529', '1']]
+
+### swap_mum_after [200] code=0 n=300
+ilk=[['1796494860000', '44078.1', '44131', '44060', '44103', '10465.4', '104.654', '4614490.84436', '1'], ['1796494800000', '43958.2', '44144', '43953.3', '44078', '20699.75', '206.9975', '9120464.9389', '1']]
+son=[['1796476920000', '41643.8', '41699.9', '41527.2', '41540.2', '24393.14', '243.9314', '10153829.06231', '1']]
+
+### swap_tarihmum [200] code=0 n=300
+ilk=[['1796480460000', '43314.5', '43337.1', '43242.7', '43246.5', '18878.1', '188.781', '8170101.0007', '1'], ['1796480400000', '43414.4', '43460', '43284.6', '43314.5', '32499.29', '324.9929', '14094004.75315', '1']]
+son=[['1796462520000', '44550.9', '44575.8', '44380.3', '44405.9', '28183.85', '281.8385', '12531047.3713', '1']]
+
+### endeks_mum_300 [200] code=0 n=300
+ilk=[['1796516460000', '43275', '43291', '43150.2', '43255.7', '0'], ['1796516400000', '43342.7', '43344.1', '43275', '43275', '1']]
+son=[['1796498520000', '43217.5', '43302.7', '43217.5', '43283.9', '1']]
+
+### endeks_mum_after [200] code=0 n=300
+ilk=[['1796480460000', '43336.2', '43353.8', '43268.1', '43273.9', '1'], ['1796480400000', '43435.1', '43477.8', '43309.7', '43336.2', '1']]
+son=[['1796462520000', '44568.3', '44590.5', '44401.4', '44426.2', '1']]
+
+### endeks_tarihmum [200] code=0 n=300
+ilk=[['1796480460000', '43336.2', '43353.8', '43268.1', '43273.9', '1'], ['1796480400000', '43435.1', '43477.8', '43309.7', '43336.2', '1']]
+son=[['1796462520000', '44568.3', '44590.5', '44401.4', '44426.2', '1']]
+
+### prim_gecmis [200] code=0 n=100
+ilk=[{'instId': 'BTC-USDT-SWAP', 'premium': '-0.0004021863303398', 'ts': '1796516491000'}, {'instId': 'BTC-USDT-SWAP', 'premium': '-0.0005075802495912', 'ts': '1796516414000'}]
+son=[{'instId': 'BTC-USDT-SWAP', 'premium': '-0.0004597743427527', 'ts': '1796510545000'}]
+
+### islem_tip2 [200] code=0 n=100
+ilk=[{'instId': 'BTC-USDT-SWAP', 'tradeId': '3224422116', 'px': '44099.3', 'sz': '1.13', 'side': 'sell', 'ts': '1796494917706', 'source': '0'}, {'instId': 'BTC-USDT-SWAP', 'tradeId': '3224422115', 'px': '44099.3', 'sz': '0.24', 'side': 'sell', 'ts': '1796494917679', 'source': '0'}]
+son=[{'instId': 'BTC-USDT-SWAP', 'tradeId': '3224422017', 'px': '44110', 'sz': '0.01', 'side': 'sell', 'ts': '1796494917023', 'source': '0'}]
+
+### spot_islem_tip2 [200] code=0 n=100
+ilk=[{'instId': 'BTC-USDT', 'tradeId': '1100703849', 'px': '44123', 'sz': '0.00001', 'side': 'sell', 'ts': '1796494917678', 'source': '0'}, {'instId': 'BTC-USDT', 'tradeId': '1100703848', 'px': '44125.5', 'sz': '0.00004585', 'side': 'sell', 'ts': '1796494917678', 'source': '0'}]
+son=[{'instId': 'BTC-USDT', 'tradeId': '1100703750', 'px': '44128.7', 'sz': '0.00005476', 'side': 'sell', 'ts': '1796494906672', 'source': '0'}]
+
+### fonlama_gecmis [200] code=0 n=5
+ilk=[{'formulaType': 'withRate', 'fundingRate': '0.0000149201324141', 'fundingTime': '1796515200000', 'instId': 'BTC-USDT-SWAP', 'instType': 'SWAP', 'method': 'current_period', 'realizedRate': '0.0000149201324141'}, {'formulaType': 'withRate', 'fundingRate': '0.0000291336015472', 'fundingTime': '1796486400000', 'instId': 'BTC-USDT-SWAP', 'instType': 'SWAP', 'method': 'current_period', 'realizedRate': 
+son=[{'formulaType': 'withRate', 'fundingRate': '0.0000746705166717', 'fundingTime': '1796400000000', 'instId': 'BTC-USDT-SWAP', 'instType': 'SWAP', 'method': 'current_period', 'realizedRate': '0.00007467
+
+### spot_defter [200] code=0 n=1
+ilk=[{'asks': [['43268.6', '0.14698778', '0', '4'], ['43269.2', '0.09397414', '0', '1'], ['43269.3', '0.01157158', '0', '1'], ['43269.4', '0.32081959', '0', '1'], ['43271.7', '0.04498', '0', '1'], ['43271.9', '0.03462872', '0', '1'], ['43273.2', '0.05769948', '0', '2'], ['43273.5', '0.01', '0', '1'], ['43274.4', '0.0002', '0', '1'], ['43274.7', '0.00021', '0', '1'], ['43275.6', '0.00021', '0', '1'], [
+son=[{'asks': [['43268.6', '0.14698778', '0', '4'], ['43269.2', '0.09397414', '0', '1'], ['43269.3', '0.01157158', '0', '1'], ['43269.4', '0.32081959', '0', '1'], ['43271.7', '0.04498', '0', '1'], ['43271
