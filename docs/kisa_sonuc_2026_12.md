@@ -345,6 +345,7 @@ Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).
 | Tasfiye sonrası tepki | 1 s → 1 dk | Saatlik "söndü" yargısı **yanlıştı**; dakikada 2025–26 pozitif ama seyrek, kanıt zayıf | K-HIZ-1 L |
 | Çapraz borsa anlık fark | 30 sn görüntü | Bizim ulaşabileceğimiz hızda yok; saniye altı farklar HFT alanı | K-NÖTR-1 B |
 | Polymarket | 1 sn | Hız yarışı: avantaj < 5 sn'de | K-KISA-1 |
+| Önceden limit emirle uç prim (6 büyük coin) | 1 dk, önceden konulmuş emir | Hız çözülüyor ama koşul seyreldi: 2022–23 +%1,2…2,3, 2025–26 −%0,8. **Not (eleştiri 06 küçük 3):** dolum, o dakikanın endeksine göre prim yükseğiyle sayıldı, fiyat ise önceki dakika endeksinden; endeks o dakikada düştüyse fiyat emre hiç ulaşmamış olabilir → 2022–23 sayıları iyimser olabilir. E-HIZ-3 bu hatayı içermez (dolum gerçek işlem fiyatıyla). | K-HIZ-2 |
 
 ## E-HIZ-3 başlatıldı (6 Ara 2026 03:24 TSİ ön kayıt; İbrahim/GPT onayı 03:17)
 

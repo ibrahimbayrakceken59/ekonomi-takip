@@ -214,3 +214,16 @@ Depo gizli; GitHub Actions dakikaları P1/P2 ve v3 ile ortaktır. Pencere başı
    - hedefli koruma penceresinde 3 sayfa.
 
    Okunamayan kısım için ön kayıttaki ihtiyatlı kurallar geçerlidir: yalnız okunan hacim sayılır; koruma fiyatı olarak mum yükseği kullanılır.
+
+## İşletim notu 4 (6 Ara 15:50 TSİ = 12:50 UTC; ilk pencere işlenmeden, hiçbir sonuç görülmeden)
+
+GitHub zamanlayıcısı `hiz3.yml` cron'unu hiç tetiklemedi. 04:17, 08:17 ve 12:17 UTC çalışmalarının hiçbiri başlamadı (eleştiri 2026-12-06 önemli 1).
+
+**Yapılanlar**
+- İş akışı 12:50 UTC'de elle tetiklendi. Betik bekleyen pencereleri telafi eder.
+- İş akışı artık her v3 çalışmasından ("Deneysel kripto uyarisi", günde ~12 kez) sonra da başlar. İşlenecek pencere yoksa yaklaşık 1 dakikada biter.
+
+**Geçerlilik koşulu (kural değişikliği değil)**
+- 18 pencereden 5'i veya daha fazlası (> %25) işletim nedeniyle "eksik" kalırsa sonuç **"işletim nedeniyle geçersiz"** yazılır.
+- Bu durumda ön eleme hükmü (geçti/geçmedi) ve "yön kapanır" kararı **verilmez**.
+- 4 veya daha az eksik pencerede işlem sayısı ölçütü (≥ 20) aynen uygulanır ve eksik pencereler raporda gösterilir.

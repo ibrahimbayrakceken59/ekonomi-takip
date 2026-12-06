@@ -417,6 +417,7 @@ def degerlendir(dz, log=print):
     teo = {k: sum(v.get(k, 0) for v in durum["pencereler"].values() if v.get("durum") == "islendi")
            for k in [f"teorik_{th}_{g}_epizod" for th in TETALAR for g in ("korunabilir", "spotsuz")]}
     tamam = len(islenen) + len(eksik) >= N_PEN
+    gecersiz = len(eksik) > N_PEN // 4          # işletim notu 4: >%25 eksik → hüküm verilmez
     sat = [f"E-HIZ-3 {'SONUÇ (72 s)' if tamam else 'ara durum'} — işlenen pencere {len(islenen)}/{N_PEN}, eksik {len(eksik)}",
            f"Birincil (θ %1, temel dolum, 60 sn koruma, 20 slot, 1.000 $):",
            f"  uygulanabilir işlem {b['n']} | sermaye {b['bas']:.0f} $ → {b['son']:.2f} $ | net {b['net']:+.2f} $ ({b['net']/BASLANGIC*100:+.2f}%)",
@@ -434,11 +435,13 @@ def degerlendir(dz, log=print):
                f"θ{th*100:g}% n{kollar[f'{th}|temel|60']['n']} {yuzde(kollar[f'{th}|temel|60']['ort'])} net {kollar[f'{th}|temel|60']['net']:+.1f}$"
                for th in TETALAR),
            f"Spotsuz coinler (dokunmada tam dolum varsayımı — iyimser; korumasız açığa satış; portföy dışı): n {spotsuz['n']}, ort {yuzde(spotsuz['ort'])}, en kötü {yuzde(spotsuz['en_kotu_getiri'])}",
-           f"Ön eleme (≥20 işlem, ≥%0,3 ort, ≥%60 isabet, kötümser ort > 0): {'GEÇTİ — daha uzun sanal deney önerilir (kârlılık kanıtı değil)' if gec else 'GEÇMEDİ'}"
+           f"Ön eleme (≥20 işlem, ≥%0,3 ort, ≥%60 isabet, kötümser ort > 0): "
+           + ("İŞLETİM NEDENİYLE GEÇERSİZ (>%25 eksik pencere; hüküm verilmez)" if gecersiz else
+              'GEÇTİ — daha uzun sanal deney önerilir (kârlılık kanıtı değil)' if gec else 'GEÇMEDİ')
            + ("" if tamam else " [henüz 72 s dolmadı]")]
     if eksik: sat.append("Eksik pencereler (UTC): " + ", ".join(str(pd.Timestamp(e, unit='ms'))[5:16] for e in eksik))
     metin = "\n".join(sat)
-    json.dump(dict(birincil=b, kotumser=kot, sinirsiz=sinirsiz, spotsuz=spotsuz, kollar=kollar, teorik=teo, gecti=gec,
+    json.dump(dict(birincil=b, kotumser=kot, sinirsiz=sinirsiz, spotsuz=spotsuz, kollar=kollar, teorik=teo, gecti=gec, gecersiz=gecersiz,
                    tamam=tamam, islenen=len(islenen), eksik=len(eksik)), open(yol("ozet.json"), "w"), indent=1, default=float)
     open(yol("rapor.txt"), "w").write(metin + "\n")
     pd.DataFrame(bis).to_csv(yol("birincil_islemler.csv"), index=False)

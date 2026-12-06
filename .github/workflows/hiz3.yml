@@ -3,6 +3,9 @@ name: E-HIZ-3 sanal deney
 on:
   schedule:
     - cron: "17 0,4,8,12,16,20 * * *"   # pencere bitişi + 4 s 5 dk sonrası işlenir; atlanan çalışma 4 s sonraki çalışmada telafi edilir (durum.json)
+  workflow_run:                           # 6 Ara: GitHub zamanlayıcısı hiz3 cron'unu hiç tetiklemedi; v3 çalışmaları düzenli → her v3'ten sonra da dene
+    workflows: ["Deneysel kripto uyarisi"]  # işlenecek pencere yoksa ~1 dk'da biter; aynı pencere iki kez işlenmez (durum.json)
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
