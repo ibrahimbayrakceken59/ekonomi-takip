@@ -146,3 +146,20 @@ için doğrulama değildir. K-REJIM-1c-ILERI: aynı model katsayıları (`config
 2025 mekanizma notu: sinyal düzeyinde seçilen trend sinyalleri 2025'te de pozitifti (+0,060 R; tümü −0,050, atlanan −0,157). Portföy kaybı, portföyün
 seçilmiş sinyallerin küçük bir kısmını (sıra ve kapasiteyle) alması ve kazancın >3R kuyruk işlemlerine bağlı olmasından geliyor; BTC'nin 2025 trend
 verimliliği dört yılın en düşüğüydü (0,17). Yeni filtre türetilmedi.
+
+---
+## Ek not 2 (6 Aralık 2026 otonom oturum; eleştiri 2026-12-05-2 önemli 2, önemli 4, küçük 1 — ileri dönem verisi OKUNMADAN)
+Bu notu yazan oturum `sanal-islem-veri`, v3 defteri ve vadeli arşivin 2026-12-05 sonrası hiçbir satırını açmadı.
+- **LORD++'a giren trend ileri testleri:** yalnız K-REJIM-1-ILERI ve K-REJIM-1b-ILERI (ikisi de tarihsel keşifte ön kayıtlı ölçütle aday olan kuralların
+  birebir ileri dönemi). **K-REJIM-1c-ILERI iptal edildi** (sicilde `K-REJIM-1c-ILERI-IPTAL` satırı): 4 trend alt kümesi 1b sonucu görüldükten sonra
+  seçildi ve 1b-ILERI ile büyük ölçüde aynı işlemleri sınıyor. 1c yine hesaplanır ama yalnız **betimsel** raporlanır, p sicile yazılmaz.
+  1-ILERI ve 1b-ILERI de ilişkilidir (aynı sinyal evreni); ikisi ayrı LORD++ sırası tüketir — bu, çoklu test açısından tutucu yöndedir; değiştirilmedi.
+- **1b-ILERI (ii) muhasebesi:** p_ii'nin "1b sanal portföyünün haftalık MTM log getirileri" serisi dondurulmuş motorun MTM döngüsüyle DEĞİL,
+  `scripts/kazanc/mtm_duzeltme.py` (`mtm_cift_sayimsiz` + `haftalik_log_getiri`, birim testleri `tests/test_mtm_duzeltme.py`, bu commit) ile hesaplanır:
+  işlem seçimi ve boyutu dondurulmuş `portfoy()` (26002a3) çıktısı `islem` tablosundan aynen; saatlik ızgara (SAAT) ileri döneme uzatılır; özkaynak
+  gerçekleşen getiriyi çıkışı içeren saat diliminden itibaren, açık işaretlemeyi yalnız o dilimden önce sayar. Haftalar pazartesi 00:00 – pazar 23:00 UTC,
+  her haftanın son saatlik değeri; ilk hafta dönem başı özkaynağı 1.000 $'a göre. (i) ve (iii) değişmez (işlem düzeyi R; MTM kullanmaz).
+  Eski (çift sayımlı) p_ii de karşılaştırma için betimsel raporlanır.
+- **Dönem başlangıcı (küçük 1):** ileri dönem, her testin sicil kayıt zaman damgasından SONRA oluşan ilk sinyalle başlar
+  (1-ILERI: sinyal zamanı > 2026-12-05T10:07:19Z; 1b-ILERI: > 2026-12-05T10:28:49Z). Kayıttan önce oluşmuş/izlenmiş sinyaller (ör. 2026-12-05 08:00 UTC'deki 3 trend
+  sinyali) yalnız betimseldir. Bitiş değişmez (2027-11-30).

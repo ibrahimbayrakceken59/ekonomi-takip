@@ -1,6 +1,6 @@
 {
- "test": 42,
- "surpriz_sayisi": 11,
+ "test": 62,
+ "surpriz_sayisi": 13,
  "en_surpriz": [
   {
    "id": "A1-FR",
@@ -17,29 +17,29 @@
    "degisim": 0.25
   },
   {
-   "id": "F13-IPO",
-   "alan": "piyasa yapisi",
-   "onsel": 0.5,
-   "sonsal": 0.75,
-   "degisim": 0.25
-  },
-  {
-   "id": "RG",
-   "alan": "mevzuat",
+   "id": "D1",
+   "alan": "finansal piyasa zamanlama",
    "onsel": 0.5,
    "sonsal": 0.25,
    "degisim": 0.25
   },
   {
-   "id": "F14-LOCKUP",
-   "alan": "piyasa yapisi",
-   "onsel": 0.75,
-   "sonsal": 0.5,
+   "id": "E-TR",
+   "alan": "makro tahmin",
+   "onsel": 0.5,
+   "sonsal": 0.25,
    "degisim": 0.25
   },
   {
-   "id": "F12-B",
-   "alan": "coklu varlik kesiti",
+   "id": "C-M5",
+   "alan": "tuketici talebi",
+   "onsel": 0.5,
+   "sonsal": 0.25,
+   "degisim": 0.25
+  },
+  {
+   "id": "H10a",
+   "alan": "hisse kesiti",
    "onsel": 0.5,
    "sonsal": 0.25,
    "degisim": 0.25
@@ -58,65 +58,79 @@
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.734
+   "ucb1": 3.873
   },
   {
    "alan": "makro tahmin",
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.734
+   "ucb1": 3.873
   },
   {
    "alan": "mevzuat",
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.734
+   "ucb1": 3.873
+  },
+  {
+   "alan": "opsiyon volatilite primi",
+   "ziyaret": 1,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 3.873
   },
   {
    "alan": "tuketici talebi",
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.734
+   "ucb1": 3.873
   },
   {
-   "alan": "piyasa yapisi",
-   "ziyaret": 3,
-   "odul": 2,
-   "gecen": 2,
-   "ucb1": 2.245
+   "alan": "kesit faktor",
+   "ziyaret": 2,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 2.532
   },
   {
    "alan": "coklu varlik kesiti",
    "ziyaret": 3,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 1.912
+   "ucb1": 1.992
   },
   {
    "alan": "fiziksel urun fiyati",
    "ziyaret": 10,
    "odul": 2,
    "gecen": 7,
-   "ucb1": 1.065
-  },
-  {
-   "alan": "finansal piyasa zamanlama",
-   "ziyaret": 10,
-   "odul": 1,
-   "gecen": 0,
-   "ucb1": 0.965
+   "ucb1": 1.109
   },
   {
    "alan": "hisse kesiti",
    "ziyaret": 12,
    "odul": 1,
    "gecen": 3,
-   "ucb1": 0.873
+   "ucb1": 0.913
+  },
+  {
+   "alan": "piyasa yapisi",
+   "ziyaret": 14,
+   "odul": 2,
+   "gecen": 2,
+   "ucb1": 0.911
+  },
+  {
+   "alan": "finansal piyasa zamanlama",
+   "ziyaret": 16,
+   "odul": 1,
+   "gecen": 0,
+   "ucb1": 0.781
   }
  ],
- "kalibrasyon_brier": null,
- "on_inancli_test": 0
+ "kalibrasyon_brier": 0.01,
+ "on_inancli_test": 1
 }

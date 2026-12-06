@@ -44,3 +44,14 @@ işlem-düzeyi (gerçek opsiyon fiyatlarıyla) çalışmaya değecek büyüklük
 - KAPI: işlem-düzeyi çalışmaya geçiş ancak her iki yarıda da maliyet sonrası ortalama > 0 ve en kötü ay kaybı ≤ 3 × ortalama aylık kazanç × 10 ise.
   Long opsiyon / kombinasyonlar: RV > IV rejimlerinin önceden (DVOL düzeyi, vade yapısı yok → yalnız DVOL değişimi ve fonlama) tahmin edilip edilemediği
   betimsel olarak raporlanır; ayrı doğrulayıcı test yok.
+
+---
+## Ek not (6 Aralık 2026 otonom oturum; eleştiri 2026-12-05-2 önemli 2 ve 6 — ileri dönem başlamadan, 2026-12-07 öncesi)
+- **K-KESIT-1-M4-ILERI iptal edildi** (sicilde `K-KESIT-1-M4-ILERI-IPTAL`): M4 ön kayıtlı aday tanımını (OOS BH **ve** IS > 0) geçmedi (IS −%0,47/hafta);
+  güç notu da 52 haftada beklenen t ≈ 1,9 diyordu. Kural aynen **betimsel izleme** olarak hesaplanabilir; p sicile yazılmaz, LORD++ sırası tüketmez.
+- **Betimsel izleme için eksik fiyat / borsadan çıkma kuralı (önemli 6):** bir coin tutma haftasında fiyatsız kalırsa (işlem durdurma, borsadan çıkma,
+  veri kesintisi) getiri `fillna(0)` ile sıfır SAYILMAZ: son geçerli fiyattan sonra 72 saatten uzun fiyat yoksa long bacak için −%100, short bacak için
+  son geçerli fiyatta kapanış (+ %0,08 maliyet) yazılır; 72 saatten kısa boşlukta son geçerli fiyat taşınır. Raporda bu kuralın tetiklendiği hafta sayısı verilir.
+- **Hayatta kalma notu:** K-KESİT-1/2'nin 20 sembollük evreni bugün işlem gören büyük coinlerden seçildi (K-KRIPTO-1 ön kaydı satır 32 bu riski not etmişti);
+  tarihsel sonuçlar (M1–M7, K-KESİT-2) hayatta kalma yanlılığı içerir ve olduklarından iyi görünebilir. Bu evrenle yeni doğrulayıcı açılmaz;
+  açılacaksa önce tarihsel tüm USDT-M sözleşmeleriyle (çıkanlar dahil) evren kurulur.

@@ -10,6 +10,13 @@
 > 2. *İptal.* Kayıtlı bir doğrulayıcı test yalnız sicile `sicil.kaydet(id=..., tur="iptal", ilgili=<id>, durum="iptal", ...)` ile yazılmış
 >    tarihli bir iptal satırıyla iptal edilir; düz yazıdaki "iptal" beyanı geçersizdir. Ölçüm/özet araçları `tur == "iptal"` satırlarını açık
 >    iş saymaz (F24-INSAAT-IPTAL satırının durumu tarihsel olarak "kayitli" kalır; sicil geçmişi düzeltilmez).
+>
+> **Kurallar 3–4 (6 Aralık 2026 otonom oturum, eleştiri 2026-12-05 önemli 1 ve 2026-12-05-2 önemli 2, küçük 3):**
+> 3. *Aday kapısı.* Bir taramanın ön kayıtlı aday tanımını geçmeyen kural (ör. OOS BH geçti ama IS ≤ 0) için doğrulayıcı (LORD++) test açılmaz;
+>    yalnız betimsel izleme yapılır. İstisna ancak ön kayıtta yazılı gerekçe + İbrahim'in açık onayıyla ve "aday tanımını geçmedi" etiketiyle.
+>    Bir doğrulayıcının kuralı, ait olduğu taramanın sonucu görüldükten SONRA seçilmiş bir alt küme ise (1b→1c gibi) aynı kural geçerlidir.
+> 4. *Kod zaman damgası.* Tarama ve doğrulayıcı analiz kodu, sonuç dosyasından ayrı ve ÖNCE commit edilir (sonuçla aynı commit'e konmaz);
+>    olmuyorsa çıktı dosyasının başına kod commit'i ve çalıştırma zamanı (UTC) yazılır.
 
 Bu belge kilitli deneylerden (config/kilit.json, Ocak 2027 makro testi, D1–D5) ayrıdır ve onları değiştirmez.
 Amaç: küçük sermayeli bir bireyin, yüksek frekans ve ayrıcalıklı veri olmadan uygulayabileceği,

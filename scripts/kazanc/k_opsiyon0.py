@@ -4,9 +4,9 @@ Getiri: dayanak nominalinin %'si. Maliyet: giriş makası 1,5 vol puanı × vega
 uzlaşma %0,015×S×2, hedge %0,05 × |Δdelta| × S. Çıktı: /tmp/opsiyon0/rapor.txt"""
 import os, numpy as np, pandas as pd
 from scipy.stats import norm
-OUT = "/tmp/opsiyon0"; os.makedirs(OUT, exist_ok=True)
-d = pd.read_csv("/home/claude/repo/data/deribit/dvol.csv"); d["t"] = pd.to_datetime(d.t, unit="ms")
-x = pd.concat([pd.read_parquet(f"{p}/perp_1h.parquet", columns=["acilis_zamani", "kapanis", "sembol"]) for p in ("/tmp/tk/kripto", "/tmp/kb/kripto_bekletme")])
+OUT = os.environ.get("OPSIYON0_CIKTI", "/tmp/opsiyon0"); os.makedirs(OUT, exist_ok=True)  # 6 Ara: yollar ortam değişkeniyle (eleştiri 05-2 küçük 2)
+d = pd.read_csv(os.environ.get("DVOL_CSV", "data/deribit/dvol.csv")); d["t"] = pd.to_datetime(d.t, unit="ms")
+x = pd.concat([pd.read_parquet(f"{p}/perp_1h.parquet", columns=["acilis_zamani", "kapanis", "sembol"]) for p in os.environ.get("PERP_DIZINLERI", "/tmp/tk/kripto:/tmp/kb/kripto_bekletme").split(":")])
 x = x[x.sembol.isin(["BTCUSDT", "ETHUSDT"])]; t = x.acilis_zamani.astype("int64").to_numpy()
 x["t"] = pd.to_datetime(np.where(t > 1e14, t // 10**6, t // 1000) // 3600 * 3600, unit="s")
 P = x.drop_duplicates(["t", "sembol"]).pivot(index="t", columns="sembol", values="kapanis").astype(float).sort_index()

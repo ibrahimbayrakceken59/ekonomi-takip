@@ -1,47 +1,45 @@
 {
- "test_sayisi": 52,
+ "test_sayisi": 70,
  "etiketsiz": [
-  "F24-INSAAT-IPTAL",
-  "K-KISA-1-P",
-  "K-KISA-1-TL",
-  "K-KISA-1-P1H",
-  "K-TREND-1",
-  "K-TREND-2",
-  "K-TREND-3",
-  "K-REJIM-1",
-  "K-REJIM-1-ILERI"
+  "F24-INSAAT-IPTAL"
  ],
  "ulke_pay_tumu": {
-  "TR": 0.58,
-  "KURESEL": 0.12,
-  "AU": 0.09,
-  "FR": 0.07,
-  "US": 0.05,
-  "EM": 0.05,
-  "TR+EM": 0.02,
-  "GLOBAL": 0.02
+  "TR": 0.39,
+  "GLOBAL": 0.36,
+  "KURESEL": 0.07,
+  "AU": 0.06,
+  "FR": 0.04,
+  "US": 0.03,
+  "EM": 0.03,
+  "TR+EM": 0.01
  },
  "ulke_pay_son10": {
-  "GLOBAL": 1.0
+  "GLOBAL": 0.9,
+  "TR": 0.1
  },
  "alan_pay_tumu": {
-  "hisse kesiti": 0.28,
-  "fiziksel urun fiyati": 0.26,
-  "finansal piyasa zamanlama": 0.23,
-  "coklu varlik kesiti": 0.07,
-  "piyasa yapisi": 0.07,
-  "makro tahmin": 0.02,
-  "tuketici talebi": 0.02,
-  "mevzuat": 0.02,
-  "arastirma meta": 0.02
+  "finansal piyasa zamanlama": 0.29,
+  "piyasa yapisi": 0.22,
+  "hisse kesiti": 0.17,
+  "fiziksel urun fiyati": 0.16,
+  "coklu varlik kesiti": 0.04,
+  "kesit faktor": 0.04,
+  "makro tahmin": 0.01,
+  "tuketici talebi": 0.01,
+  "mevzuat": 0.01,
+  "arastirma meta": 0.01,
+  "opsiyon volatilite primi": 0.01
  },
  "alan_pay_son10": {
-  "finansal piyasa zamanlama": 1.0
+  "piyasa yapisi": 0.6,
+  "finansal piyasa zamanlama": 0.2,
+  "kesit faktor": 0.1,
+  "opsiyon volatilite primi": 0.1
  },
- "hhi_alan_tumu": 0.209,
- "hhi_alan_son10": 1.0,
- "veri_hazir_pay_tumu": 0.67,
- "veri_hazir_pay_son10": 0.0,
+ "hhi_alan_tumu": 0.192,
+ "hhi_alan_son10": 0.42,
+ "veri_hazir_pay_tumu": 0.58,
+ "veri_hazir_pay_son10": 0.4,
  "alan_basari": {
   "arastirma meta": {
    "n": 1,
@@ -52,7 +50,7 @@
    "gecti": 0
   },
   "finansal piyasa zamanlama": {
-   "n": 10,
+   "n": 20,
    "gecti": 0
   },
   "fiziksel urun fiyati": {
@@ -63,6 +61,10 @@
    "n": 12,
    "gecti": 3
   },
+  "kesit faktor": {
+   "n": 3,
+   "gecti": 0
+  },
   "makro tahmin": {
    "n": 1,
    "gecti": 0
@@ -71,8 +73,12 @@
    "n": 1,
    "gecti": 0
   },
+  "opsiyon volatilite primi": {
+   "n": 1,
+   "gecti": 0
+  },
   "piyasa yapisi": {
-   "n": 3,
+   "n": 15,
    "gecti": 2
   },
   "tuketici talebi": {
@@ -143,9 +149,9 @@
   }
  },
  "uyarilar": [
-  "Son 10 testin %100'i tek ülkede (GLOBAL); tüm geçmişte bu pay %2.",
-  "Alan yoğunlaşması arttı (HHI 0.209 → son 10: 1.0).",
+  "Son 10 testin %90'i tek ülkede (GLOBAL); tüm geçmişte bu pay %36.",
+  "Alan yoğunlaşması arttı (HHI 0.192 → son 10: 0.42).",
   "Katalogda hiç test edilmemiş gruplar: K.",
-  "'finansal piyasa zamanlama' alanında 10 denemenin hiçbiri geçmedi → ölü bölge adayı; yeni test öncesi gerekçe şart."
+  "'finansal piyasa zamanlama' alanında 20 denemenin hiçbiri geçmedi → ölü bölge adayı; yeni test öncesi gerekçe şart."
  ]
 }
