@@ -163,3 +163,33 @@ Sıvı coinlerde aralık tek sayfaya sığmaz. Bu durumda yalnız her gecikmenin
 Hedefli pencerede hiç işlem yoksa "sonraki ilk işlem × 1,001" bilgisi elde olmaz. Bu durumda ön kayıttaki ihtiyatlı yedek kural kullanılır: o dakikanın spot mum yükseği.
 
 Değişiklik, deney penceresi başlamadan (04:00 UTC'den önce) işlendi.
+
+## Kapsam notu 2 (6 Ara ~05:10 TSİ = 02:10 UTC; deney penceresi başlamadan, yalnız işletim sayıları görülerek)
+
+**Duman testinde görülen işletim sayıları**
+- Pencere: deney öncesi 5 Ara 16–20 UTC.
+- Getiri hesaplanmadı ve gösterilmedi.
+- 544 sözleşmenin yalnız **219'unun** OKX'te spot karşılığı var.
+- 4 saatte θ ≥ %0,75 için 2.601 aday dakika çıktı.
+- İşlem geçmişi çağrıları (OKX sınırı ~10/sn) 20 dakikada bitmedi.
+
+**Neden kapsam daraltıldı**
+
+Depo gizli; GitHub Actions dakikaları P1/P2 ve v3 ile ortaktır. Pencere başına 40+ dakikalık bir iş bu sistemleri tehlikeye atar. Bu yüzden işletim kapsamı daraltıldı.
+
+**Birincil kolun kuralı değişmedi:**
+- Korunabilir coinlerde işlem geçmişi yalnız şu eşiği geçenler için çekilir:
+  - ölçüt: önceki 4 saatte spot 1 dk hacim medyanı ≥ 20 × (1.000/24) × 0,8 ≈ 667 $;
+  - %0,8 payı, özsermaye %20 düşmedikçe portföy süzgecinden geçebilecek her coini kapsar.
+- Bu eşiğin altındaki coinler portföye zaten giremez. Kapasite sınırsız karşılaştırma da yalnız bu kümede yapılır; dışarıda kalan aday dakikalar `likitsiz_dk` olarak sayılır.
+- Özsermaye %20'den fazla düşerse bu durum raporda belirtilir.
+
+**Spotsuz coinler**
+- İşlem geçmişi çekilmez.
+- Ayrı tablo mumlardan hesaplanır: dokunmada tam dolum (iyimser) ve korumasız açığa satış.
+- Bu tablo yalnız "spot karşılığı olmayan fırsat ne kadar büyük" sorusuna üst sınır verir; portföye girmez.
+
+**Süre bütçesi**
+- Betik içi süre bütçesi 38 dakika. Aşılırsa pencere "eksik (süre)" yazılır ve raporda gösterilir; kısmi veri kullanılmaz.
+- İş akışı 45 dakikada kesilir.
+- Yedek cron kaldırıldı: atlanan bir çalışma 4 saat sonra telafi edilir.

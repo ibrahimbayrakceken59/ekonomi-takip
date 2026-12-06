@@ -2,8 +2,7 @@ name: E-HIZ-3 sanal deney
 # Ön kayıt: docs/on_kayit_hiz3_2026_12.md. Yalnız herkese açık OKX uç noktalarını okur; emir vermez, anahtar kullanmaz (Telegram raporu hariç).
 on:
   schedule:
-    - cron: "17 0,4,8,12,16,20 * * *"   # pencere bitişi + 4 s 5 dk sonrası işlenir; kaçırılan çalışma sonrakinde telafi edilir
-    - cron: "47 2,6,10,14,18,22 * * *"  # yedek (aynı pencereyi ikinci kez işlemez: durum.json)
+    - cron: "17 0,4,8,12,16,20 * * *"   # pencere bitişi + 4 s 5 dk sonrası işlenir; atlanan çalışma 4 s sonraki çalışmada telafi edilir (durum.json)
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +12,7 @@ concurrency:
 jobs:
   calis:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45   # betik içi süre bütçesi 38 dk; aşılırsa pencere 'eksik' yazılır
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

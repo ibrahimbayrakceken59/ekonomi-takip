@@ -22,6 +22,14 @@ CIKIS_PRIM, AZAMI_TUT_DK = 0.001, 230
 UCRET = dict(perp_yapici=0.0002, perp_alici=0.0005, spot=0.0010)
 SLOT, KAT, BASLANGIC = 20, 1.2, 1000.0
 LIK_KAT, SIG_KAT = 20, 5
+LIK_VERI = LIK_KAT * BASLANGIC / (SLOT * 1.2) * 0.8   # işlem geçmişi yalnız bu spot hacmini geçen korunabilir coinler için çekilir (kapsam notu 2)
+ORAN = {"temel": 1.0, "kotumser": 0.25, "dokunma": 1.0}
+BUTCE_SN = int(os.environ.get("HIZ3_BUTCE_SN", 38 * 60))
+RUN_T0 = time.time()
+
+
+class ButceAsildi(Exception):
+    pass
 B = "https://www.okx.com"
 
 
@@ -106,7 +114,7 @@ def simule(olay, sira, pencereler, theta, senaryo, d, sinirsiz=False, korumasiz=
             kapat(r["dolum_ts"])
             if any(p["coin"] == r["coin"] for p in acik) or son_cikis.get(r["coin"], -1) >= r["t"]: continue
             Q = lot_asagi(q / r["L"] / r["ctVal"], r["lot"])
-            fq = lot_asagi(min(Q, r["V"] * SENARYOLAR[senaryo]), r["lot"])
+            fq = lot_asagi(min(Q, r["V"] * ORAN[senaryo]), r["lot"])
             if fq < r["minSz"] or fq <= 0: continue
             rez = q * KAT
             if not sinirsiz and sum(p["rez"] for p in acik) + rez > ozs + 1e-6: continue
@@ -260,13 +268,14 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
     log(f"  mumlar: {time.time() - t_bas:.0f} sn, çağrı {CAGRI['n']}")
     sira, olay, ozet = [], [], {"coin": len(coinler), "verili": 0}
     dokunma = {th: {"korunabilir": [], "spotsuz": []} for th in TETALAR}
-    aday_dk = {}
+    aday_dk, medyan, spotsuz_ad = {}, {}, {}
     for inst, m in coinler:
         sw, ix, spg = veri[inst]
         if len(sw) < 200 or len(ix) < 200: continue
         ozet["verili"] += 1
         kor = m["uly"] in spotlar
         med = float(np.median([v[4] for v in spg.values()])) if spg else 0.0
+        medyan[inst] = med
         for th in TETALAR:
             say, mx = 0, 0.0
             for t in range(bas + 60_000, ws, 60_000):
@@ -275,14 +284,35 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
             sira.append(dict(pencere=ws, theta=th, coin=inst, sayi=say, maxprim=mx, korunabilir=kor, spot_med=med))
             ad = adaylar(sw, ix, ws, we, th, m["tick"])
             dokunma[th]["korunabilir" if kor else "spotsuz"] += [(inst, t) for t, *_ in ad]
-            for t, L, _, gecti in ad:
-                if gecti: aday_dk.setdefault((inst, t), []).append((th, L))
+            if not kor:
+                spotsuz_ad.setdefault(inst, []).extend((th, t, L) for t, L, *_ in ad)
+            elif med >= LIK_VERI:
+                for t, L, _, gecti in ad:
+                    if gecti: aday_dk.setdefault((inst, t), []).append((th, L))
+            else:
+                ozet["likitsiz_dk"] = ozet.get("likitsiz_dk", 0) + sum(1 for a in ad if a[3])
     log(f"  pencere {pd.Timestamp(ws, unit='ms')}: coin {ozet['verili']}/{ozet['coin']}, geçme dakikası {len(aday_dk)}")
     ozet["aday_dk"] = len(aday_dk)
     coin_dk = {}
     for (inst, t), liste in aday_dk.items(): coin_dk.setdefault(inst, {})[t] = liste
 
+    # spotsuz coinler: işlem geçmişi çekilmez; dokunmada tam dolum (iyimser) + korumasız açığa satış, ayrı tablo
+    son_cikis = {}
+    for inst, liste in spotsuz_ad.items():
+        m = swaplar[inst]; sw, ix, _ = veri[inst]
+        for th, t, L in sorted(liste, key=lambda x: (x[0], x[1])):
+            if son_cikis.get((inst, th), -1) >= t: continue
+            c = cikis_bul(sw, ix, {}, t, t, True)
+            if c is None: continue
+            e, perp_c, _, neden = c; son_cikis[(inst, th)] = e
+            olay.append(dict(pencere=ws, theta=th, coin=inst, t=t, L=L, ctVal=m["ctVal"], lot=m["lot"], minSz=m["minSz"], V=1e18,
+                             senaryo="dokunma", dolum_ts=t, d=0, korumasiz=True, cikis_ts=e, perp_cikis=perp_c, spot_cikis=None,
+                             fon=fonlama(inst, t, e) if th == BIRINCIL["theta"] else 0.0, neden=neden, koruma=None, koruma_sig=None,
+                             spot_dk_hacim=None, spot_isl_tam=None))
+    ozet["likitsiz_coin"] = sum(1 for i, mm in coinler if mm["uly"] in spotlar and medyan.get(i, 0) < LIK_VERI)
+
     def coin_isle(inst):
+        if time.time() - RUN_T0 > BUTCE_SN: raise ButceAsildi()
         m = swaplar[inst]; sw, ix, _ = veri[inst]; kor = m["uly"] in spotlar; dk = coin_dk[inst]
         sw_isl, sp_isl, eksik, satirlar = [], [], 0, []
         for a, b in araliklar(dk, 60_000):
@@ -370,7 +400,7 @@ def degerlendir(dz, log=print):
                 kollar[f"{th}|{sen}|{d}"], _ = simule(olay, sira, islenen, th, sen, d)
     b, bis = simule(olay, sira, islenen, BIRINCIL["theta"], BIRINCIL["senaryo"], BIRINCIL["d"])
     sinirsiz, _ = simule(olay, sira, islenen, BIRINCIL["theta"], "temel", 60, sinirsiz=True)
-    spotsuz, _ = simule(olay, sira, islenen, BIRINCIL["theta"], "temel", 0, sinirsiz=True, korumasiz=True)
+    spotsuz, _ = simule(olay, sira, islenen, BIRINCIL["theta"], "dokunma", 0, sinirsiz=True, korumasiz=True)
     kot = kollar[f"{BIRINCIL['theta']}|kotumser|{BIRINCIL['d']}"]
     gec = (b["n"] >= 20 and (b["ort"] or -1) >= 0.003 and (b["isabet"] or 0) >= 0.60 and (kot["ort"] or -1) > 0)
     teo = {k: sum(v.get(k, 0) for v in durum["pencereler"].values() if v.get("durum") == "islendi")
@@ -392,7 +422,7 @@ def degerlendir(dz, log=print):
            "θ duyarlılığı (temel, 60 sn): " + "; ".join(
                f"θ{th*100:g}% n{kollar[f'{th}|temel|60']['n']} {yuzde(kollar[f'{th}|temel|60']['ort'])} net {kollar[f'{th}|temel|60']['net']:+.1f}$"
                for th in TETALAR),
-           f"Spotsuz coinler (korumasız açığa satış, ayrı; portföy dışı): n {spotsuz['n']}, ort {yuzde(spotsuz['ort'])}, en kötü {yuzde(spotsuz['en_kotu_getiri'])}",
+           f"Spotsuz coinler (dokunmada tam dolum varsayımı — iyimser; korumasız açığa satış; portföy dışı): n {spotsuz['n']}, ort {yuzde(spotsuz['ort'])}, en kötü {yuzde(spotsuz['en_kotu_getiri'])}",
            f"Ön eleme (≥20 işlem, ≥%0,3 ort, ≥%60 isabet, kötümser ort > 0): {'GEÇTİ — daha uzun sanal deney önerilir (kârlılık kanıtı değil)' if gec else 'GEÇMEDİ'}"
            + ("" if tamam else " [henüz 72 s dolmadı]")]
     if eksik: sat.append("Eksik pencereler (UTC): " + ", ".join(str(pd.Timestamp(e, unit='ms'))[5:16] for e in eksik))
@@ -420,7 +450,11 @@ def main():
             if w < simdi - TELAFI_MS:
                 durum["pencereler"][str(w)] = {"durum": "eksik", "neden": "1 dk mum erişim süresi geçti"}; continue
             t1 = time.time()
-            sira, olay, ozet = pencere_isle(w, simdi, swaplar, spotlar, print)
+            try:
+                sira, olay, ozet = pencere_isle(w, simdi, swaplar, spotlar, print)
+            except ButceAsildi:
+                durum["pencereler"][str(w)] = {"durum": "eksik", "neden": f"süre bütçesi ({BUTCE_SN // 60} dk) aşıldı"}
+                json.dump(durum, open(yol("durum.json"), "w"), indent=1); print("  süre bütçesi aşıldı; pencere eksik"); break
             for ad, df in (("siralama.csv", pd.DataFrame(sira)), ("olaylar.csv", pd.DataFrame(olay))):
                 if len(df): df.to_csv(yol(ad), mode="a", header=not os.path.exists(yol(ad)), index=False)
             ozet.update(durum="islendi", sure_sn=round(time.time() - t1), cagri=CAGRI["n"], cagri_hata=CAGRI["hata"])
