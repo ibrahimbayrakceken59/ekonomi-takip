@@ -26,6 +26,7 @@ LIK_VERI = LIK_KAT * BASLANGIC / (SLOT * 1.2) * 0.8   # işlem geçmişi yalnız
 ORAN = {"temel": 1.0, "kotumser": 0.25, "dokunma": 1.0}
 BUTCE_SN = int(os.environ.get("HIZ3_BUTCE_SN", 38 * 60))
 RUN_T0 = time.time()
+UST_K = 40   # işlem geçmişi her θ için yalnız sıralamadaki ilk 40 korunabilir-likit coinde (kapsam notu 3)
 
 
 class ButceAsildi(Exception):
@@ -268,7 +269,7 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
     log(f"  mumlar: {time.time() - t_bas:.0f} sn, çağrı {CAGRI['n']}")
     sira, olay, ozet = [], [], {"coin": len(coinler), "verili": 0}
     dokunma = {th: {"korunabilir": [], "spotsuz": []} for th in TETALAR}
-    aday_dk, medyan, spotsuz_ad = {}, {}, {}
+    aday_dk, medyan, spotsuz_ad, gecen = {}, {}, {}, {}
     for inst, m in coinler:
         sw, ix, spg = veri[inst]
         if len(sw) < 200 or len(ix) < 200: continue
@@ -287,10 +288,19 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
             if not kor:
                 spotsuz_ad.setdefault(inst, []).extend((th, t, L) for t, L, *_ in ad)
             elif med >= LIK_VERI:
-                for t, L, _, gecti in ad:
-                    if gecti: aday_dk.setdefault((inst, t), []).append((th, L))
+                gecen[(inst, th)] = [(t, L) for t, L, _, gecti in ad if gecti]
             else:
                 ozet["likitsiz_dk"] = ozet.get("likitsiz_dk", 0) + sum(1 for a in ad if a[3])
+    for th in TETALAR:   # ilk UST_K: sıralama ölçütü pencereden öncedir
+        sr = sorted([r for r in sira if r["theta"] == th and r["korunabilir"] and r["spot_med"] >= LIK_VERI],
+                    key=lambda r: (r["sayi"], r["maxprim"]), reverse=True)
+        ust = {r["coin"] for r in sr[:UST_K]}
+        for (inst, th2), liste in gecen.items():
+            if th2 != th: continue
+            if inst in ust:
+                for t, L in liste: aday_dk.setdefault((inst, t), []).append((th, L))
+            else:
+                ozet["ust_k_disi_dk"] = ozet.get("ust_k_disi_dk", 0) + len(liste)
     log(f"  pencere {pd.Timestamp(ws, unit='ms')}: coin {ozet['verili']}/{ozet['coin']}, geçme dakikası {len(aday_dk)}")
     ozet["aday_dk"] = len(aday_dk)
     coin_dk = {}
@@ -316,17 +326,17 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
         m = swaplar[inst]; sw, ix, _ = veri[inst]; kor = m["uly"] in spotlar; dk = coin_dk[inst]
         sw_isl, sp_isl, eksik, satirlar = [], [], 0, []
         for a, b in araliklar(dk, 60_000):
-            x, k = islemler(inst, a, b, sayfa=min(200, 30 * (b - a) // 60_000)); sw_isl.append((a, b, x, k))
+            x, k = islemler(inst, a, b, sayfa=min(100, 15 * (b - a) // 60_000)); sw_isl.append((a, b, x, k))
         sp = mumlar(m["uly"], "spot", ws, son) if kor else {}
         if kor:   # önce tüm aralık tek sayfada denenir; sığmazsa (sıvı coin) yalnız gecikme pencereleri hedefli çekilir
             for a, b in araliklar(dk, 60_000 + 320_000):
-                x, k = islemler(m["uly"], a, b, sayfa=2); sp_isl.append((a, b, x, k))
+                x, k = islemler(m["uly"], a, b, sayfa=1); sp_isl.append((a, b, x, k))
         hedef = {}
 
         def spot_pencere(h):
             r = next((r for r in sp_isl if r[0] <= h < r[1]), None)
             if r and h >= r[3]: return r[2], r[3]
-            if h not in hedef: hedef[h] = islemler(m["uly"], h, h + 10_000, sayfa=8)
+            if h not in hedef: hedef[h] = islemler(m["uly"], h, h + 10_000, sayfa=3)
             return hedef[h]
         for t in sorted(dk):
             a, b, x, k = next(r for r in sw_isl if r[0] <= t < r[1])
@@ -335,8 +345,9 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
             for th, L in dk[t]:
                 V, ilk, sonn = gecen_hacim(isl, L)
                 if V <= 0: continue
-                for sen, f in (("temel", ilk), ("kotumser", sonn)):
-                    for d in (GECIKMELER if kor else (0,)):
+                bir = th == BIRINCIL["theta"]
+                for sen, f in ((("temel", ilk), ("kotumser", sonn)) if bir else (("temel", ilk),)):
+                    for d in (GECIKMELER if bir else (60,)):
                         h = f + d * 1000
                         c = cikis_bul(sw, ix, sp, h, f, not kor)
                         if c is None: continue
@@ -413,7 +424,7 @@ def degerlendir(dz, log=print):
            f"en kötü işlem {('—' if b['en_kotu_pnl'] is None else f'{b['en_kotu_pnl']:+.2f} $')} ({yuzde(b['en_kotu_getiri'])}) | en derin düşüş {b['dd']*100:.2f}%",
            f"  spot sığ {b['sig']}, kısmi dolum {b['kismi']}",
            f"Karşılaştırma (θ %1): teorik dokunma epizodu {teo.get('teorik_0.01_korunabilir_epizod', 0)} (korunabilir) + "
-           f"{teo.get('teorik_0.01_spotsuz_epizod', 0)} (spotsuz) | kapasite sınırsız temel dolum {sinirsiz['n']} (ort {yuzde(sinirsiz['ort'])}) | "
+           f"{teo.get('teorik_0.01_spotsuz_epizod', 0)} (spotsuz) | ilk 40 sıradaki likit coinde kapasite sınırsız temel dolum {sinirsiz['n']} (ort {yuzde(sinirsiz['ort'])}) | "
            f"uygulanabilir {b['n']}",
            f"Kötümser kol (θ %1, 60 sn): n {kot['n']}, ort {yuzde(kot['ort'])}, net {kot['net']:+.2f} $",
            "Gecikme × senaryo (θ %1): " + "; ".join(

@@ -193,3 +193,24 @@ Depo gizli; GitHub Actions dakikaları P1/P2 ve v3 ile ortaktır. Pencere başı
 - Betik içi süre bütçesi 38 dakika. Aşılırsa pencere "eksik (süre)" yazılır ve raporda gösterilir; kısmi veri kullanılmaz.
 - İş akışı 45 dakikada kesilir.
 - Yedek cron kaldırıldı: atlanan bir çalışma 4 saat sonra telafi edilir.
+
+## Kapsam notu 3 (6 Ara ~05:30 TSİ = 02:30 UTC; deney penceresi başlamadan, yalnız işletim sayıları görülerek)
+
+**Gerekçe:** Kapsam notu 2'den sonraki duman testinde likit korunabilir coinlerde 434 aday dakika çıktı ve işlem geçmişi çağrıları yine 20 dakikayı aştı. Getiri görülmedi.
+
+**Daraltmalar**
+1. İşlem geçmişi, her θ için yalnız şu coinlerde çekilir:
+   - korunabilir;
+   - likit (≥ 667 $ spot dk medyanı);
+   - **sıralamadaki ilk 40** coin içinde.
+
+   Sıralama pencereden önceki 4 saate dayanır. Portföy en çok 20 yeni coine emir koyabildiği için ilk 40 portföy kümesini kapsar. Kapasite sınırsız karşılaştırma da bu 40 coinle sınırlıdır ve raporda böyle adlandırılır. Kapsam dışındaki geçme dakikaları `ust_k_disi_dk` olarak sayılır.
+
+   Bilinen küçük eksik: özsermaye artarsa süzgeç sıkılaşır. Ayrıca önceki pencereden taşan bir coin bu pencerede ilk 40'ta değilse, kapandıktan sonra o pencerede yeniden işlem açamaz. İkisi de işlem sayısını azaltır, artırmaz.
+2. Tüm senaryo × gecikme tablosu (temel ve kötümser × 5, 60, 120, 300 sn) yalnız birincil θ = %1 için hesaplanır. θ %0,75 ve %1,5 duyarlılığı yalnız temel dolum ve 60 sn koruma ile hesaplanır. Raporda gösterilen kollar zaten bunlardı.
+3. Sayfa sınırları:
+   - vadeli işlem geçmişinde dakika başına en çok 15 sayfa;
+   - spot aralık denemesinde 1 sayfa;
+   - hedefli koruma penceresinde 3 sayfa.
+
+   Okunamayan kısım için ön kayıttaki ihtiyatlı kurallar geçerlidir: yalnız okunan hacim sayılır; koruma fiyatı olarak mum yükseği kullanılır.
