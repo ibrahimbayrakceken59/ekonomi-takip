@@ -344,3 +344,36 @@ Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).
 | Tasfiye sonrası tepki | 1 s → 1 dk | Saatlik "söndü" yargısı **yanlıştı**; dakikada 2025–26 pozitif ama seyrek, kanıt zayıf | K-HIZ-1 L |
 | Çapraz borsa anlık fark | 30 sn görüntü | Bizim ulaşabileceğimiz hızda yok; saniye altı farklar HFT alanı | K-NÖTR-1 B |
 | Polymarket | 1 sn | Hız yarışı: avantaj < 5 sn'de | K-KISA-1 |
+
+## E-HIZ-3 başlatıldı (6 Ara 2026 03:24 TSİ ön kayıt; İbrahim/GPT onayı 03:17)
+
+**Kapsam**
+- Önceden konulmuş vadeli satış limit emri ve spot koruma, OKX'teki 544 USDT vadeli sözleşmenin tamamında, 72 saatlik sanal deney.
+- Pencereler 6 Ara 04:00 UTC – 9 Ara 04:00 UTC; rapor 9 Ara ~08:20 UTC'de.
+
+**Kurallar**
+- Dolum garantisi yok:
+  - temel: yalnız emir fiyatının üzerinde gerçekleşen hacim sayılır;
+  - kötümser: o hacmin %25'i ve son işlem anı.
+- Emir fiyatı bir önceki dakikanın endeks kapanışından belirlenir. Emir yalnız-yapıcıdır.
+- Koruma, gerçek spot işlemlerinin en yüksek fiyatından 5 / 60 / 120 / 300 saniye gecikmeyle kurulur.
+- Spot karşılığı olmayan coinler ayrı gösterilir; likidite önceden süzülür, sonradan denetlenir.
+- Maliyetler: fonlama, komisyon ve kapanış maliyeti (çıkış dakikasının en kötü fiyatı) dahil.
+- Portföy: 1.000 $, 20 slot, kronolojik; ayrılan sermaye pozisyon kapanana kadar tekrar kullanılmaz.
+
+**Ön eleme ölçütü:** ≥ 20 işlem, ≥ %0,3 ortalama, ≥ %60 isabet ve kötümser kolun ortalaması > 0. Bu yalnız ön elemedir, kârlılık kanıtı değildir.
+
+**Kod:** `scripts/hiz3.py`, `.github/workflows/hiz3.yml`, veri dalı `hiz3-veri`.
+
+## Araştırma gündemi (açık; GPT 6 Ara 03:17)
+
+**Önceden bilinen zorunlu piyasa akışları** henüz incelenmedi:
+- endeks ekleme ve çıkarmaları: BIST 30/100 dönemsel değişimleri, MSCI Türkiye, kripto endeks ve ETF yeniden dengelemeleri;
+- vadeli ve opsiyon uzlaşmaları: VİOP ay sonu, Deribit cuma 08:00 UTC, CME aylık;
+- token kilit açılışları;
+- fon yeniden dengeleme takvimleri;
+- BIST'te tavan/taban sınırının ertesi güne taşıdığı birikmiş talep.
+
+**Ortak özellik:** zamanı önceden bellidir. Bu yüzden sürekli izleme altyapısı gerektirmez; yalnız olay penceresinde çalışan kısa işler yeterlidir.
+
+**Sıra:** E-HIZ-3 sürerken ön kayıtla tek bir tarihsel tarama yapılır. En kolay veri BIST endeks değişimleri ve Deribit vade sonudur.
