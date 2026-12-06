@@ -250,8 +250,10 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
         inst, m = it
         return inst, mumlar(inst, "swap", bas, son), mumlar(m["uly"], "index", bas, son), \
             (mumlar(m["uly"], "spot", bas, ws) if m["uly"] in spotlar else {})
+    t_bas = time.time()
     with ThreadPoolExecutor(6) as ex:
         veri = {i: (a, b, c) for i, a, b, c in ex.map(getir, coinler)}
+    log(f"  mumlar: {time.time() - t_bas:.0f} sn, çağrı {CAGRI['n']}")
     sira, olay, ozet = [], [], {"coin": len(coinler), "verili": 0}
     dokunma = {th: {"korunabilir": [], "spotsuz": []} for th in TETALAR}
     aday_dk = {}
@@ -282,9 +284,16 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
         for a, b in araliklar(dk, 60_000):
             x, k = islemler(inst, a, b, sayfa=min(200, 30 * (b - a) // 60_000)); sw_isl.append((a, b, x, k))
         sp = mumlar(m["uly"], "spot", ws, son) if kor else {}
-        if kor:
+        if kor:   # önce tüm aralık tek sayfada denenir; sığmazsa (sıvı coin) yalnız gecikme pencereleri hedefli çekilir
             for a, b in araliklar(dk, 60_000 + 320_000):
-                x, k = islemler(m["uly"], a, b, sayfa=min(300, 40 * (b - a) // 60_000)); sp_isl.append((a, b, x, k))
+                x, k = islemler(m["uly"], a, b, sayfa=2); sp_isl.append((a, b, x, k))
+        hedef = {}
+
+        def spot_pencere(h):
+            r = next((r for r in sp_isl if r[0] <= h < r[1]), None)
+            if r and h >= r[3]: return r[2], r[3]
+            if h not in hedef: hedef[h] = islemler(m["uly"], h, h + 10_000, sayfa=8)
+            return hedef[h]
         for t in sorted(dk):
             a, b, x, k = next(r for r in sw_isl if r[0] <= t < r[1])
             isl = [z for z in x if t <= z[0] < t + 60_000]
@@ -293,9 +302,6 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
                 V, ilk, sonn = gecen_hacim(isl, L)
                 if V <= 0: continue
                 for sen, f in (("temel", ilk), ("kotumser", sonn)):
-                    if kor:
-                        a2, b2, spx, spk = next(r for r in sp_isl if r[0] <= f < r[1])
-                        spi = [z for z in spx if z[0] >= f]
                     for d in (GECIKMELER if kor else (0,)):
                         h = f + d * 1000
                         c = cikis_bul(sw, ix, sp, h, f, not kor)
@@ -306,6 +312,7 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
                                      spot_cikis=spot_c, fon=fonlama(inst, f, e), neden=neden,
                                      koruma=None, koruma_sig=None, spot_dk_hacim=None, spot_isl_tam=None)
                         if kor:
+                            spi, spk = spot_pencere(h)
                             hp = koruma_fiyati(spi, spk, sp, h)
                             if hp is None: continue
                             hm = h // 60_000 * 60_000
@@ -318,7 +325,7 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
     with ThreadPoolExecutor(6) as ex:
         for st, ek in ex.map(coin_isle, list(coin_dk)):
             olay += st; eksik_isl += ek
-    log(f"  olay satırı {len(olay)}, çağrı {CAGRI['n']} (hata {CAGRI['hata']})")
+    log(f"  olay satırı {len(olay)}, coin {len(coin_dk)}, çağrı {CAGRI['n']} (hata {CAGRI['hata']}), toplam {time.time() - t_bas:.0f} sn")
     ozet["islem_gecmisi_eksik_dk"] = eksik_isl
     for th in TETALAR:
         for g in ("korunabilir", "spotsuz"):
