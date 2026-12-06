@@ -153,3 +153,13 @@ Koruma kurulana kadarki fiyat riski böylece fiyatların içinde yer alır.
 
 **Değişiklik kuralı**
 - Kod hatası düzeltmeleri bu dosyaya ek olarak yazılır. Kural değişikliği yapılmaz.
+
+## Kod notu 1 (6 Ara ~04:20 TSİ; deney penceresi başlamadan, kural değişikliği değil)
+
+Çağrı sayısını azaltmak için bir uygulama değişikliği yapıldı. Spot işlem geçmişi önce tek sayfada [aday dakika, +380 sn] aralığı olarak denenir.
+
+Sıvı coinlerde aralık tek sayfaya sığmaz. Bu durumda yalnız her gecikmenin [h, h+10 sn] penceresi hedefli çekilir.
+
+Hedefli pencerede hiç işlem yoksa "sonraki ilk işlem × 1,001" bilgisi elde olmaz. Bu durumda ön kayıttaki ihtiyatlı yedek kural kullanılır: o dakikanın spot mum yükseği.
+
+Değişiklik, deney penceresi başlamadan (04:00 UTC'den önce) işlendi.
