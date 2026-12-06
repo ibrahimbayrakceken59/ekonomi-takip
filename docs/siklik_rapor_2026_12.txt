@@ -55,10 +55,29 @@ Rejim katkısı (OOS, özsermayeye göre toplam getiri katkısı; ayı/yatay/bo�
   F5|risk0.5-top5|152: ayı -58.8% (n 649), yatay -35.9% (n 2059), boğa -14.9% (n 541) | yüksek oyn -118.5%, düşük +9.0% | 10k likidite: en büyük nominal / saatlik hacim %1.46
   F5|risk0.5-top10|152: ayı -81.0% (n 1176), yatay -135.9% (n 3677), boğa -8.8% (n 979) | yüksek oyn -226.7%, düşük +1.0% | 10k likidite: en büyük nominal / saatlik hacim %0.43
 
+Red nedenleri (OOS, aday başına; sembol = aynı coinde açık pozisyon / toplam = toplam risk sınırı / yon = yön riski / nominal):
+  F1-temel|P1|0.0: alınan %5.2 | sembol %20.5 | toplam %24.0 | yön %50.3 | nominal %0.0
+  F1|30|-0.0043: alınan %5.0 | sembol %20.4 | toplam %24.4 | yön %50.1 | nominal %0.0
+  F1|60|-9.0: alınan %3.1 | sembol %17.6 | toplam %36.8 | yön %42.5 | nominal %0.0
+  F2|30|24: alınan %1.8 | sembol %16.8 | toplam %38.0 | yön %43.3 | nominal %0.0
+  F2|60|128: alınan %0.3 | sembol %19.9 | toplam %49.8 | yön %29.7 | nominal %0.3
+  F2|100|152: alınan %0.2 | sembol %20.2 | toplam %52.0 | yön %27.4 | nominal %0.3
+  F3-4s|30|76: alınan %0.4 | sembol %18.3 | toplam %35.9 | yön %45.4 | nominal %0.0
+  F3-1s|30|1: alınan %27.5 | sembol %0.0 | toplam %23.8 | yön %44.2 | nominal %4.4
+  F3-1s|60|1: alınan %27.5 | sembol %0.0 | toplam %23.8 | yön %44.2 | nominal %4.4
+  F3-1s|100|24: alınan %1.6 | sembol %17.4 | toplam %34.1 | yön %43.9 | nominal %2.9
+  F4|6 coin|0.0: alınan %12.6 | sembol %50.3 | toplam %2.9 | yön %34.2 | nominal %0.0
+  F4|10 coin|0.0: alınan %8.6 | sembol %34.2 | toplam %10.6 | yön %46.6 | nominal %0.0
+  F4|20 coin|0.0: alınan %5.2 | sembol %20.5 | toplam %24.0 | yön %50.3 | nominal %0.0
+  F5|risk1-top10|152: alınan %0.4 | sembol %44.9 | toplam %12.2 | yön %30.7 | nominal %11.8
+  F5|risk1-top20|152: alınan %0.8 | sembol %79.9 | toplam %0.4 | yön %14.7 | nominal %4.3
+  F5|risk0.5-top5|152: alınan %0.4 | sembol %42.1 | toplam %25.7 | yön %31.6 | nominal %0.2
+  F5|risk0.5-top10|152: alınan %0.8 | sembol %81.0 | toplam %0.2 | yön %14.0 | nominal %4.1
+
 Ayrıştırma (F2 merdiveni, sıklık arttıkça eklenen ve yerinden edilen işlemler, OOS):
-  30→60: eklenen 1347 işlem (brüt ort +0.209%, net +0.018%, R -0.026), yerinden edilen 519 (brüt +0.206%, R +0.042)
-  60→100: eklenen 378 işlem (brüt ort -0.260%, net -0.451%, R -0.190), yerinden edilen 372 (brüt +0.144%, R -0.082)
+  30→60: Δnet -323$ = eklenen 1347 işlem -413$ (brüt ort +0.209%, net +0.018%) − yerinden edilen 519 işlem -19$ (brüt +0.206%) + ortak 132 işlemde boyut/yol farkı +71$ | maliyet $ +535
+  60→100: Δnet -115$ = eklenen 378 işlem -381$ (brüt ort -0.260%, net -0.451%) − yerinden edilen 372 işlem -237$ (brüt +0.144%) + ortak 1107 işlemde boyut/yol farkı +28$ | maliyet $ -73
 Ayrıştırma (F1 merdiveni):
-  30→60: eklenen 542 işlem (brüt ort -0.027%, net -0.237%, R -0.044), yerinden edilen 420 (brüt +0.574%, R +0.148)
+  30→60: Δnet -1047$ = eklenen 542 işlem -330$ (brüt ort -0.027%, net -0.237%) − yerinden edilen 420 işlem +637$ (brüt +0.574%) + ortak 319 işlemde boyut/yol farkı -80$ | maliyet $ -131
 
 Karar: Güçlü alternatif yok → sıklık artırılmaz; mevcut düzen kalır.

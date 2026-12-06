@@ -157,3 +157,28 @@ Kazancın düşmesi üç etkinin toplamıdır:
 **Dayanıklılık**
 - Temel çizginin kazancı yatay piyasa (BTC 30 gün ±%10) ve düşük oynaklıktan geliyor.
 - Yüksek oynaklıkta katkı −%15, güçlü boğada −%5.
+
+## Düzeltme (eleştiri 2026-12-06-2; saat için commit'e bakınız)
+
+Hesap yeniden çalıştırıldı ve sonuçlar aynı. Rapora ön kayıtlı ama yapılmamış olan iki bölüm eklendi: red nedenleri ve $ cinsinden ayrıştırma. Bu bölümler, ilk sonuçtaki iki ifadeyi düzeltiyor.
+
+1. **Temel çizginin +%70'i OOS kanıtı değildir.** 1b'nin 4 trend adayı ve modeli, 2025–26 sonuçları (K-TREND-1/2/3) görüldükten sonra tasarlandı. Bu dönem daha önce tüketilmişti. Sayı yalnız alternatiflerle göreli karşılaştırma içindir; beklenen değer hesaplarına girdi olarak kullanılmaz. Temel çizgi için tek temiz kanıt 1b-ILERI ileri dönemidir.
+2. **"Zaman ve risk başına en iyisi" yerine doğru ifade: hiçbir alternatif kuralı geçmedi.** F1|30 (τ = −0,0043, neredeyse aynı kural) OOS'ta temelden iyiydi: +916 $, oran 0,101. Yalnız IS koşuluyla elendi (0,065 < 0,068). Bu, temel sayının yaklaşık ±%30 gürültü içerdiğini gösterir.
+3. **"Sınır risk bütçesi" ifadesi düzeltildi.** Temel çizgide adayların %5'i alınıyor. Reddedilenlerin dağılımı:
+   - %50: yön riski sınırı (aynı yönde en çok 3 pozisyon);
+   - %24: toplam risk sınırı;
+   - %20: aynı coinde zaten açık pozisyon.
+
+   Yani sınırlayıcı olan, sinyallerin **aynı anda ve aynı yönde kümelenmesi**. Bağımsız sinyal sayısı adayların gösterdiğinden çok daha az.
+4. **"En büyük etki yerinden etme" ifadesi yalnız F1 merdiveninde geçerli.**
+
+   | Merdiven | Δnet | Bileşenler |
+   |---|---|---|
+   | F1 30→60 | −1.047 $ | yerinden edilen iyi işlemlerin kaybı −637 $; eklenen işlemler −330 $; ortak işlemler −80 $ |
+   | F2 30→60 | −323 $ | eklenen işlemler −413 $; yerinden edilen işlemlerin kaybı yalnız −19 $; ek maliyet +535 $ |
+
+   F2'de eklenen işlemlerin brüt ortalaması (+%0,21) maliyeti ancak karşılıyor ($ ağırlıklı toplamda zarar). Bu merdivende kayıp yerinden etmeden değil, eklenen işlemlerin kendisinden ve maliyetten geliyor.
+5. **10.000 $ sayısı 1.000 $ × 10'dur; kayma modellenmedi.** En büyük pozisyon, ilgili saatin hacminin %4'ü.
+6. **Hayatta kalma:** 20 coinlik evren bugünkü listeden seçildi; dönem başında var olup sonra düşen coinler yok. Bu, bütün basamakları iyimser yöne iter.
+
+Karar değişmedi: güçlü alternatif yok, sıklık artırılmaz.

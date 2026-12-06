@@ -163,3 +163,16 @@ Bu notu yazan oturum `sanal-islem-veri`, v3 defteri ve vadeli arşivin 2026-12-0
 - **Dönem başlangıcı (küçük 1):** ileri dönem, her testin sicil kayıt zaman damgasından SONRA oluşan ilk sinyalle başlar
   (1-ILERI: sinyal zamanı > 2026-12-05T10:07:19Z; 1b-ILERI: > 2026-12-05T10:28:49Z). Kayıttan önce oluşmuş/izlenmiş sinyaller (ör. 2026-12-05 08:00 UTC'deki 3 trend
   sinyali) yalnız betimseldir. Bitiş değişmez (2027-11-30).
+
+## Ek not 3 (eleştiri 2026-12-06 önemli 3; ileri dönem verisi OKUNMADAN; saat için commit'e bakınız)
+
+Bu notu yazan oturum `sanal-islem-veri` dalını, v3 defterini ve 2026-12-05 sonrası arşiv satırlarını açmadı.
+
+**1b-ILERI (ii) ileri portföyün başlangıç durumu**
+- `portfoy()`'e **yalnız dönem başından (kayıttan sonraki ilk sinyal) sonraki sinyaller** verilir. Tarihsel sinyaller verilmez.
+- Özkaynak **1.000 $** ile, **açık pozisyon yok** olarak başlar.
+- Kayıttan önce açılmış sinyallerin (5 Ara 08:00Z dahil) işlemleri ileri portföye girmez; kapasite ve sembol kilidi tutmaz.
+
+**`haftalik_log_getiri` için kural**
+- İlk haftanın paydası, serinin dönem başındaki değeridir.
+- Bu değer 1.000 $'dan farklıysa hesap hata verir. Tarihsel kazancın ilk haftaya sızmasını önleyen bir güvencedir; kod, ileri hesap betiği yazılırken birim testiyle eklenecek.

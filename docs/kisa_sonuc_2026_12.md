@@ -380,8 +380,12 @@ Test: `docs/sanal_entegrasyon_testi_s1_1.txt`. Birim test: 96 (sanal motor 12).
 
 **Sıra:** E-HIZ-3 sürerken ön kayıtla tek bir tarihsel tarama yapılır. En kolay veri BIST endeks değişimleri ve Deribit vade sonudur.
 
-## K-SIKLIK-1 (6 Ara akşam, GPT 19:12): işlem sıklığı – net kazanç
-**Hüküm:** güçlü alternatif yok; sıklık artırılmaz. P1 kuralı (32 işlem/ay, net +%0,30/işlem, 23 ay OOS +%70, düşüş −%34) zaman ve risk başına en iyisi.
-- Model süzgecini kaldırmak, strateji eklemek, 1 saatlik zaman dilimi, risk sınırlarını gevşetmek: hepsi OOS'ta zarar.
-- Sınır aday arzı değil risk bütçesi: adayların %95–100'ü açık pozisyonlar yüzünden reddediliyor. Eklenen işlemler hem maliyeti karşılamıyor (brüt ≈ 0) hem de iyi işlemlerin yerini alıyor.
-- Ayrıntı: `docs/siklik_rapor_2026_12.txt`.
+## K-SIKLIK-1 (6 Ara akşam, GPT 19:12): işlem sıklığı – net kazanç (eleştiri 06-2 sonrası düzeltilmiş)
+**Hüküm:** hiçbir sıklık artırma alternatifi karar kuralını geçmedi; sıklık artırılmaz.
+- Model süzgecini kaldırmak, strateji eklemek, 1 saatlik zaman dilimi ve risk sınırlarını gevşetmek: hepsi OOS'ta zarar.
+- P1 kuralının OOS +%70'i gerçek OOS değil: aday ve model bu dönem görülmüşken seçildi. Yalnız göreli karşılaştırma içindir.
+- Sıklığı sınırlayan, sinyallerin aynı anda ve aynı yönde kümelenmesi. Redlerin yarısı yön riski sınırından, %24'ü toplam riskten, %20'si aynı coindeki açık pozisyondan.
+- Kazancın düşme nedeni merdivene göre değişiyor:
+  - Model eşiği gevşetilince: iyi işlemlerin yerinden edilmesi.
+  - Strateji eklenince: eklenen işlemlerin maliyeti ancak karşılaması ve maliyet artışı.
+- Ayrıntı: `docs/siklik_rapor_2026_12.txt`; düzeltme bölümü: `docs/on_kayit_siklik_2026_12.md`.

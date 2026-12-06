@@ -116,7 +116,8 @@ def ozet(r, t0, t1, bas=1000.0):
                 R_ort=float(A.R.mean()) if n else np.nan, net_ort=float(A.net.mean()) if n else np.nan,
                 brut_ort=float(A.bf.mean()) if n else np.nan, mal_ort=float(A.mal.mean()) if n else np.nan,
                 net=r["son"] - bas, net_p=net_p, aylik_p=aylik, maliyet=float(A.maliyet.sum()) if n else 0.0,
-                dd=r["dd"], oran=(aylik / -r["dd"]) if r["dd"] < 0 else np.nan)
+                dd=r["dd"], oran=(aylik / -r["dd"]) if r["dd"] < 0 else np.nan,
+                **{f"red_{k_}": v for k_, v in r["red"].items()})
 
 
 def tam_degerlendir(x, sinir=SINIR0, ad=""):
@@ -241,8 +242,12 @@ def ayristir(aile):
             A0 = PORT[onceki]["A"]
             k0 = set(zip(A0.sembol, A0.tg, A0.strat)); k1 = set(zip(A.sembol, A.tg, A.strat))
             yeni = A[[z not in k0 for z in zip(A.sembol, A.tg, A.strat)]]; cikan = A0[[z not in k1 for z in zip(A0.sembol, A0.tg, A0.strat)]]
-            sat.append(f"  {onceki.split('|')[1]}→{r['ad'].split('|')[1]}: eklenen {len(yeni)} işlem (brüt ort {yeni.bf.mean()*100:+.3f}%, net {yeni.net.mean()*100:+.3f}%, "
-                       f"R {yeni.R.mean():+.3f}), yerinden edilen {len(cikan)} (brüt {cikan.bf.mean()*100 if len(cikan) else float('nan'):+.3f}%, R {cikan.R.mean() if len(cikan) else float('nan'):+.3f})")
+            ortak0 = A0[[z in k1 for z in zip(A0.sembol, A0.tg, A0.strat)]]; ortak1 = A[[z in k0 for z in zip(A.sembol, A.tg, A.strat)]]
+            d_top = A.pnl.sum() - A0.pnl.sum()
+            sat.append(f"  {onceki.split('|')[1]}→{r['ad'].split('|')[1]}: Δnet {d_top:+.0f}$ = eklenen {len(yeni)} işlem {yeni.pnl.sum():+.0f}$ "
+                       f"(brüt ort {yeni.bf.mean()*100:+.3f}%, net {yeni.net.mean()*100:+.3f}%) − yerinden edilen {len(cikan)} işlem {cikan.pnl.sum():+.0f}$ "
+                       f"(brüt {cikan.bf.mean()*100 if len(cikan) else float('nan'):+.3f}%) + ortak {len(ortak1)} işlemde boyut/yol farkı {ortak1.pnl.sum() - ortak0.pnl.sum():+.0f}$ "
+                       f"| maliyet $ {A.maliyet.sum() - A0.maliyet.sum():+.0f}")
         onceki = r["ad"]
     return sat
 
@@ -264,6 +269,12 @@ for q in D[D.param != "ulaşılamaz"].to_dict("records"):
     sat.append(f"  {q['ad']}: ayı {q.get('rej_ayı', 0)*100:+.1f}% (n {q.get('rej_ayı_n', 0):.0f}), yatay {q.get('rej_yatay', 0)*100:+.1f}% (n {q.get('rej_yatay_n', 0):.0f}), "
                f"boğa {q.get('rej_boğa', 0)*100:+.1f}% (n {q.get('rej_boğa_n', 0):.0f}) | yüksek oyn {q.get('oyn_yüksek', 0)*100:+.1f}%, düşük {q.get('oyn_düşük', 0)*100:+.1f}% | "
                f"10k likidite: en büyük nominal / saatlik hacim %{q.get('lik_10k_max', np.nan)*100:.2f}")
+sat.append("")
+sat.append("Red nedenleri (OOS, aday başına; sembol = aynı coinde açık pozisyon / toplam = toplam risk sınırı / yon = yön riski / nominal):")
+for q in D[D.param != "ulaşılamaz"].to_dict("records"):
+    tot = max(q["oos_aday_ay"] * ay_say(OOS_BAS, OOS_SON), 1)
+    sat.append(f"  {q['ad']}: alınan %{(1-q['oos_red_pay'])*100:.1f} | sembol %{q['oos_red_sembol']/tot*100:.1f} | toplam %{q['oos_red_toplam']/tot*100:.1f} | "
+               f"yön %{q['oos_red_yon']/tot*100:.1f} | nominal %{q['oos_red_nominal']/tot*100:.1f}")
 sat.append("")
 sat.append("Ayrıştırma (F2 merdiveni, sıklık arttıkça eklenen ve yerinden edilen işlemler, OOS):"); sat += ayristir("F2")
 sat.append("Ayrıştırma (F1 merdiveni):"); sat += ayristir("F1")
