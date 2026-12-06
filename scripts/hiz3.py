@@ -179,28 +179,46 @@ def mumlar(inst, tur, bas, son):
 
 
 def islemler(inst, t0, t1, sayfa=30):
-    """[t0, t1) işlemleri (ts, px, sz); tam: aralığın başına ulaşıldı mı."""
-    out, after, tam = [], t1, False
+    """[t0, t1) işlemleri (ts, px, sz) ve kapsam başlangıcı: bu zamandan sonrası eksiksiz okundu (t0 ise tamamı)."""
+    out, after, kapsam = [], t1, t1
     for _ in range(sayfa):
         d = al("/api/v5/market/history-trades", {"instId": inst, "type": 2, "after": after, "limit": 100})
-        if not d: tam = d == []; break
+        if d == []: kapsam = t0; break
+        if not d: break
         for x in d:
             t = int(x["ts"])
             if t0 <= t < t1: out.append((t, float(x["px"]), float(x["sz"])))
         mn = min(int(x["ts"]) for x in d)
-        if mn < t0: tam = True; break
+        if mn < t0: kapsam = t0; break
         if mn >= after: break
-        after = mn
-    return out, tam
+        after, kapsam = mn, mn + 1   # mn anındaki işlemlerin bir kısmı sonraki sayfada olabilir
+    return out, kapsam
+
+
+def araliklar(noktalar, uz):
+    """[(a, a+uz)] aralıklarını birleştirir."""
+    out = []
+    for a in sorted(noktalar):
+        if out and a <= out[-1][1]: out[-1][1] = max(out[-1][1], a + uz)
+        else: out.append([a, a + uz])
+    return out
+
+
+FON = {}
 
 
 def fonlama(inst, t0, t1):
-    d = al("/api/v5/public/funding-rate-history", {"instId": inst, "limit": 100}) or []
-    return sum(float(x.get("realizedRate") or x["fundingRate"]) for x in d if t0 < int(x["fundingTime"]) <= t1)
+    if inst not in FON:
+        d = al("/api/v5/public/funding-rate-history", {"instId": inst, "limit": 100}) or []
+        FON[inst] = [(int(x["fundingTime"]), float(x.get("realizedRate") or x["fundingRate"])) for x in d]
+    return sum(r for t, r in FON[inst] if t0 < t <= t1)
 
 
 # ---------------- pencere işleme ----------------
-def koruma_fiyati(sp_islem, tam, sp_mum, h):
+def koruma_fiyati(sp_islem, kapsam, sp_mum, h):
+    if h < kapsam:                       # işlem geçmişi bu ana kadar okunamadı → mum yükseği (ihtiyatlı)
+        m = sp_mum.get(h // 60_000 * 60_000)
+        return m[1] if m else None
     ic = [px for t, px, _ in sp_islem if h <= t < h + 10_000]
     if ic: return max(ic)
     sonra = [(t, px) for t, px, _ in sp_islem if t >= h + 10_000]
@@ -255,39 +273,52 @@ def pencere_isle(w, simdi, swaplar, spotlar, log):
                 if gecti: aday_dk.setdefault((inst, t), []).append((th, L))
     log(f"  pencere {pd.Timestamp(ws, unit='ms')}: coin {ozet['verili']}/{ozet['coin']}, geçme dakikası {len(aday_dk)}")
     ozet["aday_dk"] = len(aday_dk)
-    sp_mum_cache, sp_isl_cache, fon_cache, eksik_isl = {}, {}, {}, 0
-    for (inst, t), liste in sorted(aday_dk.items(), key=lambda x: x[0][1]):
-        m = swaplar[inst]; sw, ix, _ = veri[inst]; kor = m["uly"] in spotlar
-        isl, tam = islemler(inst, t, t + 60_000)
-        eksik_isl += not tam
-        if kor and inst not in sp_mum_cache: sp_mum_cache[inst] = mumlar(m["uly"], "spot", ws, son)
-        sp = sp_mum_cache.get(inst, {})
-        for th, L in liste:
-            V, ilk, sonn = gecen_hacim(isl, L)
-            if V <= 0: continue
-            for sen, f in (("temel", ilk), ("kotumser", sonn)):
-                if kor:
-                    a = f // 10_000 * 10_000
-                    if (inst, a) not in sp_isl_cache: sp_isl_cache[(inst, a)] = islemler(m["uly"], f, f + 320_000)
-                    spi, sptam = sp_isl_cache[(inst, a)]
-                for d in (GECIKMELER if kor else (0,)):
-                    h = f + d * 1000
-                    c = cikis_bul(sw, ix, sp, h, f, not kor)
-                    if c is None: continue
-                    e, perp_c, spot_c, neden = c
-                    if (inst, f, e) not in fon_cache: fon_cache[(inst, f, e)] = fonlama(inst, f, e)
-                    satir = dict(pencere=ws, theta=th, coin=inst, t=t, L=L, ctVal=m["ctVal"], lot=m["lot"], minSz=m["minSz"],
-                                 V=V, senaryo=sen, dolum_ts=f, d=d, korumasiz=not kor, cikis_ts=e, perp_cikis=perp_c,
-                                 spot_cikis=spot_c, fon=fon_cache[(inst, f, e)], neden=neden,
-                                 koruma=None, koruma_sig=None, spot_dk_hacim=None, spot_isl_tam=None)
+    coin_dk = {}
+    for (inst, t), liste in aday_dk.items(): coin_dk.setdefault(inst, {})[t] = liste
+
+    def coin_isle(inst):
+        m = swaplar[inst]; sw, ix, _ = veri[inst]; kor = m["uly"] in spotlar; dk = coin_dk[inst]
+        sw_isl, sp_isl, eksik, satirlar = [], [], 0, []
+        for a, b in araliklar(dk, 60_000):
+            x, k = islemler(inst, a, b, sayfa=min(200, 30 * (b - a) // 60_000)); sw_isl.append((a, b, x, k))
+        sp = mumlar(m["uly"], "spot", ws, son) if kor else {}
+        if kor:
+            for a, b in araliklar(dk, 60_000 + 320_000):
+                x, k = islemler(m["uly"], a, b, sayfa=min(300, 40 * (b - a) // 60_000)); sp_isl.append((a, b, x, k))
+        for t in sorted(dk):
+            a, b, x, k = next(r for r in sw_isl if r[0] <= t < r[1])
+            isl = [z for z in x if t <= z[0] < t + 60_000]
+            if k > t: eksik += 1; isl = [z for z in isl if z[0] >= k]
+            for th, L in dk[t]:
+                V, ilk, sonn = gecen_hacim(isl, L)
+                if V <= 0: continue
+                for sen, f in (("temel", ilk), ("kotumser", sonn)):
                     if kor:
-                        hp = koruma_fiyati([x for x in spi if x[0] >= f], sptam, sp, h)
-                        hm = h // 60_000 * 60_000
-                        sigl = [sp[k][1] for k in (hm, hm + 60_000, hm + 120_000) if k in sp]
-                        sigp = max([hp] + sigl) if hp is not None else None
-                        if hp is None or sigp is None: continue
-                        satir.update(koruma=hp, koruma_sig=sigp, spot_dk_hacim=sp.get(hm, (0, 0, 0, 0, 0.0))[4], spot_isl_tam=sptam)
-                    olay.append(satir)
+                        a2, b2, spx, spk = next(r for r in sp_isl if r[0] <= f < r[1])
+                        spi = [z for z in spx if z[0] >= f]
+                    for d in (GECIKMELER if kor else (0,)):
+                        h = f + d * 1000
+                        c = cikis_bul(sw, ix, sp, h, f, not kor)
+                        if c is None: continue
+                        e, perp_c, spot_c, neden = c
+                        satir = dict(pencere=ws, theta=th, coin=inst, t=t, L=L, ctVal=m["ctVal"], lot=m["lot"], minSz=m["minSz"],
+                                     V=V, senaryo=sen, dolum_ts=f, d=d, korumasiz=not kor, cikis_ts=e, perp_cikis=perp_c,
+                                     spot_cikis=spot_c, fon=fonlama(inst, f, e), neden=neden,
+                                     koruma=None, koruma_sig=None, spot_dk_hacim=None, spot_isl_tam=None)
+                        if kor:
+                            hp = koruma_fiyati(spi, spk, sp, h)
+                            if hp is None: continue
+                            hm = h // 60_000 * 60_000
+                            sigp = max([hp] + [sp[k][1] for k in (hm, hm + 60_000, hm + 120_000) if k in sp])
+                            satir.update(koruma=hp, koruma_sig=sigp, spot_dk_hacim=sp.get(hm, (0, 0, 0, 0, 0.0))[4],
+                                         spot_isl_tam=bool(h >= spk))
+                        satirlar.append(satir)
+        return satirlar, eksik
+    eksik_isl = 0
+    with ThreadPoolExecutor(6) as ex:
+        for st, ek in ex.map(coin_isle, list(coin_dk)):
+            olay += st; eksik_isl += ek
+    log(f"  olay satırı {len(olay)}, çağrı {CAGRI['n']} (hata {CAGRI['hata']})")
     ozet["islem_gecmisi_eksik_dk"] = eksik_isl
     for th in TETALAR:
         for g in ("korunabilir", "spotsuz"):

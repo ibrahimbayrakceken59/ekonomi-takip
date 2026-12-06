@@ -1,0 +1,38 @@
+name: E-HIZ-3 sanal deney
+# Ön kayıt: docs/on_kayit_hiz3_2026_12.md. Yalnız herkese açık OKX uç noktalarını okur; emir vermez, anahtar kullanmaz (Telegram raporu hariç).
+on:
+  schedule:
+    - cron: "17 0,4,8,12,16,20 * * *"   # pencere bitişi + 4 s 5 dk sonrası işlenir; kaçırılan çalışma sonrakinde telafi edilir
+    - cron: "47 2,6,10,14,18,22 * * *"  # yedek (aynı pencereyi ikinci kez işlemez: durum.json)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hiz3
+  cancel-in-progress: false
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pandas numpy
+      - name: Önceki veri
+        run: scripts/veri_koruma.sh getir hiz3-veri data/hiz3
+      - run: python scripts/hiz3.py
+      - name: hiz3-veri dalına yaz
+        run: |
+          scripts/veri_koruma.sh denetle hiz3-veri data/hiz3
+          cp -r data/hiz3 /tmp/h3
+          git config user.name "hiz3-bot"; git config user.email "hiz3-bot@users.noreply.github.com"
+          git checkout -q --orphan hv && git rm -rq --cached . && git clean -fdxq
+          mkdir -p data && cp -r /tmp/h3 data/hiz3
+          printf '# E-HIZ-3 sanal deney verisi\n\nRapor: [data/hiz3/rapor.txt](data/hiz3/rapor.txt)\n' > README.md
+          git add -f data/hiz3 README.md && git commit -qm "E-HIZ-3 $(date -u +%FT%H:%MZ)" || true
+          git push -f origin hv:hiz3-veri
