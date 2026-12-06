@@ -1,0 +1,120 @@
+# K-SIKLIK-1 — İşlem sıklığı ile net ekonomik kazanç ilişkisi (ön kayıt, 6 Aralık 2026 ~19:40 TSİ; getiri hesaplanmadan)
+
+Onay ve istek: GPT notu (6 Ara 19:12 TSİ). P1, P2 ve E-HIZ-3'e dokunulmaz. Güçlü bir alternatif çıkarsa ayrı bir sanal portföyde başlatılır. Gerçek emir yok.
+
+Tür: keşif (frontier) taraması. Aile büyüklüğü 1 (karar kuralı aşağıda, tek). Basamaklar betimseldir; karar yalnız aşağıdaki kuralla verilir.
+
+Ön bakış: yalnız aylık sinyal sayıları görüldü (152 stratejide strateji başına ayda 8–785 işlem; 4 s toplamı ~6.400/ay, 1 s ~25.500/ay). Getiri görülmedi.
+
+## Veri (yeni indirme yok)
+
+**İşlem listeleri**
+- `/tmp/trend3/islemler.parquet`:
+  - K-TREND-3 motoru, 152 strateji, 20 coin, 2022-01 – 2026-12;
+  - giriş zaman dilimleri 1 s ve 4 s; aileler D20, D55, EMAX, PB;
+  - çıkışlar R1…R4, TR, TB; süzgeçler V, FU, TK, BT, OI.
+- `/tmp/rejim1b/sinyaller.parquet`:
+  - K-REJİM-1b, aday sinyaller ve **ileriye yürüyen (walk-forward) model tahmini** `tahmin` (beklenen R);
+  - 2023-07'den itibaren.
+- Saatlik kapanışlar (MTM için): `/tmp/tk/kripto`, `/tmp/ek`.
+
+**Maliyet**
+- Mevcut model: yön başına %0,08 (gidiş-dönüş %0,16). Stop ile çıkışta ek %0,05. Gerçek fonlama.
+- Duyarlılık: maliyet ×1,5 ve ×2 (fonlama hariç).
+
+## Dönemler
+
+| Dönem | Aralık | Kullanım |
+|---|---|---|
+| Seçim (IS) | 2022-01 – 2024-12 | Strateji sıralaması ve basamak kalibrasyonu |
+| Seçim (IS, F1) | 2023-07 – 2024-12 | Model eşiği kalibrasyonu |
+| Değerlendirme (OOS) | **2025-01-01 – 2026-11-30** (23 ay) | Bütün sonuç ve karar |
+
+OOS iki alt döneme bölünür: OOS-a (2025-01 – 2026-06) ve OOS-b (2026-07 – 2026-11).
+
+Her basamak, IS'teki portföy işlem sayısına göre hedef sıklığa (ayda 30 / 60 / 100 / 200 / 500 / 1.000) en yakın seçilir. **OOS sayısına bakılarak basamak seçilmez.**
+
+## Portföy kuralı (K-REJİM-1b `portfoy()` ile aynı mantık; MTM saatlik)
+
+**Birincil kural**
+- Başlangıç 1.000 $ (10.000 $ için aynı yüzde kurallar; aradaki fark yalnız likidite kontrolüyle raporlanır).
+- İşlem başına risk %1 özsermaye; nominal = risk / stop mesafesi.
+- Sembol başına tek pozisyon.
+- Toplam açık risk ≤ %5, aynı yönde risk ≤ %3, toplam nominal ≤ 3× özsermaye.
+
+**Pozisyon sınırı ailesi (F5)**
+- Toplam risk ≤ %10 ve ≤ %20 (yön ≤ %6 / %12).
+- İşlem başına risk %0,5 / %1.
+
+**Düşüş:** saatlik MTM özsermayeden en derin düşüş.
+
+## Aileler (her biri bir "sıklık merdiveni")
+
+**F1 — Model seçim eşiği (P1'in kendi mantığı)**
+- Aday sinyaller: 1b'deki 4 trend stratejisi, 4 s, ATR stop ve iz süren çıkış.
+- Alım koşulu: `tahmin > τ`. τ ızgarası: IS'te portföyün aylık işlem sayısını hedeflere getiren değerler.
+- τ = 0, P1'in kendi kuralıdır ve **temel çizgi (baseline)** olarak kullanılır.
+- Aday arzı sınırlı olduğu için yüksek hedeflere ulaşılamayabilir; ulaşılamayan hedef raporda "ulaşılamaz" yazılır.
+
+**F2 — Strateji birleşimi (eşik yok)**
+- 152 stratejiden IS'te en az 200 işlemi olanlar, IS ortalama net R'ye göre sıralanır.
+- En iyiden başlanarak eklenir; k, IS portföy sıklığını hedefe getiren değerdir.
+- 1 s ve 4 s karışıktır; zaman dilimi, çıkış türü ve süzgeç birleşimi bu ailede değişir.
+
+**F3 — Zaman dilimi:** F2 yalnız 4 s ve F2 yalnız 1 s, ayrı merdivenler.
+
+**F4 — Coin evreni**
+- F1 τ = 0 kuralı, 6 / 10 / 20 coinde.
+- 6 coin: BTC, ETH, SOL, BNB, XRP, DOGE.
+- 10 coin: IS ortalama dolar hacmine göre ilk 10.
+- Not: 20 coinden geniş evren için veri yok. Eğilim 6 → 10 → 20 basamaklarından okunur; genişletme ancak eğilim lehteyse önerilir.
+
+**F5 — Pozisyon sınırı:** F2'nin IS'te ayda ~200 işlem üreten kümesi, yukarıdaki sınır varyantlarıyla.
+
+## Her basamak için raporlananlar (OOS)
+
+**Sıklık ve getiri**
+- Aylık alınan işlem sayısı, aday sayısı ve sınırlardan dolayı reddedilen pay.
+- İşlem başına net getiri: R ve tutara göre %.
+- İşlem başına brüt kenar ve maliyet.
+
+**Sermaye ve risk**
+- 1.000 $ ve 10.000 $ ile net kazanç: toplam ve aylık.
+- Toplam işlem maliyeti ($).
+- En derin MTM düşüşü.
+- Zaman ve risk başına kazanç: aylık net % / en derin düşüş %.
+
+**Dayanıklılık**
+- Maliyet ×1,5 ve ×2'de net kazanç.
+- OOS-a ve OOS-b alt dönemleri.
+- BTC 30 günlük eğilimine göre ayrım (ayı ≤ −%10 / yatay / boğa ≥ +%10).
+- Oynaklık rejimine göre ayrım (BTC 30 gün oynaklığı, 1 yıllık medyanın üstü / altı).
+
+**Likidite:** 10.000 $'da en büyük nominal / ilgili saatin hacmi.
+
+## "Kazanç nerede düşüyor" ayrıştırması
+
+Bir basamaktan sonrakine aylık net kazançtaki değişim üç parçaya ayrılır:
+1. **Marjinal kalite:** eklenen işlemlerin brüt kenarı, mevcutlarınkinden düşük mü?
+2. **Maliyet:** işlem başına maliyet sabittir. Kenar düştükçe maliyetin net üzerindeki payı büyür.
+3. **Kapasite ve çakışma:** sınırlar yüzünden reddedilen veya iyi işlemlerin yerini alan işlemler; aynı yöndeki eşzamanlı pozisyonların düşüşü büyütmesi.
+
+## Karar kuralı (tek)
+
+**Güçlü alternatif tanımı.** Bir basamak, temel çizgiden (F1 τ = 0) farklıysa ve OOS'ta şu koşulların **hepsini** sağlıyorsa güçlü alternatif sayılır:
+1. Maliyet ×1,5'te net kazanç > 0.
+2. OOS-a ve OOS-b'nin ikisinde de net > 0.
+3. En derin MTM düşüşü ≤ %35.
+4. Aylık net % / en derin düşüş % ≥ 1,25 × temel çizginin aynı oranı. Temel çizgi bu dönemde zarardaysa koşul "oran > 0 ve aylık net > temel" olarak uygulanır.
+5. Aynı basamağın IS'teki oranı da temel çizginin IS oranından yüksek. Bu koşul OOS'ta şans eseri en iyi çıkanı ayıklamak içindir.
+
+**Seçim**
+- Birden çok güçlü basamak varsa **IS oranı en yüksek olan** seçilir. OOS'a göre seçilmez.
+- Seçilen basamak ayrı bir sanal portföyde (E-SIKLIK-1) başlatılır. Mevcut sanal motor ve OKX verisi kullanılır; P1, P2 ve E-HIZ-3 değişmez. Süre ve değerlendirme ölçütü ayrı bir ön kayıtla belirlenir.
+- Güçlü basamak yoksa sıklık artırılmaz. Mevcut düzen kalır ve nedeni ayrıştırmayla raporlanır.
+
+## Kod
+
+- `scripts/kazanc/k_siklik.py`. Çıktı: `docs/siklik_rapor_2026_12.txt`.
+- Kod bu ön kayıtla birlikte veya sonra commit edilir. Hesap kodun commit'inden sonra çalıştırılır.
+- Veri önceden yerelde hazırdı (eleştiri 06 küçük 2 gereği açıkça yazılıyor).
