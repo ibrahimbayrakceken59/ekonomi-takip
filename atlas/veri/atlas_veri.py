@@ -46,10 +46,17 @@ def sayi(x):
         return None
 
 
-def kaynak(dal, yol, tur, aciklama=""):
+def kaynak(dal, yol, tur, aciklama="", gozlem=None, gozlem_turu="son gözlem"):
+    """Üç ayrı zaman: gozlem (verinin dünyadaki ölçüm/yayın zamanı), dosya_zamani (veri dalına yazıldığı an),
+    ve meta.uretim (ATLAS dışa aktarımı). Bunlar karıştırılmaz."""
     b = dal_bilgi(dal)
     return {"dal": dal, "yol": yol, "commit": b["commit"] if b else None, "dal_zamani": b["zaman"] if b else None,
-            "dosya_zamani": dosya_zamani(dal, yol), "tur": tur, "aciklama": aciklama}
+            "dosya_zamani": dosya_zamani(dal, yol), "tur": tur, "aciklama": aciklama, "gozlem": gozlem, "gozlem_turu": gozlem_turu}
+
+
+def son_tarih(satirlar, alan="tarih"):
+    t = [r.get(alan) for r in satirlar if r.get(alan)]
+    return max(t) if t else None
 
 
 def ts_iso(t):
@@ -80,13 +87,15 @@ def portfoyler():
         out[ad] = {"ad": ad, "aciklama": aciklama, "tur": "sanal", "durum": d,
                    "baslangic_iso": ts_iso(d["baslangic_ts"]) if d else None, "son_calisma_iso": ts_iso(d.get("son_calisma")) if d else None,
                    "islemler": islem, "durum_sayilari": durumlar, "seri": seri,
-                   "kaynak": [kaynak("sanal-islem-veri", f"{alt}/durum.json", "sanal"), kaynak("sanal-islem-veri", f"{alt}/defter.csv", "sanal"),
-                              kaynak("sanal-islem-veri", f"{alt}/anlik.csv", "sanal")],
+                   "kaynak": [kaynak("sanal-islem-veri", f"{alt}/durum.json", "sanal", gozlem=ts_iso(d.get("son_calisma")) if d else None, gozlem_turu="son motor çalışması"),
+                              kaynak("sanal-islem-veri", f"{alt}/defter.csv", "sanal", gozlem=max((q.get("sinyal_ts_iso") or "" for q in islem), default=None) or None, gozlem_turu="son sinyal"),
+                              kaynak("sanal-islem-veri", f"{alt}/anlik.csv", "sanal", gozlem=seri[-1]["ts"] if seri else None, gozlem_turu="son özkaynak kaydı")],
                    "uyari": "Sanal (kâğıt) işlem. Gerçek emir yok. P1 ve P2 ayrı deneylerdir; toplamları gerçek bir bakiye değildir."}
     # v3 canlı uyarı defteri (sinyal kaynağı)
     v3 = csv_oku(oku("kripto-uyari-veri", "data/kripto_uyari/v3_defter.csv"))
     out["v3_sinyal"] = {"tur": "deneysel", "satir": len(v3), "son": v3[-30:],
-                        "kaynak": [kaynak("kripto-uyari-veri", "data/kripto_uyari/v3_defter.csv", "deneysel", "v3 canlı uyarı defteri (P1/P2'nin sinyal kaynağı)")]}
+                        "kaynak": [kaynak("kripto-uyari-veri", "data/kripto_uyari/v3_defter.csv", "deneysel", "v3 canlı uyarı defteri (P1/P2'nin sinyal kaynağı)",
+                                               gozlem=ts_iso(max((float(r["sinyal_ts"]) for r in v3 if r.get("sinyal_ts")), default=0)) if v3 else None, gozlem_turu="son sinyal mumu")]}
     return out
 
 
@@ -214,13 +223,22 @@ def kuresel():
     for r in indeed: iseri.setdefault(r["ulke"], []).append([r["tarih"], sayi(r["endeks_sa"])])
     makro = csv_oku(oku("kuresel-veri", "data/kuresel/makro.csv"))
     kr = csv_oku(oku("kuresel-veri", "data/kuresel/kripto_kuresel.csv"))
-    return {"weo": {"anlik": son_anlik, "ulke": ulke, "ulke_anlik": anlik, "gostergeler": {"NGDP_RPCH": "Reel GSYH büyümesi (%)", "PCPIPCH": "Enflasyon, ortalama TÜFE (%)"}, "kaynak": kaynak("kuresel-veri", "data/kuresel/imf_weo.csv", "gercek", "IMF World Economic Outlook (DataMapper API)")},
-            "liman": {"son": list(lson.values()), "kaynak": kaynak("kuresel-veri", "data/kuresel/pw_liman.csv", "gercek", "IMF PortWatch liman günlük çağrıları")},
-            "bogaz": {"seri": {k: v[-120:] for k, v in bseri.items()}, "kaynak": kaynak("kuresel-veri", "data/kuresel/pw_bogaz.csv", "gercek", "IMF PortWatch boğaz/kanal geçişleri")},
-            "pw_bolge": {"seri": {k: v[-120:] for k, v in bolgeler.items()}, "kaynak": kaynak("kuresel-veri", "data/kuresel/pw_bolge.csv", "gercek", "IMF PortWatch bölge toplamları")},
-            "indeed": {"seri": {k: v[-180:] for k, v in iseri.items()}, "kaynak": kaynak("kuresel-veri", "data/kuresel/indeed.csv", "gercek", "Indeed Hiring Lab iş ilanı endeksi")},
-            "makro": {"satir": makro[-60:], "kaynak": kaynak("kuresel-veri", "data/kuresel/makro.csv", "gercek", "ECB ve diğer resmi seriler")},
-            "kripto_kuresel": {"satir": kr, "kaynak": kaynak("kuresel-veri", "data/kuresel/kripto_kuresel.csv", "gercek", "Küresel kripto piyasa toplamı (coğrafi konumu yok)")},
+    pw_son = max((v[-1]["tarih"] for v in bolgeler.values() if v), default=None)
+    return {"weo": {"anlik": son_anlik, "ulke": ulke, "ulke_anlik": anlik, "gostergeler": {"NGDP_RPCH": "Reel GSYH büyümesi (%)", "PCPIPCH": "Enflasyon, ortalama TÜFE (%)"},
+                    "bu_yil": dt.date.today().year,
+                    "kaynak": kaynak("kuresel-veri", "data/kuresel/imf_weo.csv", "tahmini",
+                                     "IMF World Economic Outlook (DataMapper API). İçinde bulunulan ve sonraki yıllar IMF TAHMİNİDİR; geçmiş yıllar IMF'nin derlediği gerçekleşmedir (sonradan revize edilebilir).",
+                                     gozlem=son_anlik, gozlem_turu="API çekim günü (IMF WEO yayını Nisan/Ekim; bu tarih yayın tarihi değildir)")},
+            "liman": {"son": list(lson.values()), "kaynak": kaynak("kuresel-veri", "data/kuresel/pw_liman.csv", "gercek", "IMF PortWatch liman günlük çağrıları (seri IMF tarafından durduruldu)",
+                                                                   gozlem=max((r["tarih"] for r in lson.values()), default=None))},
+            "bogaz": {"seri": {k: v[-120:] for k, v in bseri.items()}, "kaynak": kaynak("kuresel-veri", "data/kuresel/pw_bogaz.csv", "gercek", "IMF PortWatch boğaz/kanal geçişleri",
+                                                                                     gozlem=max((v[-1]["tarih"] for v in bseri.values() if v), default=None))},
+            "pw_bolge": {"seri": {k: v[-120:] for k, v in bolgeler.items()}, "kaynak": kaynak("kuresel-veri", "data/kuresel/pw_bolge.csv", "gercek", "IMF PortWatch bölge/ülke toplamları (ülkeye göre son gözlem farklıdır)",
+                                                                                          gozlem=pw_son, gozlem_turu="en yeni gözlem (tüm seriler)")},
+            "indeed": {"seri": {k: v[-180:] for k, v in iseri.items()}, "kaynak": kaynak("kuresel-veri", "data/kuresel/indeed.csv", "gercek", "Indeed Hiring Lab iş ilanı endeksi",
+                                                                                      gozlem=max((v[-1][0] for v in iseri.values() if v), default=None))},
+            "makro": {"satir": makro[-60:], "kaynak": kaynak("kuresel-veri", "data/kuresel/makro.csv", "gercek", "ECB ve diğer resmi seriler", gozlem=son_tarih(makro, "donem"), gozlem_turu="en yeni dönem")},
+            "kripto_kuresel": {"satir": kr, "kaynak": kaynak("kuresel-veri", "data/kuresel/kripto_kuresel.csv", "gercek", "Küresel kripto piyasa toplamı (coğrafi konumu yok)", gozlem=son_tarih(kr))},
             "son_durum": oku("kuresel-veri", "data/kuresel/son_durum.txt")}
 
 
@@ -230,7 +248,9 @@ def turkiye():
     d = json.loads(s)
     return {"zaman": d.get("zaman"), "mod": d.get("mod"), "rejim": d.get("rejim"), "rejim_olasilik": d.get("rejim_olasilik"),
             "son_degerler": d.get("son_degerler"), "sinyaller": d.get("sinyaller"), "uyarilar": d.get("uyarilar"), "saglik": d.get("saglik"),
-            "kaynak": kaynak("veri", "rapor/son_rapor.json", "gercek", "Türkiye erken uyarı sistemi raporu (EVDS, FRED ve diğer; sinyaller modeldir)")}
+            "kaynak": [kaynak("veri", "rapor/son_rapor.json", "gercek", "Son değerler: EVDS, FRED ve diğer resmi seriler (her serinin kendi son tarihi tabloda)",
+                              gozlem=max((max(v.keys()) for v in (d.get("son_degerler") or {}).values() if isinstance(v, dict) and v), default=None), gozlem_turu="en yeni seri gözlemi"),
+                       kaynak("veri", "rapor/son_rapor.json", "tahmini", "Rejim ve sinyaller: model çıktısı (gözlem değil)", gozlem=d.get("zaman"), gozlem_turu="rapor üretimi")]}
 
 
 def ticaret():
@@ -244,7 +264,7 @@ def ticaret():
             "ortaklar": [{"m49": int(k[0]), "akis": "ithalat" if k[1] == "M" else "ihracat", "deger_usd": v} for k, v in sorted(ortak.items(), key=lambda x: -x[1])],
             "kapsam_notu": "Yalnız ithalat taramasındaki ürün kodları (kısmi); Türkiye toplam dış ticareti değildir.",
             "rapor": json.loads(rap) if rap else None,
-            "kaynak": kaynak("ithalat-veri", "data/ithalat/2025_tr_ortak__202612.csv", "gercek", "UN Comtrade (ithalat ikamesi taraması örneklemi)")}
+            "kaynak": kaynak("ithalat-veri", "data/ithalat/2025_tr_ortak__202612.csv", "gercek", "UN Comtrade (ithalat ikamesi taraması örneklemi)", gozlem="2025 (yıllık dönem)", gozlem_turu="dönem")}
 
 
 # ---------------------------------------------------------------- otomasyon sağlığı

@@ -212,4 +212,76 @@ export async function isle(req: Request, env: Env, ctx?: ExecutionContext, fetch
   return sertlestir(await env.ASSETS.fetch(req));
 }
 
-export default { fetch: async (req: Request, env: Env, ctx: ExecutionContext) => sertlestir(await isle(req, env, ctx)) };
+// ------------------------------------------------------------------ BAĞIMSIZ KESİNTİ BEKÇİSİ
+// Cloudflare Cron Triggers ile 30 dk'da bir çalışır; GitHub zamanlayıcısına bağlı DEĞİLDİR (7 Ara: GitHub cron'u ~11 saat hiç tetiklemedi,
+// v3 ~20 saat durdu ve GitHub üzerinde çalışan bekçi de aynı zamanlayıcıya bağlı olduğu için bunu yakalayamazdı).
+// Ölçütler: son başarılı çalışma > eşik VEYA veri dalının son yazılışı > eşik+1 saat → kesinti (ikisi bağımsız kaynaktır). Kesinti başına bir uyarı + bir otomatik
+// yeniden tetikleme; 6 saatte bir hatırlatma; düzelince "düzeldi" mesajı. Durum D1'de (bekci tablosu) tutulur.
+export const BEKCI_ESIK_SAAT = 5.5;          // v3 4 saatte bir (+yedek) çalışır; 5,5 saat başarısızlık = en az bir tam döngü kaçtı
+const HATIRLAT_SAAT = 6;
+const IZLENEN = [{ dosya: "kripto_uyari.yml", ad: "v3 kripto sinyal motoru", esik: BEKCI_ESIK_SAAT, tetikle: true, veriDali: "kripto-uyari-veri" },
+                 { dosya: "sanal_islem.yml", ad: "P1/P2 sanal motor", esik: BEKCI_ESIK_SAAT + 0.5, tetikle: false, veriDali: "sanal-islem-veri" }];
+
+// Bildirim: Telegram jetonu Cloudflare'e verilmez (yalnız GitHub gizli değerinde durur). Bekçi, GitHub'daki "ATLAS bekci bildirimi"
+// iş akışını workflow_dispatch ile başlatır; mesajı o iş akışı gönderir. Elle/olay tetiklemesi GitHub cron'una bağlı değildir
+// (7 Ara'da cron çalışmazken dispatch'ler çalıştı). Bildirim de başarısızsa bekçi durumu D1'de tutar ve ATLAS sağlık ekranında görünür.
+async function bildir(env: Env, metin: string, fetchFn: typeof fetch) {
+  const r = await gh(env, `/actions/workflows/atlas_bildir.yml/dispatches`, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ref: "main", inputs: { mesaj: metin.slice(0, 900) } }) }, fetchFn);
+  return r.status === 204;
+}
+
+export async function bekci(env: Env, fetchFn: typeof fetch = fetch, simdi = new Date()): Promise<{ durum: Record<string, any>; mesajlar: string[]; gonderildi: boolean[] }> {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS bekci (anahtar TEXT PRIMARY KEY, kesinti_bas TEXT, son_uyari TEXT, tetiklendi INTEGER)").run();
+  const mesajlar: string[] = []; const durum: Record<string, any> = {};
+  for (const w of IZLENEN) {
+    const r = await gh(env, `/actions/workflows/${w.dosya}/runs?per_page=20`, {}, fetchFn);
+    let yas = Infinity, son = "yok", api = r.ok;
+    if (r.ok) {
+      const j: any = await r.json(); const b = (j.workflow_runs || []).find((x: any) => x.conclusion === "success");
+      if (b) { yas = (simdi.getTime() - Date.parse(b.updated_at)) / 3.6e6; son = b.updated_at; }
+    }
+    let sinyalYas: number | null = null;   // (ad korunur) v3 veri dalının son yazılış yaşı: her başarılı v3 çalışması dalı yeniden yazar
+    if (w.veriDali) {
+      const v = await gh(env, `/branches/${w.veriDali}`, {}, fetchFn);
+      if (v.ok) { const j: any = await v.json(); const t = Date.parse(j?.commit?.commit?.committer?.date || ""); if (Number.isFinite(t)) sinyalYas = (simdi.getTime() - t) / 3.6e6; }
+    }
+    const kesinti = !api ? null : (yas > w.esik || (sinyalYas !== null && sinyalYas > w.esik + 1));
+    const kayit: any = await env.DB.prepare("SELECT * FROM bekci WHERE anahtar = ?1").bind(w.dosya).first();
+    durum[w.dosya] = { yas_saat: Number.isFinite(yas) ? +yas.toFixed(2) : null, son_basari: son, sinyal_yas_saat: sinyalYas === null ? null : +sinyalYas.toFixed(2), kesinti, api };
+    if (kesinti === null) {   // GitHub API'ye ulaşılamıyor: bu da bildirilir (bir kez)
+      if (!kayit || kayit.kesinti_bas !== "api") { mesajlar.push(`⚠️ ATLAS bekçisi: GitHub API'ye ulaşılamadı (${w.ad} durumu bilinmiyor).`);
+        await env.DB.prepare("INSERT OR REPLACE INTO bekci (anahtar, kesinti_bas, son_uyari, tetiklendi) VALUES (?1, 'api', ?2, 0)").bind(w.dosya, simdi.toISOString()).run(); }
+      continue;
+    }
+    if (kesinti) {
+      const ilk = !kayit || !kayit.kesinti_bas || kayit.kesinti_bas === "api";
+      const hatirlat = kayit?.son_uyari && (simdi.getTime() - Date.parse(kayit.son_uyari)) / 3.6e6 >= HATIRLAT_SAAT;
+      let tetik = kayit?.tetiklendi ? 1 : 0;
+      if (ilk && w.tetikle) {
+        const d = await gh(env, `/actions/workflows/${w.dosya}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "content-type": "application/json" } }, fetchFn);
+        tetik = d.status === 204 ? 1 : 0;
+      }
+      if (ilk || hatirlat) {
+        mesajlar.push(`🚨 KESİNTİ: ${w.ad} — son başarılı çalışma ${Number.isFinite(yas) ? yas.toFixed(1) + " saat önce" : "yok"}`
+          + (sinyalYas !== null ? `, veri dalı ${sinyalYas.toFixed(1)} saat önce yazıldı` : "") + `. Eşik ${w.esik} saat.`
+          + (w.tetikle ? (ilk ? (tetik ? " Otomatik olarak bir kez yeniden tetiklendi." : " Otomatik yeniden tetikleme BAŞARISIZ.") : " Hâlâ düzelmedi.") : "")
+          + " (Bağımsız bekçi: Cloudflare, GitHub zamanlayıcısından bağımsız.)");
+        await env.DB.prepare("INSERT OR REPLACE INTO bekci (anahtar, kesinti_bas, son_uyari, tetiklendi) VALUES (?1, ?2, ?3, ?4)")
+          .bind(w.dosya, ilk ? simdi.toISOString() : kayit.kesinti_bas, simdi.toISOString(), tetik).run();
+      }
+    } else if (kayit?.kesinti_bas && kayit.kesinti_bas !== "api") {
+      const sure = (simdi.getTime() - Date.parse(kayit.kesinti_bas)) / 3.6e6;
+      mesajlar.push(`✅ DÜZELDİ: ${w.ad} yeniden çalışıyor (son başarı ${yas.toFixed(1)} saat önce; uyarı ${sure.toFixed(1)} saat sürdü).`);
+      await env.DB.prepare("DELETE FROM bekci WHERE anahtar = ?1").bind(w.dosya).run();
+    } else if (kayit?.kesinti_bas === "api") await env.DB.prepare("DELETE FROM bekci WHERE anahtar = ?1").bind(w.dosya).run();
+  }
+  const gonderildi: boolean[] = [];
+  for (const m of mesajlar) gonderildi.push(await bildir(env, m, fetchFn));
+  return { durum, mesajlar, gonderildi };
+}
+
+export default {
+  fetch: async (req: Request, env: Env, ctx: ExecutionContext) => sertlestir(await isle(req, env, ctx)),
+  scheduled: async (_e: ScheduledEvent, env: Env, ctx: ExecutionContext) => { ctx.waitUntil(bekci(env).then(() => undefined)); },
+};

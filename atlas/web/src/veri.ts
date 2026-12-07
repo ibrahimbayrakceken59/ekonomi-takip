@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 
 export type VeriTuru = "gercek" | "sanal" | "tarihsel" | "deneysel" | "referans" | "tahmini";
-export interface Kaynak { dal: string; yol: string; commit: string | null; dal_zamani: string | null; dosya_zamani: string | null; tur: VeriTuru; aciklama?: string }
+export interface Kaynak { dal: string; yol: string; commit: string | null; dal_zamani: string | null; dosya_zamani: string | null; tur: VeriTuru; aciklama?: string; gozlem?: string | null; gozlem_turu?: string }
 
 export const TUR_AD: Record<string, string> = {
-  gercek: "Gerçek gözlem", sanal: "Sanal (kâğıt işlem)", tarihsel: "Tarihsel test", deneysel: "Deneysel kayıt", referans: "Coğrafi referans", tahmini: "Tahmin/model",
+  gercek: "Gerçek gözlem", sanal: "Sanal (kâğıt işlem)", tarihsel: "Tarihsel test", deneysel: "Deneysel kayıt", referans: "Coğrafi referans", tahmini: "Tahmin / model",
 };
 
 const onbellek = new Map<string, Promise<any>>();

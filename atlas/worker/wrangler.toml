@@ -18,3 +18,7 @@ database_id = "YAYIN_ONCESI_DOLDURULACAK"   # iş akışı ilk dağıtımda olu�
 GH_REPO = "ibrahimbayrakceken59/ekonomi-takip"
 VERI_DALI = "atlas-veri"
 # ACCESS_TEAM_DOMAIN, ACCESS_AUD, IZINLI_EPOSTA: GitHub gizli değerlerinden dağıtım sırasında verilir
+
+# Bağımsız kesinti bekçisi: Cloudflare zamanlayıcısı (GitHub cron'undan bağımsız)
+[triggers]
+crons = ["*/30 * * * *"]

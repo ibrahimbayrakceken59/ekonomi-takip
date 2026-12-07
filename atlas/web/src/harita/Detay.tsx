@@ -76,10 +76,10 @@ function Ulke({ a3, ulkeOz, kuresel, ticaret, deneyler, turkiye, onModul }: any)
   const limanlar = (kuresel?.liman?.son || []).filter((l: any) => l.ulke === a3);
   return <>
     <div className="kart"><h3>Makro (IMF WEO) <span className="sag"><Rozet tur="tahmini">IMF tahmini</Rozet></span></h3>
-      {w ? <table className="tablo"><thead><tr><th>Gösterge</th>{yillar.map((y) => <th key={y} className="num">{y}</th>)}</tr></thead><tbody>
-        {Object.entries(w).map(([g, v]: any) => <tr key={g}><td>{kuresel.weo.gostergeler?.[g] || g}</td>{yillar.map((y) => <td key={y} className="num">{v[y] ?? "—"}</td>)}</tr>)}
+      {w ? <table className="tablo"><thead><tr><th>Gösterge</th>{yillar.map((y) => <th key={y} className="num">{y}<div className="kucuk" style={{ textTransform: "none", fontWeight: 400 }}>{Number(y) < (kuresel.weo.bu_yil || new Date().getFullYear()) ? "gerçekleşme" : "tahmin"}</div></th>)}</tr></thead><tbody>
+        {Object.entries(w).map(([g, v]: any) => <tr key={g}><td>{kuresel.weo.gostergeler?.[g] || g}</td>{yillar.map((y) => <td key={y} className="num" style={Number(y) >= (kuresel.weo.bu_yil || new Date().getFullYear()) ? { fontStyle: "italic", color: "#ffd27a" } : {}}>{v[y] ?? "—"}</td>)}</tr>)}
       </tbody></table> : <VeriYok>IMF WEO kaydında bu ülke yok.</VeriYok>}
-      {w ? <div className="kucuk" style={{ marginTop: 6 }}>Anlık görüntü: {kuresel.weo.ulke_anlik?.[u.iso] || kuresel.weo.ulke_anlik?.[a3] || "—"} · Geçmiş yıllar gerçekleşme, sonrakiler IMF tahminidir.</div> : null}
+      {w ? <div className="kucuk" style={{ marginTop: 6 }}>İtalik sarı değerler IMF tahminidir (gözlem değil). Bu ülke için veri çekim günü: {kuresel.weo.ulke_anlik?.[u.iso] || kuresel.weo.ulke_anlik?.[a3] || "—"}.</div> : null}
       <KaynakSatiri k={kuresel?.weo?.kaynak} />
     </div>
     {a3 === "TUR" && turkiye ? <TurkiyeOzet t={turkiye} onModul={onModul} /> : null}

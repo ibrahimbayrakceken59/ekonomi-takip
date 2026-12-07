@@ -41,7 +41,8 @@ export function KaynakSatiri({ k }: { k: Kaynak | Kaynak[] | null | undefined })
           <Rozet tur={x.tur} />{" "}
           {x.aciklama ? <>{x.aciklama} · </> : null}
           <a href={GITHUB_DOSYA(x.yol, x.dal)} target="_blank" rel="noreferrer"><code>{x.dal}:{x.yol}</code></a>
-          {" · "}dosya güncellemesi {zaman(x.dosya_zamani)} ({yas(x.dosya_zamani).metin}){x.commit ? <> · commit <code>{x.commit}</code></> : null}
+          <div><b>Gözlem</b> ({x.gozlem_turu || "son gözlem"}): {x.gozlem ? (String(x.gozlem).length > 10 ? zaman(x.gozlem) : x.gozlem) : "bilinmiyor"}
+            {" · "}<b>Veri dalına yazılış</b>: {zaman(x.dosya_zamani)} ({yas(x.dosya_zamani).metin}){x.commit ? <> · commit <code>{x.commit}</code></> : null}</div>
         </div>
       ))}
     </div>

@@ -136,8 +136,8 @@ export default function App() {
         <Arama geo={geo} deneyler={deneyler.veri} onSecim={(s) => secimYap(s)} onModul={modulAc} />
         <div className="bilgi">
           <Saat />
-          <span className="masaustu" title={meta.veri ? `Dışa aktarım ${zaman(meta.veri.uretim)}; main ${meta.veri.main?.commit}` : ""}>
-            Veri: {meta.veri ? yas(meta.veri.uretim).metin : meta.hata ? <span className="negatif">alınamadı</span> : "…"}</span>
+          <span className="masaustu" title={meta.veri ? `ATLAS dışa aktarımı ${zaman(meta.veri.uretim)} (verilerin gözlem zamanı değildir; her kartın kaynak satırında ayrı yazar); main ${meta.veri.main?.commit}` : ""}>
+            Dışa aktarım: {meta.veri ? yas(meta.veri.uretim).metin : meta.hata ? <span className="negatif">alınamadı</span> : "…"}</span>
           <button className="ikon-btn" style={{ width: "auto", padding: "0 10px", height: 30, gap: 6, display: "flex" }} onClick={() => modulAc("sistem")} title="Otomasyon sağlığı">
             {saglik.veri ? <>
               <span><span className="isik iyi" />{saglikOzet.iyi}</span>

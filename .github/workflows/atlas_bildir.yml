@@ -1,0 +1,24 @@
+name: ATLAS bekci bildirimi
+# Yalnız ATLAS bağımsız bekçisi (Cloudflare Cron) tarafından workflow_dispatch ile tetiklenir; GitHub zamanlayıcısına bağlı değildir.
+# Telegram jetonu yalnız burada (GitHub gizli değeri) kullanılır; Cloudflare'e verilmez. Mesaj kabuğa gömülmez, ortam değişkeniyle aktarılır.
+on:
+  workflow_dispatch:
+    inputs:
+      mesaj:
+        description: "Bekçi mesajı"
+        required: true
+permissions:
+  contents: read
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MESAJ: ${{ inputs.mesaj }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: src }
+      - run: pip install requests
+      - run: python -c "import os,sys; sys.path.insert(0,'src'); from firsat.telegram import gonder; gonder('🛰 ATLAS bekçi\n' + os.environ['MESAJ'][:900])"
