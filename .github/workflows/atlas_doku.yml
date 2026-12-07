@@ -22,7 +22,7 @@ jobs:
       - run: pip install -q numpy pillow
       - name: Kaynakları indir (IPv4; NASA sunucusu, olmazsa aynı NASA görüntüsünün GitHub kopyası — kaynak KAYNAK.json'a yazılır)
         run: |
-          al() { hedef=$1; shift; for u in "$@"; do if curl -4 -fsSL --retry 3 --max-time 900 -o "$hedef" "$u"; then echo "$u" > "$hedef.url"; echo "indirildi: $u"; return 0; fi; echo "olmadı: $u"; done; return 1; }
+          al() { hedef=$1; shift; for u in "$@"; do if curl -4 -fsSL --connect-timeout 20 --retry 1 --max-time 240 -o "$hedef" "$u"; then echo "$u" > "$hedef.url"; echo "indirildi: $u"; return 0; fi; echo "olmadı: $u"; done; return 1; }
           al /tmp/gunduz.jpg https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x21600x10800.jpg https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg https://raw.githubusercontent.com/vasturiano/three-globe/master/example/img/earth-blue-marble.jpg
           al /tmp/gece.jpg https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg https://raw.githubusercontent.com/vasturiano/three-globe/master/example/img/earth-night.jpg
       - env: { DOKU_GUNDUZ: /tmp/gunduz.jpg, DOKU_GECE: /tmp/gece.jpg }
