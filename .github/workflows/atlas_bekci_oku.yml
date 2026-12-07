@@ -20,4 +20,6 @@ jobs:
           npm ci --legacy-peer-deps >/dev/null
           ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))")
           sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
-          npx wrangler d1 execute atlas-denetim --remote --command "SELECT * FROM bekci" --json
+          # 'bekci' tablosu yalnız Cloudflare zamanlayıcısı ilk kez çalışınca oluşur: tablo varsa bekçi çalışmıştır; satır yoksa kesinti yoktur
+          npx wrangler d1 execute atlas-denetim --remote --command "SELECT name FROM sqlite_master WHERE type='table'" --json
+          npx wrangler d1 execute atlas-denetim --remote --command "SELECT * FROM bekci" --json || echo "bekci tablosu henüz yok (zamanlayıcı çalışmamış)"
