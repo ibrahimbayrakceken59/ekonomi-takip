@@ -45,6 +45,10 @@ jobs:
           TEAM: ${{ secrets.ATLAS_ACCESS_TEAM_DOMAIN }}
           AUD: ${{ secrets.ATLAS_ACCESS_AUD }}
         run: |
+          # workers.dev alt alan adı yoksa kaydet (ücretsiz hesap ayarı; bir kez yapılır)
+          A="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          ALT=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$A" | python3 -c "import json,sys;print((json.load(sys.stdin).get('result') or {}).get('subdomain') or '')" || true)
+          if [ -z "$ALT" ]; then curl -fsS -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"ibrahim-atlas"}' "$A" | python3 -c "import json,sys;d=json.load(sys.stdin);print('alt alan adı:', d.get('success'), (d.get('result') or {}).get('subdomain'), d.get('errors'))"; else echo "alt alan adı mevcut: $ALT"; fi
           ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'),''))")
           if [ -z "$ID" ]; then npx wrangler d1 create atlas-denetim >/dev/null; ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))"); fi
           sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
