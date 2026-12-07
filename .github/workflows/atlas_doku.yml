@@ -1,6 +1,6 @@
 name: ATLAS doku
 # NASA kamu malı küre dokularını (gündüz + gece ışıkları) karolara çevirir ve atlas-doku dalına yazar.
-# Yalnız betik değişince ya da elle çalışır; zamanlanmış değildir (veri değil, sabit yüzey dokusu).
+# Yalnız betik ya da bu dosya değişince ya da elle çalışır; zamanlanmış değildir (veri değil, sabit yüzey dokusu).
 on:
   push:
     branches: [atlas-2]
