@@ -1,5 +1,5 @@
 {
- "test": 62,
+ "test": 63,
  "surpriz_sayisi": 13,
  "en_surpriz": [
   {
@@ -17,13 +17,6 @@
    "degisim": 0.25
   },
   {
-   "id": "D1",
-   "alan": "finansal piyasa zamanlama",
-   "onsel": 0.5,
-   "sonsal": 0.25,
-   "degisim": 0.25
-  },
-  {
    "id": "E-TR",
    "alan": "makro tahmin",
    "onsel": 0.5,
@@ -38,10 +31,17 @@
    "degisim": 0.25
   },
   {
-   "id": "H10a",
-   "alan": "hisse kesiti",
+   "id": "D1",
+   "alan": "finansal piyasa zamanlama",
    "onsel": 0.5,
    "sonsal": 0.25,
+   "degisim": 0.25
+  },
+  {
+   "id": "F13-IPO",
+   "alan": "piyasa yapisi",
+   "onsel": 0.5,
+   "sonsal": 0.75,
    "degisim": 0.25
   }
  ],
@@ -58,77 +58,77 @@
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.873
+   "ucb1": 3.879
   },
   {
    "alan": "makro tahmin",
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.873
+   "ucb1": 3.879
   },
   {
    "alan": "mevzuat",
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.873
+   "ucb1": 3.879
   },
   {
    "alan": "opsiyon volatilite primi",
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.873
+   "ucb1": 3.879
   },
   {
    "alan": "tuketici talebi",
    "ziyaret": 1,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 3.873
+   "ucb1": 3.879
   },
   {
    "alan": "kesit faktor",
    "ziyaret": 2,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 2.532
+   "ucb1": 2.535
   },
   {
    "alan": "coklu varlik kesiti",
    "ziyaret": 3,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 1.992
+   "ucb1": 1.995
   },
   {
    "alan": "fiziksel urun fiyati",
    "ziyaret": 10,
    "odul": 2,
    "gecen": 7,
-   "ucb1": 1.109
+   "ucb1": 1.11
   },
   {
    "alan": "hisse kesiti",
    "ziyaret": 12,
    "odul": 1,
    "gecen": 3,
-   "ucb1": 0.913
+   "ucb1": 0.914
   },
   {
    "alan": "piyasa yapisi",
-   "ziyaret": 14,
+   "ziyaret": 15,
    "odul": 2,
    "gecen": 2,
-   "ucb1": 0.911
+   "ucb1": 0.877
   },
   {
    "alan": "finansal piyasa zamanlama",
    "ziyaret": 16,
    "odul": 1,
    "gecen": 0,
-   "ucb1": 0.781
+   "ucb1": 0.782
   }
  ],
  "kalibrasyon_brier": 0.01,

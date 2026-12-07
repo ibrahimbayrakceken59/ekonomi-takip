@@ -1,19 +1,21 @@
 # Araştırma yönü denetimi (otomatik)
 
-- Son 10 testin %90'i tek ülkede (GLOBAL); tüm geçmişte bu pay %36.
-- Alan yoğunlaşması arttı (HHI 0.192 → son 10: 0.42).
+- Son 10 testin %88'i tek ülkede (GLOBAL); tüm geçmişte bu pay %37.
+- Alan yoğunlaşması arttı (HHI 0.193 → son 10: 0.781).
 - Katalogda hiç test edilmemiş gruplar: K.
 - 'finansal piyasa zamanlama' alanında 20 denemenin hiçbiri geçmedi → ölü bölge adayı; yeni test öncesi gerekçe şart.
 
 ```json
 {
- "test_sayisi": 70,
+ "test_sayisi": 73,
  "etiketsiz": [
-  "F24-INSAAT-IPTAL"
+  "F24-INSAAT-IPTAL",
+  "K-REJIM-1c-ILERI-IPTAL",
+  "K-KESIT-1-M4-ILERI-IPTAL"
  ],
  "ulke_pay_tumu": {
   "TR": 0.39,
-  "GLOBAL": 0.36,
+  "GLOBAL": 0.37,
   "KURESEL": 0.07,
   "AU": 0.06,
   "FR": 0.04,
@@ -22,12 +24,12 @@
   "TR+EM": 0.01
  },
  "ulke_pay_son10": {
-  "GLOBAL": 0.9,
-  "TR": 0.1
+  "GLOBAL": 0.88,
+  "TR": 0.12
  },
  "alan_pay_tumu": {
   "finansal piyasa zamanlama": 0.29,
-  "piyasa yapisi": 0.22,
+  "piyasa yapisi": 0.23,
   "hisse kesiti": 0.17,
   "fiziksel urun fiyati": 0.16,
   "coklu varlik kesiti": 0.04,
@@ -39,15 +41,13 @@
   "opsiyon volatilite primi": 0.01
  },
  "alan_pay_son10": {
-  "piyasa yapisi": 0.6,
-  "finansal piyasa zamanlama": 0.2,
-  "kesit faktor": 0.1,
-  "opsiyon volatilite primi": 0.1
+  "piyasa yapisi": 0.88,
+  "finansal piyasa zamanlama": 0.12
  },
- "hhi_alan_tumu": 0.192,
- "hhi_alan_son10": 0.42,
- "veri_hazir_pay_tumu": 0.58,
- "veri_hazir_pay_son10": 0.4,
+ "hhi_alan_tumu": 0.193,
+ "hhi_alan_son10": 0.781,
+ "veri_hazir_pay_tumu": 0.59,
+ "veri_hazir_pay_son10": 0.38,
  "alan_basari": {
   "arastirma meta": {
    "n": 1,
@@ -86,7 +86,7 @@
    "gecti": 0
   },
   "piyasa yapisi": {
-   "n": 15,
+   "n": 16,
    "gecti": 2
   },
   "tuketici talebi": {
@@ -157,8 +157,8 @@
   }
  },
  "uyarilar": [
-  "Son 10 testin %90'i tek ülkede (GLOBAL); tüm geçmişte bu pay %36.",
-  "Alan yoğunlaşması arttı (HHI 0.192 → son 10: 0.42).",
+  "Son 10 testin %88'i tek ülkede (GLOBAL); tüm geçmişte bu pay %37.",
+  "Alan yoğunlaşması arttı (HHI 0.193 → son 10: 0.781).",
   "Katalogda hiç test edilmemiş gruplar: K.",
   "'finansal piyasa zamanlama' alanında 20 denemenin hiçbiri geçmedi → ölü bölge adayı; yeni test öncesi gerekçe şart."
  ]

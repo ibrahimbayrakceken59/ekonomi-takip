@@ -56,5 +56,7 @@ Bu protokol nihai değildir. Oturum, kendi araştırma yönteminde eksik bulursa
 hipotez üretme yöntemi) bunu oturum konusu yapabilir ve protokolü değiştirebilir — **yalnız** değişmezlere dokunmadan, değişikliği gerekçesi ve
 ölçüm planıyla (eski ve yeni yöntem nasıl karşılaştırılacak) yazarak. Teknik korumalar: `tests/test_kilit.py` (kilitli deneyler),
 `tests/test_sicil.py` + `config/sicil_kilit.json` (sicil yalnız ileri yazılır; LORD++ ve hakem kodu mühürlü), her push'ta
-`.github/workflows/denetim.yml` çalışır. Bu testleri geçmeyen değişiklik geri alınır.
+`.github/workflows/denetim.yml` çalışır. Bu testleri geçmeyen değişiklik geri alınır. **Denetim kırmızıyken yeni commit itilmez:**
+önce kırmızıya neden olan commit düzeltilir ya da geri alınır; korunan bir dosya değişecekse önce gerekçe + İbrahim onayı bir belgeye yazılır
+(eleştiri 2026-12-05-2 önemli 1; 7 Aralık 2026 eklendi). Her oturum push'tan sonra son denetim çalışmasının sonucunu oturum dosyasına yazar.
 Her oturumun kod üretmesi gerekmez: olumsuz sonuç, gerekçeli yön değişikliği ya da "yöntemi koru/veri bekle" kararı geçerli çıktılardır.
