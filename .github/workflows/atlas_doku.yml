@@ -1,0 +1,29 @@
+name: ATLAS doku
+# NASA kamu malı küre dokularını (gündüz + gece ışıkları) karolara çevirir ve atlas-doku dalına yazar.
+# Yalnız betik değişince ya da elle çalışır; zamanlanmış değildir (veri değil, sabit yüzey dokusu).
+on:
+  push:
+    branches: [atlas-2]
+    paths: ["atlas/araclar/doku_hazirla.py", ".github/workflows/atlas_doku.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: atlas-doku
+  cancel-in-progress: true
+jobs:
+  doku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pillow
+      - run: python atlas/araclar/doku_hazirla.py /tmp/doku && du -sh /tmp/doku/* && find /tmp/doku -type f | wc -l
+      - name: atlas-doku dalına yaz
+        run: |
+          cd /tmp/doku
+          git init -q -b atlas-doku && git add -A
+          git -c user.name="atlas-doku" -c user.email="actions@github.com" commit -qm "ATLAS küre dokuları (NASA kamu malı) $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atlas-doku
