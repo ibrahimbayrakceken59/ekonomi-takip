@@ -26,6 +26,9 @@ jobs:
         run: |
           git fetch -q origin +refs/heads/atlas-veri:refs/remotes/origin/atlas-veri
           mkdir -p atlas/web/public && git archive origin/atlas-veri sim | tar -x -C atlas/web/public
+      - name: Küre dokularını getir (atlas-doku dalı; yoksa düz vektör zemin kullanılır)
+        run: |
+          if git fetch -q origin +refs/heads/atlas-doku:refs/remotes/origin/atlas-doku; then mkdir -p atlas/web/public/doku && git archive origin/atlas-doku | tar -x -C atlas/web/public/doku; else echo "atlas-doku dalı yok"; fi
       - name: Testler (sunucu güvenliği + simülasyon motoru eşitliği)
         run: |
           cd atlas/worker && npm ci --legacy-peer-deps && npx tsc --noEmit -p . && npx vitest run

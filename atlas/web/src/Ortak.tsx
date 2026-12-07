@@ -59,12 +59,13 @@ export function VeriYok({ children }: { children: React.ReactNode }) {
   return <div className="veri-yok">{children}</div>;
 }
 
-// Basit çizgi grafiği (SVG). Eksik noktalar (null) çizgiyi böler; sıfırla doldurulmaz.
-export function CizgiGrafik({ seriler, yuk = 220, bicim = (v: number) => v.toFixed(0), tarih = true }:
-  { seriler: { ad: string; renk: string; noktalar: { t: number; v: number | null }[] }[]; yuk?: number; bicim?: (v: number) => string; tarih?: boolean }) {
-  const kap = useRef<HTMLDivElement>(null); const [gen, setGen] = useState(760);
+// Çizgi/alan grafiği (SVG). Eksik noktalar (null) çizgiyi böler; sıfırla doldurulmaz. Üzerine gelince tarih ve değerler gösterilir.
+export function CizgiGrafik({ seriler, yuk = 220, bicim = (v: number) => v.toFixed(0), tarih = true, alan = true }:
+  { seriler: { ad: string; renk: string; noktalar: { t: number; v: number | null }[] }[]; yuk?: number; bicim?: (v: number) => string; tarih?: boolean; alan?: boolean }) {
+  const kap = useRef<HTMLDivElement>(null); const [gen, setGen] = useState(760); const [im, setIm] = useState<number | null>(null);
+  const kimlik = useRef("g" + Math.random().toString(36).slice(2, 8)).current;
   useEffect(() => { const el = kap.current; if (!el) return; const ro = new ResizeObserver(() => setGen(Math.max(240, el.clientWidth))); ro.observe(el); return () => ro.disconnect(); }, []);
-  const G = gen, sol = 54, alt = 22, ust = 10, sag = 10;
+  const G = gen, sol = 56, alt = 22, ust = 10, sag = 12;
   const tum = seriler.flatMap((s) => s.noktalar.filter((n) => n.v !== null && Number.isFinite(n.v!)));
   if (tum.length < 2) return <div ref={kap}><VeriYok>Grafik için yeterli veri yok.</VeriYok></div>;
   const t0 = Math.min(...tum.map((n) => n.t)), t1 = Math.max(...tum.map((n) => n.t));
@@ -75,20 +76,37 @@ export function CizgiGrafik({ seriler, yuk = 220, bicim = (v: number) => v.toFix
   const y = (v: number) => ust + (1 - (v - v0) / (v1 - v0)) * (yuk - ust - alt);
   const yt = [0, 0.25, 0.5, 0.75, 1].map((f) => v0 + f * (v1 - v0));
   const xt = [0, 0.25, 0.5, 0.75, 1].map((f) => t0 + f * (t1 - t0));
+  const tarihF = (t: number, kisa = true) => new Date(t * 1000).toLocaleDateString("tr-TR", kisa ? { day: "2-digit", month: "2-digit", year: "2-digit" } : { day: "2-digit", month: "long", year: "numeric" });
+  const enYakin = (s: typeof seriler[0], t: number) => { let b: any = null; for (const n of s.noktalar) if (n.v !== null && Number.isFinite(n.v) && (!b || Math.abs(n.t - t) < Math.abs(b.t - t))) b = n; return b; };
+  const tIm = im === null ? null : t0 + ((im - sol) / (G - sol - sag)) * (t1 - t0);
   return (
-    <div ref={kap}><svg className="grafik" viewBox={`0 0 ${G} ${yuk}`} style={{ height: yuk }}>
-      {yt.map((v, i) => <g key={i}><line x1={sol} x2={G - sag} y1={y(v)} y2={y(v)} stroke="#16303f" /><text x={sol - 6} y={y(v) + 3} textAnchor="end">{bicim(v)}</text></g>)}
-      {tarih && xt.map((t, i) => <text key={i} x={x(t)} y={yuk - 6} textAnchor="middle">{new Date(t * 1000).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "2-digit" })}</text>)}
-      {seriler.map((s) => {
-        const parcalar: string[] = []; let cur = "";
-        for (const n of s.noktalar) {
-          if (n.v === null || !Number.isFinite(n.v)) { if (cur) parcalar.push(cur); cur = ""; continue; }
-          cur += (cur ? "L" : "M") + x(n.t).toFixed(1) + "," + y(n.v).toFixed(1);
-        }
-        if (cur) parcalar.push(cur);
-        return parcalar.map((d, i) => <path key={s.ad + i} d={d} fill="none" stroke={s.renk} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />);
-      })}
-    </svg></div>
+    <div ref={kap} className="grafik-kap" onMouseLeave={() => setIm(null)}
+      onMouseMove={(e) => { const r = (e.currentTarget as HTMLDivElement).getBoundingClientRect(); const px = e.clientX - r.left; setIm(px >= sol && px <= G - sag ? px : null); }}>
+      <svg className="grafik" viewBox={`0 0 ${G} ${yuk}`} style={{ height: yuk }}>
+        <defs>{seriler.map((s, i) => <linearGradient key={i} id={`${kimlik}-${i}`} x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor={s.renk} stopOpacity={0.28} /><stop offset="100%" stopColor={s.renk} stopOpacity={0} /></linearGradient>)}</defs>
+        {yt.map((v, i) => <g key={i}><line x1={sol} x2={G - sag} y1={y(v)} y2={y(v)} stroke="#13293a" strokeDasharray={i === 0 ? undefined : "2 4"} /><text x={sol - 8} y={y(v) + 3} textAnchor="end">{bicim(v)}</text></g>)}
+        {tarih && xt.map((t, i) => <text key={i} x={x(t)} y={yuk - 6} textAnchor={i === 0 ? "start" : i === 4 ? "end" : "middle"}>{tarihF(t)}</text>)}
+        {seriler.map((s, si) => {
+          const parcalar: { d: string; ilk: number; son: number }[] = []; let cur = "", ilk = 0, son = 0;
+          for (const n of s.noktalar) {
+            if (n.v === null || !Number.isFinite(n.v)) { if (cur) parcalar.push({ d: cur, ilk, son }); cur = ""; continue; }
+            if (!cur) ilk = x(n.t); son = x(n.t);
+            cur += (cur ? "L" : "M") + x(n.t).toFixed(1) + "," + y(n.v).toFixed(1);
+          }
+          if (cur) parcalar.push({ d: cur, ilk, son });
+          return parcalar.map((p, i) => <g key={s.ad + i}>
+            {alan && si === 0 && <path d={`${p.d}L${p.son.toFixed(1)},${yuk - alt}L${p.ilk.toFixed(1)},${yuk - alt}Z`} fill={`url(#${kimlik}-${si})`} />}
+            <path d={p.d} fill="none" stroke={s.renk} strokeWidth={1.8} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          </g>);
+        })}
+        {tIm !== null && <g><line x1={im!} x2={im!} y1={ust} y2={yuk - alt} stroke="#3a6a80" strokeDasharray="3 3" />
+          {seriler.map((s, i) => { const n = enYakin(s, tIm); return n ? <circle key={i} cx={x(n.t)} cy={y(n.v)} r={3.5} fill={s.renk} stroke="#03090e" strokeWidth={1.5} /> : null; })}</g>}
+      </svg>
+      {tIm !== null && <div className="grafik-ipucu" style={{ left: im!, top: 24 }}>
+        <div className="kucuk">{tarihF(enYakin(seriler[0], tIm)?.t ?? tIm, false)}</div>
+        {seriler.map((s) => { const n = enYakin(s, tIm); return <div key={s.ad}><span style={{ color: s.renk }}>●</span> {s.ad}: <b>{n ? bicim(n.v) : "veri yok"}</b></div>; })}
+      </div>}
+    </div>
   );
 }
 

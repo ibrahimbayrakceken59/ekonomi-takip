@@ -1,0 +1,153 @@
+/* ATLAS tasarım sistemi — tek kaynak belirteçler (renk, yazı, boşluk, köşe, gölge, hareket).
+   Bileşenler yalnız bu değişkenleri kullanır; harita paleti Harita.tsx içindeki T nesnesiyle aynıdır. */
+:root {
+  /* yüzeyler (koyudan açığa) */
+  --y-0: #03090e; --y-1: #071119; --y-2: #0a1620; --y-3: #0e1d29; --y-4: #132635;
+  /* çizgiler */
+  --c-1: #13293a; --c-2: #1b3a4d; --c-3: #275268;
+  /* metin */
+  --m-1: #e3eef4; --m-2: #a9c0cc; --m-3: #6f8a99;
+  /* anlam renkleri (veri türleri ve durum) */
+  --a-vurgu: #2de2c5; --a-vurgu-2: #39a7ff; --a-iyi: #3ddc84; --a-uyari: #f5b14a; --a-hata: #ff5d6c;
+  --a-gercek: #39a7ff; --a-sanal: #b48cff; --a-tarihsel: #f5b14a; --a-deneysel: #2de2c5; --a-tahmin: #ffd27a;
+  /* yazı ölçeği */
+  --t-xs: 11px; --t-s: 12.5px; --t-m: 14px; --t-l: 17px; --t-xl: 22px; --t-xxl: 30px;
+  /* boşluk ölçeği (4 px tabanı) */
+  --b-1: 4px; --b-2: 8px; --b-3: 12px; --b-4: 16px; --b-5: 24px; --b-6: 32px;
+  /* köşe ve gölge */
+  --r-1: 6px; --r-2: 10px; --r-3: 14px; --r-tam: 999px;
+  --g-1: 0 1px 0 rgba(255,255,255,.03) inset, 0 1px 2px rgba(0,0,0,.35);
+  --g-2: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.35);
+  --g-3: 0 18px 50px rgba(0,0,0,.55);
+  --parilti: 0 0 0 1px rgba(45,226,197,.35), 0 0 18px rgba(45,226,197,.18);
+  /* hareket */
+  --h-hizli: 120ms; --h-orta: 220ms; --h-yavas: 380ms; --h-egri: cubic-bezier(.2,.8,.2,1);
+
+  /* eski adlar → yeni belirteçler (geri uyum) */
+  --zemin: var(--y-0); --panel: var(--y-2); --panel2: var(--y-3); --cizgi: var(--c-1); --cizgi2: var(--c-2);
+  --yazi: var(--m-1); --soluk: var(--m-3); --vurgu: var(--a-vurgu); --vurgu2: var(--a-vurgu-2);
+  --uyari: var(--a-uyari); --hata: var(--a-hata); --iyi: var(--a-iyi);
+  --sanal: var(--a-sanal); --tarihsel: var(--a-tarihsel); --gercek: var(--a-gercek); --deneysel: var(--a-deneysel);
+}
+
+/* ---------- yüzeyler ve hiyerarşi ---------- */
+body { background: radial-gradient(1200px 600px at 70% -10%, #0b2230 0%, var(--y-0) 60%); }
+.ust { background: linear-gradient(180deg, rgba(11,26,36,.96), rgba(5,12,18,.96)); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--c-1), 0 6px 20px rgba(0,0,0,.25); }
+.logo { font-size: 15px; text-shadow: 0 0 14px rgba(45,226,197,.35); }
+.kart { background: linear-gradient(180deg, var(--y-3), var(--y-2)); border-color: var(--c-1); border-radius: var(--r-2); box-shadow: var(--g-1);
+  transition: border-color var(--h-orta) var(--h-egri), box-shadow var(--h-orta) var(--h-egri); }
+.kart:hover { border-color: var(--c-2); }
+.kart h3 { font-size: var(--t-xs); letter-spacing: .12em; color: var(--m-3); }
+.sayfa h1 { font-size: var(--t-xl); font-weight: 650; letter-spacing: .01em; background: linear-gradient(90deg, var(--m-1), #9fe9dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.deger { background: linear-gradient(160deg, var(--y-4), var(--y-3)); border-radius: var(--r-2); box-shadow: var(--g-1); position: relative; overflow: hidden; }
+.deger::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--a-vurgu), transparent); opacity: .6; }
+.deger .d { font-size: var(--t-xl); letter-spacing: -.01em; }
+.btn { border-radius: var(--r-1); transition: all var(--h-hizli) var(--h-egri); }
+.btn.ana { background: linear-gradient(180deg, #0f4a41, #0b3a33); box-shadow: var(--parilti); }
+.ikon-btn { border-radius: var(--r-2); background: rgba(10,22,32,.82); backdrop-filter: blur(10px); box-shadow: var(--g-2); transition: all var(--h-hizli) var(--h-egri); }
+.ikon-btn:hover { transform: translateY(-1px); }
+.ikon-btn.etkin { box-shadow: var(--parilti); }
+.kirinti button.parca { backdrop-filter: blur(10px); box-shadow: var(--g-2); border-radius: var(--r-2); transition: all var(--h-hizli) var(--h-egri); }
+.kirinti button.parca:hover { border-color: var(--c-3); }
+.kirinti button.parca:last-child { box-shadow: var(--parilti); }
+.katman-panel, .lejant, .ara-sonuc, .modal { box-shadow: var(--g-3); border-radius: var(--r-3); backdrop-filter: blur(14px); background: rgba(9,20,29,.94); }
+.cekmece { background: linear-gradient(180deg, rgba(10,22,32,.97), rgba(6,14,21,.98)); backdrop-filter: blur(14px); box-shadow: var(--g-3); }
+.cekmece-bas h2 { font-size: var(--t-xl); letter-spacing: -.01em; }
+.sol button.etkin { background: linear-gradient(90deg, rgba(45,226,197,.12), transparent); }
+.sol button.etkin svg { filter: drop-shadow(0 0 6px rgba(45,226,197,.5)); }
+.tablo tr.tik td { transition: background var(--h-hizli); }
+.rozet { border-radius: var(--r-tam); }
+
+/* ---------- hareket ---------- */
+@keyframes atlas-giris { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes atlas-sag { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes atlas-alt { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes atlas-olcek { from { opacity: 0; transform: scale(.97) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes atlas-nabiz { 0%, 100% { box-shadow: 0 0 0 0 currentColor; } 50% { box-shadow: 0 0 10px 2px currentColor; } }
+.sayfa { animation: atlas-giris var(--h-yavas) var(--h-egri) both; }
+.sayfa .kart { animation: atlas-giris var(--h-yavas) var(--h-egri) both; }
+.sayfa .kart:nth-child(2) { animation-delay: 40ms; } .sayfa .kart:nth-child(3) { animation-delay: 80ms; } .sayfa .kart:nth-child(4) { animation-delay: 120ms; }
+.cekmece { animation: atlas-sag var(--h-yavas) var(--h-egri) both; }
+.katman-panel, .ara-sonuc, .modal { animation: atlas-olcek var(--h-orta) var(--h-egri) both; }
+.isik.hata, .isik.uyari { animation: atlas-nabiz 2.4s ease-in-out infinite; }
+.harita-kap { transition: opacity var(--h-orta) var(--h-egri); }
+.harita-kap.gizli { opacity: 0; }
+@media (max-width: 820px) { .cekmece { animation: atlas-alt var(--h-yavas) var(--h-egri) both; transition: height var(--h-orta) var(--h-egri); } .cekmece.surukleniyor { transition: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- grafik ---------- */
+.grafik-kap { position: relative; }
+.grafik-ipucu { position: absolute; pointer-events: none; background: rgba(9,20,29,.96); border: 1px solid var(--c-2); border-radius: var(--r-1); padding: 6px 8px;
+  font-size: var(--t-xs); box-shadow: var(--g-2); white-space: nowrap; transform: translate(-50%, -110%); z-index: 3; }
+.grafik-ipucu b { color: var(--m-1); }
+
+/* ---------- çalışma alanları ---------- */
+.ca-menu { position: absolute; right: 0; top: 40px; width: 320px; z-index: 40; padding: 12px; }
+.ca-satir { display: flex; gap: 8px; align-items: center; padding: 7px 8px; border-radius: var(--r-1); cursor: pointer; }
+.ca-satir:hover { background: var(--y-4); }
+.ca-satir .ad { flex: 1; } .ca-satir .kucuk { white-space: nowrap; }
+
+/* ---------- mobil ---------- */
+@media (max-width: 820px) {
+  .tutamak { width: 56px; height: 6px; margin: 10px auto 2px; touch-action: none; }
+  .cekmece-bas { touch-action: none; }
+  .alt-nav button { transition: color var(--h-hizli); position: relative; }
+  .alt-nav button.etkin::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 2px; border-radius: 2px; background: var(--a-vurgu); box-shadow: 0 0 8px var(--a-vurgu); }
+  .ikon-btn { width: 42px; height: 42px; }
+  .kirinti button.parca { padding: 8px 12px; }
+}
+
+/* çekmece açıkken harita denetimleri çekmecenin soluna kayar (üst üste binmez) */
+@media (min-width: 821px) {
+  .harita-ara, .katman-panel { transition: right var(--h-orta) var(--h-egri); }
+  .cekmece-acik .harita-ara { right: calc(var(--cekmece-w) + 12px); }
+  .cekmece-acik .katman-panel { right: calc(var(--cekmece-w) + 58px); }
+  .cekmece-acik .olcek-bilgi { left: calc((100% - var(--cekmece-w)) / 2); }
+  .cekmece-acik .maplibregl-ctrl-bottom-right { right: var(--cekmece-w); }
+}
+
+/* ================= ATLAS 2.0 · küre ve radar (Gemini referansı) ================= */
+:root { font-family: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-feature-settings: "cv11", "ss01", "tnum"; }
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+/* uzay zemini: kürenin arkasında derin, merkezde hafif aydınlık (yalnız görsel; veri değildir) */
+.harita-kap { background: radial-gradient(60% 70% at 45% 50%, #0a2230 0%, #04101a 55%, #01060a 100%); }
+.harita .maplibregl-canvas { outline: none; }
+.harita-kap::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(1,5,9,.55) 100%); }
+/* cam paneller */
+.cekmece, .katman-panel, .lejant, .olcek-bilgi, .ikon-btn, .kirinti button.parca {
+  background: linear-gradient(180deg, rgba(14,30,42,.78), rgba(7,16,24,.84)); backdrop-filter: blur(16px) saturate(130%); -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border-color: rgba(64,140,170,.22); }
+.cekmece { border-left: 1px solid rgba(64,140,170,.22); box-shadow: -18px 0 50px rgba(0,0,0,.45); }
+.cekmece-bas { border-bottom-color: rgba(64,140,170,.16); }
+.cekmece.radar .cekmece-bas h2 { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--m-1); }
+.radar-kart { background: linear-gradient(180deg, rgba(19,38,53,.55), rgba(10,22,32,.55)); border: 1px solid rgba(64,140,170,.18); border-radius: 12px; }
+.radar-kart h3 { font-size: 11.5px; font-weight: 650; letter-spacing: .1em; color: #9fc3d3; }
+.radar-tablo td.num, .radar-tablo th.num { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.tahmin-deger { font-style: italic; color: var(--a-tahmin); }
+.uclar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.uc { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; background: rgba(8,18,26,.7); border: 1px solid var(--c-1); border-radius: 8px; padding: 6px 8px; cursor: pointer; font-size: 12px; color: var(--m-2); }
+.uc:hover { border-color: var(--c-3); color: var(--m-1); }
+.uc.ust b { color: var(--a-vurgu); } .uc.alt b { color: var(--a-hata); }
+.uc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.liste-sik > div { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; font-size: 12px; padding: 3px 0; border-bottom: 1px solid var(--c-1); align-items: baseline; }
+.liste-sik > div:last-child { border-bottom: 0; }
+.radar-ac { position: absolute; top: 12px; right: 58px; z-index: 5; }
+.cekmece-acik .radar-ac { display: none; }
+/* lejantlar: üst üste binmesin */
+.yay-lejant { bottom: 12px; left: 12px; max-width: 300px; }
+.lejant + .yay-lejant { bottom: 128px; }
+.cizgi-ornek { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; box-shadow: 0 0 6px currentColor; }
+.soluk { color: var(--m-3); }
+/* kalite seçici */
+.kalite-sec { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.kalite-sec .btn { padding: 5px 2px; font-size: 11.5px; }
+/* deck.gl ipucu */
+.deck-ipucu { background: rgba(9,20,29,.96) !important; color: var(--m-1) !important; border: 1px solid var(--c-2); border-radius: 8px; padding: 8px 10px !important;
+  font: 12px/1.45 "Inter Variable", system-ui, sans-serif !important; box-shadow: var(--g-2); max-width: 280px; }
+@media (max-width: 1100px) { .cekmece.radar { display: none; } .radar-ac { display: none; } .harita-kap.cekmece-acik:not(:has(.cekmece:not(.radar))) .harita-ara { right: 12px; } }
+.uclar > div { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.uc-baslik { text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1px; }
+/* sağ panel açıkken harita alanı panelin soluna daralır: küre görünen alanın ortasında kalır */
+@media (min-width: 1101px) { .harita-kap.cekmece-acik .harita { right: var(--cekmece-w); } .harita-kap.cekmece-acik .maplibregl-ctrl-bottom-right { right: 0; } }
+.radar-tablo td:first-child { white-space: nowrap; } .radar-tablo th .kucuk { font-size: 10px; letter-spacing: .04em; }

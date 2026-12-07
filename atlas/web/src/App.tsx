@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Harita, HaritaApi, KatmanDurum, Secim } from "./harita/Harita";
+import { Harita, HaritaApi, KatmanDurum, Secim, Kamera, KaliteBilgi, KALITE_AD, KALITE_ACIKLAMA, KALITE_SIRA, kaliteSecimi, otomatikBaslangic } from "./harita/Harita";
+import { Radar } from "./harita/Radar";
 import { Detay } from "./harita/Detay";
 import { Ikon, Rozet } from "./Ortak";
 import { useVeri, getir, zaman, yas } from "./veri";
@@ -20,7 +21,7 @@ const MODULLER: { id: string; ad: string; ikon: string; kisa: string }[] = [
 ];
 const MOBIL_ALT = ["radar", "finans", "lab", "sistem", "sim"];
 
-const KATMAN0: KatmanDurum = { makro: true, makroGosterge: "NGDP_RPCH", makroYil: String(new Date().getFullYear()), finans: false, ticaret: false, lojistik: true,
+const KATMAN0: KatmanDurum = { makro: true, makroGosterge: "NGDP_RPCH", makroYil: String(new Date().getFullYear()), finans: false, ticaret: true, lojistik: true,
   enerji: false, mevzuat: false, jeopolitik: false, risk: false, arastirma: true, sehirler: true, bolgeler: true };
 
 function hashOku(): { modul: string; secim: Secim | null } {
@@ -39,12 +40,20 @@ export default function App() {
   const [cekmece, setCekmece] = useState<"kapali" | "kucuk" | "orta" | "tam">(ilk.secim && ilk.secim.tur !== "dunya" ? "orta" : "kapali");
   const [katman, setKatman] = useState<KatmanDurum>(() => { try { return { ...KATMAN0, ...JSON.parse(localStorage.getItem("atlas.katman") || "{}") }; } catch { return KATMAN0; } });
   const [katmanAcik, setKatmanAcik] = useState(false);
-  const [kure, setKure] = useState(false);
+  // küre varsayılan açık; kullanıcı düşük kaliteyi seçtiyse düz harita ile başlar
+  const [kure, setKure] = useState(() => { try { const k = JSON.parse(localStorage.getItem("atlas.katman") || "{}"); const s = kaliteSecimi(k); return s === "otomatik" ? otomatikBaslangic() !== "dusuk" : s !== "dusuk"; } catch { return true; } });
+  const [radarAcik, setRadarAcik] = useState(() => { try { return localStorage.getItem("atlas.radar") !== "0"; } catch { return true; } });
+  useEffect(() => { try { localStorage.setItem("atlas.radar", radarAcik ? "1" : "0"); } catch { /* */ } }, [radarAcik]);
   const [zc, setZc] = useState(false);
   const [yardim, setYardim] = useState(false);
   const [olcek, setOlcek] = useState(1.6);
+  const [haritaHazir, setHaritaHazir] = useState(false);   // radar paneli harita hazır olduktan sonra çizilir (ilk açılışı yavaşlatmasın)
+  const [kaliteBilgi, setKaliteBilgi] = useState<KaliteBilgi | null>(null);
   const [ileriYigin, setIleriYigin] = useState<Secim[]>([]);
   const geriYigin = useRef<Secim[]>([]);
+  const [suruk, setSuruk] = useState<number | null>(null);
+  const surukBas = useRef<{ y: number; h: number; t: number } | null>(null);
+  const suruklendi = useRef(false);
   const harita = useRef<HaritaApi>(null);
 
   const meta = useVeri<any>("meta"), kuresel = useVeri<any>("kuresel"), ticaret = useVeri<any>("ticaret"), deneyler = useVeri<any>("deneyler"),
@@ -117,6 +126,7 @@ export default function App() {
       else if (e.key === "t") setZc((k) => !k);
       else if (e.key === "f") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
       else if (e.key === "?") setYardim(true);
+      else if (e.key === "w") (document.querySelector('button[title^="Çalışma alanları"]') as HTMLButtonElement | null)?.click();
       else if (e.altKey && e.key === "ArrowLeft") geri();
       else if (e.altKey && e.key === "ArrowRight") ileri();
       else if (e.key === "Backspace") geri();
@@ -138,6 +148,8 @@ export default function App() {
           <Saat />
           <span className="masaustu" title={meta.veri ? `ATLAS dışa aktarımı ${zaman(meta.veri.uretim)} (verilerin gözlem zamanı değildir; her kartın kaynak satırında ayrı yazar); main ${meta.veri.main?.commit}` : ""}>
             Dışa aktarım: {meta.veri ? yas(meta.veri.uretim).metin : meta.hata ? <span className="negatif">alınamadı</span> : "…"}</span>
+          <CalismaAlanlari al={() => ({ modul, secim, katman, kamera: harita.current?.kamera() || null, cekmece })}
+            uygula={(c) => { setKatman(c.katman); setModul(c.modul); setSecimHam(c.secim); setCekmece(c.cekmece); if (c.kamera) { if (c.kamera.kure !== kure) { harita.current?.kure(c.kamera.kure); setKure(c.kamera.kure); } setTimeout(() => harita.current?.kameraUygula(c.kamera!), 50); } }} />
           <button className="ikon-btn" style={{ width: "auto", padding: "0 10px", height: 30, gap: 6, display: "flex" }} onClick={() => modulAc("sistem")} title="Otomasyon sağlığı">
             {saglik.veri ? <>
               <span><span className="isik iyi" />{saglikOzet.iyi}</span>
@@ -155,8 +167,8 @@ export default function App() {
       </nav>
 
       <main className="icerik">
-        <div className={`harita-kap ${modul === "radar" ? "" : "gizli"}`}>
-          <Harita ref={harita} katman={katman} secim={secim} onSecim={(s) => secimYap(s)} onOlcek={setOlcek} cekmeceAcik={cekmece !== "kapali"}
+        <div className={`harita-kap ${modul === "radar" ? "" : "gizli"} ${(cekmece !== "kapali" && secim.tur !== "dunya") || (secim.tur === "dunya" && radarAcik) ? "cekmece-acik" : ""}`}>
+          <Harita ref={harita} katman={katman} onKalite={setKaliteBilgi} kureBaslangic={kure} sagPanel={modul === "radar" && ((cekmece !== "kapali" && secim.tur !== "dunya") || (secim.tur === "dunya" && radarAcik))} secim={secim} onSecim={(s) => secimYap(s)} onOlcek={(z) => { setOlcek(z); setHaritaHazir(true); }} cekmeceAcik={cekmece !== "kapali"}
             kuresel={kuresel.veri} ticaret={ticaret.veri} deneyler={deneyler.veri} turkiye={turkiye.veri} />
           <div className="kirinti">
             <button className="ikon-btn geri" onClick={geri} disabled={!geriYigin.current.length} title="Geri (Alt+←)"><Ikon ad="geri" /></button>
@@ -169,17 +181,37 @@ export default function App() {
             <button className="ikon-btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())} title="Tam ekran (F)"><Ikon ad="tam" /></button>
             <YerImi secim={secim} onSecim={(s) => secimYap(s)} katman={katman} setKatman={setKatman} />
           </div>
-          {katmanAcik && <KatmanPanel k={katman} setK={setKatman} kuresel={kuresel.veri} ticaret={ticaret.veri} turkiye={turkiye.veri} deneyler={deneyler.veri} />}
+          {katmanAcik && <KatmanPanel kalite={kaliteBilgi} k={katman} setK={setKatman} kuresel={kuresel.veri} ticaret={ticaret.veri} turkiye={turkiye.veri} deneyler={deneyler.veri} />}
           {katman.makro && <div className="lejant">
             <b>{katman.makroGosterge === "NGDP_RPCH" ? "Reel büyüme" : "Enflasyon"} {katman.makroYil}</b> <Rozet tur="tahmini">IMF WEO</Rozet>
             <div className="bar" style={{ background: katman.makroGosterge === "NGDP_RPCH" ? "linear-gradient(90deg,#7a2531,#3a3f4a,#1d5a6b,#1f8f86,#2de2c5)" : "linear-gradient(90deg,#2de2c5,#1f8f86,#1d5a6b,#3a3f4a,#7a2531)" }} />
             <div style={{ display: "flex", justifyContent: "space-between" }} className="kucuk">{katman.makroGosterge === "NGDP_RPCH" ? <><span>−5%</span><span>0</span><span>+8%</span></> : <><span>0%</span><span>~8%</span><span>≥40%</span></>}</div>
             <div className="kucuk"><span style={{ display: "inline-block", width: 10, height: 10, background: "#0f2230", border: "1px solid #2b5468", verticalAlign: "middle" }} /> veri yok (sıfır değil)</div>
           </div>}
+          {katman.ticaret && ticaret.veri?.ortaklar?.length > 0 && <div className="lejant yay-lejant">
+            <b>Ticaret bağlantıları {ticaret.veri.yil}</b> <Rozet tur="gercek">UN Comtrade</Rozet>
+            <div className="kucuk"><span className="cizgi-ornek" style={{ background: "#39a7ff" }} /> ortak → Türkiye ithalat · kalınlık = değer</div>
+            <div className="kucuk soluk">{ticaret.veri.kapsam_notu} Yay yüksekliği ve hareketli noktalar yalnız yönü gösterir; veri değildir.</div>
+          </div>}
           <div className="olcek-bilgi">{olcekAd}</div>
+          {secim.tur === "dunya" && modul === "radar" && (radarAcik
+            ? <aside className="cekmece radar" aria-label="Küresel ekonomik radar">
+                <div className="cekmece-bas"><div><h2>Küresel ekonomik radar</h2><div className="alt-baslik">Dünya ölçeği · gerçek gözlem ve IMF tahmini ayrı etiketli</div></div>
+                  <button className="ikon-btn kapat" onClick={() => setRadarAcik(false)} title="Radarı gizle"><Ikon ad="kapat" /></button></div>
+                <div className="cekmece-govde">{haritaHazir && <Radar kuresel={kuresel.veri} ticaret={ticaret.veri} onSecim={(s) => secimYap(s)} ulkeOz={geo?.ulkeOz} />}</div>
+              </aside>
+            : <button className="ikon-btn radar-ac" onClick={() => setRadarAcik(true)} title="Küresel radarı göster"><Ikon ad="radar" /></button>)}
           {cekmece !== "kapali" && secim.tur !== "dunya" && geo && (
-            <aside className={`cekmece ${cekmece === "kucuk" ? "kucuk" : cekmece === "tam" ? "tam" : ""}`} aria-label="Seçim detayları">
-              <div className="tutamak" onClick={() => setCekmece((c) => (c === "kucuk" ? "orta" : c === "orta" ? "tam" : "kucuk"))} />
+            <aside className={`cekmece ${cekmece === "kucuk" ? "kucuk" : cekmece === "tam" ? "tam" : ""} ${suruk !== null ? "surukleniyor" : ""}`} aria-label="Seçim detayları"
+              style={suruk !== null ? { height: suruk } : undefined}>
+              <div className="tutamak" role="slider" aria-label="Detay panelini sürükle" aria-valuetext={cekmece}
+                onClick={() => { if (suruklendi.current) { suruklendi.current = false; return; } setCekmece((c) => (c === "kucuk" ? "orta" : c === "orta" ? "tam" : "kucuk")); }}
+                onPointerDown={(e) => { if (window.innerWidth > 820) return; (e.target as HTMLElement).setPointerCapture(e.pointerId); suruklendi.current = false; surukBas.current = { y: e.clientY, h: (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect().height, t: Date.now() }; }}
+                onPointerMove={(e) => { if (!surukBas.current) return; if (Math.abs(surukBas.current.y - e.clientY) > 6) suruklendi.current = true; if (!suruklendi.current) return;
+                  const h = surukBas.current.h + (surukBas.current.y - e.clientY); setSuruk(Math.max(90, Math.min(window.innerHeight - 60, h))); }}
+                onPointerUp={(e) => { const b = surukBas.current; surukBas.current = null; if (!b || suruk === null) { setSuruk(null); return; }
+                  const hiz = (b.y - e.clientY) / Math.max(1, Date.now() - b.t); const H = window.innerHeight; const oran = suruk / H;
+                  setCekmece(hiz > 0.6 ? "tam" : hiz < -0.6 ? (oran < 0.35 ? "kapali" : "kucuk") : oran > 0.75 ? "tam" : oran > 0.32 ? "orta" : oran > 0.12 ? "kucuk" : "kapali"); setSuruk(null); }} />
               <div className="cekmece-bas">
                 <div><h2>{cekmeceBaslik}</h2><div className="alt-baslik">{cekmeceAlt}</div></div>
                 <button className="ikon-btn kapat" onClick={() => setCekmece("kapali")} title="Kapat (Esc)"><Ikon ad="kapat" /></button>
@@ -248,7 +280,7 @@ function Arama({ geo, deneyler, onSecim, onModul }: { geo: any; deneyler: any; o
   );
 }
 
-function KatmanPanel({ k, setK, kuresel, ticaret, turkiye, deneyler }: { k: KatmanDurum; setK: (k: KatmanDurum) => void; kuresel: any; ticaret: any; turkiye: any; deneyler: any }) {
+function KatmanPanel({ kalite, k, setK, kuresel, ticaret, turkiye, deneyler }: { kalite: KaliteBilgi | null; k: KatmanDurum; setK: (k: KatmanDurum) => void; kuresel: any; ticaret: any; turkiye: any; deneyler: any }) {
   const yillar = ["2025", "2026", "2027", "2028"];
   const satir = (anahtar: keyof KatmanDurum, ad: string, not: React.ReactNode, bagli: boolean) => (
     <label className="katman" key={anahtar}>
@@ -256,13 +288,18 @@ function KatmanPanel({ k, setK, kuresel, ticaret, turkiye, deneyler }: { k: Katm
       <div><div className="ad">{ad} {!bagli && <span className="rozet gri">bağlı değil</span>}</div><div className="not">{not}</div></div>
     </label>);
   return <div className="katman-panel" role="dialog" aria-label="Katmanlar">
+    <div style={{ fontWeight: 700, marginBottom: 6 }}>Grafik kalitesi</div>
+    <div className="kalite-sec" role="radiogroup" aria-label="Grafik kalitesi">{(["otomatik", ...KALITE_SIRA] as const).map((a) =>
+      <button key={a} role="radio" aria-checked={kaliteSecimi(k) === a} className={`btn ${kaliteSecimi(k) === a ? "ana" : ""}`} onClick={() => { const { ayrinti: _, ...r } = k; setK({ ...r, kalite: a }); }}>{KALITE_AD[a]}</button>)}</div>
+    <div className="kucuk" style={{ margin: "6px 0 10px" }}>Şu an: <b>{kalite ? KALITE_AD[kalite.efektif] : "…"}</b> ({kalite?.neden || "ölçülüyor"}{kalite?.fps ? `, son hareket ${kalite.fps} kare/sn` : ""}). {kalite ? KALITE_ACIKLAMA[kalite.efektif] : ""}
+      {kalite && !kalite.doku && <> Uydu dokusu bu yayında yok (düz vektör zemin).</>}</div>
     <div style={{ fontWeight: 700, marginBottom: 4 }}>Bilgi katmanları</div>
     {satir("makro", "Makro", <>IMF WEO büyüme/enflasyon tahmini; renksiz ülke = veri yok.
       {k.makro && <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
         <select className="giris" value={k.makroGosterge} onChange={(e) => setK({ ...k, makroGosterge: e.target.value as any })}><option value="NGDP_RPCH">Reel büyüme</option><option value="PCPIPCH">Enflasyon</option></select>
         <select className="giris" value={k.makroYil} onChange={(e) => setK({ ...k, makroYil: e.target.value })}>{yillar.map((y) => <option key={y}>{y}</option>)}</select></div>}</>, !!kuresel?.weo)}
     {satir("finans", "Finans", "Bağlı finansal seri kaynakları: Türkiye erken uyarı raporu, FRED (ABD).", !!turkiye)}
-    {satir("ticaret", "Ticaret", "Türkiye ↔ ortak ülke akışları (UN Comtrade, ithalat taraması örneklemi). Mavi: ithalat, yeşil: ihracat.", !!ticaret?.ortaklar?.length)}
+    {satir("ticaret", "Ticaret", "Türkiye ↔ ortak ülke akışları (UN Comtrade, ithalat taraması örneklemi). Mavi: ithalat, yeşil: ihracat. Yüksek/ultra kalitede 3B yay.", !!ticaret?.ortaklar?.length)}
     {satir("lojistik", "Lojistik", "IMF PortWatch boğaz/kanal geçişleri ve izlenen limanlar (yaklaşık konum).", !!kuresel?.bogaz)}
     {satir("enerji", "Enerji", "Bağlı enerji veri kaynağı yok.", false)}
     {satir("mevzuat", "Mevzuat", "Resmî Gazete taraması depoda var, haritaya henüz bağlanmadı.", false)}
@@ -323,4 +360,37 @@ function Yardim({ kapat, modulAc }: { kapat: () => void; modulAc: (m: string) =>
     </div>
     <button className="btn" style={{ marginTop: 12 }} onClick={kapat}>Kapat</button>
   </div></div>;
+}
+
+interface CalismaAlani { ad: string; zaman: string; modul: string; secim: Secim; katman: KatmanDurum; kamera: Kamera | null; cekmece: "kapali" | "kucuk" | "orta" | "tam" }
+function CalismaAlanlari({ al, uygula }: { al: () => Omit<CalismaAlani, "ad" | "zaman">; uygula: (c: CalismaAlani) => void }) {
+  const [acik, setAcik] = useState(false);
+  const [liste, setListe] = useState<CalismaAlani[]>(() => { try { return JSON.parse(localStorage.getItem("atlas.calisma") || "[]"); } catch { return []; } });
+  const kaydet = (l: CalismaAlani[]) => { setListe(l); try { localStorage.setItem("atlas.calisma", JSON.stringify(l)); } catch { /* */ } };
+  const kok = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!acik) return;
+    const tus = (e: KeyboardEvent) => { if (e.key === "Escape") setAcik(false); };
+    const tik = (e: MouseEvent) => { if (kok.current && !kok.current.contains(e.target as Node)) setAcik(false); };
+    window.addEventListener("keydown", tus); window.addEventListener("mousedown", tik);
+    return () => { window.removeEventListener("keydown", tus); window.removeEventListener("mousedown", tik); };
+  }, [acik]);
+  const MODUL_AD = Object.fromEntries(MODULLER.map((m) => [m.id, m.kisa]));
+  return <div style={{ position: "relative" }} ref={kok}>
+    <button className={`ikon-btn ${acik ? "etkin" : ""}`} onClick={() => setAcik(!acik)} title="Çalışma alanları (W)" aria-expanded={acik}><Ikon ad="kaydet" /></button>
+    {acik && <div className="katman-panel ca-menu" role="dialog" aria-label="Çalışma alanları">
+      <div style={{ fontWeight: 700, marginBottom: 4 }}>Çalışma alanları</div>
+      <div className="kucuk" style={{ marginBottom: 8 }}>Modül, seçim, katmanlar, harita kamerası (2D/3D dahil) ve panel durumu birlikte saklanır.</div>
+      <button className="btn ana" style={{ width: "100%", marginBottom: 8 }} onClick={() => { const ad = prompt("Çalışma alanı adı", "Çalışma alanı " + (liste.length + 1)); if (ad) kaydet([{ ...al(), ad, zaman: new Date().toISOString() }, ...liste.filter((x) => x.ad !== ad)]); }}>+ Şu anki görünümü kaydet</button>
+      {liste.length === 0 && <div className="bos">Kayıtlı çalışma alanı yok.</div>}
+      {liste.map((c) => <div key={c.ad} className="ca-satir" onClick={() => { uygula(c); setAcik(false); }}>
+        <span className="ad">{c.ad}<div className="kucuk">{MODUL_AD[c.modul] || c.modul}{c.secim.tur !== "dunya" ? " · " + (c.secim as any).ad : ""}{c.kamera?.kure ? " · 3D" : ""}</div></span>
+        <button className="btn" style={{ padding: "2px 8px" }} onClick={(e) => { e.stopPropagation(); kaydet(liste.filter((x) => x.ad !== c.ad)); }}>sil</button></div>)}
+      <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+        <button className="btn" onClick={() => { const b = new Blob([JSON.stringify(liste, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "atlas-calisma-alanlari.json"; a.click(); }}>Dışa aktar</button>
+        <label className="btn" style={{ cursor: "pointer" }}>İçe aktar<input type="file" accept="application/json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { const l = JSON.parse(await f.text()); if (Array.isArray(l)) kaydet(l); } catch { alert("Dosya okunamadı"); } }} /></label>
+      </div>
+      <div className="kucuk" style={{ marginTop: 6 }}>Bu tarayıcıda saklanır; dışa aktarılan dosya başka cihaza aktarılabilir.</div>
+    </div>}
+  </div>;
 }

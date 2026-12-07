@@ -4,3 +4,4 @@ web/public/veri/
 web/public/sim/
 worker/.wrangler/
 worker/.dev.vars
+web/public/doku/
