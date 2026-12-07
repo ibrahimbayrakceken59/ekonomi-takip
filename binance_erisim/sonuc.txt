@@ -1,0 +1,18 @@
+tur0 spot api.binance.com           0.10s 451 224B
+tur0 spot api1                      0.47s 451 224B
+tur0 spot data-api                  0.74s 200 904B
+tur0 arşiv data.binance.vision      0.36s 200 890B
+tur0 fapi                           0.11s 451 224B
+tur0 okx                            0.16s 200 619B
+tur1 spot api.binance.com           0.05s 451 224B
+tur1 spot api1                      0.49s 451 224B
+tur1 spot data-api                  0.44s 200 904B
+tur1 arşiv data.binance.vision      0.36s 200 890B
+tur1 fapi                           0.02s 451 224B
+tur1 okx                            0.13s 200 619B
+tur2 spot api.binance.com           0.05s 451 224B
+tur2 spot api1                      0.44s 451 224B
+tur2 spot data-api                  0.45s 200 904B
+tur2 arşiv data.binance.vision      0.18s 200 890B
+tur2 fapi                           0.03s 451 224B
+tur2 okx                            0.14s 200 619B
