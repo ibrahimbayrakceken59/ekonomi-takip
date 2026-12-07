@@ -1,0 +1,33 @@
+name: ATLAS bekci durumu
+# Salt okunur: Cloudflare D1'deki bekçi durum tablosunu ve son denetim kayıtlarını yazdırır (bekçinin çalıştığını doğrulamak için).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ATLAS_GH_TOKEN: ${{ secrets.ATLAS_GH_TOKEN }}
+      IZINLI: ${{ secrets.ATLAS_IZINLI_EPOSTA }}
+    steps:
+      - name: ATLAS_GH_TOKEN yetki sınaması (yalnız HTTP kodları yazılır)
+        run: |
+          for yol in "" "/actions/workflows/kripto_uyari.yml/runs?per_page=1" "/branches/kripto-uyari-veri"; do
+            k=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $ATLAS_GH_TOKEN" -H "User-Agent: atlas-worker" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}$yol"); echo "GET depo$yol → $k"; done
+          echo "jeton uzunluğu: ${#ATLAS_GH_TOKEN}, önek: $(printf '%s' "$ATLAS_GH_TOKEN" | cut -c1-4)"
+          echo "ATLAS_IZINLI_EPOSTA tanımlı mı: $([ -n "$IZINLI" ] && echo evet || echo HAYIR)"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: atlas/worker
+        run: |
+          npm ci --legacy-peer-deps >/dev/null
+          ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))")
+          sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
+          # 'bekci' tablosu yalnız Cloudflare zamanlayıcısı ilk kez çalışınca oluşur: tablo varsa bekçi çalışmıştır; satır yoksa kesinti yoktur
+          npx wrangler d1 execute atlas-denetim --remote --command "SELECT name FROM sqlite_master WHERE type='table'" --json
+          npx wrangler d1 execute atlas-denetim --remote --command "SELECT * FROM bekci" --json || echo "bekci tablosu henüz yok (zamanlayıcı çalışmamış)"

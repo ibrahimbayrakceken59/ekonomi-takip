@@ -170,11 +170,16 @@ export function Lab({ deneyler, hafiza, ek }: { deneyler: Durum<any>; hafiza: Du
       <div className="kart"><h3>E-HIZ-3 — önceden limit emir, 72 saat <span className="sag"><Rozet tur="sanal" /></span></h3>
         {h3 ? <>
           <div className="ust-deger"><div className="deger"><div className="e">İşlenen pencere</div><div className="d">{h3.islenen} / {h3.toplam}</div></div>
-            <div className="deger"><div className="e">Eksik pencere</div><div className={`d ${h3.eksik ? "negatif" : ""}`}>{h3.eksik}</div><div className="a">≥5 eksik → sonuç geçersiz</div></div></div>
+            <div className="deger"><div className="e">Eksik pencere</div><div className={`d ${h3.eksik ? "negatif" : ""}`}>{h3.eksik}</div><div className="a">≥5 eksik → sonuç geçersiz</div></div>
+            {h3.telafi !== undefined && <div className="deger"><div className="e">Telafi (gecikmeli işlenen)</div><div className={`d ${h3.telafi ? "uyari-metin" : ""}`}>{h3.telafi}</div><div className="a">geçerli; zamanında izlenmiş sayılmaz</div></div>}</div>
+          {h3.zaman_notu && <div className="kucuk" style={{ marginTop: 8 }}>{h3.zaman_notu}</div>}
           {h3.sonuc_notu ? <div className="uyari-kutu" style={{ marginTop: 10 }}>{h3.sonuc_notu}</div> : <pre className="sarili kucuk">{JSON.stringify(h3.sonuc?.birincil, null, 1)}</pre>}
-          <table className="tablo"><thead><tr><th>Pencere (UTC başlangıç)</th><th>Durum</th><th className="num">Coin</th><th className="num">Aday dk</th><th className="num">Süre</th><th className="num">API hata</th></tr></thead><tbody>
+          <table className="tablo"><thead><tr><th>Pencere (UTC başlangıç)</th><th>Durum</th><th className="num">Coin</th><th className="num">Aday dk</th><th>Planlanan işlenme</th><th>İşlenme (çıkarım)</th><th className="num">Süre</th><th className="num">API hata</th></tr></thead><tbody>
             {h3.pencereler.map((w: any) => <tr key={w.baslangic}><td>{zaman(w.baslangic, true)}</td><td>{w.durum === "islendi" ? <span className="rozet iyi">işlendi</span> : <span className="rozet hata">{w.durum}</span>}{w.neden ? <div className="kucuk">{w.neden}</div> : null}</td>
-              <td className="num">{w.verili ?? "—"}</td><td className="num">{w.aday_dk ?? "—"}</td><td className="num">{w.sure_sn ? w.sure_sn + " sn" : "—"}</td><td className="num">{w.cagri_hata ?? "—"}</td></tr>)}</tbody></table>
+              <td className="num">{w.verili ?? "—"}</td><td className="num">{w.aday_dk ?? "—"}</td>
+              <td className="kucuk">{w.planlanan ? zaman(w.planlanan, true) : "—"}</td>
+              <td className="kucuk">{w.islenme ? <>{zaman(w.islenme, true)} {w.zamanlama === "zamanında" ? <span className="rozet iyi">zamanında</span> : <span className="rozet uyari" title="Planlanandan 1 saatten geç; sonraki çalışmada telafi edildi">telafi +{w.gecikme_saat} sa</span>}</> : "bilinmiyor"}</td>
+              <td className="num">{w.sure_sn ? w.sure_sn + " sn" : "—"}</td><td className="num">{w.cagri_hata ?? "—"}</td></tr>)}</tbody></table>
           <KaynakSatiri k={h3.kaynak} /></> : <VeriYok>E-HIZ-3 durumu alınamadı.</VeriYok>}
       </div>
       <div className="kart"><h3>Süren (kayıtlı) sicil girdileri</h3>

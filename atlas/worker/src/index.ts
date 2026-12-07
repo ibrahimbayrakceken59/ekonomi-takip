@@ -14,6 +14,8 @@ export interface Env {
   IZINLI_EPOSTA?: string;         // yönetim yetkisi olan e-postalar (virgülle)
   GH_REPO?: string;               // ibrahimbayrakceken59/ekonomi-takip
   VERI_DALI?: string;             // atlas-veri
+  YEDEK_TG_TOKEN?: string;        // gizli (kullanıcı Cloudflare panelinde girer): yalnız ATLAS bekçisi için ayrı Telegram botu — ikinci kanal
+  YEDEK_TG_CHAT?: string;         // o botun mesaj göndereceği sohbet kimliği
 }
 
 export const EYLEMLER: Record<string, { ad: string; is_akisi: string; aciklama: string }> = {
@@ -219,38 +221,71 @@ export async function isle(req: Request, env: Env, ctx?: ExecutionContext, fetch
 // yeniden tetikleme; 6 saatte bir hatırlatma; düzelince "düzeldi" mesajı. Durum D1'de (bekci tablosu) tutulur.
 export const BEKCI_ESIK_SAAT = 5.5;          // v3 4 saatte bir (+yedek) çalışır; 5,5 saat başarısızlık = en az bir tam döngü kaçtı
 const HATIRLAT_SAAT = 6;
-const IZLENEN = [{ dosya: "kripto_uyari.yml", ad: "v3 kripto sinyal motoru", esik: BEKCI_ESIK_SAAT, tetikle: true, veriDali: "kripto-uyari-veri" },
-                 { dosya: "sanal_islem.yml", ad: "P1/P2 sanal motor", esik: BEKCI_ESIK_SAAT + 0.5, tetikle: false, veriDali: "sanal-islem-veri" }];
+// İzlenen otomasyonlar: eşik = çalışma aralığı + en az bir kaçırılmış döngü payı (saat). veriDali: iş akışının yazdığı veri dalı
+// (başarılı görünüp veri yazmayan çalışmayı yakalar; eşik + 1 sa). tetikle: kesinti başına bir kez yeniden başlatılabilir mi
+// (yalnız tekrar çalıştırılması güvenli olanlar: v3 aynı sinyali iki kez yazmaz; E-HIZ-3 aynı pencereyi iki kez işlemez).
+// bitis: deneyin sona erdiği an; sonrasında izlenmez (E-HIZ-3 72 saatlik ön kayıtlı deney).
+export interface Izlenen { dosya: string; ad: string; esik: number; tetikle: boolean; veriDali?: string; bitis?: string }
+export const IZLENEN: Izlenen[] = [
+  { dosya: "kripto_uyari.yml", ad: "v3 kripto sinyal motoru", esik: BEKCI_ESIK_SAAT, tetikle: true, veriDali: "kripto-uyari-veri" },     // 4 sa + yedek
+  { dosya: "sanal_islem.yml", ad: "P1/P2 sanal motor", esik: BEKCI_ESIK_SAAT + 0.5, tetikle: false, veriDali: "sanal-islem-veri" },    // v3'ten sonra
+  { dosya: "hiz3.yml", ad: "E-HIZ-3 sanal deney", esik: 6, tetikle: true, veriDali: "hiz3-veri", bitis: "2026-12-09T14:00:00Z" },     // 4 sa + v3 zinciri
+  { dosya: "atlas_veri.yml", ad: "ATLAS veri dışa aktarımı", esik: 8, tetikle: false, veriDali: "atlas-veri" },                          // 6 sa + zincir
+  { dosya: "kuresel.yml", ad: "Küresel gözlem", esik: 28, tetikle: false, veriDali: "kuresel-veri" },                                     // günlük
+  { dosya: "gunluk.yml", ad: "Günlük rapor ve veri sağlığı", esik: 28, tetikle: false },                                                 // günlük 09:00 + hafta içi
+  { dosya: "firsat.yml", ad: "Fırsat radarı", esik: 28, tetikle: false },
+  { dosya: "golge.yml", ad: "Gölge defter", esik: 28, tetikle: false },
+  { dosya: "halkarz_golge.yml", ad: "Halka arz gölge kaydı", esik: 28, tetikle: false },
+  { dosya: "reverb.yml", ad: "Reverb kalibrasyon", esik: 28, tetikle: false },
+];
 
-// Bildirim: Telegram jetonu Cloudflare'e verilmez (yalnız GitHub gizli değerinde durur). Bekçi, GitHub'daki "ATLAS bekci bildirimi"
-// iş akışını workflow_dispatch ile başlatır; mesajı o iş akışı gönderir. Elle/olay tetiklemesi GitHub cron'una bağlı değildir
-// (7 Ara'da cron çalışmazken dispatch'ler çalıştı). Bildirim de başarısızsa bekçi durumu D1'de tutar ve ATLAS sağlık ekranında görünür.
+// Bildirim iki yoldan: (1) İKİNCİ KANAL — GitHub'dan bağımsız, doğrudan Telegram. Ayrı bir ATLAS botu; anahtarını kullanıcı
+// Cloudflare panelinde Worker gizli değeri olarak kendisi girer (YEDEK_TG_TOKEN, YEDEK_TG_CHAT); ana sistemin bot anahtarı Cloudflare'e
+// verilmez. (2) GitHub "ATLAS bekci bildirimi" iş akışı (workflow_dispatch). İkinci kanal kuruluysa önce o denenir: GitHub'ın 204 dönmesi
+// mesajın gideceğini garanti etmez (7 Ara'da Actions kuyrukta bekledi). Biri başarısızsa diğeri denenir.
+async function telegramYedek(env: Env, metin: string, fetchFn: typeof fetch) {
+  if (!env.YEDEK_TG_TOKEN || !env.YEDEK_TG_CHAT) return false;
+  try {
+    const r = await fetchFn(`https://api.telegram.org/bot${env.YEDEK_TG_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: env.YEDEK_TG_CHAT, text: "🛰 ATLAS bekçi (ikinci kanal)\n" + metin.slice(0, 3500), disable_web_page_preview: true }) });
+    return r.ok;
+  } catch { return false; }
+}
+async function githubBildir(env: Env, metin: string, fetchFn: typeof fetch) {
+  try {
+    const r = await gh(env, `/actions/workflows/atlas_bildir.yml/dispatches`, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { mesaj: metin.slice(0, 900) } }) }, fetchFn);
+    return r.status === 204;
+  } catch { return false; }
+}
 async function bildir(env: Env, metin: string, fetchFn: typeof fetch) {
-  const r = await gh(env, `/actions/workflows/atlas_bildir.yml/dispatches`, { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ ref: "main", inputs: { mesaj: metin.slice(0, 900) } }) }, fetchFn);
-  return r.status === 204;
+  if (await telegramYedek(env, metin, fetchFn)) return true;
+  return githubBildir(env, metin, fetchFn);
 }
 
-export async function bekci(env: Env, fetchFn: typeof fetch = fetch, simdi = new Date()): Promise<{ durum: Record<string, any>; mesajlar: string[]; gonderildi: boolean[] }> {
+export async function bekci(env: Env, fetchFn: typeof fetch = fetch, simdi = new Date(), izlenen: Izlenen[] = IZLENEN): Promise<{ durum: Record<string, any>; mesajlar: string[]; gonderildi: boolean[] }> {
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS bekci (anahtar TEXT PRIMARY KEY, kesinti_bas TEXT, son_uyari TEXT, tetiklendi INTEGER)").run();
-  const mesajlar: string[] = []; const durum: Record<string, any> = {};
-  for (const w of IZLENEN) {
-    const r = await gh(env, `/actions/workflows/${w.dosya}/runs?per_page=20`, {}, fetchFn);
+  // nabız: bekçinin kendisinin çalıştığının kanıtı (GitHub'daki "ATLAS bekci nabzi" iş akışı bunu dışarıdan denetler)
+  await env.DB.prepare("INSERT OR REPLACE INTO bekci (anahtar, kesinti_bas, son_uyari, tetiklendi) VALUES (?1, ?2, ?3, ?4)").bind("_nabiz", null, simdi.toISOString(), 0).run();
+  const mesajlar: string[] = []; const durum: Record<string, any> = {}; const apiYok: string[] = [];
+  for (const w of izlenen) {
+    if (w.bitis && simdi.getTime() > Date.parse(w.bitis)) { durum[w.dosya] = { izlenmiyor: "deney bitti" }; continue; }
+    let r: Response; try { r = await gh(env, `/actions/workflows/${w.dosya}/runs?per_page=20`, {}, fetchFn); } catch { r = new Response("", { status: 599 }); }
     let yas = Infinity, son = "yok", api = r.ok;
     if (r.ok) {
       const j: any = await r.json(); const b = (j.workflow_runs || []).find((x: any) => x.conclusion === "success");
       if (b) { yas = (simdi.getTime() - Date.parse(b.updated_at)) / 3.6e6; son = b.updated_at; }
     }
-    let sinyalYas: number | null = null;   // (ad korunur) v3 veri dalının son yazılış yaşı: her başarılı v3 çalışması dalı yeniden yazar
-    if (w.veriDali) {
-      const v = await gh(env, `/branches/${w.veriDali}`, {}, fetchFn);
-      if (v.ok) { const j: any = await v.json(); const t = Date.parse(j?.commit?.commit?.committer?.date || ""); if (Number.isFinite(t)) sinyalYas = (simdi.getTime() - t) / 3.6e6; }
+    let sinyalYas: number | null = null;   // (ad korunur) veri dalının son yazılış yaşı
+    if (w.veriDali && api) {
+      try { const v = await gh(env, `/branches/${w.veriDali}`, {}, fetchFn);
+        if (v.ok) { const j: any = await v.json(); const t = Date.parse(j?.commit?.commit?.committer?.date || ""); if (Number.isFinite(t)) sinyalYas = (simdi.getTime() - t) / 3.6e6; } } catch { /* */ }
     }
     const kesinti = !api ? null : (yas > w.esik || (sinyalYas !== null && sinyalYas > w.esik + 1));
     const kayit: any = await env.DB.prepare("SELECT * FROM bekci WHERE anahtar = ?1").bind(w.dosya).first();
-    durum[w.dosya] = { yas_saat: Number.isFinite(yas) ? +yas.toFixed(2) : null, son_basari: son, sinyal_yas_saat: sinyalYas === null ? null : +sinyalYas.toFixed(2), kesinti, api };
-    if (kesinti === null) {   // GitHub API'ye ulaşılamıyor: bu da bildirilir (bir kez)
-      if (!kayit || kayit.kesinti_bas !== "api") { mesajlar.push(`⚠️ ATLAS bekçisi: GitHub API'ye ulaşılamadı (${w.ad} durumu bilinmiyor).`);
+    durum[w.dosya] = { yas_saat: Number.isFinite(yas) ? +yas.toFixed(2) : null, son_basari: son, sinyal_yas_saat: sinyalYas === null ? null : +sinyalYas.toFixed(2), kesinti, api, esik: w.esik };
+    if (kesinti === null) {   // GitHub API'ye ulaşılamıyor: tek mesajda toplanır, kesinti başına bir kez
+      if (!kayit || kayit.kesinti_bas !== "api") { apiYok.push(w.ad);
         await env.DB.prepare("INSERT OR REPLACE INTO bekci (anahtar, kesinti_bas, son_uyari, tetiklendi) VALUES (?1, 'api', ?2, 0)").bind(w.dosya, simdi.toISOString()).run(); }
       continue;
     }
@@ -275,6 +310,13 @@ export async function bekci(env: Env, fetchFn: typeof fetch = fetch, simdi = new
       mesajlar.push(`✅ DÜZELDİ: ${w.ad} yeniden çalışıyor (son başarı ${yas.toFixed(1)} saat önce; uyarı ${sure.toFixed(1)} saat sürdü).`);
       await env.DB.prepare("DELETE FROM bekci WHERE anahtar = ?1").bind(w.dosya).run();
     } else if (kayit?.kesinti_bas === "api") await env.DB.prepare("DELETE FROM bekci WHERE anahtar = ?1").bind(w.dosya).run();
+  }
+  if (apiYok.length) mesajlar.unshift(`⚠️ ATLAS bekçisi: GitHub API'ye ulaşılamadı; ${apiYok.length} otomasyonun durumu bilinmiyor (${apiYok.join(", ")}). GitHub geri gelince kontrol sürer.`);
+  // ikinci kanal ilk kez kurulduğunda tek seferlik doğrulama mesajı
+  if (env.YEDEK_TG_TOKEN && env.YEDEK_TG_CHAT) {
+    const y: any = await env.DB.prepare("SELECT * FROM bekci WHERE anahtar = ?1").bind("_yedek").first();
+    if (!y && await telegramYedek(env, "✅ İkinci bildirim kanalı çalışıyor. Bu kanal GitHub'dan bağımsızdır; GitHub API ya da Actions çökerse uyarılar buradan gelir.", fetchFn))
+      await env.DB.prepare("INSERT OR REPLACE INTO bekci (anahtar, kesinti_bas, son_uyari, tetiklendi) VALUES (?1, ?2, ?3, ?4)").bind("_yedek", null, simdi.toISOString(), 0).run();
   }
   const gonderildi: boolean[] = [];
   for (const m of mesajlar) gonderildi.push(await bildir(env, m, fetchFn));

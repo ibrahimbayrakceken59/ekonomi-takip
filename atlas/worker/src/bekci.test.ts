@@ -1,6 +1,7 @@
 // Bağımsız bekçi: 7 Aralık 2026 v3 kesintisinin yeniden oynatılması (GitHub API yanıtları o günün gerçek çalışma zamanlarından kurulur).
 import { describe, it, expect } from "vitest";
-import { bekci, BEKCI_ESIK_SAAT, Env } from "./index";
+import { bekci, BEKCI_ESIK_SAAT, Env, IZLENEN } from "./index";
+const IKI = IZLENEN.filter((w) => w.dosya === "kripto_uyari.yml" || w.dosya === "sanal_islem.yml");   // 7 Ara yeniden oynatması: o gün izlenen iki iş akışı
 
 function d1() {
   const tablo = new Map<string, any>();
@@ -60,7 +61,7 @@ describe("bağımsız kesinti bekçisi — 7 Aralık yeniden oynatma", () => {
     const tum: { zaman: string; mesaj: string }[] = []; let tetikSay = 0;
     for (let t = Date.parse("2026-12-06T18:00:00Z"); t <= Date.parse("2026-12-07T15:00:00Z"); t += 30 * 60_000) {
       const simdi = new Date(t); const w = dunya(simdi);
-      await bekci(env, w.f, simdi);
+      await bekci(env, w.f, simdi, IKI);
       for (const m of w.tg) tum.push({ zaman: simdi.toISOString().slice(5, 16), mesaj: m });
       tetikSay += w.tetik.length;
     }
@@ -80,14 +81,45 @@ describe("bağımsız kesinti bekçisi — 7 Aralık yeniden oynatma", () => {
   });
   it("GitHub API'ye ulaşılamazsa bu da bir kez bildirilir (sessiz kalmaz)", async () => {
     const env: Env & any = { DB: d1(), GH_TOKEN: "x", GH_REPO: "o/r" };
-    const a = dunya(new Date("2026-12-07T03:00:00Z"), false); await bekci(env, a.f, new Date("2026-12-07T03:00:00Z"));
-    const b = dunya(new Date("2026-12-07T03:30:00Z"), false); await bekci(env, b.f, new Date("2026-12-07T03:30:00Z"));
-    // bildirim denenir (2 iş akışı için bir kez); GitHub tamamen kapalıysa gönderilemez ve bu sonuçta görünür; tekrar denemede spam yok
-    expect(a.tg.length).toBe(2); expect(a.tg[0]).toContain("GitHub API'ye ulaşılamadı"); expect(b.tg.length).toBe(0);
+    const a = dunya(new Date("2026-12-07T03:00:00Z"), false); await bekci(env, a.f, new Date("2026-12-07T03:00:00Z"), IKI);
+    const b = dunya(new Date("2026-12-07T03:30:00Z"), false); await bekci(env, b.f, new Date("2026-12-07T03:30:00Z"), IKI);
+    // tek mesajda toplanır (iş akışı sayısı kadar değil); tekrar denemede spam yok
+    expect(a.tg.length).toBe(1); expect(a.tg[0]).toContain("GitHub API'ye ulaşılamadı; 2 otomasyonun"); expect(b.tg.length).toBe(0);
   });
   it("sağlıklı durumda mesaj ve tetik yok", async () => {
     const env: Env & any = { DB: d1(), GH_TOKEN: "x", GH_REPO: "o/r" };
-    const w = dunya(new Date("2026-12-06T20:00:00Z")); const r = await bekci(env, w.f, new Date("2026-12-06T20:00:00Z"));
+    const w = dunya(new Date("2026-12-06T20:00:00Z")); const r = await bekci(env, w.f, new Date("2026-12-06T20:00:00Z"), IKI);
     expect(w.tg.length).toBe(0); expect(w.tetik.length).toBe(0); expect(r.durum["kripto_uyari.yml"].kesinti).toBe(false);
+  });
+
+  it("nabız her turda yazılır (bekçinin kendisi dışarıdan denetlenebilir)", async () => {
+    const db = d1(); const env: Env & any = { DB: db, GH_TOKEN: "x", GH_REPO: "o/r" };
+    const w = dunya(new Date("2026-12-06T20:00:00Z")); await bekci(env, w.f, new Date("2026-12-06T20:00:00Z"), IKI);
+    expect(db.tablo.get("_nabiz").son_uyari).toBe("2026-12-06T20:00:00.000Z");
+  });
+  it("E-HIZ-3 deney bitince izlenmez", async () => {
+    const env: Env & any = { DB: d1(), GH_TOKEN: "x", GH_REPO: "o/r" };
+    const hiz3 = IZLENEN.filter((w) => w.dosya === "hiz3.yml");
+    const w = dunya(new Date("2026-12-10T00:00:00Z")); const r = await bekci(env, w.f, new Date("2026-12-10T00:00:00Z"), hiz3);
+    expect(r.durum["hiz3.yml"].izlenmiyor).toBe("deney bitti"); expect(w.tg.length).toBe(0);
+  });
+  it("ikinci kanal: GitHub'dan bağımsız doğrudan Telegram önce denenir; kurulumda bir kez doğrulama mesajı; GitHub kapalıyken de uyarı gider", async () => {
+    const env: Env & any = { DB: d1(), GH_TOKEN: "x", GH_REPO: "o/r", YEDEK_TG_TOKEN: "t", YEDEK_TG_CHAT: "1" };
+    const gonder = (simdi: Date, tgCalisiyor = true) => { const w = dunya(simdi, false); const tel: string[] = [];
+      const f = (async (u: any, init?: any) => { if (String(u).startsWith("https://api.telegram.org/")) { tel.push(JSON.parse(init.body).text); return new Response("{}", { status: tgCalisiyor ? 200 : 502 }); } return w.f(u, init); }) as any;
+      return { f, tel, w }; };
+    const a = gonder(new Date("2026-12-07T03:00:00Z")); await bekci(env, a.f, new Date("2026-12-07T03:00:00Z"), IKI);
+    expect(a.tel.some((m) => m.includes("İkinci bildirim kanalı çalışıyor"))).toBe(true);
+    expect(a.tel.some((m) => m.includes("GitHub API'ye ulaşılamadı"))).toBe(true);   // GitHub çökükken uyarı ikinci kanaldan
+    expect(a.w.tg.length).toBe(0);                                                    // GitHub yolu gereksiz yere denenmedi
+    const b = gonder(new Date("2026-12-07T03:30:00Z")); await bekci(env, b.f, new Date("2026-12-07T03:30:00Z"), IKI);
+    expect(b.tel.some((m) => m.includes("İkinci bildirim kanalı"))).toBe(false);       // doğrulama yalnız bir kez
+  });
+  it("ikinci kanal başarısızsa GitHub yoluna düşer", async () => {
+    const env: Env & any = { DB: d1(), GH_TOKEN: "x", GH_REPO: "o/r", YEDEK_TG_TOKEN: "t", YEDEK_TG_CHAT: "1" };
+    const simdi = new Date("2026-12-06T23:30:00Z"); const w = dunya(simdi);
+    const f = (async (u: any, init?: any) => String(u).startsWith("https://api.telegram.org/") ? new Response("", { status: 502 }) : w.f(u, init)) as any;
+    const r = await bekci(env, f, simdi, IKI);
+    expect(r.mesajlar.some((m) => m.startsWith("🚨"))).toBe(true); expect(w.tg.length).toBeGreaterThan(0); expect(r.gonderildi.every(Boolean)).toBe(true);
   });
 });

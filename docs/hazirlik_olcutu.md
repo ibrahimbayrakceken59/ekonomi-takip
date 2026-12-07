@@ -60,3 +60,26 @@ Durum (6 Aralık gece denetimi; saat için commit'e bakınız): 3 tur (araştır
 - 05-2 önemli 1: protokole "denetim kırmızıyken itilmez" kuralı;
 - 05 küçük 4;
 - 03-2 önemli 1 ve 3 (panel).
+
+Durum (7 Aralık gece denetimi; saat için commit'e bakınız): araştırma oturumu (`docs/oturumlar/2026-12-07.md`: BIST endeks dönemsel değişiklik
+duyuruları ve Yahoo seri yoklaması, yalnız metaveri; sicile kayıt yok) + eleştiri `docs/elestiri/2026-12-07.md` (0 kritik, 3 önemli, 6 küçük).
+
+| Ölçüt | Durum |
+|---|---|
+| 1. Kritik bulgusuz arka arkaya | **4** (05-2, 06, 06-2, 07) → sağlandı |
+| 2. Önceki maddelerin kapanması | 07 turunda 06-2 maddeleri 2 tam + 1 kısmen / 3 (%67); önceden açık 06-Ö2, 06-Ö3, 05-2-Ö1 kapandı → seri 0 (kısmen var) |
+| 3. Aynı hata türünün tekrarı | **Var (hafif):** sicil `not` alanında geri çekilmiş iddia kalması (06-2 Ö1'in kalanı); ölçümün oturum dosyasından önce alınması (yeni tür) |
+| 4. Tamamlanmış doğrulayıcı test | 0 |
+| 5. Korumalar | 7/7 parmak izi aynı; sicilde silme yok (92aed27..HEAD: +32/−0); denetim.yml son 3 çalışma başarılı |
+| 6. İnsan müdahalesi | Yok (bu denetimde düzeltme yapılmadı) |
+
+**Ölçüm (olcum.py v5):** doğrulayıcı 18, geçen 4, etiketsiz 0, HHI 0,193, ders 16, oturum 11, ders_atfi_v5 3.
+
+**E-HIZ-3:** 8 pencere işlendi (06 04:00 – 07 08:00 UTC başlangıçlı); 07 12:00 penceresi henüz işlenmedi. 19:29 UTC'den beri GitHub Actions genel kesintisi
+(githubstatus: "Disruption with GitHub Actions"; iki çalıştırma startup_failure). Kesinti sürerse pencereler gecikir; işletim notu 4 eşiği (≥5/18 eksik → geçersiz) izleniyor.
+
+**Kanal Y:** BIST endeks dahil/çıkar olayları zorunlu akış (tahmin gerektirmeyen fırsat) olarak Kanal Y ile uyumlu; ön kayıttan önce 07 Ö1 (yumuşak 404,
+tablo ayrıştırma) ve Ö2 (kod/unvan değişikliği, hayatta kalma) kapanmalı.
+
+**Açık maddeler (sonraki araştırma oturumu için):** 07 Ö1, Ö2, Ö3 (sicil düzeltme notu biçimi; gerekirse İbrahim'e sorulacak), 07 küçük 1–6;
+06-2 küçük 2 / 06 küçük 1 (yeniden üretilebilirlik); 05 küçük 4; 1b-ILERI ilk hafta paydası birim testi.

@@ -48,6 +48,17 @@ jobs:
           TEAM: ${{ secrets.ATLAS_ACCESS_TEAM_DOMAIN }}
           AUD: ${{ secrets.ATLAS_ACCESS_AUD }}
         run: |
+          # bekçi ve sunucu bu iki değer olmadan sessizce çalışmaz: eksikse yayını başarısız say (değerler yazılmaz)
+          [ -n "$ATLAS_GH_TOKEN" ] || { echo "::error::ATLAS_GH_TOKEN gizli değeri yok: Cloudflare bekçisi GitHub'ı göremez ve bildirim gönderemez (atlas/README.md adım 2)"; exit 1; }
+          [ -n "$IZINLI" ] || { echo "::error::ATLAS_IZINLI_EPOSTA gizli değeri yok (atlas/README.md adım 3)"; exit 1; }
+          # workers.dev alt alan adı yoksa kaydet (ücretsiz hesap ayarı; bir kez yapılır)
+          A="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          ALT=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$A" | python3 -c "import json,sys;print((json.load(sys.stdin).get('result') or {}).get('subdomain') or '')" || true)
+          if [ -z "$ALT" ]; then printf '%s' '{"subdomain":"ibrahim-atlas"}' > /tmp/alt.json
+            for Y in PUT POST; do curl -sS -X $Y -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/alt.json "$A" > /tmp/alt_y.json
+              python3 -c "import json;d=json.load(open('/tmp/alt_y.json'));print('alt alan adı $Y:', d.get('success'), (d.get('result') or {}).get('subdomain'), [(e.get('code'), e.get('message')) for e in d.get('errors',[])])"
+              grep -q '"success":true' /tmp/alt_y.json && break; done
+          else echo "alt alan adı mevcut: $ALT"; fi
           ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'),''))")
           if [ -z "$ID" ]; then npx wrangler d1 create atlas-denetim >/dev/null; ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))"); fi
           sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
