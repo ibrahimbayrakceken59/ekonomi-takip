@@ -1,0 +1,61 @@
+name: ATLAS bekci nabzi
+# Karşılıklı denetim: Cloudflare bekçisi GitHub otomasyonlarını izler; bu iş akışı da bekçinin kendisini izler.
+# Bekçi her 30 dakikada D1'e nabız yazar. Nabız 75 dakikadan eskiyse Telegram'a uyarı gönderilir
+# (ilk saat bir kez, sonra 6 saatte bir). Salt okunur; Cloudflare'de hiçbir şeyi değiştirmez.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-nabiz
+  cancel-in-progress: true
+jobs:
+  nabiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: Nabzı oku
+        working-directory: atlas/worker
+        run: |
+          npm ci --legacy-peer-deps >/dev/null
+          ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))")
+          sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
+          npx wrangler d1 execute atlas-denetim --remote --json --command "SELECT son_uyari FROM bekci WHERE anahtar='_nabiz'" > /tmp/nabiz.json || echo '[]' > /tmp/nabiz.json
+          cat /tmp/nabiz.json
+      - name: Değerlendir ve gerekirse bildir
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, sys, datetime as dt
+          sys.path.insert(0, "src")
+          try:
+              d = json.load(open("/tmp/nabiz.json")); r = d[0]["results"] if isinstance(d, list) and d else []
+              son = r[0]["son_uyari"] if r else None
+          except Exception as e:
+              son = None; print("okunamadı:", e)
+          simdi = dt.datetime.now(dt.timezone.utc)
+          yas = (simdi - dt.datetime.fromisoformat(son.replace("Z", "+00:00"))).total_seconds() / 60 if son else None
+          print("son nabız:", son, "yaş (dk):", None if yas is None else round(yas))
+          if yas is not None and yas <= 75:
+              print("bekçi çalışıyor"); sys.exit(0)
+          ilk_saat = yas is None or yas < 135
+          alti_saatte = yas is not None and int(yas // 60) % 6 == 0
+          if not (ilk_saat or alti_saatte):
+              print("uyarı daha önce gönderildi; 6 saatlik hatırlatma bekleniyor"); sys.exit(0)
+          from firsat.telegram import gonder
+          gonder("🛰 ATLAS bekçi nabzı\n⚠️ Cloudflare bekçisi " + ("hiç nabız yazmamış ya da D1 okunamadı" if yas is None else f"{yas/60:.1f} saattir çalışmıyor")
+                 + ". GitHub otomasyonlarının bağımsız izlenmesi şu an yok. Cloudflare → Workers → atlas → Logs / Triggers kontrol edilmeli.")
+          PY
