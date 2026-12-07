@@ -29,13 +29,14 @@ jobs:
       - name: Dışa aktar
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: python atlas/veri/atlas_veri.py --github --cikti /tmp/atlas/veri
-      - name: atlas-veri dalına yaz (sim/ korunur)
+      - name: atlas-veri dalına yaz (sim/ ve veri/ticaret_ag.json korunur)
         run: |
           mkdir -p /tmp/atlas/sim
           if git rev-parse -q --verify origin/atlas-veri >/dev/null; then git archive origin/atlas-veri sim | tar -x -C /tmp/atlas || true; fi
+          if git rev-parse -q --verify origin/atlas-veri >/dev/null; then git show origin/atlas-veri:veri/ticaret_ag.json > /tmp/ticaret_ag.json 2>/dev/null || rm -f /tmp/ticaret_ag.json; fi
           git config user.name "atlas-bot"; git config user.email "atlas-bot@users.noreply.github.com"
           git checkout -q --orphan av && git rm -rq --cached . && git clean -fdxq
-          cp -r /tmp/atlas/veri veri; [ -d /tmp/atlas/sim/sim ] && cp -r /tmp/atlas/sim/sim sim || cp -r /tmp/atlas/sim sim
+          cp -r /tmp/atlas/veri veri; [ -s /tmp/ticaret_ag.json ] && cp /tmp/ticaret_ag.json veri/ticaret_ag.json; [ -d /tmp/atlas/sim/sim ] && cp -r /tmp/atlas/sim/sim sim || cp -r /tmp/atlas/sim sim
           printf '# ATLAS veri dalı\nOtomatik üretilir (atlas/veri/atlas_veri.py). Elle düzenlemeyin.\n' > README.md
           git add -f veri sim README.md && git commit -qm "ATLAS veri $(date -u +%FT%H:%MZ)"
           git push -f origin av:atlas-veri
