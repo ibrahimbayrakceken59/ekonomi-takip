@@ -16,10 +16,12 @@ KAYNAKLAR = {
     "gunduz": [
         "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x21600x10800.jpg",
         "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg",
+        "https://raw.githubusercontent.com/vasturiano/three-globe/master/example/img/earth-blue-marble.jpg",
     ],
     "gece": [
         "https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg",
         "https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg",
+        "https://raw.githubusercontent.com/vasturiano/three-globe/master/example/img/earth-night.jpg",
     ],
 }
 ACIKLAMA = {
@@ -30,6 +32,10 @@ ZMAX = 5
 
 
 def indir(adlar):
+    yerel = os.environ.get("DOKU_" + ("GUNDUZ" if "topo" in adlar[0] else "GECE"))
+    if yerel and os.path.exists(yerel) and os.path.getsize(yerel) > 100_000:   # iş akışı curl -4 ile indirdiyse
+        kay = open(yerel + ".url").read().strip() if os.path.exists(yerel + ".url") else adlar[0]
+        return kay, open(yerel, "rb").read()
     for u in adlar:
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "ATLAS-doku/1.0 (github.com/ibrahimbayrakceken59/ekonomi-takip)"})
