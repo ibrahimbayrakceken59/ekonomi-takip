@@ -38,7 +38,7 @@ ARSIV = {"kapali": False}   # 7 Ara: data.binance.vision yanıt vermeyince her i
 def get(url, **p):
     for _ in range(3):
         try:
-            r = S.get(url, params=p, timeout=20)
+            r = S.get(url, params=p, timeout=(5, 10))   # 7 Ara: aralıklı yanıtsız istekler; kısa okuma süresi + 3 deneme
             if r.status_code == 200: return r.json()
             if r.status_code == 451: return None
         except Exception:
