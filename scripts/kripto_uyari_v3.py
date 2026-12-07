@@ -19,6 +19,8 @@ v3.1 (5 Aralık 2026 ~15:30 TSİ, commit saati esas; yeni satırlar surum="v3.1"
 sonuç yazılmaz ("veri_eksik"); fonlama değişkeni sinyal anından ÖNCEKİ veriden ve referans zamanıyla kaydedilir; kullanıcı 1/5/15 dk gecikmesiyle
 giriş fiyatları ve sonuçları; ara raporlarda model seçimi ile portföyün aldıkları ayrı. v3 satırları v3 kurallarıyla izlenmeye devam eder."""
 import io, json, os, time, zipfile, datetime as dt, numpy as np, pandas as pd, requests
+import faulthandler, sys
+faulthandler.dump_traceback_later(480, repeat=True, file=sys.stderr)   # teşhis (7 Ara): 10 dk sessiz takılma iki kez oldu; 8. dakikadan itibaren yığın dökümü (davranış değişmez)
 from ekotakip import bildirim
 from kripto_v3 import cekirdek as K
 
