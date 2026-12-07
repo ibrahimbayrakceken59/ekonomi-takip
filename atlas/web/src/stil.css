@@ -186,3 +186,4 @@ select.giris { appearance: auto; }
   .zc-govde { height: 140px; }
   .olcek-bilgi { bottom: auto; top: 54px; }
 }
+.uyari-metin { color: var(--uyari); }

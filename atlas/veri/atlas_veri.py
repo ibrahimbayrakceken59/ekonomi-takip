@@ -99,9 +99,50 @@ def portfoyler():
     return out
 
 
+def hiz3_calismalar():
+    """E-HIZ-3 başarılı çalışmalarının bitiş zamanları (GitHub Actions API). Deney dosyasına dokunulmaz.
+    hiz3-veri dalı her çalışmada baştan yazıldığından git geçmişi işlenme zamanını vermez; çalışma geçmişi kullanılır."""
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not tok: return None
+    import requests
+    repo = os.environ.get("GITHUB_REPOSITORY", "ibrahimbayrakceken59/ekonomi-takip"); l = []
+    try:
+        for sayfa in (1, 2, 3):
+            r = requests.get(f"https://api.github.com/repos/{repo}/actions/workflows/hiz3.yml/runs", params={"per_page": 100, "page": sayfa, "status": "success"},
+                             headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}, timeout=20)
+            if r.status_code != 200: return None
+            w = r.json().get("workflow_runs", []); l += [dt.datetime.fromisoformat(x["updated_at"].replace("Z", "+00:00")).timestamp() for x in w]
+            if len(w) < 100: break
+    except Exception:
+        return None
+    return sorted(l)
+
+
+HIZ3_PLAN_SN = 8 * 3600 + 5 * 60     # ön kayıt: pencere (4 sa) bitişi + 4 sa 5 dk sonra işlenir
+HIZ3_TELAFI_ESIK_SN = 3600           # planlanan işlenmeden 1 saatten geç = sonraki çalışmada telafi edildi
+
+
 # ---------------------------------------------------------------- deneyler / araştırma hafızası
 def sicil_oku(metin):
     return [json.loads(l) for l in (metin or "").splitlines() if l.strip()]
+
+
+def hiz3_islenme(k, cal):
+    if not cal: return None
+    plan = int(k) / 1000 + HIZ3_PLAN_SN - 15 * 60          # cron dakikası (:17) ve küçük saat farkı payı
+    return next((t for t in cal if t >= plan), None)
+
+
+def hiz3_gecikme(k, cal):
+    t = hiz3_islenme(k, cal)
+    return None if t is None else t - (int(k) / 1000 + HIZ3_PLAN_SN)
+
+
+def hiz3_pencere(k, v, cal):
+    g = hiz3_gecikme(k, cal); t = hiz3_islenme(k, cal)
+    return {"baslangic": ts_iso(int(k) / 1000), **{x: v.get(x) for x in ("durum", "neden", "verili", "aday_dk", "sure_sn", "cagri", "cagri_hata")},
+            "islenme": None if t is None else ts_iso(t), "planlanan": ts_iso(int(k) / 1000 + HIZ3_PLAN_SN), "gecikme_saat": None if g is None else round(g / 3600, 2),
+            "zamanlama": None if g is None else ("telafi (gecikmeli işlendi)" if g > HIZ3_TELAFI_ESIK_SN else "zamanında")}
 
 
 def deneyler():
@@ -115,10 +156,15 @@ def deneyler():
     hiz3 = None
     if hz:
         h = json.loads(hz); p = h.get("pencereler", {})
+        cal = hiz3_calismalar()
         tamam = bool(oz and json.loads(oz).get("tamam"))
         hiz3 = {"islenen": sum(1 for v in p.values() if v.get("durum") == "islendi"), "eksik": sum(1 for v in p.values() if v.get("durum") == "eksik"),
-                "toplam": 18, "pencereler": [{"baslangic": ts_iso(int(k) / 1000), **{x: v.get(x) for x in ("durum", "neden", "verili", "aday_dk", "sure_sn", "cagri", "cagri_hata")}}
-                                             for k, v in sorted(p.items())],
+                "toplam": 18, "pencereler": [hiz3_pencere(k, v, cal) for k, v in sorted(p.items())],
+                "telafi": sum(1 for k in p if (hiz3_gecikme(k, cal) or 0) > HIZ3_TELAFI_ESIK_SN),
+                "zaman_notu": "E-HIZ-3 canlı emir değildir: her 4 saatlik pencere kapandıktan sonra 1 dk mumlardan, tutucu dolum kurallarıyla işlenir. "
+                              "İşlenme zamanı çıkarımdır: planlanan işlenme anından (pencere bitişi + 4 sa 5 dk) sonraki ilk başarılı E-HIZ-3 çalışmasının bitişi (GitHub Actions geçmişi). "
+                              "Planlanandan 1 saatten geç işlenenler 'telafi' diye işaretlidir; "
+                              "telafi edilen pencere, zamanında canlı izlenmiş gibi gösterilmez.",
                 "sonuc": (json.loads(oz) if tamam else None),
                 "sonuc_notu": None if tamam else "Ön kayıt gereği getiri 72 saat dolmadan (9 Ara) gösterilmez; yalnız işletim durumu.",
                 "kaynak": [kaynak("hiz3-veri", "data/hiz3/durum.json", "deneysel")]}
