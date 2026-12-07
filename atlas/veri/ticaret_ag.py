@@ -36,8 +36,11 @@ def main():
     if not anahtar: sys.exit("COMTRADE_KEY yok")
     s = requests.Session(); akis, bildiren, eksik = [], [], []
     for kod, a3 in BILDIRENLER.items():
-        satir = [d for d in cek(kod, g.yil, anahtar, s) if d.get("partnerCode") not in (0, None) and (d.get("partnerISO") or "") not in TOPLULUK
-                 and len(d.get("partnerISO") or "") == 3 and d.get("primaryValue")]
+        ham = cek(kod, g.yil, anahtar, s)
+        for d in ham: d["partnerISO"] = (d.get("partnerISO") or "").strip()
+        # yalnız ülke ortaklar: 3 harfli ISO; bölge/toplu ve "başka yerde belirtilmemiş" kodları (ör. A59, X1, _X) atılır
+        satir = [d for d in ham if d.get("partnerCode") not in (0, None) and d["partnerISO"] not in TOPLULUK
+                 and len(d["partnerISO"]) == 3 and d["partnerISO"].isalpha() and d["partnerISO"].isupper() and not d["partnerISO"].startswith("X") and d.get("primaryValue")]
         time.sleep(1.2)   # ücretsiz anahtar hız sınırı
         if not satir: eksik.append(a3); continue
         toplam = sum(float(d["primaryValue"]) for d in satir)
@@ -49,7 +52,7 @@ def main():
     simdi = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump({"yil": g.yil, "akislar": akis, "bildirenler": bildiren, "eksik_bildiren": eksik, "ortak_sayisi": ORTAK_SAYISI,
                "kapsam_notu": f"{len(bildiren)} büyük ekonominin {g.yil} yılı toplam mal ihracatı, her biri için en büyük {ORTAK_SAYISI} ortak. "
-                              "Bildiren ülke beyanı (FOB, ABD doları); hizmet ticareti ve küçük ülkeler arası akışlar dahil değildir."
+                              "Bildiren ülke beyanı (FOB, ABD doları); hizmet ticareti, küçük ülkeler arası akışlar ve Comtrade'in 'başka yerde belirtilmemiş' ortak kodları dahil değildir."
                               + (f" Verisi olmayan: {', '.join(eksik)}." if eksik else ""),
                "kaynak": {"dal": "atlas-veri", "yol": "veri/ticaret_ag.json", "commit": None, "dal_zamani": simdi, "dosya_zamani": simdi, "tur": "gercek",
                           "aciklama": "UN Comtrade (comtradeapi.un.org), HS TOTAL, ihracat, bildiren beyanı", "gozlem": f"{g.yil} (yıllık dönem)", "gozlem_turu": "dönem"}},
