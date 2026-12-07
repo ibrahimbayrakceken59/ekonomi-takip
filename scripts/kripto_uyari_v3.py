@@ -31,6 +31,8 @@ KL = "data/kripto_uyari"; os.makedirs(KL, exist_ok=True)
 DEF, DUR, MTM = f"{KL}/v3_defter.csv", f"{KL}/v3_durum.json", f"{KL}/v3_mtm.csv"
 M = json.load(open("config/rejim_model_v2.json"))
 S = requests.Session(); SIMDI = time.time()
+ARSIV = {"kapali": False}   # 7 Ara: data.binance.vision yanıt vermeyince her istek 30 sn bekliyor, 20 coin × 6 gün → 10 dk zaman aşımı.
+                            # İlk zaman aşımında bu çalışma boyunca arşiv atlanır; fonlama değişkeni tanımlı "yok" yoluna düşer (z=0, kaynak "yok").
 
 
 def get(url, **p):
@@ -112,13 +114,16 @@ def fon_karar(sembol, t_ust):
     v = []
     for gun in range(0, 6):
         d = (dt.datetime.fromtimestamp(t_ust, dt.timezone.utc) - dt.timedelta(days=gun)).strftime("%Y-%m-%d")
+        if ARSIV["kapali"]: break
         try:
-            r = S.get(f"https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/{sembol}USDT/1h/{sembol}USDT-1h-{d}.zip", timeout=30)
+            r = S.get(f"https://data.binance.vision/data/futures/um/daily/premiumIndexKlines/{sembol}USDT/1h/{sembol}USDT-1h-{d}.zip", timeout=(5, 15))
             if r.status_code != 200: continue
             z = zipfile.ZipFile(io.BytesIO(r.content)); x = pd.read_csv(z.open(z.namelist()[0]), header=None)
             if not str(x.iloc[0, 0]).isdigit(): x = x.iloc[1:]
             x = x.astype(float); x = x[x.iloc[:, 0] / 1000 + 3600 <= t_ust]  # yalnız sinyal anından önce kapanmış saatler
             v = list(zip((x.iloc[:, 0] // 1000).astype(int), x.iloc[:, 4])) + v
+        except (requests.Timeout, requests.ConnectionError):
+            ARSIV["kapali"] = True; print(f"arşiv (data.binance.vision) yanıt vermiyor; bu çalışmada atlanıyor ({sembol} {d})"); break
         except Exception:
             continue
         if len(v) >= 72: break
@@ -134,12 +139,15 @@ def fon_gercek(sembol, t0, t1):
     aylar = pd.period_range(pd.to_datetime(t0, unit="s"), pd.to_datetime(t1, unit="s"), freq="M")
     top = 0.0
     for ay in aylar:
+        if ARSIV["kapali"]: return None, "bekliyor"
         try:
-            r = S.get(f"https://data.binance.vision/data/futures/um/monthly/fundingRate/{sembol}USDT/{sembol}USDT-fundingRate-{ay}.zip", timeout=30)
+            r = S.get(f"https://data.binance.vision/data/futures/um/monthly/fundingRate/{sembol}USDT/{sembol}USDT-fundingRate-{ay}.zip", timeout=(5, 15))
             if r.status_code != 200: return None, "bekliyor"
             z = zipfile.ZipFile(io.BytesIO(r.content)); x = pd.read_csv(z.open(z.namelist()[0]))
             ct = x.iloc[:, 0].astype("int64") / 1000
             top += float(x[(ct > t0) & (ct <= t1)].iloc[:, -1].astype(float).sum())
+        except (requests.Timeout, requests.ConnectionError):
+            ARSIV["kapali"] = True; return None, "bekliyor"
         except Exception:
             return None, "bekliyor"
     return top, "aylik_arsiv"
