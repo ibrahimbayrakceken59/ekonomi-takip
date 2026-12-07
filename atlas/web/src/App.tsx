@@ -215,7 +215,7 @@ export default function App() {
 function Saat() {
   const [t, setT] = useState(new Date());
   useEffect(() => { const i = setInterval(() => setT(new Date()), 1000); return () => clearInterval(i); }, []);
-  return <span className="mono">{t.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" })} TSİ</span>;
+  return <span className="mono masaustu">{t.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" })} TSİ</span>;
 }
 
 function Arama({ geo, deneyler, onSecim, onModul }: { geo: any; deneyler: any; onSecim: (s: Secim) => void; onModul: (m: string, ek?: any) => void }) {
