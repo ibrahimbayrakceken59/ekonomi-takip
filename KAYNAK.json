@@ -1,0 +1,24 @@
+{
+ "uretim": "2026-12-07T22:09:13Z",
+ "zmax": 5,
+ "katman": {
+  "gunduz": {
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Whole_world_-_land_and_oceans_12000.jpg",
+   "sha256": "e38957ed3999348670d7855569a1e6775a1b2ca789d74f15b04912889d116219",
+   "boyut": [
+    16384,
+    8192
+   ],
+   "aciklama": "Wikimedia Commons'taki NASA kamu malı görüntüsünün kopyası; NASA sunucusuna Actions'tan erişilemedi. Asıl: NASA Earth Observatory — Blue Marble: Next Generation, Aralık 2004 (topografya+batimetri). Kamu malı."
+  },
+  "gece": {
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/BlackMarble20161km.jpg",
+   "sha256": "f2de51d3dd955ffd501be08830287a652f74a36879181b6bea9e985e0fe692bd",
+   "boyut": [
+    16384,
+    8192
+   ],
+   "aciklama": "Wikimedia Commons'taki NASA kamu malı görüntüsünün kopyası; NASA sunucusuna Actions'tan erişilemedi. Asıl: NASA Earth Observatory — Black Marble 2016 (Suomi NPP VIIRS gece ışıkları). Kamu malı. Gözlem yılı 2016."
+  }
+ }
+}
