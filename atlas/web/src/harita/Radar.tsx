@@ -5,7 +5,7 @@ import type { Secim } from "./Harita";
 
 const sayi = (v: number, b = 1) => v.toLocaleString("tr-TR", { maximumFractionDigits: b, minimumFractionDigits: b });
 
-export function Radar({ kuresel, ticaret, onSecim, ulkeOz }: { kuresel: any; ticaret: any; onSecim: (s: Secim) => void; ulkeOz?: Record<string, any> }) {
+export function Radar({ kuresel, ticaret, ticaretAg, onSecim, ulkeOz }: { kuresel: any; ticaret: any; ticaretAg?: any; onSecim: (s: Secim) => void; ulkeOz?: Record<string, any> }) {
   const weo = kuresel?.weo, dunya = weo?.ulke?.WEOWORLD, buYil = weo?.bu_yil || new Date().getFullYear();
   const yillar = dunya ? Object.keys(dunya.NGDP_RPCH || {}).sort() : [];
   const pw = kuresel?.pw_bolge?.seri?.["Dünya"] || kuresel?.pw_bolge?.seri?.["World"];
@@ -55,6 +55,13 @@ export function Radar({ kuresel, ticaret, onSecim, ulkeOz }: { kuresel: any; tic
       <div className="liste-sik">{bogaz.enCok.map((b) => <div key={b.a}><span>{b.a}</span><b className="mono">{b.v}</b><span className="kucuk">{b.tarih}</span></div>)}</div>
       <KaynakSatiri k={kuresel?.bogaz?.kaynak} />
     </div>}
+    {ticaretAg?.akislar?.length ? <div className="kart radar-kart">
+      <h3>Küresel ticaret · en büyük akışlar {ticaretAg.yil} <span className="sag"><Rozet tur="gercek">UN Comtrade</Rozet></span></h3>
+      <div className="liste-sik">{[...ticaretAg.akislar].sort((a: any, b: any) => b.v - a.v).slice(0, 8).map((f: any) => <div key={f.r + f.p}>
+        <span className="tik-metin" onClick={() => tr(f.r)}>{ulkeOz?.[f.r]?.ad || f.r} → {ulkeOz?.[f.p]?.ad || f.p}</span><b className="mono">{sayi(f.v / 1e9, 0)} mr $</b><span /></div>)}</div>
+      <div className="kucuk" style={{ marginTop: 6 }}>{ticaretAg.kapsam_notu}</div>
+      <KaynakSatiri k={ticaretAg.kaynak} />
+    </div> : null}
     {ticaret?.ortaklar?.length ? <div className="kart radar-kart">
       <h3>Türkiye ticaret bağlantıları {ticaret.yil} <span className="sag"><Rozet tur="gercek">UN Comtrade</Rozet></span></h3>
       <div className="kucuk" style={{ marginBottom: 6 }}>{ticaret.kapsam_notu}</div>

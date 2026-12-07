@@ -21,7 +21,7 @@ const MODULLER: { id: string; ad: string; ikon: string; kisa: string }[] = [
 ];
 const MOBIL_ALT = ["radar", "finans", "lab", "sistem", "sim"];
 
-const KATMAN0: KatmanDurum = { makro: true, makroGosterge: "NGDP_RPCH", makroYil: String(new Date().getFullYear()), finans: false, ticaret: true, lojistik: true,
+const KATMAN0: KatmanDurum = { makro: true, makroGosterge: "NGDP_RPCH", makroYil: String(new Date().getFullYear()), finans: false, ticaret: true, ticaretAg: true, lojistik: true,
   enerji: false, mevzuat: false, jeopolitik: false, risk: false, arastirma: true, sehirler: true, bolgeler: true };
 
 function hashOku(): { modul: string; secim: Secim | null } {
@@ -48,6 +48,7 @@ export default function App() {
   const [yardim, setYardim] = useState(false);
   const [olcek, setOlcek] = useState(1.6);
   const [haritaHazir, setHaritaHazir] = useState(false);   // radar paneli harita hazır olduktan sonra çizilir (ilk açılışı yavaşlatmasın)
+  const ticaretAg = useVeri<any>(haritaHazir ? "ticaret_ag" : null);   // küresel ağ: harita açıldıktan sonra yüklenir
   const [kaliteBilgi, setKaliteBilgi] = useState<KaliteBilgi | null>(null);
   const [ileriYigin, setIleriYigin] = useState<Secim[]>([]);
   const geriYigin = useRef<Secim[]>([]);
@@ -169,7 +170,7 @@ export default function App() {
       <main className="icerik">
         <div className={`harita-kap ${modul === "radar" ? "" : "gizli"} ${(cekmece !== "kapali" && secim.tur !== "dunya") || (secim.tur === "dunya" && radarAcik) ? "cekmece-acik" : ""}`}>
           <Harita ref={harita} katman={katman} onKalite={setKaliteBilgi} kureBaslangic={kure} sagPanel={modul === "radar" && ((cekmece !== "kapali" && secim.tur !== "dunya") || (secim.tur === "dunya" && radarAcik))} secim={secim} onSecim={(s) => secimYap(s)} onOlcek={(z) => { setOlcek(z); setHaritaHazir(true); }} cekmeceAcik={cekmece !== "kapali"}
-            kuresel={kuresel.veri} ticaret={ticaret.veri} deneyler={deneyler.veri} turkiye={turkiye.veri} />
+            kuresel={kuresel.veri} ticaret={ticaret.veri} deneyler={deneyler.veri} turkiye={turkiye.veri} ticaretAg={ticaretAg.veri} />
           <div className="kirinti">
             <button className="ikon-btn geri" onClick={geri} disabled={!geriYigin.current.length} title="Geri (Alt+←)"><Ikon ad="geri" /></button>
             <button className="ikon-btn geri" onClick={ileri} disabled={!ileriYigin.length} title="İleri (Alt+→)"><Ikon ad="ileri" /></button>
@@ -181,24 +182,25 @@ export default function App() {
             <button className="ikon-btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())} title="Tam ekran (F)"><Ikon ad="tam" /></button>
             <YerImi secim={secim} onSecim={(s) => secimYap(s)} katman={katman} setKatman={setKatman} />
           </div>
-          {katmanAcik && <KatmanPanel kalite={kaliteBilgi} k={katman} setK={setKatman} kuresel={kuresel.veri} ticaret={ticaret.veri} turkiye={turkiye.veri} deneyler={deneyler.veri} />}
+          {katmanAcik && <KatmanPanel kalite={kaliteBilgi} ticaretAg={ticaretAg.veri} k={katman} setK={setKatman} kuresel={kuresel.veri} ticaret={ticaret.veri} turkiye={turkiye.veri} deneyler={deneyler.veri} />}
           {katman.makro && <div className="lejant">
             <b>{katman.makroGosterge === "NGDP_RPCH" ? "Reel büyüme" : "Enflasyon"} {katman.makroYil}</b> <Rozet tur="tahmini">IMF WEO</Rozet>
             <div className="bar" style={{ background: katman.makroGosterge === "NGDP_RPCH" ? "linear-gradient(90deg,#7a2531,#3a3f4a,#1d5a6b,#1f8f86,#2de2c5)" : "linear-gradient(90deg,#2de2c5,#1f8f86,#1d5a6b,#3a3f4a,#7a2531)" }} />
             <div style={{ display: "flex", justifyContent: "space-between" }} className="kucuk">{katman.makroGosterge === "NGDP_RPCH" ? <><span>−5%</span><span>0</span><span>+8%</span></> : <><span>0%</span><span>~8%</span><span>≥40%</span></>}</div>
             <div className="kucuk"><span style={{ display: "inline-block", width: 10, height: 10, background: "#0f2230", border: "1px solid #2b5468", verticalAlign: "middle" }} /> veri yok (sıfır değil)</div>
           </div>}
-          {katman.ticaret && ticaret.veri?.ortaklar?.length > 0 && <div className="lejant yay-lejant">
-            <b>Ticaret bağlantıları {ticaret.veri.yil}</b> <Rozet tur="gercek">UN Comtrade</Rozet>
-            <div className="kucuk"><span className="cizgi-ornek" style={{ background: "#39a7ff" }} /> ortak → Türkiye ithalat · kalınlık = değer</div>
-            <div className="kucuk soluk">{ticaret.veri.kapsam_notu} Yay yüksekliği ve hareketli noktalar yalnız yönü gösterir; veri değildir.</div>
+          {((katman.ticaret && ticaret.veri?.ortaklar?.length > 0) || (katman.ticaretAg && ticaretAg.veri?.akislar?.length > 0)) && <div className="lejant yay-lejant">
+            <b>Ticaret bağlantıları</b> <Rozet tur="gercek">UN Comtrade</Rozet>
+            {katman.ticaretAg && ticaretAg.veri && <div className="kucuk"><span className="cizgi-ornek" style={{ background: "#2de2c5" }} /> küresel ihracat {ticaretAg.veri.yil} · kalınlık ve parlaklık = değer</div>}
+            {katman.ticaret && ticaret.veri && <div className="kucuk"><span className="cizgi-ornek" style={{ background: "#39a7ff" }} /> ortak → Türkiye ithalat {ticaret.veri.yil} (örneklem)</div>}
+            <div className="kucuk soluk">Yay yüksekliği ve hareketli noktalar yalnız akış yönünü gösterir; veri değildir. Kapsam: katman panelinde.</div>
           </div>}
           <div className="olcek-bilgi">{olcekAd}</div>
           {secim.tur === "dunya" && modul === "radar" && (radarAcik
             ? <aside className="cekmece radar" aria-label="Küresel ekonomik radar">
                 <div className="cekmece-bas"><div><h2>Küresel ekonomik radar</h2><div className="alt-baslik">Dünya ölçeği · gerçek gözlem ve IMF tahmini ayrı etiketli</div></div>
                   <button className="ikon-btn kapat" onClick={() => setRadarAcik(false)} title="Radarı gizle"><Ikon ad="kapat" /></button></div>
-                <div className="cekmece-govde">{haritaHazir && <Radar kuresel={kuresel.veri} ticaret={ticaret.veri} onSecim={(s) => secimYap(s)} ulkeOz={geo?.ulkeOz} />}</div>
+                <div className="cekmece-govde">{haritaHazir && <Radar kuresel={kuresel.veri} ticaret={ticaret.veri} ticaretAg={ticaretAg.veri} onSecim={(s) => secimYap(s)} ulkeOz={geo?.ulkeOz} />}</div>
               </aside>
             : <button className="ikon-btn radar-ac" onClick={() => setRadarAcik(true)} title="Küresel radarı göster"><Ikon ad="radar" /></button>)}
           {cekmece !== "kapali" && secim.tur !== "dunya" && geo && (
@@ -280,7 +282,7 @@ function Arama({ geo, deneyler, onSecim, onModul }: { geo: any; deneyler: any; o
   );
 }
 
-function KatmanPanel({ kalite, k, setK, kuresel, ticaret, turkiye, deneyler }: { kalite: KaliteBilgi | null; k: KatmanDurum; setK: (k: KatmanDurum) => void; kuresel: any; ticaret: any; turkiye: any; deneyler: any }) {
+function KatmanPanel({ kalite, ticaretAg, k, setK, kuresel, ticaret, turkiye, deneyler }: { kalite: KaliteBilgi | null; ticaretAg: any; k: KatmanDurum; setK: (k: KatmanDurum) => void; kuresel: any; ticaret: any; turkiye: any; deneyler: any }) {
   const yillar = ["2025", "2026", "2027", "2028"];
   const satir = (anahtar: keyof KatmanDurum, ad: string, not: React.ReactNode, bagli: boolean) => (
     <label className="katman" key={anahtar}>
@@ -300,6 +302,7 @@ function KatmanPanel({ kalite, k, setK, kuresel, ticaret, turkiye, deneyler }: {
         <select className="giris" value={k.makroYil} onChange={(e) => setK({ ...k, makroYil: e.target.value })}>{yillar.map((y) => <option key={y}>{y}</option>)}</select></div>}</>, !!kuresel?.weo)}
     {satir("finans", "Finans", "Bağlı finansal seri kaynakları: Türkiye erken uyarı raporu, FRED (ABD).", !!turkiye)}
     {satir("ticaret", "Ticaret", "Türkiye ↔ ortak ülke akışları (UN Comtrade, ithalat taraması örneklemi). Mavi: ithalat, yeşil: ihracat. Yüksek/ultra kalitede 3B yay.", !!ticaret?.ortaklar?.length)}
+    {satir("ticaretAg", "Küresel ticaret ağı", <>UN Comtrade: büyük ekonomilerin en büyük ihracat ortakları{ticaretAg ? ` (${ticaretAg.yil}, ${ticaretAg.bildirenler?.length} bildiren)` : ""}. Kaliteye göre en büyük 60/120/270 akış (düşük kalitede gösterilmez); yüksek/ultra kalitede 3B yay. Bir ülke seçince yalnız onun bağlantıları parlar.</>, !!ticaretAg?.akislar?.length)}
     {satir("lojistik", "Lojistik", "IMF PortWatch boğaz/kanal geçişleri ve izlenen limanlar (yaklaşık konum).", !!kuresel?.bogaz)}
     {satir("enerji", "Enerji", "Bağlı enerji veri kaynağı yok.", false)}
     {satir("mevzuat", "Mevzuat", "Resmî Gazete taraması depoda var, haritaya henüz bağlanmadı.", false)}

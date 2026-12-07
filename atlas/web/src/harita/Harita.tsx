@@ -13,7 +13,7 @@ export type Secim =
   | { tur: "sehir"; a3: string; ad: string; il: string; lon: number; lat: number; ulkeAd: string; kita: string; nufus: number; wikidata: string; baskent: number }
   | { tur: "nokta"; alt: "liman" | "bogaz"; ad: string; lon: number; lat: number; a3?: string };
 
-export interface KatmanDurum { makro: boolean; makroGosterge: "NGDP_RPCH" | "PCPIPCH"; makroYil: string; finans: boolean; ticaret: boolean; lojistik: boolean;
+export interface KatmanDurum { makro: boolean; makroGosterge: "NGDP_RPCH" | "PCPIPCH"; makroYil: string; finans: boolean; ticaret: boolean; ticaretAg?: boolean; lojistik: boolean;
   enerji: boolean; mevzuat: boolean; jeopolitik: boolean; risk: boolean; arastirma: boolean; sehirler: boolean; bolgeler: boolean;
   kalite?: KaliteSecim; ayrinti?: "otomatik" | "yuksek" | "hafif" /* eski kayıtlar için */ }
 export type Kalite = "dusuk" | "orta" | "yuksek" | "ultra";
@@ -34,7 +34,7 @@ export function otomatikBaslangic(): Kalite {
     return kaba || kucuk || cekirdek <= 4 ? "orta" : "yuksek"; } catch { return "orta"; }
 }
 
-interface Yay3 { ad: string; a3: string; akis: "ithalat" | "ihracat"; deger: number; yil: string | number; a: [number, number]; b: [number, number] }
+interface Yay3 { ad: string; a3: string; akis: "ithalat" | "ihracat" | "ag"; deger: number; yil: string | number; a: [number, number]; b: [number, number]; baslik?: string; kaynak?: string; r?: string }
 export interface Kamera { merkez: [number, number]; zoom: number; yon: number; egim: number; kure: boolean }
 export interface HaritaApi { odakla: (s: Secim, anim?: boolean) => void; kure: (acik: boolean) => void; kamera: () => Kamera | null; kameraUygula: (k: Kamera) => void }
 
@@ -81,7 +81,7 @@ export interface KaliteBilgi { efektif: Kalite; fps: number | null; neden: strin
 export interface HaritaProps {
   onKalite?: (b: KaliteBilgi) => void; kureBaslangic?: boolean; sagPanel?: boolean;
   katman: KatmanDurum; secim: Secim; onSecim: (s: Secim) => void; onOlcek: (z: number) => void; cekmeceAcik: boolean;
-  kuresel: any; ticaret: any; deneyler: any; turkiye: any;
+  kuresel: any; ticaret: any; deneyler: any; turkiye: any; ticaretAg?: any;
 }
 
 /** Ülke durumu (seçili/hover/makro) hem 50m hem 10m kaynağında aynı tutulur. */
@@ -191,7 +191,7 @@ export const Harita = forwardRef<HaritaApi, HaritaProps>(function Harita(p, ref)
       m.addLayer({ id: "ulke-parilti", type: "line", source: "ulke10", filter: ["==", ["get", "a3"], "__yok__"], paint: { "line-color": T.vurgu, "line-width": 8, "line-blur": 6, "line-opacity": 0.45 } });
       m.addLayer({ id: "bolge-dolgu", type: "fill", source: "bolge", paint: { "fill-color": ["case", ["boolean", ["feature-state", "secili"], false], "#1a5560", ["boolean", ["feature-state", "hover"], false], "#14394a", "#0f2b38"], "fill-opacity": 0.55 } });
       m.addLayer({ id: "bolge-cizgi", type: "line", source: "bolge", paint: { "line-color": "#3f7a8f", "line-width": 0.7, "line-dasharray": [2, 1] } });
-      m.addLayer({ id: "rota", type: "line", source: "rota", layout: { "line-cap": "round" }, paint: { "line-color": ["case", ["==", ["get", "akis"], "ithalat"], "#39a7ff", "#3ddc84"], "line-width": ["get", "w"], "line-opacity": 0.75 } });
+      m.addLayer({ id: "rota", type: "line", source: "rota", layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "akis"], "ithalat", "#39a7ff", "ag", "#2de2c5", "#3ddc84"], "line-width": ["get", "w"], "line-opacity": ["match", ["get", "akis"], "ag", 0.45, 0.75] } });
       m.addLayer({ id: "fiz-deniz", type: "symbol", source: "fiz-etiket", filter: ["all", ["match", ["get", "tur"], ["ocean", "sea", "gulf", "bay", "strait", "channel", "sound", "lagoon", "fjord", "inlet", "reef"], true, false], ["<=", ["get", "ml"], ["+", ["zoom"], 1.2]]],
         layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Regular"], "text-size": ["match", ["get", "tur"], "ocean", 14, 11], "text-letter-spacing": ["match", ["get", "tur"], "ocean", 0.4, 0.15], "text-max-width": 8, "text-transform": ["match", ["get", "tur"], "ocean", "uppercase", "none"] },
         paint: { "text-color": "#3f86a3", "text-halo-color": T.deniz[3], "text-halo-width": 1 } });
@@ -357,6 +357,16 @@ export const Harita = forwardRef<HaritaApi, HaritaProps>(function Harita(p, ref)
         yaylar.push({ ad: u.ad, a3, akis: o.akis, deger: o.deger_usd, yil: p.ticaret.yil, a: o.akis === "ithalat" ? [u.lx, u.ly] : [tr.lx, tr.ly], b: o.akis === "ithalat" ? [tr.lx, tr.ly] : [u.lx, u.ly] });
       }
     }
+    // küresel ticaret ağı: UN Comtrade, büyük ekonomilerin en büyük ihracat ortakları (değere göre ilk N; kaliteye göre)
+    if (K.ticaretAg && p.ticaretAg?.akislar) {
+      const n = [0, 60, 120, 270][KALITE_SIRA.indexOf(efektifKalite())];   // düşük kalitede küresel ağ çizilmez (performans)
+      for (const f of [...p.ticaretAg.akislar].sort((x: any, y: any) => y.v - x.v).slice(0, n)) {
+        const r = G.ulkeOz![f.r], q = G.ulkeOz![f.p]; if (!r || !q || f.r === f.p) continue;
+        const ag = { ad: q.ad, a3: f.p, r: f.r, akis: "ag" as const, deger: f.v, yil: p.ticaretAg.yil, a: [r.lx, r.ly] as [number, number], b: [q.lx, q.ly] as [number, number],
+          baslik: `${r.ad} → ${q.ad}`, kaynak: "UN Comtrade · bildiren ülke beyanı (FOB)" };
+        yaylar.push(ag); rota.push({ type: "Feature", properties: { akis: "ag", w: 0.5 + 3 * Math.sqrt(f.v / 5.3e11), ad: q.ad, deger: f.v }, geometry: { type: "LineString", coordinates: egri(ag.a, ag.b) } });
+      }
+    }
     // yüksek/ultra: 3B yaylar (deck.gl, ihtiyaç anında yüklenir); düşük/orta: düz çizgi
     const ki = KALITE_SIRA.indexOf(efektifKalite()), uc = ki >= 2 && yaylar.length > 0;
     (m.getSource("rota") as GeoJSONSource).setData({ type: "FeatureCollection", features: uc ? [] : rota });
@@ -364,7 +374,7 @@ export const Harita = forwardRef<HaritaApi, HaritaProps>(function Harita(p, ref)
     if (uc) import("./Yaylar").then(({ YayKatmani, yayYolu }) => {
       if (!mRef.current) return;
       if (!yay.current) yay.current = new YayKatmani(m, (y) => { const u = geo.current.ulkeOz![y.a3]; pRef.current.onSecim({ tur: "ulke", a3: y.a3, ad: u?.ad || y.ad, kita: u?.kita || "" }); });
-      yay.current.ayarla(yaylar.map((y) => ({ ...y, yol: yayYolu(y.a, y.b) })), ki >= 3 ? 4 : 2, secA3);
+      yay.current.ayarla(yaylar.map((y) => ({ ...y, yol: y.akis === "ag" ? yayYolu(y.a, y.b, 64, 0.1, 1.1e6) : yayYolu(y.a, y.b) })), ki >= 3 ? 4 : 2, secA3);
     }).catch(() => (m.getSource("rota") as GeoJSONSource).setData({ type: "FeatureCollection", features: rota }));
     else if (yay.current) yay.current.ayarla([], 0, null);
     // lojistik: PortWatch limanları ve boğazları
@@ -394,7 +404,7 @@ export const Harita = forwardRef<HaritaApi, HaritaProps>(function Harita(p, ref)
     }
     (m.getSource("finans") as GeoJSONSource).setData({ type: "FeatureCollection", features: fn });
     ayrintiUygula();
-  }, [p.katman, hazir, p.kuresel, p.ticaret, p.deneyler, p.turkiye, kaliteSurum, p.secim]);
+  }, [p.katman, hazir, p.kuresel, p.ticaret, p.deneyler, p.turkiye, kaliteSurum, p.secim, p.ticaretAg]);
 
   // ---------- dış API ----------
   useImperativeHandle(ref, () => ({

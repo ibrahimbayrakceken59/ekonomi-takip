@@ -151,3 +151,4 @@ body { background: radial-gradient(1200px 600px at 70% -10%, #0b2230 0%, var(--y
 /* sağ panel açıkken harita alanı panelin soluna daralır: küre görünen alanın ortasında kalır */
 @media (min-width: 1101px) { .harita-kap.cekmece-acik .harita { right: var(--cekmece-w); } .harita-kap.cekmece-acik .maplibregl-ctrl-bottom-right { right: 0; } }
 .radar-tablo td:first-child { white-space: nowrap; } .radar-tablo th .kucuk { font-size: 10px; letter-spacing: .04em; }
+.tik-metin { cursor: pointer; } .tik-metin:hover { color: var(--m-1); text-decoration: underline; }
