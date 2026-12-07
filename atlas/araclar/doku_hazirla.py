@@ -89,7 +89,8 @@ def main(cikis):
         if ad == "gece":
             im = Image.fromarray(gece_hazirla(np.asarray(im)), "RGBA")
         karola(im, os.path.join(cikis, ad), 72 if ad == "gunduz" else 80)
-        meta["katman"][ad] = {"url": url, "sha256": hashlib.sha256(b).hexdigest(), "boyut": list(im.size), "aciklama": ACIKLAMA[ad]}
+        meta["katman"][ad] = {"url": url, "sha256": hashlib.sha256(b).hexdigest(), "boyut": list(im.size), "aciklama": ACIKLAMA[ad] if "nasa.gov" in url else
+            "NASA kamu malı görüntüsünden türetilmiş kopya (three-globe örnek görseli, 4096 px); NASA sunucusuna Actions'tan erişilemedi. Asıl: " + ACIKLAMA[ad]}
     json.dump(meta, open(os.path.join(cikis, "KAYNAK.json"), "w"), ensure_ascii=False, indent=1)
 
 
