@@ -53,7 +53,8 @@ def gece_hazirla(rgb: np.ndarray) -> np.ndarray:
     """Işık = parlaklık; arka plan şeffaf. Renk: sodyum lamba tonuna yakın sıcak sarı."""
     f = rgb.astype(np.float32) / 255
     L = 0.2126 * f[..., 0] + 0.7152 * f[..., 1] + 0.0722 * f[..., 2]
-    a = np.clip((L - 0.10) / 0.55, 0, 1) ** 0.85
+    # eşik 0,22: Black Marble 2016 renkli haritadaki zayıf kara/ay ışığı zemini atılır, yalnız yapay ışıklar kalır
+    a = np.clip((L - 0.22) / 0.5, 0, 1) ** 0.9
     sicak = np.array([1.0, 0.80, 0.50], np.float32)
     renk = np.clip(sicak * (0.55 + 0.6 * L[..., None]), 0, 1)
     out = np.empty(rgb.shape[:2] + (4,), np.uint8)
