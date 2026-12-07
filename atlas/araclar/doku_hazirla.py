@@ -84,13 +84,14 @@ def main(cikis):
     meta = {"uretim": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "zmax": ZMAX, "katman": {}}
     for ad in ("gunduz", "gece"):
         url, b = indir(KAYNAKLAR[ad])
-        im = Image.open(io.BytesIO(b)).convert("RGB")
+        im = Image.open(io.BytesIO(b)); im.draft("RGB", (16384, 8192)); im = im.convert("RGB")
+        if im.width > 16384: im = im.resize((16384, 8192), Image.LANCZOS)   # z5 için 8192 px yeterli; bellek ve süre sınırı
         print(ad, url, im.size, flush=True)
         if ad == "gece":
             im = Image.fromarray(gece_hazirla(np.asarray(im)), "RGBA")
         karola(im, os.path.join(cikis, ad), 72 if ad == "gunduz" else 80)
         meta["katman"][ad] = {"url": url, "sha256": hashlib.sha256(b).hexdigest(), "boyut": list(im.size), "aciklama": ACIKLAMA[ad] if "nasa.gov" in url else
-            ("Wikimedia Commons'taki NASA kamu malı görüntüsünün ölçeklenmiş kopyası; NASA sunucusuna Actions'tan erişilemedi. Asıl: " if "wikimedia" in url else
+            ("Wikimedia Commons'taki NASA kamu malı görüntüsünün kopyası; NASA sunucusuna Actions'tan erişilemedi. Asıl: " if "wikimedia" in url else
              "NASA kamu malı görüntüsünden türetilmiş kopya (three-globe örnek görseli, 4096 px); NASA sunucusuna Actions'tan erişilemedi. Asıl: ") + ACIKLAMA[ad]}
     json.dump(meta, open(os.path.join(cikis, "KAYNAK.json"), "w"), ensure_ascii=False, indent=1)
 
