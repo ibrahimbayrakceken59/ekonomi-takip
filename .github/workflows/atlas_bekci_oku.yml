@@ -1,0 +1,23 @@
+name: ATLAS bekci durumu
+# Salt okunur: Cloudflare D1'deki bekçi durum tablosunu ve son denetim kayıtlarını yazdırır (bekçinin çalıştığını doğrulamak için).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: atlas/worker
+        run: |
+          npm ci --legacy-peer-deps >/dev/null
+          ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))")
+          sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
+          npx wrangler d1 execute atlas-denetim --remote --command "SELECT * FROM bekci" --json
