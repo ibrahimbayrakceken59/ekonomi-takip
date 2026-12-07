@@ -1,0 +1,54 @@
+name: ATLAS yayin
+# Cloudflare Workers'a dağıtım. Gizli değerler yoksa dağıtım yapılmaz (iş başarıyla biter ve nedenini yazar).
+# Gerekli GitHub gizli değerleri: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ATLAS_GH_TOKEN, ATLAS_IZINLI_EPOSTA
+# Access etkinleştirildikten sonra: ATLAS_ACCESS_TEAM_DOMAIN, ATLAS_ACCESS_AUD (yoksa sunucu her isteğe 503 döner = kapalı)
+on:
+  push:
+    branches: [main]
+    paths: ["atlas/**", ".github/workflows/atlas_yayin.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-yayin
+  cancel-in-progress: false
+jobs:
+  test_ve_yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Simülasyon verisini getir (eşitlik testi için)
+        run: |
+          git fetch -q origin +refs/heads/atlas-veri:refs/remotes/origin/atlas-veri
+          mkdir -p atlas/web/public && git archive origin/atlas-veri sim | tar -x -C atlas/web/public
+      - name: Testler (sunucu güvenliği + simülasyon motoru eşitliği)
+        run: |
+          cd atlas/worker && npm ci --legacy-peer-deps && npx tsc --noEmit -p . && npx vitest run
+          cd ../web && npm ci && npx tsc -b && npx vitest run && npx vite build
+      - name: Cloudflare bağlı mı?
+        id: cf
+        run: |
+          if [ -z "$CF_TOKEN" ]; then echo "Cloudflare gizli değerleri yok: dağıtım atlandı (atlas/README.md 'Yayına alma')."; echo "var=0" >> $GITHUB_OUTPUT; else echo "var=1" >> $GITHUB_OUTPUT; fi
+      - name: D1 ve dağıtım
+        if: steps.cf.outputs.var == '1'
+        working-directory: atlas/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ATLAS_GH_TOKEN: ${{ secrets.ATLAS_GH_TOKEN }}
+          IZINLI: ${{ secrets.ATLAS_IZINLI_EPOSTA }}
+          TEAM: ${{ secrets.ATLAS_ACCESS_TEAM_DOMAIN }}
+          AUD: ${{ secrets.ATLAS_ACCESS_AUD }}
+        run: |
+          ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'),''))")
+          if [ -z "$ID" ]; then npx wrangler d1 create atlas-denetim >/dev/null; ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))"); fi
+          sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
+          npx wrangler d1 execute atlas-denetim --remote --file=schema.sql
+          npx wrangler deploy --var "IZINLI_EPOSTA:${IZINLI}" --var "ACCESS_TEAM_DOMAIN:${TEAM}" --var "ACCESS_AUD:${AUD}"
+          printf '%s' "$ATLAS_GH_TOKEN" | npx wrangler secret put GH_TOKEN
+          if ! npx wrangler secret list | grep -q CSRF_ANAHTAR; then openssl rand -hex 32 | tr -d '\n' | npx wrangler secret put CSRF_ANAHTAR; fi

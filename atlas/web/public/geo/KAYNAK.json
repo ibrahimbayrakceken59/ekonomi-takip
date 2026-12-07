@@ -1,0 +1,16 @@
+{
+ "kaynak": "Natural Earth (naturalearthdata.com), github.com/nvkelso/natural-earth-vector master",
+ "lisans": "Kamu malı (public domain)",
+ "not": "Ülke nüfus/GSYH alanları Natural Earth'ün 2019 tahminidir; ekonomik veri değil, coğrafi referanstır.",
+ "sha256_16": {
+  "ne_50m_admin_0_countries": "3e458fc036ad0a66",
+  "ne_10m_admin_1_states_provinces": "22d0e3ad85eb3e27",
+  "ne_10m_populated_places": "9b8e3de09048ef00",
+  "ne_10m_ports": "c5a5028f5187a5e1"
+ },
+ "ulke": 242,
+ "bolge_ulke": 251,
+ "bolge": 4596,
+ "sehir": 7342,
+ "liman": 1081
+}

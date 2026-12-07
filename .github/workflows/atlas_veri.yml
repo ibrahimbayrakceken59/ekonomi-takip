@@ -1,0 +1,41 @@
+name: ATLAS veri
+# Salt okunur dışa aktarım: depo ve veri dallarını okur, atlas-veri dalına JSON yazar. Hiçbir deneye/dala dokunmaz.
+on:
+  workflow_run:
+    workflows: ["Sanal islem (E-SANAL-1)", "E-HIZ-3 sanal deney", "Kuresel gozlem"]
+    types: [completed]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: atlas-veri
+  cancel-in-progress: false
+jobs:
+  disa_aktar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Veri dallarını getir
+        run: |
+          for b in sanal-islem-veri hiz3-veri kripto-uyari-veri kuresel-veri veri ithalat-veri firsat-veri atlas-veri; do
+            git fetch -q origin +refs/heads/$b:refs/remotes/origin/$b || echo "dal yok: $b"
+          done
+      - run: pip install requests
+      - name: Dışa aktar
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: python atlas/veri/atlas_veri.py --github --cikti /tmp/atlas/veri
+      - name: atlas-veri dalına yaz (sim/ korunur)
+        run: |
+          mkdir -p /tmp/atlas/sim
+          if git rev-parse -q --verify origin/atlas-veri >/dev/null; then git archive origin/atlas-veri sim | tar -x -C /tmp/atlas || true; fi
+          git config user.name "atlas-bot"; git config user.email "atlas-bot@users.noreply.github.com"
+          git checkout -q --orphan av && git rm -rq --cached . && git clean -fdxq
+          cp -r /tmp/atlas/veri veri; [ -d /tmp/atlas/sim/sim ] && cp -r /tmp/atlas/sim/sim sim || cp -r /tmp/atlas/sim sim
+          printf '# ATLAS veri dalı\nOtomatik üretilir (atlas/veri/atlas_veri.py). Elle düzenlemeyin.\n' > README.md
+          git add -f veri sim README.md && git commit -qm "ATLAS veri $(date -u +%FT%H:%MZ)"
+          git push -f origin av:atlas-veri
