@@ -1,23 +1,17 @@
-# ATLAS — Cloudflare Worker (ücretsiz katman). Gizli değerler (GH_TOKEN, CSRF_ANAHTAR) burada DEĞİL; `wrangler secret put` ile verilir.
+# ATLAS bekçisi — Cloudflare Worker (ücretsiz katman). Yalnız zamanlayıcı; HTTP adresi yok. Gizli değerler (GH_TOKEN, YEDEK_TG_*) burada DEĞİL.
 name = "atlas"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
-workers_dev = true
-
-[assets]
-directory = "../web/dist"
-binding = "ASSETS"
-run_worker_first = true            # statik dosyalar dahil her istek önce kimlik doğrulamasından geçer
+workers_dev = false
+preview_urls = false
 
 [[d1_databases]]
 binding = "DB"
 database_name = "atlas-denetim"
-database_id = "YAYIN_ONCESI_DOLDURULACAK"   # iş akışı ilk dağıtımda oluşturur ve doldurur
+database_id = "YAYIN_ONCESI_DOLDURULACAK"   # iş akışı dağıtımda doldurur
 
 [vars]
 GH_REPO = "ibrahimbayrakceken59/ekonomi-takip"
-VERI_DALI = "atlas-veri"
-# ACCESS_TEAM_DOMAIN, ACCESS_AUD, IZINLI_EPOSTA: GitHub gizli değerlerinden dağıtım sırasında verilir
 
 # Bağımsız kesinti bekçisi: Cloudflare zamanlayıcısı (GitHub cron'undan bağımsız)
 [triggers]
