@@ -1,0 +1,120 @@
+{
+ "motor_surum": "1b-portfoy v1 (K-REJİM-1b portfoy(), MTM saatlik; atlas/sim/motor_referans.py)",
+ "veri_surum": "ac145160f932-224ba2258677",
+ "kaynak": {
+  "sinyaller": "/tmp/rejim1b/sinyaller.parquet",
+  "sinyaller_sha256_16": "a346a6ba6395eb1b",
+  "perp": [
+   "/tmp/tk/kripto/perp_1h.parquet",
+   "/tmp/ek/perp_1h.parquet"
+  ],
+  "perp_sha256_16": [
+   "5e110f4eedf41c35",
+   "24182b3b250fa2ee"
+  ]
+ },
+ "n": 150614,
+ "stratlar": [
+  "D20-4s-A-TR",
+  "D55-4s-A-TR",
+  "EMAX-4s-A-TR",
+  "PB-4s-A-TR",
+  "TEPKI-24s"
+ ],
+ "semboller": [
+  "ADAUSDT",
+  "APTUSDT",
+  "ARBUSDT",
+  "ATOMUSDT",
+  "AVAXUSDT",
+  "BCHUSDT",
+  "BNBUSDT",
+  "BTCUSDT",
+  "DOGEUSDT",
+  "DOTUSDT",
+  "ETHUSDT",
+  "FILUSDT",
+  "LINKUSDT",
+  "LTCUSDT",
+  "NEARUSDT",
+  "OPUSDT",
+  "SOLUSDT",
+  "SUIUSDT",
+  "TRXUSDT",
+  "XRPUSDT"
+ ],
+ "kolonlar": [
+  {
+   "ad": "t_giris",
+   "tip": "u4",
+   "ofset": 0
+  },
+  {
+   "ad": "t_cikis",
+   "tip": "u4",
+   "ofset": 602456
+  },
+  {
+   "ad": "strat",
+   "tip": "u1",
+   "ofset": 1204912
+  },
+  {
+   "ad": "sembol",
+   "tip": "u1",
+   "ofset": 1355526
+  },
+  {
+   "ad": "yon",
+   "tip": "i1",
+   "ofset": 1506140
+  },
+  {
+   "ad": "stop_pct",
+   "tip": "f8",
+   "ofset": 1656760
+  },
+  {
+   "ad": "E",
+   "tip": "f8",
+   "ofset": 2861672
+  },
+  {
+   "ad": "brut",
+   "tip": "f8",
+   "ofset": 4066584
+  },
+  {
+   "ad": "fon",
+   "tip": "f8",
+   "ofset": 5271496
+  },
+  {
+   "ad": "mal",
+   "tip": "f8",
+   "ofset": 6476408
+  },
+  {
+   "ad": "tahmin",
+   "tip": "f8",
+   "ofset": 7681320
+  },
+  {
+   "ad": "R",
+   "tip": "f8",
+   "ofset": 8886232
+  }
+ ],
+ "saat0": 1687996800,
+ "saat_n": 30096,
+ "mtm_saat0": 1688169600,
+ "mtm_saat1": 1798675200,
+ "aralik_t0": 1688169600,
+ "aralik_t1": 1796083200,
+ "tur": "tarihsel",
+ "uyari": "Tarihsel geriye dönük simülasyon. Model tahmini ileriye yürüyen (aylık yeniden eğitim) ama aday kümesi ve model tasarımı 2025–26 sonuçları görüldükten sonra seçildi (eleştiri 2026-12-06-2 önemli 1): 2025–26 kısmı gerçek OOS kanıtı değildir.",
+ "desteklenmeyen": {
+  "gecikme": "Giriş gecikmesi motor tarafından desteklenmiyor (sinyaller mum açılışında giriş varsayar).",
+  "likidasyon": "Likidasyon modellenmiyor; nominal tavanı (varsayılan 3×) dışında kaldıraç kısıtı yok."
+ }
+}

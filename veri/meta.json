@@ -1,0 +1,62 @@
+{
+ "surum": "atlas-veri 0.1",
+ "uretim": "2026-12-08T20:59:52+00:00",
+ "main": {
+  "dal": "main",
+  "commit": "757dcc2425",
+  "zaman": "2026-12-08T22:47:06+03:00"
+ },
+ "dallar": [
+  {
+   "dal": "main",
+   "commit": "757dcc2425",
+   "zaman": "2026-12-08T22:47:06+03:00"
+  },
+  {
+   "dal": "sanal-islem-veri",
+   "commit": "c617216368",
+   "zaman": "2026-12-08T20:58:30Z"
+  },
+  {
+   "dal": "hiz3-veri",
+   "commit": "b06c80a5d6",
+   "zaman": "2026-12-08T20:58:01Z"
+  },
+  {
+   "dal": "kripto-uyari-veri",
+   "commit": "027bf9a53c",
+   "zaman": "2026-12-08T20:57:33Z"
+  },
+  {
+   "dal": "kuresel-veri",
+   "commit": "9404b1ba37",
+   "zaman": "2026-12-08T15:55:47Z"
+  },
+  {
+   "dal": "veri",
+   "commit": "a40d04b615",
+   "zaman": "2026-12-08T08:21:32+03:00"
+  },
+  {
+   "dal": "ithalat-veri",
+   "commit": "8d2a0aa585",
+   "zaman": "2026-12-04T09:59:17+03:00"
+  },
+  {
+   "dal": "firsat-veri",
+   "commit": "5465528357",
+   "zaman": "2026-12-08T08:47:49+03:00"
+  }
+ ],
+ "dosyalar": {
+  "portfoy": 80560,
+  "deneyler": 53473,
+  "hafiza": 36236,
+  "arsiv": 72997,
+  "kuresel": 261468,
+  "turkiye": 41788,
+  "ticaret": 31139,
+  "saglik": 56650
+ },
+ "hatalar": {}
+}
