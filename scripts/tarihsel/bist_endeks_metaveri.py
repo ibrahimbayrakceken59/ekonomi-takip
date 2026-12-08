@@ -18,8 +18,8 @@ from datetime import datetime, timezone
 O = "sonuc/bist_endeks2"
 UA = "ekonomi-takip-arastirma/1.0"
 KOD = re.compile(r"^[A-Z][A-Z0-9]{2,5}$")
-TARIH = re.compile(r"\b(\d{2})\.(\d{2})\.(\d{4})\b")
-DONEM = re.compile(r"(\d{2}\.\d{2}\.\d{4})\s*[-–]\s*(\d{2}\.\d{2}\.\d{4})")
+TARIH = re.compile(r"\b(\d{2})[./](\d{2})[./](\d{4})\b")
+DONEM = re.compile(r"(\d{2}[./]\d{2}[./]\d{4})\s*[-–]\s*(\d{2}[./]\d{2}[./]\d{4})")
 ENDEKS_BASLIK = re.compile(r"(BIST[\s\xa0][A-ZÇĞİÖŞÜ0-9 \-\xa0]+?)[\s\xa0]+ENDEKS", re.I)
 SUTUN = {"ALINACAK": "alinacak", "ÇIKARILACAK": "cikarilacak", "CIKARILACAK": "cikarilacak", "YEDEK": "yedek"}
 
@@ -33,8 +33,10 @@ def tr_upper(s):
 
 
 def yumusak_404(text):
+    """Sitenin her sayfasında gizli bir "Hata! Dosya Bulunamadı!" modal şablonu var (8 Ara ilk çalışmada 45/45 yanlış alarm);
+    bu yüzden yumuşak 404 = tablo başlığı (ALINACAK) yok VE "Dosya Bulunamadı" metni var. Asıl başarı ölçütü ayrıştırma sonucudur."""
     t = temiz(text)
-    return ("Dosya Bulunamadı" in t) or ("Hata!" in t and "ALINACAK" not in tr_upper(t))
+    return ("Dosya Bulunamadı" in t) and ("ALINACAK" not in tr_upper(t))
 
 
 def _hucreler(tr):
@@ -65,12 +67,12 @@ def _gruplar_baslik(hucreler):
 
 def _grup_coz(hucre_metinleri):
     """Bir grup (ör. alınacak) hücrelerinden (sira, kod, unvan). Boşsa None."""
-    h = [x for x in hucre_metinleri if x]
+    h = [x for x in hucre_metinleri if x and not re.fullmatch(r"[-–.]+", x)]  # "--", "-----" = değişiklik yok
     if not h:
         return None
     sira = None
-    if h and re.fullmatch(r"\d{1,3}", h[0]):
-        sira = int(h[0]); h = h[1:]
+    if h and re.fullmatch(r"\d{1,3}\.?", h[0]):
+        sira = int(h[0].rstrip(".")); h = h[1:]
     if not h:
         return None
     ilk = h[0].split(" ")
@@ -81,12 +83,36 @@ def _grup_coz(hucre_metinleri):
     return {"sira": sira, "kod": kod, "unvan": unvan, "hata": ""}
 
 
+def onceki_baslik(tb, derinlik=6):
+    """Tablodan önce gelen en yakın "BIST xx ENDEKSİ" başlığı; araya başka tablo girerse aranmaz (menüden sızma olmasın)."""
+    el = tb
+    for _ in range(derinlik):
+        if el is None:
+            return None
+        for sib in el.itersiblings(preceding=True):
+            for parca in (sib.tail or "", " ".join(sib.itertext()) if isinstance(sib.tag, str) else ""):
+                parca = temiz(parca)
+                parca = parca[-80:]  # yalnız tabloya en yakın 80 karakter: giriş paragrafındaki "BIST 100, BIST 50 ve BIST 30 Endekslerinde" başlık sayılmaz
+                ms = [m for m in ENDEKS_BASLIK.finditer(tr_upper(parca)) if " VE " not in m.group(1)]
+                if ms:
+                    return temiz(ms[-1].group(1))
+            if isinstance(sib.tag, str) and (sib.tag == "table" or sib.xpath(".//table")):
+                return None
+        if el.getparent() is not None and (el.getparent().text or "").strip():
+            ms = list(ENDEKS_BASLIK.finditer(tr_upper(temiz(el.getparent().text))))
+            if ms:
+                return temiz(ms[-1].group(1))
+        el = el.getparent()
+    return None
+
+
 def ayristir(html):
     """Duyuru HTML'inden: {'baslik','duyuru_tarihi','yururluk_bas','yururluk_bit','satirlar':[...], 'tablo_sayisi','sorunlar':[...]}"""
     from lxml import html as LH
     doc = LH.fromstring(html)
-    for bad in doc.xpath("//script|//style"):
-        bad.getparent().remove(bad)
+    for bad in doc.xpath("//script|//style|//*[contains(concat(' ', normalize-space(@class), ' '), ' modal ')]"):
+        if bad.getparent() is not None:
+            bad.getparent().remove(bad)
     baslik = temiz(" ".join(doc.xpath("//h1")[0].itertext())) if doc.xpath("//h1") else ""
     govde = temiz(" ".join(doc.itertext()))  # öğeler arası boşluk: "21.09.202601.10..." birleşmesin
     # İçerik: başlığın SON geçtiği yerden sonrası (menü/üst bilgi atlanır)
@@ -99,49 +125,45 @@ def ayristir(html):
     yb, ys = (iso(d.group(1)), iso(d.group(2))) if d else (None, None)
 
     satirlar, sorunlar, endeks, gruplar, tablo = [], [], None, None, 0
-    for el in doc.iter():
-        if not isinstance(el.tag, str):
+    tablo_endeks = {}  # tablo öğesi -> tablonun içindeki başlık satırından endeks
+    for el in doc.iter("tr"):
+        if el.xpath(".//table"):  # içinde tablo olan kapsayıcı satır: kendisi ayrıştırılmaz, iç tablolar ayrıştırılır
             continue
-        tag = el.tag.lower()
-        if tag == "tr":
-            hs = _hucreler(el)
-            metin = " ".join(x for x, _ in hs)
-            u = tr_upper(metin)
-            if "ALINACAK" in u:
-                gruplar = _gruplar_baslik(hs); tablo += 1
-                mm = ENDEKS_BASLIK.search(u.split("ALINACAK")[0])
-                if mm:
-                    endeks = temiz(mm.group(1))
-                if len(gruplar) < 2:
-                    sorunlar.append(f"baslik_grubu_az:{endeks}")
-                continue
-            mm = ENDEKS_BASLIK.search(u)
-            if mm and not any(KOD.match(x.split(" ")[0]) and not x.upper().startswith("BIST") for x, _ in hs if x):
-                endeks = temiz(mm.group(1)); gruplar = None; continue
-            if not gruplar:
-                continue
-            duz = []
-            for x, n in hs:
-                duz += [x] + [""] * (n - 1)
-            genislik = max(s for _, _, s in gruplar)
-            if len(duz) != genislik:
-                # Başlıkta colspan yoksa ve veri satırı 3'ün katıysa eşit böl; değilse sorun olarak kaydet
-                if len(duz) % len(gruplar) == 0 and len(duz) > len(gruplar):
-                    k = len(duz) // len(gruplar)
-                    gr = [(t, j * k, (j + 1) * k) for j, (t, _, _) in enumerate(gruplar)]
-                else:
-                    sorunlar.append(f"genislik:{endeks}:{len(duz)}!={genislik}")
-                    continue
+        tb = next(el.iterancestors("table"), None)
+        hs = _hucreler(el)
+        u = tr_upper(" ".join(x for x, _ in hs))
+        if "ALINACAK" in u:
+            gruplar = _gruplar_baslik(hs); tablo += 1
+            mm = ENDEKS_BASLIK.search(u.split("ALINACAK")[0])
+            endeks = temiz(mm.group(1)) if mm else (tablo_endeks.get(tb) or onceki_baslik(tb))
+            if not endeks:
+                sorunlar.append("endeks_basligi_yok")
+            if len(gruplar) < 2:
+                sorunlar.append(f"baslik_grubu_az:{endeks}")
+            continue
+        mm = ENDEKS_BASLIK.search(u)
+        if mm and not any(KOD.match(x.split(" ")[0]) and not x.upper().startswith("BIST") for x, _ in hs if x):
+            tablo_endeks[tb] = temiz(mm.group(1)); gruplar = None; continue
+        if not gruplar or tb is None:
+            continue
+        duz = []
+        for x, n in hs:
+            duz += [x] + [""] * (n - 1)
+        genislik = max(s for _, _, s in gruplar)
+        if len(duz) != genislik:
+            # Başlıkta colspan yoksa ve veri satırı 3'ün katıysa eşit böl; değilse sorun olarak kaydet
+            if len(duz) % len(gruplar) == 0 and len(duz) > len(gruplar):
+                k = len(duz) // len(gruplar)
+                gr = [(t, j * k, (j + 1) * k) for j, (t, _, _) in enumerate(gruplar)]
             else:
-                gr = gruplar
-            for t, b, s in gr:
-                r = _grup_coz(duz[b:s])
-                if r:
-                    r.update(endeks=endeks, tur=t); satirlar.append(r)
-        elif tag not in ("td", "th") and el.text and not any(a.tag in ("tr", "td", "th") for a in el.iterancestors() if isinstance(a.tag, str)):
-            mm = ENDEKS_BASLIK.search(tr_upper(temiz(el.text)))
-            if mm and len(temiz(el.text)) < 60:
-                endeks = temiz(mm.group(1)); gruplar = None
+                sorunlar.append(f"genislik:{endeks}:{len(duz)}!={genislik}")
+                continue
+        else:
+            gr = gruplar
+        for t, b, s in gr:
+            r = _grup_coz(duz[b:s])
+            if r:
+                r.update(endeks=endeks, tur=t); satirlar.append(r)
     return {"baslik": baslik, "duyuru_tarihi": duyuru, "yururluk_bas": yb, "yururluk_bit": ys,
             "satirlar": satirlar, "tablo_sayisi": tablo, "sorunlar": sorunlar, "icerik_ilk": icerik[:300]}
 
@@ -154,6 +176,47 @@ def donemsel_mi(href):
 
 
 # ---------------------------------------------------------------- ağ kısmı
+_B = "https://borsaistanbul.com/duyuru/"
+KAP_BIST = {  # KAP bildirimi -> aynı duyurunun borsaistanbul.com adresi (7 Ara yoklamasında 200 + tablo ile doğrulandı)
+    "1666347": _B + "15598/bist-pay-endeksleri-donemsel-degisiklikleri",
+    "1619135": _B + "15483/bist-pay-endeksleri-donemsel-degisiklikleri",
+    "1336462": _B + "14707/2024-yili-dorduncu-uc-aylik-donemi-icin-bist-pay-endeksleri-kapsaminda-yer-alacak-paylar-belirlenmistir",
+    "1299052": _B + "14682/2024-yili-ucuncu-uc-aylik-donemi-icin-bist-pay-endeksleri-kapsaminda-yer-alacak-paylar-belirlenmistir"}
+
+
+def donemsel_baslik(b):
+    """Dönemsel (üç aylık) pay endeksi değişikliği duyurusu mu? Tekil 'kapsamına dahil edilmesi', 'yakın izleme' vb. hariç."""
+    u = tr_upper(temiz(b))
+    return ("PAY ENDEKSLERİ DÖNEMSEL DEĞİŞİKLİKLERİ" in u) or ("ÜÇ AYLIK DÖNEMİ İÇİN BIST PAY ENDEKSLERİ KAPSAMINDA" in u)
+
+
+def liste_satirlari(htm):
+    """Endeks duyuruları sayfasındaki tablo satırları: tarih, başlık, bağlantı, endeks grubu."""
+    from lxml import html as LH
+    d = LH.fromstring(htm)
+    out = []
+    for r in d.xpath('//tr[contains(@class,"table-tr")]'):
+        tds = r.xpath("./td")
+        a = r.xpath(".//a[@href]")
+        if not tds or not a:
+            continue
+        t = TARIH.search(temiz(" ".join(tds[0].itertext())))
+        h = a[0].get("href")
+        out.append({"tarih": f"{t.group(3)}-{t.group(2)}-{t.group(1)}" if t else "",
+                    "baslik": temiz(" ".join(a[0].itertext()))[:200],
+                    "href": h if h.startswith("http") else "https://borsaistanbul.com" + h,
+                    "grup": temiz(" ".join(tds[-1].itertext()))[:120]})
+    return out
+
+
+def csvyaz(ad, rows):
+    if not rows:
+        open(f"{O}/{ad}", "w").write(""); return
+    alanlar = list(dict.fromkeys(k for r in rows for k in r))
+    with open(f"{O}/{ad}", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=alanlar); w.writeheader(); w.writerows(rows)
+
+
 def main():
     import requests, urllib.robotparser
     os.makedirs(f"{O}/ham", exist_ok=True)
@@ -172,7 +235,7 @@ def main():
 
     # robots.txt — RFC 9309
     robots, yasak_alan = {}, set()
-    for alan in ["borsaistanbul.com", "www.borsaistanbul.com"]:
+    for alan in ["borsaistanbul.com", "www.borsaistanbul.com", "www.kap.org.tr"]:
         k, r = get(f"https://{alan}/robots.txt")
         rp = urllib.robotparser.RobotFileParser()
         if k == 200:
@@ -201,58 +264,34 @@ def main():
             kapali.add(alan); yaz(f"ALAN KAPANDI [{k}] {url}", "yeniden denenmeyecek")
         return k, r
 
-    # 1) Liste sayfası + sayfalama
+    # 1) Liste sayfası: tüm duyurular tek HTML tablosunda (tarih | başlık+bağlantı | ... | endeks grubu); sayfalama istemci tarafında (JS).
+    #    8 Ara ilk çalışma: yalnız /duyuru/ bağlantıları sayılınca 2024 sonrası dönemler kaçtı (o satırlar KAP'a bağlanıyor).
     kok = "https://borsaistanbul.com/bist-endeksleri/endeks-duyurulari"
-    linkler, sayfa_durum = {}, []
     k, r = nazik_get(kok)
     if k != 200:
         yaz("liste sayfası alınamadı", str(k)); open(f"{O}/ozet.txt", "w").write("\n".join(log)); sys.exit(1)
     open(f"{O}/ham/liste_1.html", "w").write(r.text)
-    from lxml import html as LH
-
-    def topla(htm):
-        yeni = 0
-        d = LH.fromstring(htm)
-        for a in d.xpath("//a[@href]"):
-            h = a.get("href")
-            m = re.search(r"/duyuru/(\d+)", h)
-            if not m:
-                continue
-            ust = a.getparent(); ctx = temiz(ust.text_content()) if ust is not None else ""
-            for _ in range(2):
-                if ust is not None and not TARIH.search(ctx):
-                    ust = ust.getparent(); ctx = temiz(ust.text_content()) if ust is not None else ctx
-            t = TARIH.search(ctx[:400]) if len(ctx) < 2000 else None
-            if m.group(1) not in linkler:
-                yeni += 1
-                linkler[m.group(1)] = {"id": m.group(1), "href": h if h.startswith("http") else "https://borsaistanbul.com" + h,
-                                       "liste_baslik": temiz(a.text_content())[:200],
-                                       "liste_tarihi": f"{t.group(3)}-{t.group(2)}-{t.group(1)}" if t else ""}
-        return yeni, sorted(set(re.findall(r'href="([^"]*(?:[?&](?:page|sayfa|p)=\d+)[^"]*)"', htm)))
-
-    yeni, sayfa_linkleri = topla(r.text)
-    sayfa_durum.append({"sayfa": 1, "yeni": yeni, "sayfalama_linkleri": sayfa_linkleri[:20]})
-    for p in range(2, 40):
-        k, r = nazik_get(f"{kok}?page={p}")
-        if k != 200:
-            sayfa_durum.append({"sayfa": p, "http": k}); break
-        yeni, _ = topla(r.text)
-        sayfa_durum.append({"sayfa": p, "yeni": yeni})
-        if yeni == 0:
-            break
-        open(f"{O}/ham/liste_{p}.html", "w").write(r.text)
-    yaz("liste", {"toplam_duyuru_linki": len(linkler), "sayfalar": sayfa_durum})
-
-    adaylar = sorted([v for v in linkler.values() if donemsel_mi(v["href"])], key=lambda v: int(v["id"]))
-    yaz("dönemsel pay endeksi duyurusu adayı", {"n": len(adaylar), "idler": [a["id"] for a in adaylar]})
+    satirlar_l = liste_satirlari(r.text)
+    for s_ in satirlar_l:
+        s_["donemsel"] = int(donemsel_baslik(s_["baslik"]))
+    csvyaz("liste.csv", satirlar_l)
+    adaylar = sorted([s_ for s_ in satirlar_l if s_["donemsel"]], key=lambda v: v["tarih"])
+    yaz("liste", {"satir": len(satirlar_l), "donemsel": len(adaylar),
+                  "kap_baglantili_donemsel": sum("kap.org.tr" in a["href"] for a in adaylar),
+                  "ilk": adaylar[0]["tarih"] if adaylar else None, "son": adaylar[-1]["tarih"] if adaylar else None})
 
     # 2) Her duyuru
     drows, olaylar = [], []
     for a in adaylar:
         denemeler = [a["href"]]
-        alt = a["href"].replace("://www.", "://") if "://www." in a["href"] else a["href"].replace("://", "://www.", 1)
-        denemeler.append(alt)
-        sonuc = {"id": a["id"], "url": a["href"], "liste_baslik": a["liste_baslik"], "liste_tarihi": a["liste_tarihi"]}
+        kapno = re.search(r"kap\.org\.tr/tr/Bildirim/(\d+)", a["href"])
+        if kapno and kapno.group(1) in KAP_BIST:  # aynı duyurunun borsaistanbul.com kopyası (7 Ara yoklamasında bulunan kimlikler)
+            denemeler = [KAP_BIST[kapno.group(1)]] + denemeler
+        else:
+            alt = a["href"].replace("://www.", "://") if "://www." in a["href"] else a["href"].replace("://", "://www.", 1)
+            denemeler.append(alt)
+        a["id"] = (re.search(r"/duyuru/(\d+)", denemeler[0]) or kapno).group(1) if (re.search(r"/duyuru/(\d+)", denemeler[0]) or kapno) else a["tarih"]
+        sonuc = {"id": a["id"], "url": a["href"], "liste_baslik": a["baslik"], "liste_tarihi": a["tarih"]}
         for j, url in enumerate(denemeler):
             k, r = nazik_get(url)
             sonuc.update(http=k, kullanilan_url=url)
@@ -281,17 +320,10 @@ def main():
             else:
                 sonuc.update(durum="basarili", neden="")
                 for s in p["satirlar"]:
-                    olaylar.append({"duyuru_id": a["id"], "duyuru_tarihi": p["duyuru_tarihi"], "yururluk_bas": p["yururluk_bas"],
+                    olaylar.append({"duyuru_id": a["id"], "duyuru_tarihi": a["tarih"] or p["duyuru_tarihi"], "metin_tarihi": p["duyuru_tarihi"], "yururluk_bas": p["yururluk_bas"],
                                     "yururluk_bit": p["yururluk_bit"], **{x: s[x] for x in ("endeks", "tur", "sira", "kod", "unvan", "hata")}})
             break
         drows.append(sonuc)
-
-    def csvyaz(ad, rows):
-        if not rows:
-            open(f"{O}/{ad}", "w").write(""); return
-        alanlar = list(dict.fromkeys(k for r in rows for k in r))
-        with open(f"{O}/{ad}", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=alanlar); w.writeheader(); w.writerows(rows)
 
     csvyaz("duyurular.csv", drows); csvyaz("olaylar.csv", olaylar)
     basarili = [d for d in drows if d.get("durum") == "basarili"]
