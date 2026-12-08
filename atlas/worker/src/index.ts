@@ -233,10 +233,10 @@ export const IZLENEN: Izlenen[] = [
   { dosya: "atlas_veri.yml", ad: "ATLAS veri dışa aktarımı", esik: 8, tetikle: false, veriDali: "atlas-veri" },                          // 6 sa + zincir
   { dosya: "kuresel.yml", ad: "Küresel gözlem", esik: 28, tetikle: false, veriDali: "kuresel-veri" },                                     // günlük
   { dosya: "gunluk.yml", ad: "Günlük rapor ve veri sağlığı", esik: 28, tetikle: false },                                                 // günlük 09:00 + hafta içi
-  { dosya: "firsat.yml", ad: "Fırsat radarı", esik: 28, tetikle: false },
-  { dosya: "golge.yml", ad: "Gölge defter", esik: 28, tetikle: false },
-  { dosya: "halkarz_golge.yml", ad: "Halka arz gölge kaydı", esik: 28, tetikle: false },
-  { dosya: "reverb.yml", ad: "Reverb kalibrasyon", esik: 28, tetikle: false },
+  { dosya: "firsat.yml", ad: "Fırsat radarı", esik: 30, tetikle: false },
+  { dosya: "golge.yml", ad: "Gölge defter", esik: 30, tetikle: false },
+  { dosya: "halkarz_golge.yml", ad: "Halka arz gölge kaydı", esik: 30, tetikle: false },
+  { dosya: "reverb.yml", ad: "Reverb kalibrasyon", esik: 30, tetikle: false },
 ];
 
 // Bildirim iki yoldan: (1) İKİNCİ KANAL — GitHub'dan bağımsız, doğrudan Telegram. Ayrı bir ATLAS botu; anahtarını kullanıcı
