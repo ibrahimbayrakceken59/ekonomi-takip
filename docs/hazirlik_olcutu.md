@@ -83,3 +83,5 @@ tablo ayrıştırma) ve Ö2 (kod/unvan değişikliği, hayatta kalma) kapanmalı
 
 **Açık maddeler (sonraki araştırma oturumu için):** 07 Ö1, Ö2, Ö3 (sicil düzeltme notu biçimi; gerekirse İbrahim'e sorulacak), 07 küçük 1–6;
 06-2 küçük 2 / 06 küçük 1 (yeniden üretilebilirlik); 05 küçük 4; 1b-ILERI ilk hafta paydası birim testi.
+
+**8 Aralık 2026 denetimi:** Oturum + eleştiri dosyaları var (bbd1ba2, d25463b). 7 korunan parmak izi eşleşiyor; sicil 92aed27'den beri yalnız ekleme (+32/−0); denetim.yml son 4 koşu başarılı (19:04Z). Eleştiri 07: kritik/önemli 0 tam + 2 kısmen + 1 karar bekliyor; küçükler 5/6 kapandı. Yeni önemli bulgu: BIST 100'de 2019T3/T4 olayları sessizce kayıp (40 değil 38 dönem). Ölçüm: otonom_oturum 8, eleştiri 10, kritik_bulgu 2, canli_defter_ay 0. Not: ~17:30–18:40 UTC GitHub dakika kotası doldu, işler durdu; depo herkese açık yapılınca yeniden koştu, E-HIZ-3 pencereleri telafi olarak işlendi (14 pencere).
