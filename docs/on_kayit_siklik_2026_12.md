@@ -181,4 +181,8 @@ Hesap yeniden çalıştırıldı ve sonuçlar aynı. Rapora ön kayıtlı ama ya
 5. **10.000 $ sayısı 1.000 $ × 10'dur; kayma modellenmedi.** En büyük pozisyon, ilgili saatin hacminin %4'ü.
 6. **Hayatta kalma:** 20 coinlik evren bugünkü listeden seçildi; dönem başında var olup sonra düşen coinler yok. Bu, bütün basamakları iyimser yöne iter.
 
+7. **Madde 4'teki F2 satırının doğru okunuşu (eleştiri 2026-12-07 küçük 5; 8 Ara otonom oturum):** yerinden edilen işlemler zaten zararlıydı (toplam −19 $);
+   çıkmaları sonuca **+19 $** katkı yaptı. "Ek maliyet +535 $" bileşenlerin (işlem kârlarının) içindedir, ayrıca toplanmaz. Aritmetik: −413 + 19 + 71 (ortak işlemler) = −323 $.
+   Tablodaki "kaybı yalnız −19 $" ifadesi bu anlamda okunmalıdır; sayılar değişmedi.
+
 Karar değişmedi: güçlü alternatif yok, sıklık artırılmaz.
