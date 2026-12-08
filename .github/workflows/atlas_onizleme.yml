@@ -1,0 +1,66 @@
+name: ATLAS onizleme
+# atlas-2 dalını canlı sürüme dokunmadan Cloudflare önizleme adresine yükler (aynı Access kapısının arkasında).
+# Adres: https://atlas-2-atlas.<alt-alan-adı>.workers.dev  · Canlı sürüm (main) değişmez.
+on:
+  push:
+    branches: [atlas-2]
+    paths: ["atlas/**", ".github/workflows/atlas_onizleme.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-onizleme
+  cancel-in-progress: true
+jobs:
+  onizleme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Simülasyon verisini getir (eşitlik testi için)
+        run: |
+          git fetch -q origin +refs/heads/atlas-veri:refs/remotes/origin/atlas-veri
+          mkdir -p atlas/web/public && git archive origin/atlas-veri sim | tar -x -C atlas/web/public
+      - name: Küre dokularını getir (atlas-doku dalı; yoksa düz vektör zemin kullanılır)
+        run: |
+          if git fetch -q origin +refs/heads/atlas-doku:refs/remotes/origin/atlas-doku; then mkdir -p atlas/web/public/doku && git archive origin/atlas-doku | tar -x -C atlas/web/public/doku; else echo "atlas-doku dalı yok"; fi
+      - name: Testler (sunucu güvenliği + simülasyon motoru eşitliği)
+        run: |
+          cd atlas/worker && npm ci --legacy-peer-deps && npx tsc --noEmit -p . && npx vitest run
+          cd ../web && npm ci && npx tsc -b && npx vitest run && npx vite build
+      - name: Cloudflare bağlı mı?
+        id: cf
+        run: |
+          if [ -z "$CF_TOKEN" ]; then echo "Cloudflare gizli değerleri yok: dağıtım atlandı (atlas/README.md 'Yayına alma')."; echo "var=0" >> $GITHUB_OUTPUT; else echo "var=1" >> $GITHUB_OUTPUT; fi
+      - name: D1 ve dağıtım
+        if: steps.cf.outputs.var == '1'
+        working-directory: atlas/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ATLAS_GH_TOKEN: ${{ secrets.ATLAS_GH_TOKEN }}
+          IZINLI: ${{ secrets.ATLAS_IZINLI_EPOSTA }}
+          TEAM: ${{ secrets.ATLAS_ACCESS_TEAM_DOMAIN }}
+          AUD: ${{ secrets.ATLAS_ACCESS_AUD }}
+        run: |
+          # bekçi ve sunucu bu iki değer olmadan sessizce çalışmaz: eksikse yayını başarısız say (değerler yazılmaz)
+          [ -n "$ATLAS_GH_TOKEN" ] || { echo "::error::ATLAS_GH_TOKEN gizli değeri yok: Cloudflare bekçisi GitHub'ı göremez ve bildirim gönderemez (atlas/README.md adım 2)"; exit 1; }
+          [ -n "$IZINLI" ] || { echo "::error::ATLAS_IZINLI_EPOSTA gizli değeri yok (atlas/README.md adım 3)"; exit 1; }
+          # workers.dev alt alan adı yoksa kaydet (ücretsiz hesap ayarı; bir kez yapılır)
+          A="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          ALT=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$A" | python3 -c "import json,sys;print((json.load(sys.stdin).get('result') or {}).get('subdomain') or '')" || true)
+          if [ -z "$ALT" ]; then printf '%s' '{"subdomain":"ibrahim-atlas"}' > /tmp/alt.json
+            for Y in PUT POST; do curl -sS -X $Y -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/alt.json "$A" > /tmp/alt_y.json
+              python3 -c "import json;d=json.load(open('/tmp/alt_y.json'));print('alt alan adı $Y:', d.get('success'), (d.get('result') or {}).get('subdomain'), [(e.get('code'), e.get('message')) for e in d.get('errors',[])])"
+              grep -q '"success":true' /tmp/alt_y.json && break; done
+          else echo "alt alan adı mevcut: $ALT"; fi
+          ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'),''))")
+          if [ -z "$ID" ]; then npx wrangler d1 create atlas-denetim >/dev/null; ID=$(npx wrangler d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas-denetim'))"); fi
+          sed -i "s/YAYIN_ONCESI_DOLDURULACAK/$ID/" wrangler.toml
+          npx wrangler d1 execute atlas-denetim --remote --file=schema.sql
+          npx wrangler versions upload --preview-alias atlas-2 --var "IZINLI_EPOSTA:${IZINLI}" --var "ACCESS_TEAM_DOMAIN:${TEAM}" --var "ACCESS_AUD:${AUD}" 2>&1 | tee /tmp/onizleme.txt
+          grep -Eo "https://[^ ]*workers.dev" /tmp/onizleme.txt | sort -u
