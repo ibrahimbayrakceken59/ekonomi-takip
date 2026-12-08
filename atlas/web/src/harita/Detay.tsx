@@ -7,11 +7,11 @@ import { BOGAZ_TR, ULKE_ADI_EN_A3 } from "./koordinat";
 
 const yil = new Date().getFullYear().toString();
 
-export function Detay({ s, ulkeOz, kuresel, ticaret, deneyler, turkiye, onSecim, onModul }:
-  { s: Secim; ulkeOz: Record<string, any>; kuresel: any; ticaret: any; deneyler: any; turkiye: any; onSecim: (s: Secim) => void; onModul: (m: string, ek?: any) => void }) {
+export function Detay({ s, ulkeOz, kuresel, ticaret, ticaretAg, deneyler, turkiye, onSecim, onModul }:
+  { s: Secim; ulkeOz: Record<string, any>; kuresel: any; ticaret: any; ticaretAg?: any; deneyler: any; turkiye: any; onSecim: (s: Secim) => void; onModul: (m: string, ek?: any) => void }) {
   if (s.tur === "dunya") return <Dunya kuresel={kuresel} />;
   if (s.tur === "kita") return <Kita s={s} ulkeOz={ulkeOz} kuresel={kuresel} onSecim={onSecim} />;
-  if (s.tur === "ulke") return <Ulke a3={s.a3} ulkeOz={ulkeOz} kuresel={kuresel} ticaret={ticaret} deneyler={deneyler} turkiye={turkiye} onModul={onModul} />;
+  if (s.tur === "ulke") return <Ulke a3={s.a3} ulkeOz={ulkeOz} kuresel={kuresel} ticaret={ticaret} ticaretAg={ticaretAg} deneyler={deneyler} turkiye={turkiye} onModul={onModul} onSecim={onSecim} />;
   if (s.tur === "bolge") return (
     <>
       <div className="kart"><h3>Bölge</h3>
@@ -64,55 +64,78 @@ function Kita({ s, ulkeOz, kuresel, onSecim }: { s: Extract<Secim, { tur: "kita"
   </div>;
 }
 
-function Ulke({ a3, ulkeOz, kuresel, ticaret, deneyler, turkiye, onModul }: any) {
+// Ülke paneli: önce "veri envanteri" (her kaynağın dönemi ve güncelliği tek tabloda), sonra yalnız verisi olan kartlar.
+// Farklı dönemlerin yan yana durması kaçınılmaz; amaç bunu gizlemek değil, her satırda açıkça göstermek.
+const gunFark = (t?: string | null) => (t ? Math.floor((Date.now() - Date.parse(t)) / 864e5) : null);
+function Guncellik({ gun, esik }: { gun: number | null; esik: number }) {
+  if (gun === null) return <span className="rozet gri">—</span>;
+  return gun <= esik ? <span className="rozet iyi">{gun} gün</span> : <span className="rozet uyari" title="Bu kaynak için beklenen güncelleme aralığını aştı">{gun} gün · eski</span>;
+}
+
+function Ulke({ a3, ulkeOz, kuresel, ticaret, ticaretAg, deneyler, turkiye, onModul, onSecim }: any) {
   const u = ulkeOz[a3]; if (!u) return <VeriYok>Ülke bilgisi yok.</VeriYok>;
-  const w = kuresel?.weo?.ulke?.[u.iso] || kuresel?.weo?.ulke?.[a3];
+  const weo = kuresel?.weo, w = weo?.ulke?.[u.iso] || weo?.ulke?.[a3], buYil = weo?.bu_yil || new Date().getFullYear();
   const yillar = w ? Array.from(new Set(Object.values(w).flatMap((x: any) => Object.keys(x)))).sort() : [];
   const ortak = ticaret?.ortaklar?.filter((o: any) => String(o.m49) === String(Number(u.n3)));
   const arastirma = (deneyler?.sicil || []).filter((r: any) => r._alan?.ulke && String(r._alan.ulke).split("+").some((k: string) => k.split("-")[0] === u.a2));
   const pwAd = Object.keys(kuresel?.pw_bolge?.seri || {}).find((k) => k === u.en || ULKE_ADI_EN_A3[k] === a3);
-  const pw = pwAd ? kuresel.pw_bolge.seri[pwAd] : null;
+  const pwHam = pwAd ? kuresel.pw_bolge.seri[pwAd] : null;
+  const ESKI = 365;   // bir yıldan eski seri grafik olarak gösterilmez (güncel izlenim verir); envanterde yazılır
+  const pw = pwHam && (gunFark(pwHam[pwHam.length - 1]?.tarih) ?? 0) <= ESKI ? pwHam : null;
   const indeed = kuresel?.indeed?.seri?.[u.a2];
   const limanlar = (kuresel?.liman?.son || []).filter((l: any) => l.ulke === a3);
+  const agCikis = (ticaretAg?.akislar || []).filter((f: any) => f.r === a3).sort((x: any, y: any) => y.v - x.v);
+  const agGiris = (ticaretAg?.akislar || []).filter((f: any) => f.p === a3).sort((x: any, y: any) => y.v - x.v);
+  const pwSon = pw?.[pw.length - 1]?.tarih, inSon = indeed?.[indeed.length - 1]?.[0], limSon = limanlar.map((l: any) => l.tarih).sort().pop();
+  const ad = (k: string) => ulkeOz[k]?.ad || k;
+
+  // envanter: kaynak · ne ölçer · dönem · güncellik (beklenen güncelleme aralığına göre)
+  const env: { ad: string; tur: string; donem: string; gun: number | null; esik: number }[] = [];
+  if (w) env.push({ ad: "IMF WEO makro", tur: "tahmini", donem: `${yillar[0]}–${yillar[yillar.length - 1]} (${buYil} ve sonrası tahmin)`, gun: gunFark(weo?.ulke_anlik?.[u.iso] || weo?.ulke_anlik?.[a3] || weo?.anlik), esik: 200 });
+  if (agCikis.length || agGiris.length) env.push({ ad: "Küresel ticaret (Comtrade)", tur: "gercek", donem: `${ticaretAg.yil} yıllık`, gun: null, esik: 0 });
+  if (ortak?.length) env.push({ ad: "Türkiye ithalat örneklemi", tur: "gercek", donem: `${ticaret.yil} yıllık`, gun: null, esik: 0 });
+  if (pwHam) env.push({ ad: "Liman çağrıları (PortWatch)", tur: "gercek", donem: pw ? "günlük" : "günlük · bir yıldan eski, gösterilmiyor", gun: gunFark(pwHam[pwHam.length - 1]?.tarih), esik: 21 });
+  if (limanlar.length) env.push({ ad: "İzlenen limanlar (PortWatch)", tur: "gercek", donem: "günlük", gun: gunFark(limSon), esik: 21 });
+  if (indeed) env.push({ ad: "İş ilanı endeksi (Indeed)", tur: "gercek", donem: "günlük", gun: gunFark(inSon), esik: 14 });
+  if (a3 === "TUR" && turkiye) env.push({ ad: "Türkiye erken uyarı", tur: "tahmini", donem: "haftalık model", gun: gunFark(turkiye.zaman), esik: 9 });
+  const yok = [!w && "IMF makro", !(agCikis.length || agGiris.length) && "küresel ticaret", !pwHam && "liman çağrıları", !indeed && "iş ilanı"].filter(Boolean) as string[];
+
   return <>
-    <div className="kart"><h3>Makro (IMF WEO) <span className="sag"><Rozet tur="tahmini">IMF tahmini</Rozet></span></h3>
-      {w ? <table className="tablo"><thead><tr><th>Gösterge</th>{yillar.map((y) => <th key={y} className="num">{y}<div className="kucuk" style={{ textTransform: "none", fontWeight: 400 }}>{Number(y) < (kuresel.weo.bu_yil || new Date().getFullYear()) ? "gerçekleşme" : "tahmin"}</div></th>)}</tr></thead><tbody>
-        {Object.entries(w).map(([g, v]: any) => <tr key={g}><td>{kuresel.weo.gostergeler?.[g] || g}</td>{yillar.map((y) => <td key={y} className="num" style={Number(y) >= (kuresel.weo.bu_yil || new Date().getFullYear()) ? { fontStyle: "italic", color: "#ffd27a" } : {}}>{v[y] ?? "—"}</td>)}</tr>)}
-      </tbody></table> : <VeriYok>IMF WEO kaydında bu ülke yok.</VeriYok>}
-      {w ? <div className="kucuk" style={{ marginTop: 6 }}>İtalik sarı değerler IMF tahminidir (gözlem değil). Bu ülke için veri çekim günü: {kuresel.weo.ulke_anlik?.[u.iso] || kuresel.weo.ulke_anlik?.[a3] || "—"}.</div> : null}
-      <KaynakSatiri k={kuresel?.weo?.kaynak} />
+    <div className="kart"><h3>Bu ülke için veri</h3>
+      <table className="tablo envanter"><thead><tr><th>Kaynak</th><th>Dönem</th><th>Güncellik</th></tr></thead><tbody>
+        {env.map((e) => <tr key={e.ad}><td>{e.ad} <Rozet tur={e.tur} /></td><td className="kucuk">{e.donem}</td><td>{e.esik ? <Guncellik gun={e.gun} esik={e.esik} /> : <span className="kucuk">yıllık seri</span>}</td></tr>)}
+      </tbody></table>
+      <div className="kucuk" style={{ marginTop: 6 }}>Kaynaklar farklı dönemleri ölçer; aynı satırda değil, kendi kartında ve kendi tarihiyle okunmalıdır.{yok.length ? ` Bu ülke için olmayan: ${yok.join(", ")}.` : ""}</div>
     </div>
+    {w && <div className="kart"><h3>Makro (IMF WEO) <span className="sag"><Rozet tur="tahmini">IMF tahmini</Rozet></span></h3>
+      <table className="tablo"><thead><tr><th>Gösterge</th>{yillar.map((y) => <th key={y} className="num">{y}<div className="kucuk" style={{ textTransform: "none", fontWeight: 400 }}>{Number(y) < buYil ? "IMF derlemesi" : "tahmin"}</div></th>)}</tr></thead><tbody>
+        {Object.entries(w).map(([g, v]: any) => <tr key={g}><td>{g === "NGDP_RPCH" ? "Reel büyüme %" : g === "PCPIPCH" ? "Enflasyon (TÜFE ort.) %" : g}</td>{yillar.map((y) => <td key={y} className={`num ${Number(y) >= buYil ? "tahmin-deger" : ""}`}>{v[y] ?? "—"}</td>)}</tr>)}
+      </tbody></table>
+      <div className="kucuk" style={{ marginTop: 6 }}>Bütün ülkeler için aynı IMF yayını ve aynı yıllar: ülkeler arasında karşılaştırılabilir. Geçmiş yıllar IMF'nin derlediği değerdir; bazı ülkelerde son yıl hâlâ IMF tahmini olabilir.</div>
+      <KaynakSatiri k={weo?.kaynak} /></div>}
     {a3 === "TUR" && turkiye ? <TurkiyeOzet t={turkiye} onModul={onModul} /> : null}
-    <div className="kart"><h3>Lojistik (IMF PortWatch)</h3>
-      {pw ? <><CizgiGrafik yuk={130} seriler={[{ ad: "Gemi gelişi", renk: "#39a7ff", noktalar: pw.map((r: any) => ({ t: Date.parse(r.tarih) / 1000, v: r.gemi_gelis })) }]} />
-        <div className="kucuk">Son kayıt {pw[pw.length - 1]?.tarih}: {sayi(pw[pw.length - 1]?.gemi_gelis)} gemi gelişi</div>
-        {(Date.now() - Date.parse(pw[pw.length - 1]?.tarih)) / 864e5 > 45 ? <div className="uyari-kutu" style={{ marginTop: 6 }}>Eski veri: bu ülkenin son PortWatch kaydı {Math.round((Date.now() - Date.parse(pw[pw.length - 1]?.tarih)) / 864e5)} gün önce. Güncel durumu yansıtmaz.</div> : null}</>
-        : <VeriYok>Bu ülke için PortWatch serisi bağlı değil.</VeriYok>}
+    {(agCikis.length > 0 || agGiris.length > 0) && <div className="kart"><h3>Ticaret bağlantıları {ticaretAg.yil} <span className="sag"><Rozet tur="gercek">UN Comtrade</Rozet></span></h3>
+      {agCikis.length > 0 && <><div className="kucuk alt-baslik-kucuk">En büyük ihracat ortakları (bu ülkenin beyanı)</div>
+        {agCikis.slice(0, 6).map((f: any) => <div className="liste-satir tik" key={f.p} onClick={() => onSecim?.({ tur: "ulke", a3: f.p, ad: ad(f.p), kita: ulkeOz[f.p]?.kita || "" })}><span>{ad(f.p)}</span><span className="sag num">{dolar(f.v, 0)}</span></div>)}</>}
+      {agGiris.length > 0 && <><div className="kucuk alt-baslik-kucuk">Bu ülkeye ihracat yapan büyük ekonomiler (onların beyanı)</div>
+        {agGiris.slice(0, 6).map((f: any) => <div className="liste-satir tik" key={f.r} onClick={() => onSecim?.({ tur: "ulke", a3: f.r, ad: ad(f.r), kita: ulkeOz[f.r]?.kita || "" })}><span>{ad(f.r)}</span><span className="sag num">{dolar(f.v, 0)}</span></div>)}</>}
+      {ortak?.length ? <><div className="kucuk alt-baslik-kucuk">Türkiye ithalat taraması örneklemi ({ticaret.yil}, kısmi)</div>
+        {ortak.map((o: any) => <div className="liste-satir" key={o.akis}><span>{o.akis === "ithalat" ? "Türkiye'nin bu ülkeden ithalatı" : "Türkiye'nin bu ülkeye ihracatı"}</span><span className="sag num">{dolar(o.deger_usd, 0)}</span></div>)}</> : null}
+      <div className="kucuk" style={{ marginTop: 6 }}>{ticaretAg.kapsam_notu}</div>
+      <KaynakSatiri k={ticaretAg.kaynak} /></div>}
+    {(pw || limanlar.length > 0) && <div className="kart"><h3>Lojistik (IMF PortWatch) <span className="sag"><Rozet tur="gercek" /></span></h3>
+      {pw && <><CizgiGrafik yuk={130} seriler={[{ ad: "Gemi gelişi", renk: "#39a7ff", noktalar: pw.map((r: any) => ({ t: Date.parse(r.tarih) / 1000, v: r.gemi_gelis })) }]} />
+        <div className="kucuk">Son kayıt {pwSon}: {sayi(pw[pw.length - 1]?.gemi_gelis)} gemi gelişi</div>
+        {(gunFark(pwSon) ?? 0) > 21 ? <div className="uyari-kutu" style={{ marginTop: 6 }}>Eski veri: son kayıt {gunFark(pwSon)} gün önce; güncel durumu yansıtmaz.</div> : null}</>}
       {limanlar.map((l: any) => <div key={l.id} className="liste-satir"><span>{l.ad}</span><span className="sag kucuk">{l.tarih}: {l.gemi_gelis} gemi</span></div>)}
-      <KaynakSatiri k={kuresel?.pw_bolge?.kaynak} />
-    </div>
-    {indeed ? <div className="kart"><h3>İş ilanı endeksi (Indeed)</h3>
+      <KaynakSatiri k={kuresel?.pw_bolge?.kaynak} /></div>}
+    {indeed ? <div className="kart"><h3>İş ilanı endeksi (Indeed) <span className="sag"><Rozet tur="gercek" /></span></h3>
       <CizgiGrafik yuk={120} seriler={[{ ad: "Endeks", renk: "#2de2c5", noktalar: indeed.map((r: any) => ({ t: Date.parse(r[0]) / 1000, v: r[1] })) }]} bicim={(v) => v.toFixed(0)} />
       <KaynakSatiri k={kuresel.indeed.kaynak} /></div> : null}
-    <div className="kart"><h3>Türkiye ile ticaret (örneklem)</h3>
-      {a3 === "TUR" ? <div className="kucuk">Türkiye seçili; ortaklar ticaret katmanında ve Ticaret modülünde.</div>
-        : ortak?.length ? ortak.map((o: any) => <div className="liste-satir" key={o.akis}><span>{o.akis === "ithalat" ? "Türkiye'nin bu ülkeden ithalatı" : "Türkiye'nin bu ülkeye ihracatı"}</span><span className="sag num">{dolar(o.deger_usd, 0)}</span></div>)
-          : <VeriYok>Comtrade örnekleminde bu ülkeyle kayıt yok.</VeriYok>}
-      {ticaret ? <div className="kucuk" style={{ marginTop: 6 }}>{ticaret.kapsam_notu}</div> : null}
-      <KaynakSatiri k={ticaret?.kaynak} />
-    </div>
-    <div className="kart"><h3>Araştırma kayıtları ({arastirma.length})</h3>
-      {arastirma.length ? arastirma.slice(0, 12).map((r: any) => <div className="liste-satir tik" key={r.id} style={{ cursor: "pointer" }} onClick={() => onModul("lab", { id: r.id })}>
-        <span className="mono">{r.id}</span><span className="kucuk">{(r.ad || "").slice(0, 60)}</span><span className="sag"><DurumRozet r={r} /></span></div>)
-        : <VeriYok>Bu ülkeye etiketli araştırma kaydı yok.</VeriYok>}
-    </div>
-    <div className="kart"><h3>Coğrafi referans</h3>
-      <div className="liste-satir"><span>Kıta / alt bölge</span><span className="sag">{u.kita} / {u.altbolge}</span></div>
-      <div className="liste-satir"><span>Nüfus ({u.nufus_yil} tahmini)</span><span className="sag num">{sayi(u.nufus)}</span></div>
-      <div className="liste-satir"><span>GSYH ({u.gsyh_yil}, milyon $)</span><span className="sag num">{sayi(u.gsyh_milyon_usd)}</span></div>
-      <div className="kaynak-satir"><Rozet tur="referans" /> Natural Earth ülke öznitelikleri ({u.gsyh_yil}); güncel ekonomik veri değildir.</div>
-    </div>
-    <VeriYok>Enerji, mevzuat ve jeopolitik katmanları bu ülke için bağlı değil.</VeriYok>
+    {arastirma.length > 0 && <div className="kart"><h3>Araştırma kayıtları ({arastirma.length})</h3>
+      {arastirma.slice(0, 12).map((r: any) => <div className="liste-satir tik" key={r.id} style={{ cursor: "pointer" }} onClick={() => onModul("lab", { id: r.id })}>
+        <span className="mono">{r.id}</span><span className="kucuk">{(r.ad || "").slice(0, 60)}</span><span className="sag"><DurumRozet r={r} /></span></div>)}</div>}
+    <div className="kucuk soluk" style={{ margin: "4px 2px 12px" }}>{u.kita} / {u.altbolge} · nüfus ≈ {sayi(u.nufus)} ({u.nufus_yil}, Natural Earth coğrafi referans)</div>
   </>;
 }
 

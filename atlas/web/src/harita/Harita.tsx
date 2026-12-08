@@ -234,7 +234,8 @@ export const Harita = forwardRef<HaritaApi, HaritaProps>(function Harita(p, ref)
         m.getCanvas().style.cursor = "pointer";
         const mk = m.getFeatureState({ source: "ulkeler", id: a3 }).ham;
         const kt = pRef.current.katman;
-        pop.setLngLat(e.lngLat).setHTML(`<b>${geo.current.ulkeOz?.[a3]?.ad || a3}</b>${kt.makro ? `<br>${kt.makroGosterge === "NGDP_RPCH" ? "Büyüme" : "Enflasyon"} ${kt.makroYil}: ${mk === undefined || mk === null ? "veri yok" : "%" + Number(mk).toLocaleString("tr-TR")}` : ""}`).addTo(m);
+        const tahmin = Number(kt.makroYil) >= (pRef.current.kuresel?.weo?.bu_yil || new Date().getFullYear());
+        pop.setLngLat(e.lngLat).setHTML(`<b>${geo.current.ulkeOz?.[a3]?.ad || a3}</b>${kt.makro ? `<br>${kt.makroGosterge === "NGDP_RPCH" ? "Reel büyüme" : "Enflasyon"} ${kt.makroYil}: ${mk === undefined || mk === null ? "veri yok" : "%" + Number(mk).toLocaleString("tr-TR")}<br><span style="opacity:.65">IMF WEO · ${tahmin ? "tahmin" : "IMF derlemesi"}</span>` : ""}`).addTo(m);
       });
       m.on("mouseleave", katman, () => { if (hoverU) durum(m, hoverU, { hover: false }); hoverU = null; m.getCanvas().style.cursor = ""; pop.remove(); });
       }
@@ -398,7 +399,7 @@ export const Harita = forwardRef<HaritaApi, HaritaProps>(function Harita(p, ref)
     (m.getSource("arastirma") as GeoJSONSource).setData({ type: "FeatureCollection", features: ar });
     // finans: bağlı gerçek finansal seri kaynakları olan ülkeler (Türkiye raporu; ABD FRED serileri)
     const fn: any[] = [];
-    if (K.finans) {
+    if (false && K.finans) {   // kaldırıldı (8 Ara): yalnız iki ülkede kaynak işareti; veri değil, karmaşa yaratıyordu
       if (p.turkiye) fn.push({ type: "Feature", properties: { a3: "TUR", ad: "Türkiye erken uyarı" }, geometry: { type: "Point", coordinates: [G.ulkeOz!.TUR.lx + 1.5, G.ulkeOz!.TUR.ly + 1.2] } });
       if (p.turkiye?.son_degerler) fn.push({ type: "Feature", properties: { a3: "USA", ad: "FRED serileri" }, geometry: { type: "Point", coordinates: [G.ulkeOz!.USA.lx, G.ulkeOz!.USA.ly + 3] } });
     }

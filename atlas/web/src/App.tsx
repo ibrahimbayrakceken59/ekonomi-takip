@@ -188,6 +188,7 @@ export default function App() {
             <div className="bar" style={{ background: katman.makroGosterge === "NGDP_RPCH" ? "linear-gradient(90deg,#7a2531,#3a3f4a,#1d5a6b,#1f8f86,#2de2c5)" : "linear-gradient(90deg,#2de2c5,#1f8f86,#1d5a6b,#3a3f4a,#7a2531)" }} />
             <div style={{ display: "flex", justifyContent: "space-between" }} className="kucuk">{katman.makroGosterge === "NGDP_RPCH" ? <><span>−5%</span><span>0</span><span>+8%</span></> : <><span>0%</span><span>~8%</span><span>≥40%</span></>}</div>
             <div className="kucuk"><span style={{ display: "inline-block", width: 10, height: 10, background: "#0f2230", border: "1px solid #2b5468", verticalAlign: "middle" }} /> veri yok (sıfır değil)</div>
+            <div className="kucuk soluk" style={{ marginTop: 3 }}>Tüm ülkeler: aynı IMF yayını, aynı yıl ({Number(katman.makroYil) < (kuresel.veri?.weo?.bu_yil || new Date().getFullYear()) ? "IMF derlemesi; bazı ülkelerde hâlâ tahmin" : "tahmin"}) · çekim {kuresel.veri?.weo?.anlik || "—"}</div>
           </div>}
           {((katman.ticaret && ticaret.veri?.ortaklar?.length > 0) || (katman.ticaretAg && ticaretAg.veri?.akislar?.length > 0)) && <div className="lejant yay-lejant">
             <b>Ticaret bağlantıları</b> <Rozet tur="gercek">UN Comtrade</Rozet>
@@ -219,7 +220,7 @@ export default function App() {
                 <button className="ikon-btn kapat" onClick={() => setCekmece("kapali")} title="Kapat (Esc)"><Ikon ad="kapat" /></button>
               </div>
               <div className="cekmece-govde">
-                <Detay s={secim} ulkeOz={geo.ulkeOz} kuresel={kuresel.veri} ticaret={ticaret.veri} deneyler={deneyler.veri} turkiye={turkiye.veri} onSecim={(s) => secimYap(s)} onModul={modulAc} />
+                <Detay s={secim} ulkeOz={geo.ulkeOz} kuresel={kuresel.veri} ticaret={ticaret.veri} ticaretAg={ticaretAg.veri} deneyler={deneyler.veri} turkiye={turkiye.veri} onSecim={(s) => secimYap(s)} onModul={modulAc} />
               </div>
             </aside>)}
         </div>
@@ -299,17 +300,13 @@ function KatmanPanel({ kalite, ticaretAg, k, setK, kuresel, ticaret, turkiye, de
     {satir("makro", "Makro", <>IMF WEO büyüme/enflasyon tahmini; renksiz ülke = veri yok.
       {k.makro && <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
         <select className="giris" value={k.makroGosterge} onChange={(e) => setK({ ...k, makroGosterge: e.target.value as any })}><option value="NGDP_RPCH">Reel büyüme</option><option value="PCPIPCH">Enflasyon</option></select>
-        <select className="giris" value={k.makroYil} onChange={(e) => setK({ ...k, makroYil: e.target.value })}>{yillar.map((y) => <option key={y}>{y}</option>)}</select></div>}</>, !!kuresel?.weo)}
-    {satir("finans", "Finans", "Bağlı finansal seri kaynakları: Türkiye erken uyarı raporu, FRED (ABD).", !!turkiye)}
+        <select className="giris" value={k.makroYil} onChange={(e) => setK({ ...k, makroYil: e.target.value })}>{yillar.map((y) => <option key={y} value={y}>{y} · {Number(y) < (kuresel?.weo?.bu_yil || new Date().getFullYear()) ? "IMF derlemesi" : "IMF tahmini"}</option>)}</select></div>}</>, !!kuresel?.weo)}
     {satir("ticaret", "Ticaret", "Türkiye ↔ ortak ülke akışları (UN Comtrade, ithalat taraması örneklemi). Mavi: ithalat, yeşil: ihracat. Yüksek/ultra kalitede 3B yay.", !!ticaret?.ortaklar?.length)}
     {satir("ticaretAg", "Küresel ticaret ağı", <>UN Comtrade: büyük ekonomilerin en büyük ihracat ortakları{ticaretAg ? ` (${ticaretAg.yil}, ${ticaretAg.bildirenler?.length} bildiren)` : ""}. Kaliteye göre en büyük 60/120/270 akış (düşük kalitede gösterilmez); yüksek/ultra kalitede 3B yay. Bir ülke seçince yalnız onun bağlantıları parlar.</>, !!ticaretAg?.akislar?.length)}
     {satir("lojistik", "Lojistik", "IMF PortWatch boğaz/kanal geçişleri ve izlenen limanlar (yaklaşık konum).", !!kuresel?.bogaz)}
-    {satir("enerji", "Enerji", "Bağlı enerji veri kaynağı yok.", false)}
-    {satir("mevzuat", "Mevzuat", "Resmî Gazete taraması depoda var, haritaya henüz bağlanmadı.", false)}
-    {satir("jeopolitik", "Jeopolitik", "Bağlı jeopolitik olay kaynağı yok.", false)}
-    {satir("risk", "Risk", "Ülke risk skoru kaynağı yok (Türkiye uyarıları Finans katmanında).", false)}
     {satir("arastirma", "Araştırmalar", "Sicildeki deneylerin ülke etiketi (GLOBAL/EM gibi coğrafi olmayanlar gösterilmez).", !!deneyler?.sicil)}
     {satir("sehirler", "Şehirler", "Natural Earth yerleşimleri; yakınlaştıkça yoğunlaşır.", true)}
+    <div className="kucuk soluk" style={{ marginTop: 8 }}>Haritada yalnız verisi bağlı katmanlar gösterilir. Enerji, mevzuat, jeopolitik ve ülke riski için haritaya bağlı veri yok; kapsam Sistem modülünde.</div>
     {satir("bolgeler", "İl/eyalet sınırları", "Seçili ülkenin 1. düzey idari bölgeleri.", true)}
   </div>;
 }
