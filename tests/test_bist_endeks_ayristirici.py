@@ -62,3 +62,54 @@ def test_liste_satirlari_ve_donemsel_baslik():
     assert [x["tarih"] for x in s] == ["2026-09-21", "2026-09-16", "2017-09-20"]
     assert [bem.donemsel_baslik(x["baslik"]) for x in s] == [True, False, True]
     assert s[2]["href"].startswith("https://borsaistanbul.com/duyuru/11473")
+
+
+# ---- v3: eleştiri 2026-12-08 önemli 1, küçük 1–3 — gerçek ham HTML'ler (tarihsel-sonuc-bist dalı, bist_endeks2/ham), beklenenler elle yazıldı
+import gzip
+
+_HAM = pathlib.Path(__file__).resolve().parent / "veri" / "bist_ham"
+
+
+def _ham(i):
+    return bem.ayristir(gzip.open(_HAM / f"{i}.html.gz", "rt", encoding="utf-8").read())
+
+
+def _b100(p, tur):
+    return [r["kod"] for r in p["satirlar"] if r["endeks"] == "BIST 100" and r["tur"] == tur]
+
+
+def test_11867_bolunmus_baslik_ve_noktali_kod():
+    p = _ham(11867)
+    assert _b100(p, "alinacak") == ["TUKAS", "ADESE", "KONYA", "AVOD", "AGHOL"]
+    assert _b100(p, "cikarilacak") == ["TATGD", "GOODY", "TSPOR", "KARTN", "GLYHO"]
+    assert _b100(p, "yedek") == ["VESBE", "HLGYO", "KLNMA", "TEKTU", "VKGYO"]
+    assert any(r["hata"] == "kod_noktali" and r["kod"] == "AVOD" for r in p["satirlar"])
+    assert bem.endeks_denetimi(p)[0] == "tam"
+
+
+def test_11632_etiketsiz_ilk_tablo_girisle_cikarilir():
+    p = _ham(11632)
+    assert _b100(p, "alinacak") == ["GLYHO", "DOAS", "TRGYO", "HLGYO", "DEVA", "GUSGR"]
+    assert _b100(p, "cikarilacak") == ["GENTS", "INDES", "HURGZ", "ADESE", "ISGYO", "OZGYO"]
+    assert _b100(p, "yedek") == ["IHEVA", "KAREL", "BANVT", "KLMSN", "TEKTU"]
+    assert "endeks_cikarim:BIST 100" in p["sorunlar"]
+    assert bem.endeks_denetimi(p)[0] == "tam"
+
+
+def test_11669_rowspan_satiri_dusmez():
+    p = _ham(11669)
+    assert _b100(p, "alinacak") == ["LOGO", "IZMDC", "PARSN"]
+    assert _b100(p, "cikarilacak") == ["NTHOL", "ERBOS", "AVISA"]
+    assert _b100(p, "yedek") == ["ASLAN", "NUGYO", "BMEKS", "BRYAT", "ITTFH"]
+    assert not [x for x in p["sorunlar"] if x.startswith("genislik")]
+
+
+def test_12189_unvan_listesi_kod_sayilmaz():
+    p = _ham(12189)
+    assert all(r["kod"] is None and r["hata"] == "unvan_listesi" for r in p["satirlar"])
+    assert bem.endeks_denetimi(p) == ("basarisiz", ["endeks_eksik:BIST 100"])
+
+
+def test_endeks_denetimi_tablo_yoksa_basarisiz():
+    p = bem.ayristir(_sayfa([("BIST 30", B30)]))
+    assert bem.endeks_denetimi(p)[0] == "basarisiz"

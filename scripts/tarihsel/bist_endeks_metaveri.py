@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 O = "sonuc/bist_endeks2"
 UA = "ekonomi-takip-arastirma/1.0"
 KOD = re.compile(r"^[A-Z][A-Z0-9]{2,5}$")
+KOD_NOKTALI = re.compile(r"^(?:[A-Z0-9]\.){2,5}[A-Z0-9]\.?$")  # "A.V.O.D" → AVOD (eleştiri 2026-12-08 önemli 1 iii)
 TARIH = re.compile(r"\b(\d{2})[./](\d{2})[./](\d{4})\b")
 DONEM = re.compile(r"(\d{2}[./]\d{2}[./]\d{4})\s*[-–]\s*(\d{2}[./]\d{2}[./]\d{4})")
 ENDEKS_BASLIK = re.compile(r"(BIST[\s\xa0][A-ZÇĞİÖŞÜ0-9 \-\xa0]+?)[\s\xa0]+ENDEKS", re.I)
@@ -39,17 +40,45 @@ def yumusak_404(text):
     return ("Dosya Bulunamadı" in t) and ("ALINACAK" not in tr_upper(t))
 
 
-def _hucreler(tr):
-    """tr içindeki td/th hücreleri, colspan kadar tekrarlanmış (konum korunur)."""
-    out = []
+def _hucreler(tr, tasinan=None):
+    """tr içindeki td/th hücreleri, colspan kadar tekrarlanmış (konum korunur).
+    v3 (eleştiri 2026-12-08 küçük 2): `tasinan` = {konum: [kalan_satır, genişlik]} — önceki satırlardaki rowspan hücreleri bu satırda
+    boş ("") hücre olarak yerine konur, böylece sütunlar kaymaz. Liste (<li>) ya da <br> ile ayrılmış birden çok unvan içeren hücre
+    "\x00LISTE" önekiyle işaretlenir (eleştiri 2026-12-08 küçük 1: 12189'da ilk kelime kod sanılıyordu)."""
+    out, pos = [], 0
+    tasinan = {} if tasinan is None else tasinan
+    def _bosalt():
+        nonlocal pos
+        while pos in tasinan:
+            kalan, gen = tasinan[pos]
+            out.append(("", gen))
+            if kalan <= 1:
+                del tasinan[pos]
+            else:
+                tasinan[pos] = [kalan - 1, gen]
+            pos += gen
+    yeni = {}
     for c in tr:
         if not isinstance(c.tag, str) or c.tag.lower() not in ("td", "th"):
             continue
+        _bosalt()
         try:
             n = max(1, int(c.get("colspan", "1")))
         except ValueError:
             n = 1
-        out.append((temiz(" ".join(c.itertext())), n))
+        try:
+            rs = max(1, int(c.get("rowspan", "1")))
+        except ValueError:
+            rs = 1
+        metin = temiz(" ".join(c.itertext()))
+        if len(c.xpath(".//li")) >= 2 or len([x for x in c.xpath(".//br") if (x.tail or "").strip()]) >= 1:
+            metin = "\x00LISTE " + metin
+        out.append((metin, n))
+        if rs > 1:
+            yeni[pos] = [rs - 1, n]
+        pos += n
+    _bosalt()
+    tasinan.update(yeni)
     return out
 
 
@@ -57,7 +86,7 @@ def _gruplar_baslik(hucreler):
     """Başlık satırından sütun aralıkları: [(tur, bas, son)]."""
     g, pos = [], 0
     for metin, n in hucreler:
-        u = tr_upper(metin)
+        u = tr_upper(metin).replace(" ", "")  # "ALI</strong><strong>NACAK" → "ALI NACAK" (11867)
         tur = next((v for k, v in SUTUN.items() if k in u), None)
         if tur:
             g.append((tur, pos, pos + n))
@@ -70,6 +99,8 @@ def _grup_coz(hucre_metinleri):
     h = [x for x in hucre_metinleri if x and not re.fullmatch(r"[-–.]+", x)]  # "--", "-----" = değişiklik yok
     if not h:
         return None
+    if any(x.startswith("\x00LISTE") for x in h):  # eski biçim: hücrede kod yok, alt alta unvan listesi (12189)
+        return {"sira": None, "kod": None, "unvan": " ".join(x.replace("\x00LISTE ", "") for x in h), "hata": "unvan_listesi"}
     sira = None
     if h and re.fullmatch(r"\d{1,3}\.?", h[0]):
         sira = int(h[0].rstrip(".")); h = h[1:]
@@ -78,6 +109,8 @@ def _grup_coz(hucre_metinleri):
     ilk = h[0].split(" ")
     if KOD.match(ilk[0]):
         kod = ilk[0]; unvan = " ".join(ilk[1:] + h[1:]).strip()
+    elif KOD_NOKTALI.match(ilk[0]) and KOD.match(ilk[0].replace(".", "")):
+        return {"sira": sira, "kod": ilk[0].replace(".", ""), "unvan": " ".join(ilk[1:] + h[1:]).strip(), "hata": "kod_noktali"}
     else:
         return {"sira": sira, "kod": None, "unvan": " ".join(h), "hata": "kod_bulunamadi"}
     return {"sira": sira, "kod": kod, "unvan": unvan, "hata": ""}
@@ -126,15 +159,16 @@ def ayristir(html):
 
     satirlar, sorunlar, endeks, gruplar, tablo = [], [], None, None, 0
     tablo_endeks = {}  # tablo öğesi -> tablonun içindeki başlık satırından endeks
+    tasinan_tb = {}    # tablo öğesi -> rowspan taşıma durumu (v3)
     for el in doc.iter("tr"):
         if el.xpath(".//table"):  # içinde tablo olan kapsayıcı satır: kendisi ayrıştırılmaz, iç tablolar ayrıştırılır
             continue
         tb = next(el.iterancestors("table"), None)
-        hs = _hucreler(el)
+        hs = _hucreler(el, tasinan_tb.setdefault(tb, {}))
         u = tr_upper(" ".join(x for x, _ in hs))
-        if "ALINACAK" in u:
+        if "ALINACAK" in u.replace(" ", ""):
             gruplar = _gruplar_baslik(hs); tablo += 1
-            mm = ENDEKS_BASLIK.search(u.split("ALINACAK")[0])
+            mm = ENDEKS_BASLIK.search(u.split("ALINACAK")[0]) if "ALINACAK" in u else None
             endeks = temiz(mm.group(1)) if mm else (tablo_endeks.get(tb) or onceki_baslik(tb))
             if not endeks:
                 sorunlar.append("endeks_basligi_yok")
@@ -163,9 +197,51 @@ def ayristir(html):
         for t, b, s in gr:
             r = _grup_coz(duz[b:s])
             if r:
-                r.update(endeks=endeks, tur=t); satirlar.append(r)
-    return {"baslik": baslik, "duyuru_tarihi": duyuru, "yururluk_bas": yb, "yururluk_bit": ys,
+                r.update(endeks=endeks, tur=t, _tablo=id(tb)); satirlar.append(r)
+    # v3 (eleştiri 2026-12-08 önemli 1 / 11632): girişte sayılan endekslerden ("BIST 100, BIST 50 ve BIST 30 Endekslerinde")
+    # tam olarak biri tablosuz kaldıysa VE tam olarak bir tablo etiketsizse, etiketsiz tablo o endekse atanır (sorun: endeks_cikarim).
+    giris = sorted(set(temiz(x) for x in re.findall(r"BIST[\s\xa0]\d+", tr_upper(icerik.split("ALINACAK")[0] if "ALINACAK" in tr_upper(icerik) else icerik)[:600])))
+    etiketli = {r["endeks"] for r in satirlar if r["endeks"]}
+    bos_tablo = {r["_tablo"] for r in satirlar if not r["endeks"]}
+    kalan = [g for g in giris if g not in etiketli]
+    if len(kalan) == 1 and len(bos_tablo) == 1:
+        for r in satirlar:
+            if not r["endeks"]:
+                r["endeks"] = kalan[0]
+        sorunlar.append(f"endeks_cikarim:{kalan[0]}")
+    for r in satirlar:
+        r.pop("_tablo", None)
+    return {"baslik": baslik, "duyuru_tarihi": duyuru, "yururluk_bas": yb, "yururluk_bit": ys, "giris_endeksleri": giris,
             "satirlar": satirlar, "tablo_sayisi": tablo, "sorunlar": sorunlar, "icerik_ilk": icerik[:300]}
+
+
+ANA_ENDEKS = "BIST 100"
+
+
+def endeks_denetimi(p, ana=ANA_ENDEKS):
+    """v3 (eleştiri 2026-12-08 önemli 1 i): duyuru düzeyi başarı yetmez; ana endeks × dönem birimi denetlenir.
+    Döner: (durum, sorunlar) — durum 'tam' | 'kismi' | 'basarisiz'. Kurallar (fiyat görmeden yazıldı):
+    - ana endekste kodlu 'alinacak' satırı yoksa → basarisiz (endeks_eksik)
+    - ana endekste kodsuz satır (kod_bulunamadi/unvan_listesi) ya da 'genislik' sorunu varsa → kismi
+    - ana endekste alınacak sayısı ≠ çıkarılacak sayısı → kismi (denge)
+    - girişte sayılan bir endeksin tablosu yoksa → kismi (giris_endeksi_eksik)"""
+    s = [r for r in p["satirlar"] if r["endeks"] == ana]
+    al = [r for r in s if r["tur"] == "alinacak" and r["kod"]]
+    ci = [r for r in s if r["tur"] == "cikarilacak" and r["kod"]]
+    sor = []
+    if not al:
+        return "basarisiz", [f"endeks_eksik:{ana}"]
+    if any(not r["kod"] for r in s):
+        sor.append(f"kodsuz:{ana}:{sum(not r['kod'] for r in s)}")
+    if any(x.startswith(f"genislik:{ana}") for x in p["sorunlar"]):
+        sor.append(f"genislik:{ana}")
+    if len(al) != len(ci):
+        sor.append(f"denge:{ana}:{len(al)}!={len(ci)}")
+    et = {r["endeks"] for r in p["satirlar"] if r["endeks"]}
+    eksik = [g for g in p.get("giris_endeksleri", []) if g not in et]
+    if eksik:
+        sor.append("giris_endeksi_eksik:" + ",".join(eksik))
+    return ("kismi" if sor else "tam"), sor
 
 
 def donemsel_mi(href):
