@@ -227,3 +227,16 @@ GitHub zamanlayıcısı `hiz3.yml` cron'unu hiç tetiklemedi. 04:17, 08:17 ve 12
 - 18 pencereden 5'i veya daha fazlası (> %25) işletim nedeniyle "eksik" kalırsa sonuç **"işletim nedeniyle geçersiz"** yazılır.
 - Bu durumda ön eleme hükmü (geçti/geçmedi) ve "yön kapanır" kararı **verilmez**.
 - 4 veya daha az eksik pencerede işlem sayısı ölçütü (≥ 20) aynen uygulanır ve eksik pencereler raporda gösterilir.
+
+## Sonuç (9 Ara 2026, 72 saat tamamlandı)
+
+Kaynak: `hiz3-veri` dalı, `data/hiz3/rapor.txt` (08:51 UTC çalışması). Tam rapor: `docs/hiz3_rapor_2026_12.txt`.
+
+- **Pencere:** 18/18 işlendi, eksik 0. Geçerlilik koşulu sağlandı; hüküm verilebilir.
+- **Birincil kol (θ %1, temel dolum, 60 sn koruma):** 466 uygulanabilir işlem (teorik korunabilir dokunma epizodu 1.277; kapasite sınırsız temel dolum 495). Net ortalama **−%2,03**, kârlı işlem **%9** (40/466). Sermaye 1.000 $ → **683,10 $**, net **−316,90 $ (−%31,69)**. En kötü işlem −7,10 $ (−%50,63), en derin düşüş −%31,69.
+- **Kötümser kol:** n 465, ortalama −%2,05.
+- **Gecikme × senaryo:** 5–300 sn arası 8 kolun hepsi −%1,9 ile −%2,3 arasında. Gecikme sonucu değiştirmiyor.
+- **θ duyarlılığı:** %0,75 → −%1,78, %1,5 → −%2,23. Hiçbir eşik sıfırın yakınına gelmiyor.
+- **Ön eleme: GEÇMEDİ.** İşlem sayısı (≥ 20) dışındaki üç koşulun üçü de açık farkla tutmadı.
+
+**Karar (ön kayda göre):** Yön kapandı. Daha düşük θ ya da başka coin kümesiyle kurtarma denemesi yapılmayacak. Sicilde `E-HIZ-3` sonuçlandırıldı.

@@ -1,0 +1,13 @@
+# E-HIZ-3 nihai rapor — hiz3-veri dalı data/hiz3/rapor.txt, dal commit'i ee5f064 (2026-12-09 08:51:56 UTC), 18/18 pencere
+
+E-HIZ-3 SONUÇ (72 s) — işlenen pencere 18/18, eksik 0
+Birincil (θ %1, temel dolum, 60 sn koruma, 20 slot, 1.000 $):
+  uygulanabilir işlem 466 | sermaye 1000 $ → 683.10 $ | net -316.90 $ (-31.69%)
+  işlem başına net ort -2.03% | isabet %9 | en kötü işlem -7.10 $ (-50.63%) | en derin düşüş -31.69%
+  spot sığ 3, kısmi dolum 7
+Karşılaştırma (θ %1): teorik dokunma epizodu 1277 (korunabilir) + 3413 (spotsuz) | ilk 40 sıradaki likit coinde kapasite sınırsız temel dolum 495 (ort -1.96%) | uygulanabilir 466
+Kötümser kol (θ %1, 60 sn): n 465, ort -2.05%, net -313.91 $
+Gecikme × senaryo (θ %1): tem 5sn n509 -2.26%; tem 60sn n466 -2.03%; tem 120sn n432 -1.93%; tem 300sn n366 -1.91%; kot 5sn n479 -2.16%; kot 60sn n465 -2.05%; kot 120sn n431 -1.98%; kot 300sn n365 -2.02%
+θ duyarlılığı (temel, 60 sn): θ0.75% n795 -1.78% net -447.9$; θ1% n466 -2.03% net -316.9$; θ1.5% n237 -2.23% net -197.7$
+Spotsuz coinler (dokunmada tam dolum varsayımı — iyimser; korumasız açığa satış; portföy dışı): n 3953, ort -0.57%, en kötü -691.57%
+Ön eleme (≥20 işlem, ≥%0,3 ort, ≥%60 isabet, kötümser ort > 0): GEÇMEDİ
