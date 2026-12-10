@@ -87,8 +87,14 @@ def tablo(tr_dunya, tr_ortak, kaynak_ihr, cfg, cin_ortak=None, tr_ihr=None):
         T = T.join(avr, how="left")
         kg_farki = (T["tr156_deger"] / T["tr156_kg"]) / (T["cin_avr_deger"] / T["cin_avr_kg"])
         adet_farki = (T["tr156_deger"] / T["tr156_adet"]) / (T["cin_avr_deger"] / T["cin_avr_adet"])
-        T["avrupa_farki"] = adet_farki.where(adet_farki.notna(), kg_farki)
-        T["avrupa_birim"] = np.where(adet_farki.notna(), "adet", "kg")
+        # Adet başı fiyat yalnız iki tarafın adet başı ağırlığı benzerse (≤ 1,5 kat) kullanılır. Aksi hâlde aynı HS kodu içinde farklı
+        # boyutta ürün alınıyordur (10 Ara 2026: Türkiye Çin'den ort. 16 t ekskavatör, Avrupa 1,9 t mini ekskavatör alıyordu; adet farkı 9,8×,
+        # kilo farkı 1,14× idi) ve kilo başı fiyat karşılaştırılır.
+        agirlik_orani = (T["tr156_kg"] / T["tr156_adet"]) / (T["cin_avr_kg"] / T["cin_avr_adet"])
+        T["adet_agirlik_orani"] = agirlik_orani
+        adet_gecerli = adet_farki.notna() & agirlik_orani.between(1 / 1.5, 1.5)
+        T["avrupa_farki"] = adet_farki.where(adet_gecerli, kg_farki)
+        T["avrupa_birim"] = np.where(adet_gecerli, "adet", "kg")
         T["tr_cinden_adet_fiyat"] = T["tr156_deger"] / T["tr156_adet"]
         T["avrupa_cinden_adet_fiyat"] = T["cin_avr_deger"] / T["cin_avr_adet"]
         T["tr_cinden_kg_fiyat"] = T["tr156_deger"] / T["tr156_kg"]

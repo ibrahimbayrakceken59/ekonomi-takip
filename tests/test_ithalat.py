@@ -79,9 +79,9 @@ def test_ayni_kaynak_adet_karsilastirmasi():
     ortak = _df([("850760", 20_000_000, 400_000)], partner=156)
     ortak["qty"] = 100_000; ortak["qtyUnitAbbr"] = "u"                                       # 200 $/adet
     cin = _df([("850760", 500_000_000, 50_000_000)], flow="X")
-    cin_ortak = pd.concat([_df([("850760", 30_000_000, 3_000_000)], partner=276, flow="X"),
-                           _df([("850760", 10_000_000, 1_000_000)], partner=380, flow="X")])
-    cin_ortak["qty"] = 200_000; cin_ortak["qtyUnitAbbr"] = "u"                                # 2 satır x 200 bin adet, 40 milyon $: 100 $/adet
+    cin_ortak = pd.concat([_df([("850760", 30_000_000, 1_200_000)], partner=276, flow="X"),
+                           _df([("850760", 10_000_000, 400_000)], partner=380, flow="X")])
+    cin_ortak["qty"] = 200_000; cin_ortak["qtyUnitAbbr"] = "u"                                # 2 satır x 200 bin adet, 40 milyon $: 100 $/adet; iki tarafta da 4 kg/adet
     T = analiz.tablo(tr, ortak, {156: cin}, CFG, cin_ortak)
     assert T.loc["850760", "avrupa_birim"] == "adet"
     assert T.loc["850760", "avrupa_farki"] == pytest.approx(2.0)
@@ -96,3 +96,17 @@ def test_yerli_uretim_guclu_elenir():
     T = analiz.tablo(tr, ortak, {156: cin}, CFG, None, ihr)
     assert bool(T.loc["853669", "yerli_guclu"])
     assert analiz.kisa_liste(T, CFG).empty
+
+
+def test_avrupa_boyut_karisimi_kiloya_duser():
+    """10 Ara 2026 ekskavatör: Türkiye Çin'den ort. 16 t, Avrupa 1,9 t makine alıyor. Adet farkı 9,8× yanıltıcı; kilo farkı 1,14× kullanılmalı ve liste dışı kalmalı."""
+    tr = _df([("842952", 901_721_717, 170_697_312)])
+    ortak = _df([("842952", 386_312_965, 75_531_019)], partner=156)
+    ortak["qty"] = 4627; ortak["qtyUnitAbbr"] = "u"
+    cin = _df([("842952", 10_757_303_776, 3_467_701_088)], flow="X")
+    cin_ortak = _df([("842952", 226_462_211, 50_652_917)], partner=276, flow="X")
+    cin_ortak["qty"] = 26521; cin_ortak["qtyUnitAbbr"] = "u"
+    T = analiz.tablo(tr, ortak, {156: cin}, CFG, cin_ortak)
+    assert T.loc["842952", "avrupa_birim"] == "kg"
+    assert T.loc["842952", "avrupa_farki"] == pytest.approx(1.144, abs=0.01)
+    assert "842952" not in analiz.avrupa_listesi(T).index
