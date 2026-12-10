@@ -1,0 +1,36 @@
+name: Ihracat araciligi taramasi (ham veri)
+# Elle çalıştırılır. Ekonomi takip motorlarından bağımsız; yalnız Comtrade'den okur, ihracat-veri dalına yazar. Telegram yok.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ihracat
+  cancel-in-progress: false
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Onceki veriyi getir
+        run: |
+          git fetch -q origin ihracat-veri && git archive origin/ihracat-veri data | tar -x || echo "ilk çalışma"
+      - name: Cek
+        run: python -m ihracat
+      - name: ihracat-veri dalina yaz
+        if: always()
+        run: |
+          mkdir -p /tmp/f && cp -r data/ihracat /tmp/f/ 2>/dev/null || exit 0
+          git config user.name "ihracat-bot"; git config user.email "ihracat-bot@users.noreply.github.com"
+          git checkout -q --orphan ihracat-yeni && git rm -rq --cached . && git clean -fdq
+          mkdir -p data && cp -r /tmp/f/ihracat data/ && git add -f data
+          git commit -qm "Ihracat ham veri $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push -f origin ihracat-yeni:ihracat-veri
