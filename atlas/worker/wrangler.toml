@@ -15,4 +15,4 @@ GH_REPO = "ibrahimbayrakceken59/ekonomi-takip"
 
 # Bağımsız kesinti bekçisi: Cloudflare zamanlayıcısı (GitHub cron'undan bağımsız)
 [triggers]
-crons = ["*/30 * * * *"]
+crons = ["*/30 * * * *", "7 */4 * * *"]   # ikincisi: 4 s mum kapanışında v3 (zamanında başlatma)

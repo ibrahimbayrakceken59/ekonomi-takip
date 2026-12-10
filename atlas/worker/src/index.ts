@@ -123,7 +123,21 @@ export async function bekci(env: Env, fetchFn: typeof fetch = fetch, simdi = new
 }
 
 
+// ZAMANINDA v3 (10 Ara 2026, İbrahim onayı): GitHub zamanlayıcısı v3'ü saatlerce geç başlatıyordu; P1'de 17 sinyalin 14'ü "bayat" (>1 sa) diye
+// reddedildi. 4 s mum kapanışından 7 dk sonra v3 buradan başlatılır. Kural, eşik, bayatlık sınırı ve sıklık değişmez; GitHub cron'u yedek kalır.
+// v3 aynı sinyali iki kez yazmaz, bu yüzden çift başlatma zararsızdır.
+export const V3_CRON = "7 */4 * * *";
+export async function v3Baslat(env: Env, fetchFn: typeof fetch = fetch): Promise<number> {
+  try {
+    const d = await gh(env, "/actions/workflows/kripto_uyari.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }), headers: { "content-type": "application/json" } }, fetchFn);
+    return d.status;
+  } catch { return 599; }
+}
+
 export default {
   fetch: async () => new Response("", { status: 404 }),
-  scheduled: async (_e: ScheduledEvent, env: Env, ctx: ExecutionContext) => { ctx.waitUntil(bekci(env).then(() => undefined)); },
+  scheduled: async (e: ScheduledEvent, env: Env, ctx: ExecutionContext) => {
+    if (e.cron === V3_CRON) { ctx.waitUntil(v3Baslat(env).then(async (k) => { if (k !== 204) await bildir(env, `⚠️ Zamanında v3 başlatılamadı (HTTP ${k}). GitHub cron'u ve bekçi yedek olarak devrede.`, fetch); })); return; }
+    ctx.waitUntil(bekci(env).then(() => undefined));
+  },
 };

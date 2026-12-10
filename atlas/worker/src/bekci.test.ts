@@ -123,3 +123,20 @@ describe("bağımsız kesinti bekçisi — 7 Aralık yeniden oynatma", () => {
     expect(r.mesajlar.some((m) => m.startsWith("🚨"))).toBe(true); expect(w.tg.length).toBeGreaterThan(0); expect(r.gonderildi.every(Boolean)).toBe(true);
   });
 });
+
+import { v3Baslat, V3_CRON } from "./index";
+describe("zamanında v3", () => {
+  it("kripto_uyari.yml'yi main'de başlatır, yalnız o iş akışını", async () => {
+    const cagri: { url: string; body: string }[] = [];
+    const f = (async (url: string, init: any) => { cagri.push({ url, body: init.body }); return new Response(null, { status: 204 }); }) as any;
+    const k = await v3Baslat({ GH_REPO: "a/b", GH_TOKEN: "x" } as any, f);
+    expect(k).toBe(204); expect(cagri).toHaveLength(1);
+    expect(cagri[0].url).toBe("https://api.github.com/repos/a/b/actions/workflows/kripto_uyari.yml/dispatches");
+    expect(JSON.parse(cagri[0].body)).toEqual({ ref: "main" });
+    expect(V3_CRON).toBe("7 */4 * * *");
+  });
+  it("ağ hatasında 599 döner, fırlatmaz", async () => {
+    const f = (async () => { throw new Error("yok"); }) as any;
+    expect(await v3Baslat({ GH_REPO: "a/b" } as any, f)).toBe(599);
+  });
+});
