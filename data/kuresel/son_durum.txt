@@ -1,0 +1,8 @@
+2026-12-11 21:21 UTC
+pricecharting: OK 12/12 ürün, 123 yeni satış
+tahmin_piyasasi: OK Polymarket ilk 500 piyasa 24s hacim 32,002,763$
+kripto: OK ok
+wikipedia: OK 20 yeni gün-satır, eksik: []
+makro: OK 26 değer
+portwatch: OK 0 yeni satır (dünya + bölgeler; boğaz/liman düzeyi IMF tarafından kapatıldı)
+indeed: OK 0 yeni satır
