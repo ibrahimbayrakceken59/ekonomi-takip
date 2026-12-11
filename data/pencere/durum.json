@@ -1,0 +1,20 @@
+{
+ "guncelleme": "2026-12-12T01:40",
+ "brent_kaynak": "Yahoo BZ=F",
+ "urunler": {
+  "Motorin": {
+   "hafta": "2026-12-10",
+   "maliyet_2hafta_%": -1.09,
+   "pompa_2hafta_%": 0.87,
+   "pompa_son": 85.73,
+   "pencere": false
+  },
+  "Benzin 95": {
+   "hafta": "2026-12-10",
+   "maliyet_2hafta_%": -1.09,
+   "pompa_2hafta_%": 5.69,
+   "pompa_son": 74.66,
+   "pencere": false
+  }
+ }
+}
