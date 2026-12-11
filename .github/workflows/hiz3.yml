@@ -1,11 +1,8 @@
 name: E-HIZ-3 sanal deney
 # Ön kayıt: docs/on_kayit_hiz3_2026_12.md. Yalnız herkese açık OKX uç noktalarını okur; emir vermez, anahtar kullanmaz (Telegram raporu hariç).
 on:
-  schedule:
-    - cron: "17 0,4,8,12,16,20 * * *"   # pencere bitişi + 4 s 5 dk sonrası işlenir; atlanan çalışma 4 s sonraki çalışmada telafi edilir (durum.json)
-  workflow_run:                           # 6 Ara: GitHub zamanlayıcısı hiz3 cron'unu hiç tetiklemedi; v3 çalışmaları düzenli → her v3'ten sonra da dene
-    workflows: ["Deneysel kripto uyarisi"]  # işlenecek pencere yoksa ~1 dk'da biter; aynı pencere iki kez işlenmez (durum.json)
-    types: [completed]
+  # 11 Ara 2026: E-HIZ-3 sicilde sonuçlandı (9 Ara, cccb72b) ve D-onlimit-prim 'aile kapalı' → zamanlayıcı ve workflow_run tetikleri kaldırıldı
+  # (eleştiri 2026-12-10 küçük 1). Yalnız elle çalıştırılır.
   workflow_dispatch:
 permissions:
   contents: write

@@ -59,4 +59,6 @@ hipotez üretme yöntemi) bunu oturum konusu yapabilir ve protokolü değiştire
 `.github/workflows/denetim.yml` çalışır. Bu testleri geçmeyen değişiklik geri alınır. **Denetim kırmızıyken yeni commit itilmez:**
 önce kırmızıya neden olan commit düzeltilir ya da geri alınır; korunan bir dosya değişecekse önce gerekçe + İbrahim onayı bir belgeye yazılır
 (eleştiri 2026-12-05-2 önemli 1; 7 Aralık 2026 eklendi). Her oturum push'tan sonra son denetim çalışmasının sonucunu oturum dosyasına yazar.
+**Push'tan önce `scripts/push_oncesi.sh` çalıştırılır** (yerel tam test + origin/main denetimi yeşil mi); sicile yazan her commit, o kimliği `sicil_kayitlari`nda sayan
+oturum dosyasını aynı push'ta taşır. ATLAS yayını denetim yeşil olmadan dağıtım yapmaz (eleştiri 2026-12-10-2 önemli 1; 11 Aralık 2026 eklendi).
 Her oturumun kod üretmesi gerekmez: olumsuz sonuç, gerekçeli yön değişikliği ya da "yöntemi koru/veri bekle" kararı geçerli çıktılardır.

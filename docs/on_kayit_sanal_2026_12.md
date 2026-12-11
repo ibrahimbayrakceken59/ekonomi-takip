@@ -71,3 +71,18 @@ Alınan 1.267 işlem (2023-07 – 2026-11): ort net R +0,087, işlem sd 1,61, ay
 - **Eşik değerlendirmesi veri bekler:** 30/100/300 değerlendirmesi her zaman İLK 30/100/300 kapanan işlemle yapılır. Veri eksikse (fonlama, arşiv gecikmesi,
   MTM, yürütme eşliği) eşik "bekleyen" olur, kısa bir bildirim gider ve her çalışmada otomatik yeniden denenir; veri tamamlanınca rapor ve karar gönderilir.
   10 gün içinde tamamlanmazsa "VERİ EKSİK" olarak kesinleşir (pilot önerisi yok). Son işlemlerin Binance arşivi henüz yayımlanmadıysa bu da eksik sayılır.
+
+## s1.4 eki (11 Ara 2026, otonom oturum; eleştiri 2026-12-10-2 önemli 2) — yürütme rejimi değişimi
+Bu ek, 10 Ara 17:00Z sonrasındaki P1/P2 defter satırları, raporları ve bildirimleri OKUNMADAN yazıldı. Kaynak yalnız Actions çalışma metaverisidir (zaman damgaları).
+- **Rejim A (zamanlama tesadüfi):** v3 yalnız GitHub zamanlayıcısıyla (`schedule`) başlıyordu; sinyalin "bayat" (> 1 sa) olup olmadığı GitHub'ın gecikmesine bağlıydı.
+- **Rejim B (zamanında tetik):** Cloudflare bekçisi v3'ü her 4 s mum kapanışından 7 dk sonra `workflow_dispatch` ile başlatır (675b672).
+  **Ayrım anı: 2026-12-10T20:07:15Z** — ilk başarılı Worker tetiği (`Deneysel kripto uyarisi` çalışması 48636171189, olay `workflow_dispatch`).
+  Bir işlemin rejimi, sinyal mumunun kapanış zamanına göre atanır: kapanış ≥ 2026-12-10T20:00Z → B, öncesi → A.
+- **Gecikme kanıtı (metaveri):** Rejim B'nin ilk dört tetiği 20:07:15Z, 00:07:14Z, 04:07:14Z, 08:07:14Z; ardından `Sanal islem (E-SANAL-1)` çalışmaları
+  48636804213 (bitiş 20:11:16Z), 48679400761 (00:12:44Z), 48711353096 (04:12:16Z), 48742711103 (08:12:51Z) → mum kapanışından sanal işlem bitişine en çok 12 dk 51 sn (< 1 sa).
+- **Karar kuralları DEĞİŞMEZ:** 30/100/300 değerlendirmesi s1.3'teki gibi ilk 30/100/300 kapanan işlemle, iki rejim birlikte sayılarak yapılır.
+- **Rapor ayrımı (yeni, yalnız raporlama):** her aşama raporunda ayrıca (i) rejim başına işlem sayısı, net R ortalaması ve standart hatası; (ii) rejim başına "bayat" ret oranı
+  (bayat ret / v3 trend sinyali); (iii) sinyal ve yürütme eşliği yalnız Rejim B işlemleriyle ayrıca verilir (A'daki işlemler zamanında çalışmaya şartlı bir alt örneklemdir).
+  Rejim A ile B arasındaki fark için ayrı test yapılmaz (n küçük; çoklu test yok), yalnız betimsel.
+- Gerekçe: Rejim A'da alınan işlemler "GitHub'ın tesadüfen zamanında çalıştığı mumlar" alt örneklemidir; Rejim B neredeyse tüm sinyalleri alır. Kural/eşik değişmediği halde
+  alınan işlem kümesi değiştiği için iki rejimin karışımı raporda görünür olmalı.

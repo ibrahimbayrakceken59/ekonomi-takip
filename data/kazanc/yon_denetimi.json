@@ -1,9 +1,10 @@
 {
- "test_sayisi": 73,
+ "test_sayisi": 74,
  "etiketsiz": [
   "F24-INSAAT-IPTAL",
   "K-REJIM-1c-ILERI-IPTAL",
-  "K-KESIT-1-M4-ILERI-IPTAL"
+  "K-KESIT-1-M4-ILERI-IPTAL",
+  "K-SIKLIK-1-D1"
  ],
  "ulke_pay_tumu": {
   "TR": 0.39,
@@ -16,8 +17,8 @@
   "TR+EM": 0.01
  },
  "ulke_pay_son10": {
-  "GLOBAL": 0.88,
-  "TR": 0.12
+  "GLOBAL": 0.86,
+  "TR": 0.14
  },
  "alan_pay_tumu": {
   "finansal piyasa zamanlama": 0.29,
@@ -33,13 +34,12 @@
   "opsiyon volatilite primi": 0.01
  },
  "alan_pay_son10": {
-  "piyasa yapisi": 0.88,
-  "finansal piyasa zamanlama": 0.12
+  "piyasa yapisi": 1.0
  },
  "hhi_alan_tumu": 0.193,
- "hhi_alan_son10": 0.781,
+ "hhi_alan_son10": 1.0,
  "veri_hazir_pay_tumu": 0.59,
- "veri_hazir_pay_son10": 0.38,
+ "veri_hazir_pay_son10": 0.43,
  "alan_basari": {
   "arastirma meta": {
    "n": 1,
@@ -149,8 +149,8 @@
   }
  },
  "uyarilar": [
-  "Son 10 testin %88'i tek ülkede (GLOBAL); tüm geçmişte bu pay %37.",
-  "Alan yoğunlaşması arttı (HHI 0.193 → son 10: 0.781).",
+  "Son 10 testin %86'i tek ülkede (GLOBAL); tüm geçmişte bu pay %37.",
+  "Alan yoğunlaşması arttı (HHI 0.193 → son 10: 1.0).",
   "Katalogda hiç test edilmemiş gruplar: K.",
   "'finansal piyasa zamanlama' alanında 20 denemenin hiçbiri geçmedi → ölü bölge adayı; yeni test öncesi gerekçe şart."
  ]
