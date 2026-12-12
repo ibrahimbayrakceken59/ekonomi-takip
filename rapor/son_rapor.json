@@ -1,0 +1,2642 @@
+{
+ "zaman": "2026-12-12 11:24",
+ "mod": "gunluk",
+ "rejim": "R3",
+ "rejim_olasilik": {
+  "R1": 0.0006162192464250364,
+  "R2": 0.07024137195769145,
+  "R3": 0.92791727614042,
+  "R4": 0.001225132655463457
+ },
+ "faktorler": {
+  "F1": -0.5869533932082761,
+  "F2": 1.2307491773249735,
+  "F3": -0.23839953447576245,
+  "F4": -0.6586227575843505,
+  "F5": -0.5876659109846789,
+  "F6": -0.06364893667620579,
+  "F7": -1.540740446787715,
+  "F8": 1.0169805136987609,
+  "F9": null,
+  "F10": -0.42846280654810864,
+  "F11": -0.8578091024384881,
+  "F12": 0.4485679643559963
+ },
+ "faktor_uye": {
+  "F1": 13,
+  "F2": 12,
+  "F3": 4,
+  "F4": 3,
+  "F5": 2,
+  "F6": 3,
+  "F7": 3,
+  "F8": 2,
+  "F9": 0,
+  "F10": 1,
+  "F11": 3,
+  "F12": 2
+ },
+ "sinyaller": [
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "usdtry",
+   "varlik_adi": "USD/TRY",
+   "ufuk": "gunluk",
+   "ufuk_aciklama": "1-5 iş günü",
+   "sinif": "RİSK UYARISI",
+   "skor": 2.68,
+   "yon": "USD/TRY yükselir (TL değer kaybeder)",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": 1.02,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": 0.81,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F4",
+     "faktor_adi": "Para politikası duruşu",
+     "katki": 0.3,
+     "ornekler": [
+      {
+       "no": 245,
+       "degisken": "Mevduat faizleri",
+       "z": -1.29,
+       "deger": 43.16,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 161,
+       "degisken": "Politika faizi",
+       "z": -0.54,
+       "deger": 39.0,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "evds"
+      },
+      {
+       "no": 162,
+       "degisken": "Reel politika faizi",
+       "z": -0.15,
+       "deger": 15.11,
+       "veri_tarihi": "türetilmiş",
+       "kaynak": "derived"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Para politikası duruşu: reel faiz TL tutmanın getirisini belirliyor",
+   "hedef": "%+0.13 (geçmiş medyan, 5 iş günü)",
+   "gecersizlik": "%-1.81 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.07",
+   "tarihsel_olasilik": "%44 isabet (173 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.44,
+   "oznel_guven": "100/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Para politikası duruşu ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat ve temel skor uyumlu (momentum z +0.40)"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "gramaltin",
+   "varlik_adi": "Gram altın",
+   "ufuk": "gunluk",
+   "ufuk_aciklama": "1-5 iş günü",
+   "sinif": "GÜÇLÜ FIRSAT",
+   "skor": 1.99,
+   "yon": "Gram altın yükselir",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": 0.94,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": 0.79,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F10",
+     "faktor_adi": "Siyasi ve kurumsal risk",
+     "katki": -0.27,
+     "ornekler": [
+      {
+       "no": 461,
+       "degisken": "Büyük İstanbul depremi",
+       "z": -0.43,
+       "deger": 0.0,
+       "veri_tarihi": "2026-12-12",
+       "kaynak": "usgs"
+      }
+     ]
+    }
+   ],
+   "neden": "Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Siyasi ve kurumsal risk: siyasi risk risk primini yükseltiyor",
+   "hedef": "%-0.13 (geçmiş medyan, 5 iş günü)",
+   "gecersizlik": "%-2.74 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.05",
+   "tarihsel_olasilik": "%26 isabet (82 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.26,
+   "oznel_guven": "99/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Küresel risk ters yöne dönerse",
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Siyasi ve kurumsal risk ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat ters yönde hareket etmiş (20 günlük momentum z -0.88): gelişme henüz fiyatlanmamış olabilir"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "xu100",
+   "varlik_adi": "BIST 100",
+   "ufuk": "gunluk",
+   "ufuk_aciklama": "1-5 iş günü",
+   "sinif": "RİSK UYARISI",
+   "skor": -2.14,
+   "yon": "BIST 100 geriler",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": -1.35,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": -1.08,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F10",
+     "faktor_adi": "Siyasi ve kurumsal risk",
+     "katki": 0.33,
+     "ornekler": [
+      {
+       "no": 461,
+       "degisken": "Büyük İstanbul depremi",
+       "z": -0.43,
+       "deger": 0.0,
+       "veri_tarihi": "2026-12-12",
+       "kaynak": "usgs"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Siyasi ve kurumsal risk: siyasi risk risk primini yükseltiyor",
+   "hedef": "%-0.95 (geçmiş medyan, 5 iş günü)",
+   "gecersizlik": "%-3.48 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.27",
+   "tarihsel_olasilik": "%40 isabet (208 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.4,
+   "oznel_guven": "100/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Siyasi ve kurumsal risk ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat ve temel skor uyumlu (momentum z -1.46)"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "xbank",
+   "varlik_adi": "BIST Banka",
+   "ufuk": "gunluk",
+   "ufuk_aciklama": "1-5 iş günü",
+   "sinif": "RİSK UYARISI",
+   "skor": -1.69,
+   "yon": "Banka endeksi geriler",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": -1.35,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": -0.96,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F10",
+     "faktor_adi": "Siyasi ve kurumsal risk",
+     "katki": 0.33,
+     "ornekler": [
+      {
+       "no": 461,
+       "degisken": "Büyük İstanbul depremi",
+       "z": -0.43,
+       "deger": 0.0,
+       "veri_tarihi": "2026-12-12",
+       "kaynak": "usgs"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Siyasi ve kurumsal risk: siyasi risk risk primini yükseltiyor",
+   "hedef": "%-0.73 (geçmiş medyan, 5 iş günü)",
+   "gecersizlik": "%-4.66 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.16",
+   "tarihsel_olasilik": "%39 isabet (206 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.39,
+   "oznel_guven": "96/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Siyasi ve kurumsal risk ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat aynı yönde güçlü hareket etmiş (z -1.66): büyük kısmı fiyatlanmış olabilir"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "tlmevduat",
+   "varlik_adi": "TL mevduat (carry)",
+   "ufuk": "gunluk",
+   "ufuk_aciklama": "1-5 iş günü",
+   "sinif": "ÇOK GÜÇLÜ FIRSAT",
+   "skor": -2.34,
+   "yon": "Döviz/altın, TL mevduata göre avantajlı",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": -0.71,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": -0.57,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F4",
+     "faktor_adi": "Para politikası duruşu",
+     "katki": -0.38,
+     "ornekler": [
+      {
+       "no": 245,
+       "degisken": "Mevduat faizleri",
+       "z": -1.29,
+       "deger": 43.16,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 161,
+       "degisken": "Politika faizi",
+       "z": -0.54,
+       "deger": 39.0,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "evds"
+      },
+      {
+       "no": 162,
+       "degisken": "Reel politika faizi",
+       "z": -0.15,
+       "deger": 15.11,
+       "veri_tarihi": "türetilmiş",
+       "kaynak": "derived"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Para politikası duruşu: reel faiz TL tutmanın getirisini belirliyor",
+   "hedef": "%+0.59 (geçmiş medyan, 5 iş günü)",
+   "gecersizlik": "%-1.79 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.33",
+   "tarihsel_olasilik": "%64 isabet (73 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.64,
+   "oznel_guven": "100/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Para politikası duruşu ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Değerlendirilmedi"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "usdtry",
+   "varlik_adi": "USD/TRY",
+   "ufuk": "haftalik",
+   "ufuk_aciklama": "1-4 hafta",
+   "sinif": "RİSK UYARISI",
+   "skor": 2.9,
+   "yon": "USD/TRY yükselir (TL değer kaybeder)",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": 1.1,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": 0.84,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F4",
+     "faktor_adi": "Para politikası duruşu",
+     "katki": 0.34,
+     "ornekler": [
+      {
+       "no": 245,
+       "degisken": "Mevduat faizleri",
+       "z": -1.29,
+       "deger": 43.16,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 161,
+       "degisken": "Politika faizi",
+       "z": -0.54,
+       "deger": 39.0,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "evds"
+      },
+      {
+       "no": 162,
+       "degisken": "Reel politika faizi",
+       "z": -0.15,
+       "deger": 15.11,
+       "veri_tarihi": "türetilmiş",
+       "kaynak": "derived"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Para politikası duruşu: reel faiz TL tutmanın getirisini belirliyor",
+   "hedef": "%+0.84 (geçmiş medyan, 20 iş günü)",
+   "gecersizlik": "%-3.36 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.25",
+   "tarihsel_olasilik": "%53 isabet (47 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.53,
+   "oznel_guven": "100/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Para politikası duruşu ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat ve temel skor uyumlu (momentum z +0.40)"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "gramaltin",
+   "varlik_adi": "Gram altın",
+   "ufuk": "haftalik",
+   "ufuk_aciklama": "1-4 hafta",
+   "sinif": "ÇOK GÜÇLÜ FIRSAT",
+   "skor": 2.17,
+   "yon": "Gram altın yükselir",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": 0.96,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": 0.84,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F10",
+     "faktor_adi": "Siyasi ve kurumsal risk",
+     "katki": -0.28,
+     "ornekler": [
+      {
+       "no": 461,
+       "degisken": "Büyük İstanbul depremi",
+       "z": -0.43,
+       "deger": 0.0,
+       "veri_tarihi": "2026-12-12",
+       "kaynak": "usgs"
+      }
+     ]
+    }
+   ],
+   "neden": "Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Siyasi ve kurumsal risk: siyasi risk risk primini yükseltiyor",
+   "hedef": "Yetersiz veri: hedef üretilmedi",
+   "gecersizlik": "Yetersiz veri: hedef üretilmedi",
+   "risk_getiri": "Yetersiz veri: hedef üretilmedi",
+   "tarihsel_olasilik": "Yetersiz veri (18 geçmiş örnek)",
+   "gecmis_isabet": null,
+   "oznel_guven": "100/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Küresel risk ters yöne dönerse",
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Siyasi ve kurumsal risk ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat ters yönde hareket etmiş (20 günlük momentum z -0.88): gelişme henüz fiyatlanmamış olabilir"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "xu100",
+   "varlik_adi": "BIST 100",
+   "ufuk": "haftalik",
+   "ufuk_aciklama": "1-4 hafta",
+   "sinif": "RİSK UYARISI",
+   "skor": -2.25,
+   "yon": "BIST 100 geriler",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": -1.46,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": -1.1,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F10",
+     "faktor_adi": "Siyasi ve kurumsal risk",
+     "katki": 0.34,
+     "ornekler": [
+      {
+       "no": 461,
+       "degisken": "Büyük İstanbul depremi",
+       "z": -0.43,
+       "deger": 0.0,
+       "veri_tarihi": "2026-12-12",
+       "kaynak": "usgs"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Siyasi ve kurumsal risk: siyasi risk risk primini yükseltiyor",
+   "hedef": "%-0.25 (geçmiş medyan, 20 iş günü)",
+   "gecersizlik": "%-6.58 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.04",
+   "tarihsel_olasilik": "%47 isabet (53 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.47,
+   "oznel_guven": "100/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Siyasi ve kurumsal risk ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat ve temel skor uyumlu (momentum z -1.46)"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "xbank",
+   "varlik_adi": "BIST Banka",
+   "ufuk": "haftalik",
+   "ufuk_aciklama": "1-4 hafta",
+   "sinif": "RİSK UYARISI",
+   "skor": -1.77,
+   "yon": "Banka endeksi geriler",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": -1.46,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": -0.98,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F10",
+     "faktor_adi": "Siyasi ve kurumsal risk",
+     "katki": 0.35,
+     "ornekler": [
+      {
+       "no": 461,
+       "degisken": "Büyük İstanbul depremi",
+       "z": -0.43,
+       "deger": 0.0,
+       "veri_tarihi": "2026-12-12",
+       "kaynak": "usgs"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Siyasi ve kurumsal risk: siyasi risk risk primini yükseltiyor",
+   "hedef": "%+0.09 (geçmiş medyan, 20 iş günü)",
+   "gecersizlik": "%-9.09 ters hareket (1 standart sapma)",
+   "risk_getiri": "0.01",
+   "tarihsel_olasilik": "%49 isabet (53 geçmiş örnek, maliyet düşülmüş)",
+   "gecmis_isabet": 0.49,
+   "oznel_guven": "97/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Siyasi ve kurumsal risk ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Fiyat aynı yönde güçlü hareket etmiş (z -1.66): büyük kısmı fiyatlanmış olabilir"
+  },
+  {
+   "zaman": "2026-12-12 11:24",
+   "varlik": "tlmevduat",
+   "varlik_adi": "TL mevduat (carry)",
+   "ufuk": "haftalik",
+   "ufuk_aciklama": "1-4 hafta",
+   "sinif": "ÇOK GÜÇLÜ FIRSAT",
+   "skor": -2.49,
+   "yon": "Döviz/altın, TL mevduata göre avantajlı",
+   "rejim": "R3",
+   "rejim_adi": "Stres ve kriz",
+   "rejim_olasilik": {
+    "R1": 0.0,
+    "R2": 0.07,
+    "R3": 0.93,
+    "R4": 0.0
+   },
+   "degiskenler": [
+    {
+     "faktor": "F7",
+     "faktor_adi": "Akımlar ve pozisyonlanma",
+     "katki": -0.76,
+     "ornekler": [
+      {
+       "no": 281,
+       "degisken": "Yabancıların haftalık hisse alım-satımı",
+       "z": -1.75,
+       "deger": -456.55,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 401,
+       "degisken": "Banka hisseleri endeksi (XBANK)",
+       "z": -1.66,
+       "deger": 14084.5996,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 301,
+       "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+       "z": 1.22,
+       "deger": -131.8019,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      }
+     ]
+    },
+    {
+     "faktor": "F2",
+     "faktor_adi": "Küresel risk",
+     "katki": -0.58,
+     "ornekler": [
+      {
+       "no": 45,
+       "degisken": "USD/MXN (Meksika pezosu)",
+       "z": 2.42,
+       "deger": 19.9995,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      },
+      {
+       "no": 24,
+       "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+       "z": 2.26,
+       "deger": 3.76,
+       "veri_tarihi": "2026-12-10",
+       "kaynak": "fred"
+      },
+      {
+       "no": 32,
+       "degisken": "ABD ve Avrupa banka hisseleri",
+       "z": -2.24,
+       "deger": 57.79,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "yahoo"
+      }
+     ]
+    },
+    {
+     "faktor": "F4",
+     "faktor_adi": "Para politikası duruşu",
+     "katki": -0.42,
+     "ornekler": [
+      {
+       "no": 245,
+       "degisken": "Mevduat faizleri",
+       "z": -1.29,
+       "deger": 43.16,
+       "veri_tarihi": "2026-12-04",
+       "kaynak": "evds"
+      },
+      {
+       "no": 161,
+       "degisken": "Politika faizi",
+       "z": -0.54,
+       "deger": 39.0,
+       "veri_tarihi": "2026-12-11",
+       "kaynak": "evds"
+      },
+      {
+       "no": 162,
+       "degisken": "Reel politika faizi",
+       "z": -0.15,
+       "deger": 15.11,
+       "veri_tarihi": "türetilmiş",
+       "kaynak": "derived"
+      }
+     ]
+    }
+   ],
+   "neden": "Akımlar ve pozisyonlanma: yabancı ve yerleşiklerin para akışı kuru ve hisseleri en hızlı etkileyen kanal; Küresel risk: küresel risk iştahındaki değişim sıcak parayı doğrudan etkiliyor; Para politikası duruşu: reel faiz TL tutmanın getirisini belirliyor",
+   "hedef": "Yetersiz veri: hedef üretilmedi",
+   "gecersizlik": "Yetersiz veri: hedef üretilmedi",
+   "risk_getiri": "Yetersiz veri: hedef üretilmedi",
+   "tarihsel_olasilik": "Yetersiz veri (20 geçmiş örnek)",
+   "gecmis_isabet": null,
+   "oznel_guven": "100/100 (model içi uyum; olasılık değildir)",
+   "gecersiz_kilar": [
+    "Akımlar ve pozisyonlanma ters yöne dönerse",
+    "Küresel risk ters yöne dönerse",
+    "Para politikası duruşu ters yöne dönerse",
+    "Rejim olasılığının değişmesi"
+   ],
+   "veri_tazeligi": "%96 değişken güncel",
+   "fiyatlama": "Değerlendirilmedi"
+  }
+ ],
+ "uyarilar": [
+  {
+   "baslik": "Döviz piyasasında baskı",
+   "durum": "OLUŞUYOR",
+   "seviye": 0.69,
+   "10g_degisim": 0.24,
+   "aciklama": "Döviz piyasasında baskı endeksi +0.69 (10 günde +0.24). Öne çıkan faktörler: Akımlar ve pozisyonlanma -1.54, Küresel risk +1.23, Değerleme (reel kur) +1.02",
+   "not": "Henüz işlem sinyali değildir."
+  }
+ ],
+ "anomaliler": [],
+ "iliskiler": [
+  {
+   "iliski": "EM risk primi ↔ yabancı hisse akımı",
+   "durum": "normal",
+   "korelasyon_120g": 0.17,
+   "korelasyon_onceki_yil": -0.1,
+   "beklenen_isaret": "−",
+   "en_guclu_gecikme_gun": 6,
+   "gecikmeli_korelasyon": -0.21,
+   "yorum": "Beklenenin tersi yönde"
+  },
+  {
+   "iliski": "TCMB rezervleri ↔ yerleşik döviz talebi",
+   "durum": "normal",
+   "korelasyon_120g": -0.1,
+   "korelasyon_onceki_yil": 0.04,
+   "beklenen_isaret": "−",
+   "en_guclu_gecikme_gun": 5,
+   "gecikmeli_korelasyon": -0.24,
+   "yorum": "Beklenen yönde"
+  },
+  {
+   "iliski": "Yen ↔ USD/TRY (carry)",
+   "durum": "normal",
+   "korelasyon_120g": -0.1,
+   "korelasyon_onceki_yil": 0.07,
+   "beklenen_isaret": "−",
+   "en_guclu_gecikme_gun": -9,
+   "gecikmeli_korelasyon": 0.09,
+   "yorum": "Beklenen yönde"
+  },
+  {
+   "iliski": "Brent ↔ enflasyon beklentisi",
+   "durum": "normal",
+   "korelasyon_120g": 0.06,
+   "korelasyon_onceki_yil": -0.1,
+   "beklenen_isaret": "+",
+   "en_guclu_gecikme_gun": -2,
+   "gecikmeli_korelasyon": -0.17,
+   "yorum": "Beklenen yönde"
+  },
+  {
+   "iliski": "DXY ↔ gelişmekte olan ülke hisseleri",
+   "durum": "KIRILMA",
+   "korelasyon_120g": 0.08,
+   "korelasyon_onceki_yil": -0.45,
+   "beklenen_isaret": "−",
+   "en_guclu_gecikme_gun": 0,
+   "gecikmeli_korelasyon": -0.24,
+   "yorum": "İlişki bozuldu; model bu ilişkiye dayanan sinyalleri sorgulamalı"
+  },
+  {
+   "iliski": "Banka endeksi ↔ BIST 100",
+   "durum": "normal",
+   "korelasyon_120g": 0.48,
+   "korelasyon_onceki_yil": 0.6,
+   "beklenen_isaret": "+",
+   "en_guclu_gecikme_gun": 0,
+   "gecikmeli_korelasyon": 0.6,
+   "yorum": "Beklenen yönde"
+  },
+  {
+   "iliski": "VIX ↔ USD/TRY",
+   "durum": "normal",
+   "korelasyon_120g": 0.12,
+   "korelasyon_onceki_yil": 0.03,
+   "beklenen_isaret": "+",
+   "en_guclu_gecikme_gun": 2,
+   "gecikmeli_korelasyon": -0.09,
+   "yorum": "Beklenen yönde"
+  }
+ ],
+ "saglik": [
+  {
+   "no": 1,
+   "degisken": "Fed politika faizi",
+   "kaynak": "fred",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:09Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 3,
+   "degisken": "ABD 2 yıllık tahvil faizi",
+   "kaynak": "fred",
+   "son_veri": "2026-12-10",
+   "son_cekim": "2026-12-12T08:22:09Z",
+   "cekim_durumu": "ok",
+   "gun": 2,
+   "kesinti": false
+  },
+  {
+   "no": 4,
+   "degisken": "ABD 10 yıllık tahvil faizi",
+   "kaynak": "fred",
+   "son_veri": "2026-12-10",
+   "son_cekim": "2026-12-12T08:22:10Z",
+   "cekim_durumu": "ok",
+   "gun": 2,
+   "kesinti": false
+  },
+  {
+   "no": 5,
+   "degisken": "ABD 10 yıllık reel faiz (TIPS)",
+   "kaynak": "fred",
+   "son_veri": "2026-12-10",
+   "son_cekim": "2026-12-12T08:22:10Z",
+   "cekim_durumu": "ok",
+   "gun": 2,
+   "kesinti": false
+  },
+  {
+   "no": 6,
+   "degisken": "Fed bilançosu (parasal sıkılaşma ya da genişleme)",
+   "kaynak": "fred",
+   "son_veri": "2026-12-09",
+   "son_cekim": "2026-12-12T08:22:10Z",
+   "cekim_durumu": "ok",
+   "gun": 3,
+   "kesinti": false
+  },
+  {
+   "no": 7,
+   "degisken": "ABD enflasyonu (TÜFE, PCE)",
+   "kaynak": "fred",
+   "son_veri": "2026-11-01",
+   "son_cekim": "2026-12-12T08:22:11Z",
+   "cekim_durumu": "ok",
+   "gun": 41,
+   "kesinti": false
+  },
+  {
+   "no": 8,
+   "degisken": "ABD istihdamı (tarım dışı istihdam, işsizlik)",
+   "kaynak": "fred",
+   "son_veri": "2026-11-01",
+   "son_cekim": "2026-12-12T08:22:11Z",
+   "cekim_durumu": "ok",
+   "gun": 41,
+   "kesinti": false
+  },
+  {
+   "no": 9,
+   "degisken": "ABD büyümesi (GSYH, ISM endeksleri)",
+   "kaynak": "fred",
+   "son_veri": "2026-10-01",
+   "son_cekim": "2026-12-12T08:22:11Z",
+   "cekim_durumu": "ok",
+   "gun": 72,
+   "kesinti": false
+  },
+  {
+   "no": 13,
+   "degisken": "Japonya 10 yıllık tahvil faizi",
+   "kaynak": "fred",
+   "son_veri": "2026-10-01",
+   "son_cekim": "2026-12-12T08:22:11Z",
+   "cekim_durumu": "ok",
+   "gun": 72,
+   "kesinti": false
+  },
+  {
+   "no": 19,
+   "degisken": "Küresel M2 para arzı",
+   "kaynak": "fred",
+   "son_veri": "2026-10-01",
+   "son_cekim": "2026-12-12T08:22:12Z",
+   "cekim_durumu": "ok",
+   "gun": 72,
+   "kesinti": false
+  },
+  {
+   "no": 20,
+   "degisken": "Dolar fonlama piyasası (SOFR, çapraz kur bazı)",
+   "kaynak": "fred",
+   "son_veri": "2026-12-10",
+   "son_cekim": "2026-12-12T08:22:12Z",
+   "cekim_durumu": "ok",
+   "gun": 2,
+   "kesinti": false
+  },
+  {
+   "no": 21,
+   "degisken": "VIX (ABD hisse oynaklığı)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:12Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 22,
+   "degisken": "MOVE (ABD tahvil oynaklığı)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:12Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 23,
+   "degisken": "Gelişmekte olan ülke şirket tahvil spreadi (EMBI yerine vekil)",
+   "kaynak": "fred",
+   "son_veri": "2026-12-10",
+   "son_cekim": "2026-12-12T08:22:13Z",
+   "cekim_durumu": "ok",
+   "gun": 2,
+   "kesinti": false
+  },
+  {
+   "no": 24,
+   "degisken": "ABD yüksek getirili şirket tahvil spreadi",
+   "kaynak": "fred",
+   "son_veri": "2026-12-10",
+   "son_cekim": "2026-12-12T08:22:13Z",
+   "cekim_durumu": "ok",
+   "gun": 2,
+   "kesinti": false
+  },
+  {
+   "no": 25,
+   "degisken": "S&P 500",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:13Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 27,
+   "degisken": "MSCI Gelişmekte Olan Ülkeler endeksi",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:14Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 30,
+   "degisken": "Bitcoin ve kripto paralar",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-12",
+   "son_cekim": "2026-12-12T08:22:14Z",
+   "cekim_durumu": "ok",
+   "gun": 0,
+   "kesinti": false
+  },
+  {
+   "no": 32,
+   "degisken": "ABD ve Avrupa banka hisseleri",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:14Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 38,
+   "degisken": "Çin hisse piyasası ve emlak krizi",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:15Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 41,
+   "degisken": "Dolar endeksi (DXY)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:15Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 42,
+   "degisken": "EUR/USD paritesi",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:15Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 43,
+   "degisken": "USD/JPY",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:15Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 44,
+   "degisken": "USD/CNY",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-12",
+   "son_cekim": "2026-12-12T08:22:16Z",
+   "cekim_durumu": "ok",
+   "gun": 0,
+   "kesinti": false
+  },
+  {
+   "no": 45,
+   "degisken": "USD/MXN (Meksika pezosu)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:16Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 46,
+   "degisken": "USD/BRL (Brezilya reali)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:16Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 47,
+   "degisken": "USD/ZAR (Güney Afrika randı)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-12",
+   "son_cekim": "2026-12-12T08:22:17Z",
+   "cekim_durumu": "ok",
+   "gun": 0,
+   "kesinti": false
+  },
+  {
+   "no": 48,
+   "degisken": "USD/RUB",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:17Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 49,
+   "degisken": "USD/EGP (Mısır poundu)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:17Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 50,
+   "degisken": "USD/INR",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-12",
+   "son_cekim": "2026-12-12T08:22:17Z",
+   "cekim_durumu": "ok",
+   "gun": 0,
+   "kesinti": false
+  },
+  {
+   "no": 51,
+   "degisken": "GBP/USD",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:18Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 52,
+   "degisken": "USD/CHF",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-12",
+   "son_cekim": "2026-12-12T08:22:18Z",
+   "cekim_durumu": "ok",
+   "gun": 0,
+   "kesinti": false
+  },
+  {
+   "no": 59,
+   "degisken": "EUR/TRY ve sepet kur",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:18Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 61,
+   "degisken": "Brent petrol",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:19Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 62,
+   "degisken": "WTI petrol",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:19Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 63,
+   "degisken": "Avrupa doğalgaz fiyatı (TTF)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:19Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 69,
+   "degisken": "Rafineri marjları ve dizel fiyatı",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:20Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 81,
+   "degisken": "Ons altın",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:20Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 82,
+   "degisken": "Gümüş",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:20Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 89,
+   "degisken": "Bakır",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:21Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 90,
+   "degisken": "Alüminyum",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:21Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 101,
+   "degisken": "Buğday fiyatı (Chicago ve Karadeniz)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:21Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 102,
+   "degisken": "Mısır (tahıl)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:22Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 103,
+   "degisken": "Soya ve soya küspesi",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:22Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 105,
+   "degisken": "Şeker",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:22Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 106,
+   "degisken": "Kahve ve kakao",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:22Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 107,
+   "degisken": "Pamuk",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:22:23Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 116,
+   "degisken": "Meksika Körfezi kasırga sezonu",
+   "kaynak": "gdelt",
+   "son_veri": null,
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "hata",
+   "gun": null,
+   "kesinti": true
+  },
+  {
+   "no": 121,
+   "degisken": "Rusya–Ukrayna savaşı ve barış süreci",
+   "kaynak": "gdelt",
+   "son_veri": null,
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": null,
+   "kesinti": true
+  },
+  {
+   "no": 122,
+   "degisken": "ABD–İran gerilimi",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 123,
+   "degisken": "İsrail, Gazze ve Lübnan",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 126,
+   "degisken": "Kızıldeniz ve Hürmüz Boğazı güvenliği",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 127,
+   "degisken": "ABD–Türkiye ilişkileri ve yaptırım riski",
+   "kaynak": "gdelt",
+   "son_veri": null,
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": null,
+   "kesinti": true
+  },
+  {
+   "no": 130,
+   "degisken": "ABD–Çin rekabeti ve tarifeler",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 135,
+   "degisken": "Terör olayları",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 139,
+   "degisken": "Kredi notu ve görünümü (S&P, Moody's, Fitch)",
+   "kaynak": "gdelt",
+   "son_veri": null,
+   "son_cekim": "2026-12-12T08:24:05Z",
+   "cekim_durumu": "atlandi",
+   "gun": null,
+   "kesinti": true
+  },
+  {
+   "no": 161,
+   "degisken": "Politika faizi",
+   "kaynak": "evds",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:24:06Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 167,
+   "degisken": "TCMB brüt döviz rezervi (altın hariç)",
+   "kaynak": "evds",
+   "son_veri": "2026-12-04",
+   "son_cekim": "2026-12-12T08:24:08Z",
+   "cekim_durumu": "ok",
+   "gun": 8,
+   "kesinti": false
+  },
+  {
+   "no": 168,
+   "degisken": "TCMB net rezervi (swap dahil)",
+   "kaynak": "evds",
+   "son_veri": "2026-12-04",
+   "son_cekim": "2026-12-12T08:24:09Z",
+   "cekim_durumu": "ok",
+   "gun": 8,
+   "kesinti": false
+  },
+  {
+   "no": 181,
+   "degisken": "Aylık TÜFE",
+   "kaynak": "evds",
+   "son_veri": "2026-11-01",
+   "son_cekim": "2026-12-12T08:24:10Z",
+   "cekim_durumu": "ok",
+   "gun": 41,
+   "kesinti": false
+  },
+  {
+   "no": 189,
+   "degisken": "Piyasa katılımcılarının enflasyon beklentisi",
+   "kaynak": "evds",
+   "son_veri": "2026-12-01",
+   "son_cekim": "2026-12-12T08:24:12Z",
+   "cekim_durumu": "ok",
+   "gun": 11,
+   "kesinti": false
+  },
+  {
+   "no": 221,
+   "degisken": "Cari işlemler dengesi",
+   "kaynak": "evds",
+   "son_veri": "2026-10-01",
+   "son_cekim": "2026-12-12T08:24:13Z",
+   "cekim_durumu": "ok",
+   "gun": 72,
+   "kesinti": false
+  },
+  {
+   "no": 241,
+   "degisken": "Toplam kredi büyümesi (TL ve döviz)",
+   "kaynak": "evds",
+   "son_veri": "2026-12-04",
+   "son_cekim": "2026-12-12T08:24:14Z",
+   "cekim_durumu": "ok",
+   "gun": 8,
+   "kesinti": false
+  },
+  {
+   "no": 245,
+   "degisken": "Mevduat faizleri",
+   "kaynak": "evds",
+   "son_veri": "2026-12-04",
+   "son_cekim": "2026-12-12T08:24:15Z",
+   "cekim_durumu": "ok",
+   "gun": 8,
+   "kesinti": false
+  },
+  {
+   "no": 251,
+   "degisken": "Kart harcamaları (haftalık)",
+   "kaynak": "evds",
+   "son_veri": "2026-10-01",
+   "son_cekim": "2026-12-12T08:24:17Z",
+   "cekim_durumu": "ok",
+   "gun": 72,
+   "kesinti": false
+  },
+  {
+   "no": 281,
+   "degisken": "Yabancıların haftalık hisse alım-satımı",
+   "kaynak": "evds",
+   "son_veri": "2026-12-04",
+   "son_cekim": "2026-12-12T08:24:18Z",
+   "cekim_durumu": "ok",
+   "gun": 8,
+   "kesinti": false
+  },
+  {
+   "no": 301,
+   "degisken": "Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)",
+   "kaynak": "evds",
+   "son_veri": "2026-12-04",
+   "son_cekim": "2026-12-12T08:24:20Z",
+   "cekim_durumu": "ok",
+   "gun": 8,
+   "kesinti": false
+  },
+  {
+   "no": 312,
+   "degisken": "USDT/TRY primi",
+   "kaynak": "btcturk",
+   "son_veri": "2026-12-12",
+   "son_cekim": "2026-12-12T08:24:20Z",
+   "cekim_durumu": "ok",
+   "gun": 0,
+   "kesinti": false
+  },
+  {
+   "no": 321,
+   "degisken": "Seçim takvimi ve erken seçim kararı",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:20Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 323,
+   "degisken": "Ekonomi yönetimi kadrosu (Hazine ve Maliye Bakanı, TCMB Başkanı)",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:20Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 332,
+   "degisken": "Siyasetçi ve iş insanlarına yönelik gözaltılar",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:20Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  },
+  {
+   "no": 371,
+   "degisken": "Reel kur endeksi (TÜFE bazında)",
+   "kaynak": "evds",
+   "son_veri": "2026-11-01",
+   "son_cekim": "2026-12-12T08:24:22Z",
+   "cekim_durumu": "ok",
+   "gun": 41,
+   "kesinti": false
+  },
+  {
+   "no": 401,
+   "degisken": "Banka hisseleri endeksi (XBANK)",
+   "kaynak": "yahoo",
+   "son_veri": "2026-12-11",
+   "son_cekim": "2026-12-12T08:24:22Z",
+   "cekim_durumu": "ok",
+   "gun": 1,
+   "kesinti": false
+  },
+  {
+   "no": 421,
+   "degisken": "Konut fiyat endeksi (nominal ve reel)",
+   "kaynak": "evds",
+   "son_veri": "2026-10-01",
+   "son_cekim": "2026-12-12T08:24:23Z",
+   "cekim_durumu": "ok",
+   "gun": 72,
+   "kesinti": false
+  },
+  {
+   "no": 461,
+   "degisken": "Büyük İstanbul depremi",
+   "kaynak": "usgs",
+   "son_veri": "2026-12-12",
+   "son_cekim": "2026-12-12T08:24:24Z",
+   "cekim_durumu": "ok",
+   "gun": 0,
+   "kesinti": false
+  },
+  {
+   "no": 481,
+   "degisken": "Haber akışının duygu skoru (Türkçe ve İngilizce)",
+   "kaynak": "gdelt",
+   "son_veri": "2026-11-23",
+   "son_cekim": "2026-12-12T08:24:24Z",
+   "cekim_durumu": "atlandi",
+   "gun": 19,
+   "kesinti": false
+  }
+ ],
+ "backtest": [
+  {
+   "varlik": "usdtry",
+   "ufuk": "gunluk",
+   "toplam_gun": 886,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 88,
+   "isabet_guclu": 0.36,
+   "ort_net_guclu": -0.47,
+   "risk_uyarisi_n": 173,
+   "isabet_risk": 0.44,
+   "buyuk_hareket": 54,
+   "kacirma_orani": 0.98,
+   "oncu_yakalanan": 4,
+   "ort_oncu_sure_gun": 1.5
+  },
+  {
+   "varlik": "gramaltin",
+   "ufuk": "gunluk",
+   "toplam_gun": 886,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 146,
+   "isabet_guclu": 0.26,
+   "ort_net_guclu": -1.89,
+   "risk_uyarisi_n": 32,
+   "isabet_risk": 0.28,
+   "buyuk_hareket": 57,
+   "kacirma_orani": 0.91,
+   "oncu_yakalanan": 9,
+   "ort_oncu_sure_gun": 8.8
+  },
+  {
+   "varlik": "xu100",
+   "ufuk": "gunluk",
+   "toplam_gun": 943,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 77,
+   "isabet_guclu": 0.56,
+   "ort_net_guclu": 0.0,
+   "risk_uyarisi_n": 208,
+   "isabet_risk": 0.4,
+   "buyuk_hareket": 59,
+   "kacirma_orani": 0.95,
+   "oncu_yakalanan": 2,
+   "ort_oncu_sure_gun": 11.0
+  },
+  {
+   "varlik": "xbank",
+   "ufuk": "gunluk",
+   "toplam_gun": 943,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 84,
+   "isabet_guclu": 0.48,
+   "ort_net_guclu": -0.46,
+   "risk_uyarisi_n": 206,
+   "isabet_risk": 0.39,
+   "buyuk_hareket": 58,
+   "kacirma_orani": 0.95,
+   "oncu_yakalanan": 4,
+   "ort_oncu_sure_gun": 6.2
+  },
+  {
+   "varlik": "tlmevduat",
+   "ufuk": "gunluk",
+   "toplam_gun": 886,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 149,
+   "isabet_guclu": 0.57,
+   "ort_net_guclu": 0.26,
+   "risk_uyarisi_n": 0,
+   "isabet_risk": null,
+   "buyuk_hareket": 52,
+   "kacirma_orani": 0.87,
+   "oncu_yakalanan": 10,
+   "ort_oncu_sure_gun": 5.4
+  },
+  {
+   "varlik": "usdtry",
+   "ufuk": "haftalik",
+   "toplam_gun": 220,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 24,
+   "isabet_guclu": 0.62,
+   "ort_net_guclu": -0.3,
+   "risk_uyarisi_n": 47,
+   "isabet_risk": 0.53,
+   "buyuk_hareket": 23,
+   "kacirma_orani": 0.96,
+   "oncu_yakalanan": 0,
+   "ort_oncu_sure_gun": null
+  },
+  {
+   "varlik": "gramaltin",
+   "ufuk": "haftalik",
+   "toplam_gun": 220,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 40,
+   "isabet_guclu": 0.53,
+   "ort_net_guclu": 0.0,
+   "risk_uyarisi_n": 9,
+   "isabet_risk": 0.33,
+   "buyuk_hareket": 24,
+   "kacirma_orani": 0.88,
+   "oncu_yakalanan": 3,
+   "ort_oncu_sure_gun": 13.3
+  },
+  {
+   "varlik": "xu100",
+   "ufuk": "haftalik",
+   "toplam_gun": 235,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 23,
+   "isabet_guclu": 0.65,
+   "ort_net_guclu": 1.71,
+   "risk_uyarisi_n": 53,
+   "isabet_risk": 0.47,
+   "buyuk_hareket": 15,
+   "kacirma_orani": 0.93,
+   "oncu_yakalanan": 1,
+   "ort_oncu_sure_gun": 1.0
+  },
+  {
+   "varlik": "xbank",
+   "ufuk": "haftalik",
+   "toplam_gun": 235,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 23,
+   "isabet_guclu": 0.65,
+   "ort_net_guclu": 2.35,
+   "risk_uyarisi_n": 53,
+   "isabet_risk": 0.49,
+   "buyuk_hareket": 18,
+   "kacirma_orani": 0.89,
+   "oncu_yakalanan": 1,
+   "ort_oncu_sure_gun": 1.0
+  },
+  {
+   "varlik": "tlmevduat",
+   "ufuk": "haftalik",
+   "toplam_gun": 220,
+   "donem": "gelistirme",
+   "guclu_ve_ustu": 40,
+   "isabet_guclu": 0.62,
+   "ort_net_guclu": 0.48,
+   "risk_uyarisi_n": 0,
+   "isabet_risk": null,
+   "buyuk_hareket": 20,
+   "kacirma_orani": 0.85,
+   "oncu_yakalanan": 3,
+   "ort_oncu_sure_gun": 10.0
+  }
+ ],
+ "toplama": {
+  "ok": 65,
+  "hata": 0,
+  "atlandi": 0,
+  "hatalar": [],
+  "haber_alinamadi": [
+   "v116",
+   "v121",
+   "v122",
+   "v123",
+   "v126",
+   "v127",
+   "v130",
+   "v135",
+   "v139",
+   "v321",
+   "v323",
+   "v332",
+   "v481"
+  ]
+ },
+ "son_degerler": {
+  "1 Fed politika faizi": {
+   "2026-12-08": 4.0,
+   "2026-12-09": 4.0,
+   "2026-12-10": 4.25,
+   "2026-12-11": 4.25
+  },
+  "3 ABD 2 yıllık tahvil faizi": {
+   "2026-12-07": 4.79,
+   "2026-12-08": 4.83,
+   "2026-12-09": 4.78,
+   "2026-12-10": 4.78
+  },
+  "21 VIX (ABD hisse oynaklığı)": {
+   "2026-12-08": 21.83,
+   "2026-12-09": 20.73,
+   "2026-12-10": 26.23,
+   "2026-12-11": 23.25
+  },
+  "23 Gelişmekte olan ülke şirket tahvil spreadi (EMBI yerine vekil)": {
+   "2026-12-07": 1.91,
+   "2026-12-08": 1.9,
+   "2026-12-09": 1.91,
+   "2026-12-10": 1.94
+  },
+  "41 Dolar endeksi (DXY)": {
+   "2026-12-08": 104.74,
+   "2026-12-09": 104.65,
+   "2026-12-10": 105.67,
+   "2026-12-11": 105.51
+  },
+  "42 EUR/USD paritesi": {
+   "2026-12-08": 1.0871,
+   "2026-12-09": 1.0866,
+   "2026-12-10": 1.0892,
+   "2026-12-11": 1.0762
+  },
+  "43 USD/JPY": {
+   "2026-12-08": 160.332,
+   "2026-12-09": 160.734,
+   "2026-12-10": 161.094,
+   "2026-12-11": 161.56
+  },
+  "61 Brent petrol": {
+   "2026-12-08": 90.75,
+   "2026-12-09": 89.7,
+   "2026-12-10": 90.18,
+   "2026-12-11": 84.77
+  },
+  "81 Ons altın": {
+   "2026-12-08": 3797.1001,
+   "2026-12-09": 3801.8,
+   "2026-12-10": 3745.8,
+   "2026-12-11": 3743.7
+  },
+  "161 Politika faizi": {
+   "2026-12-08": 39.0,
+   "2026-12-09": 39.0,
+   "2026-12-10": 39.0,
+   "2026-12-11": 39.0
+  },
+  "167 TCMB brüt döviz rezervi (altın hariç)": {
+   "2026-11-13": 59250.1381,
+   "2026-11-20": 50376.1296,
+   "2026-11-27": 50325.4364,
+   "2026-12-04": 54453.1078
+  },
+  "168 TCMB net rezervi (swap dahil)": {
+   "2026-11-13": 2070016188.0,
+   "2026-11-20": 1218658517.0,
+   "2026-11-27": 1371396618.0,
+   "2026-12-04": 1689606109.0
+  },
+  "181 Aylık TÜFE": {
+   "2026-08-01": 135.0365,
+   "2026-09-01": 137.2461,
+   "2026-10-01": 140.2246,
+   "2026-11-01": 142.6262
+  },
+  "189 Piyasa katılımcılarının enflasyon beklentisi": {
+   "2026-09-01": 23.68,
+   "2026-10-01": 23.89,
+   "2026-11-01": 24.04,
+   "2026-12-01": 24.11
+  },
+  "221 Cari işlemler dengesi": {
+   "2026-07-01": 210.0,
+   "2026-08-01": 4567.0,
+   "2026-09-01": 2699.0,
+   "2026-10-01": 1043.0
+  },
+  "241 Toplam kredi büyümesi (TL ve döviz)": {
+   "2026-11-13": 28497410598.0,
+   "2026-11-20": 28514679268.0,
+   "2026-11-27": 28840085372.0,
+   "2026-12-04": 28945264670.0
+  },
+  "245 Mevduat faizleri": {
+   "2026-11-13": 41.59,
+   "2026-11-20": 41.45,
+   "2026-11-27": 42.28,
+   "2026-12-04": 43.16
+  },
+  "251 Kart harcamaları (haftalık)": {
+   "2026-07-01": 433.4,
+   "2026-08-01": 427.75,
+   "2026-09-01": 416.52,
+   "2026-10-01": 399.94
+  },
+  "281 Yabancıların haftalık hisse alım-satımı": {
+   "2026-11-13": 246.75,
+   "2026-11-20": -48.37,
+   "2026-11-27": -331.35,
+   "2026-12-04": -456.55
+  },
+  "301 Yerleşiklerin döviz mevduatı (parite etkisinden arındırılmış)": {
+   "2026-11-13": 5161.7664,
+   "2026-11-20": -818.3238,
+   "2026-11-27": 813.6227,
+   "2026-12-04": -131.8019
+  },
+  "321 Seçim takvimi ve erken seçim kararı": {
+   "2026-11-20": 1.0,
+   "2026-11-21": 2.0,
+   "2026-11-22": 2.0,
+   "2026-11-23": 1.0
+  },
+  "323 Ekonomi yönetimi kadrosu (Hazine ve Maliye Bakanı, TCMB Başkanı)": {
+   "2026-11-20": 0.0,
+   "2026-11-21": 0.0,
+   "2026-11-22": 0.0,
+   "2026-11-23": 0.0
+  },
+  "371 Reel kur endeksi (TÜFE bazında)": {
+   "2026-08-01": 104.9,
+   "2026-09-01": 105.25,
+   "2026-10-01": 107.67,
+   "2026-11-01": 107.34
+  },
+  "401 Banka hisseleri endeksi (XBANK)": {
+   "2026-12-08": 13925.4004,
+   "2026-12-09": 13994.9004,
+   "2026-12-10": 14027.0,
+   "2026-12-11": 14084.5996
+  },
+  "421 Konut fiyat endeksi (nominal ve reel)": {
+   "2026-07-01": 234.55,
+   "2026-08-01": 236.5,
+   "2026-09-01": 239.18,
+   "2026-10-01": 240.93
+  }
+ },
+ "surum": "3.7",
+ "veri_tespitleri": {
+  "301": "haftalık akım"
+ },
+ "katalog": {
+  "toplam": 500,
+  "aktif": 76
+ },
+ "teknik": [
+  {
+   "varlik": "usdtry",
+   "varlik_adi": "USD/TRY",
+   "tarih": "2026-12-11",
+   "fiyat": 51.1839,
+   "trend_skor": 1.0,
+   "r252": 19.5,
+   "r63": 5.3,
+   "sma200": 8.1,
+   "kirilim": 1,
+   "makro_skor": 2.68,
+   "uyum": "uyumlu",
+   "birlesik": "dolar yükseliş",
+   "stop": 50.1602,
+   "stop_mesafe_yuzde": 2.0
+  },
+  {
+   "varlik": "gramaltin",
+   "varlik_adi": "Gram altın",
+   "tarih": "2026-12-11",
+   "fiyat": 6160.6302,
+   "trend_skor": -1.0,
+   "r252": -0.7,
+   "r63": -9.0,
+   "sma200": -6.1,
+   "kirilim": -1,
+   "makro_skor": 1.99,
+   "uyum": "makro ters, işlem yok",
+   "birlesik": "yok",
+   "stop": null,
+   "stop_mesafe_yuzde": null
+  },
+  {
+   "varlik": "xu100",
+   "varlik_adi": "BIST 100",
+   "tarih": "2026-12-11",
+   "fiyat": 10776.0,
+   "trend_skor": -1.0,
+   "r252": -5.0,
+   "r63": -22.4,
+   "sma200": -18.7,
+   "kirilim": -1,
+   "makro_skor": -2.14,
+   "uyum": "uyumlu",
+   "birlesik": "düşüş",
+   "stop": 11027.7798,
+   "stop_mesafe_yuzde": 2.34
+  },
+  {
+   "varlik": "xbank",
+   "varlik_adi": "BIST Banka",
+   "tarih": "2026-12-11",
+   "fiyat": 14084.5996,
+   "trend_skor": -1.0,
+   "r252": -14.2,
+   "r63": -13.0,
+   "sma200": -13.8,
+   "kirilim": -1,
+   "makro_skor": -1.69,
+   "uyum": "uyumlu",
+   "birlesik": "düşüş",
+   "stop": 14466.7096,
+   "stop_mesafe_yuzde": 2.71
+  }
+ ],
+ "teknik_test": [
+  {
+   "varlik": "usdtry",
+   "varlik_adi": "USD/TRY",
+   "donem": "gelistirme",
+   "model": "makro",
+   "islem": 70,
+   "isabet": 0.56,
+   "ort_net": 0.52,
+   "toplam_net": 36.5,
+   "al_tut_ort": 0.49,
+   "baslangic": "2006-02-27",
+   "bitis": "2021-12-13"
+  },
+  {
+   "varlik": "usdtry",
+   "varlik_adi": "USD/TRY",
+   "donem": "gelistirme",
+   "model": "trend",
+   "islem": 147,
+   "isabet": 0.48,
+   "ort_net": 0.17,
+   "toplam_net": 24.9,
+   "al_tut_ort": 0.49,
+   "baslangic": "2006-02-27",
+   "bitis": "2021-12-13"
+  },
+  {
+   "varlik": "usdtry",
+   "varlik_adi": "USD/TRY",
+   "donem": "gelistirme",
+   "model": "birlesik",
+   "islem": 135,
+   "isabet": 0.5,
+   "ort_net": 0.33,
+   "toplam_net": 44.3,
+   "al_tut_ort": 0.49,
+   "baslangic": "2006-02-27",
+   "bitis": "2021-12-13"
+  },
+  {
+   "varlik": "gramaltin",
+   "varlik_adi": "Gram altın",
+   "donem": "gelistirme",
+   "model": "makro",
+   "islem": 76,
+   "isabet": 0.55,
+   "ort_net": 0.13,
+   "toplam_net": 10.1,
+   "al_tut_ort": 1.15,
+   "baslangic": "2006-02-27",
+   "bitis": "2021-12-13"
+  },
+  {
+   "varlik": "gramaltin",
+   "varlik_adi": "Gram altın",
+   "donem": "gelistirme",
+   "model": "trend",
+   "islem": 167,
+   "isabet": 0.44,
+   "ort_net": -0.45,
+   "toplam_net": -75.4,
+   "al_tut_ort": 1.15,
+   "baslangic": "2006-02-27",
+   "bitis": "2021-12-13"
+  },
+  {
+   "varlik": "gramaltin",
+   "varlik_adi": "Gram altın",
+   "donem": "gelistirme",
+   "model": "birlesik",
+   "islem": 139,
+   "isabet": 0.48,
+   "ort_net": -0.1,
+   "toplam_net": -13.8,
+   "al_tut_ort": 1.15,
+   "baslangic": "2006-02-27",
+   "bitis": "2021-12-13"
+  },
+  {
+   "varlik": "xu100",
+   "varlik_adi": "BIST 100",
+   "donem": "gelistirme",
+   "model": "makro",
+   "islem": 77,
+   "isabet": 0.58,
+   "ort_net": 0.85,
+   "toplam_net": 65.8,
+   "al_tut_ort": 0.54,
+   "baslangic": "2003-02-26",
+   "bitis": "2021-12-08"
+  },
+  {
+   "varlik": "xu100",
+   "varlik_adi": "BIST 100",
+   "donem": "gelistirme",
+   "model": "trend",
+   "islem": 192,
+   "isabet": 0.51,
+   "ort_net": 0.09,
+   "toplam_net": 17.8,
+   "al_tut_ort": 0.54,
+   "baslangic": "2003-02-26",
+   "bitis": "2021-12-08"
+  },
+  {
+   "varlik": "xu100",
+   "varlik_adi": "BIST 100",
+   "donem": "gelistirme",
+   "model": "birlesik",
+   "islem": 175,
+   "isabet": 0.52,
+   "ort_net": 0.21,
+   "toplam_net": 36.4,
+   "al_tut_ort": 0.54,
+   "baslangic": "2003-02-26",
+   "bitis": "2021-12-08"
+  },
+  {
+   "varlik": "xbank",
+   "varlik_adi": "BIST Banka",
+   "donem": "gelistirme",
+   "model": "makro",
+   "islem": 87,
+   "isabet": 0.56,
+   "ort_net": 1.26,
+   "toplam_net": 109.8,
+   "al_tut_ort": 0.49,
+   "baslangic": "2003-02-26",
+   "bitis": "2021-12-08"
+  },
+  {
+   "varlik": "xbank",
+   "varlik_adi": "BIST Banka",
+   "donem": "gelistirme",
+   "model": "trend",
+   "islem": 194,
+   "isabet": 0.55,
+   "ort_net": 0.3,
+   "toplam_net": 58.3,
+   "al_tut_ort": 0.49,
+   "baslangic": "2003-02-26",
+   "bitis": "2021-12-08"
+  },
+  {
+   "varlik": "xbank",
+   "varlik_adi": "BIST Banka",
+   "donem": "gelistirme",
+   "model": "birlesik",
+   "islem": 171,
+   "isabet": 0.56,
+   "ort_net": 0.68,
+   "toplam_net": 117.0,
+   "al_tut_ort": 0.49,
+   "baslangic": "2003-02-26",
+   "bitis": "2021-12-08"
+  }
+ ],
+ "teknik_ileri": {
+  "kayit": 44,
+  "biten": 0
+ },
+ "revizyon_sayisi": 784,
+ "bastirilan": [
+  "USD/TRY (gunluk) RİSK UYARISI: %44 isabet (173 geçmiş örnek, maliyet düşülmüş)",
+  "Gram altın (gunluk) GÜÇLÜ FIRSAT: %26 isabet (82 geçmiş örnek, maliyet düşülmüş)",
+  "BIST 100 (gunluk) RİSK UYARISI: %40 isabet (208 geçmiş örnek, maliyet düşülmüş)",
+  "BIST Banka (gunluk) RİSK UYARISI: %39 isabet (206 geçmiş örnek, maliyet düşülmüş)",
+  "Gram altın (haftalik) ÇOK GÜÇLÜ FIRSAT: Yetersiz veri (18 geçmiş örnek)",
+  "BIST 100 (haftalik) RİSK UYARISI: %47 isabet (53 geçmiş örnek, maliyet düşülmüş)",
+  "BIST Banka (haftalik) RİSK UYARISI: %49 isabet (53 geçmiş örnek, maliyet düşülmüş)",
+  "TL mevduat (carry) (haftalik) ÇOK GÜÇLÜ FIRSAT: Yetersiz veri (20 geçmiş örnek)"
+ ]
+}
