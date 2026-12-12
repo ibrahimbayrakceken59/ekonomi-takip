@@ -1,0 +1,22 @@
+no,kod,ad,siklik,son,grup,amac
+174,TP.KKM.K1,1. DDKKM – Toplam (milyar ABD doları),AYLIK,01-07-2026,bie_kkm,
+174,TP.KKM.K2,1.1. DDKKM – Gerçek Kişiler (milyar ABD doları),AYLIK,01-07-2026,bie_kkm,
+174,TP.KKM.K3,1.2. DDKKM – Tüzel Kişiler (milyar ABD doları),AYLIK,01-07-2026,bie_kkm,
+174,TP.KKM.K4,2. TL KKM – Toplam (milyar TL),AYLIK,01-07-2026,bie_kkm,
+189,TP.BEK.S01.E.A,1E. (Aritmetik Ortalama) 12 Ay Sonrasının Yıllık TÜFE Beklentisi (% Değişim),AYLIK,01-11-2026,bie_urbek,
+189,TP.BEK.S01.E.M,1E. (Medyan) 12 Ay Sonrasının Yıllık TÜFE Beklentisi (% Değişim),AYLIK,01-11-2026,bie_urbek,
+189,TP.BEK.S01.E.U,1E. (Uygun Ortalama) 12 Ay Sonrasının Yıllık TÜFE Beklentisi (% Değişim),AYLIK,01-11-2026,bie_urbek,
+189,TP.PKAUO.S01.E.U,12 Ay Sonrasının Yıllık TÜFE Beklentisi (% Değişim),AYLIK,01-11-2026,bie_pkauo,
+241,TP.HPBITABLO2.22,2.TOPLAM KREDİ,HAFTALIK(CUMA),13-11-2026,bie_hpbitablo2,
+241,TP.HPBITABLO7.0,1.TOPLAM KREDİ,HAFTALIK(CUMA),13-11-2026,bie_hpbitablo7,
+241,TP.HPBITABLO8.18,2.TOPLAM KREDİ,HAFTALIK(CUMA),13-11-2026,bie_hpbitablo8,
+167,TP.AB.N06,2A Net Uluslararası Rezervler (1+2+3),HAFTALIK(CUMA),13-11-2026,bie_abstc2,dogrulama
+167,TP.AB.N07,2A1 Brüt Döviz Rezervleri,HAFTALIK(CUMA),13-11-2026,bie_abstc2,dogrulama
+167,TP.BL008,A4.Rezerv Dilimi Pozisyonu YP,HAFTALIK(CUMA),13-11-2026,bie_mbblnch,dogrulama
+167,TP.BL098,P5.Rezerv Dilimi İmkanı YP,HAFTALIK(CUMA),13-11-2026,bie_mbblnch,dogrulama
+168,TP.AB.N06,2A Net Uluslararası Rezervler (1+2+3),HAFTALIK(CUMA),13-11-2026,bie_abstc2,dogrulama
+168,TP.AB.N07,2A1 Brüt Döviz Rezervleri,HAFTALIK(CUMA),13-11-2026,bie_abstc2,dogrulama
+168,TP.BL008,A4.Rezerv Dilimi Pozisyonu YP,HAFTALIK(CUMA),13-11-2026,bie_mbblnch,dogrulama
+168,TP.BL098,P5.Rezerv Dilimi İmkanı YP,HAFTALIK(CUMA),13-11-2026,bie_mbblnch,dogrulama
+301,TP.HPBITABLO5.1,1.Parite Etkisinden Arındırılmış Değişim (Yurt İçi Yerleşikler),HAFTALIK(CUMA),13-11-2026,bie_hpbitablo5,dogrulama
+301,TP.HPBITABLO5.12,2.Parite Etkisi (Yurt İçi Yerleşikler),HAFTALIK(CUMA),13-11-2026,bie_hpbitablo5,dogrulama
