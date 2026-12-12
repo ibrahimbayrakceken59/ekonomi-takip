@@ -1,0 +1,14 @@
+### istek
+{"kod": 364, "hata": {"404": 19}, "pencere_disi_cift": 837198, "uzun_bosluk": 1395}
+
+### VERİ TANISI (önceden yazılı karar)
+{"once": {"n": 286278, "L": 119, "H": 80, "sinir_dogrulandi": false, "T": 0.3}, "sonra": {"n": 547802, "L": 465, "H": 45, "sinir_dogrulandi": true, "T": 0.21}}
+
+### betimsel bantlar (kısa + kayıtsız, pencere dışı)
+{"once": {"<-30": 4, "-30..-25": 5, "-25..-21": 6, "-21..-20": 5, "-20..-19": 60, "orta": 286007, "19..20": 59, "20..21": 42, "21..25": 73, "25..30": 5, ">30": 12}, "sonra": {"<-30": 19, "-30..-25": 22, "-25..-21": 25, "-21..-20": 39, "-20..-19": 113, "orta": 547106, "19..20": 352, "20..21": 96, "21..25": 20, "25..30": 3, ">30": 7}}
+
+### pencere dışı kayıtsız sıçrama ve kayıt kapsaması (kapsama alt sınır)
+{"once": {"T": 0.3, "kayitsiz_dusus": 4, "kayitsiz_yukselis": 12, "kayitli_buyuk_dusus_turu": 41, "kayitli_buyuk_yukselis_turu": 0, "kayit_kapsamasi_dusus": 0.911, "kayit_kapsamasi_yukselis": 0.0, "kayitsiz_sicramali_kod": 14}, "sonra": {"T": 0.21, "kayitsiz_dusus": 66, "kayitsiz_yukselis": 30, "kayitli_buyuk_dusus_turu": 181, "kayitli_buyuk_yukselis_turu": 1, "kayit_kapsamasi_dusus": 0.733, "kayit_kapsamasi_yukselis": 0.032, "kayitsiz_sicramali_kod": 71}}
+
+### eski ölçüt (v4: < -%30, kayıtsız, boşluk ayrımı yok) aynı veride
+{"kayitsiz_dusus": 23}

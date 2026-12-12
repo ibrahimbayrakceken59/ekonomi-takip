@@ -1,0 +1,55 @@
+id,liste_tarihi,v2_durum,v2_neden,duyuru_tarihi,yururluk_bas,yururluk_bit,tablo_sayisi,satir,kodlu_satir,sorunlar,endeks_denetimi,endeks_sorunlari,durum,neden
+12189,2013-06-21,basarili,,2013-06-21,2013-07-01,2013-09-30,6,13,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+12137,2013-09-30,basarisiz,eksik:kodlu_satir,2013-09-30,2013-10-01,2013-12-31,4,26,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+12107,2013-12-20,basarisiz,eksik:kodlu_satir,2013-12-20,2014-01-02,2014-03-31,6,44,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+12049,2014-03-24,basarisiz,eksik:kodlu_satir,2014-03-24,2014-04-01,2014-06-30,4,20,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+12025,2014-06-16,basarisiz,eksik:kodlu_satir,2014-06-16,2014-07-01,2014-09-30,4,22,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+11998,2014-09-18,basarisiz,eksik:kodlu_satir,2014-09-18,2014-10-01,2014-12-31,4,26,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+11939,2014-12-16,basarisiz,eksik:kodlu_satir,2014-12-16,2015-01-02,2015-03-31,4,26,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+11877,2015-03-18,basarisiz,eksik:kodlu_satir,2015-03-18,2015-04-01,2015-06-30,4,30,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+11797,2015-06-19,basarisiz,eksik:kodlu_satir,2015-06-19,2015-07-01,2015-09-30,3,22,0,,basarisiz,endeks_eksik:BIST 100,basarisiz,endeks_eksik:BIST 100
+11751,2015-09-17,basarili,,2015-09-17,2015-10-01,2015-12-31,3,28,28,,tam,,basarili,
+11669,2015-12-22,basarili,,2015-12-22,2016-01-04,2016-03-31,3,24,24,,tam,,basarili,
+11596,2016-03-22,basarili,,2016-03-22,2016-04-01,2016-06-30,3,16,16,,tam,,basarili,
+11564,2016-06-17,basarili,,2016-06-17,2016-07-01,2016-09-30,3,24,24,,tam,,basarili,
+11532,2016-09-21,basarili,,2016-09-21,2016-10-03,2016-12-31,3,16,16,,tam,,basarili,
+11511,2016-12-14,basarili,,2016-12-14,2017-01-02,2017-03-31,3,28,28,,tam,,basarili,
+11492,2017-03-20,basarili,,2017-03-20,2017-04-03,2017-06-30,3,26,26,,tam,,basarili,
+11503,2017-06-22,basarili,,2017-06-22,2017-07-03,2017-09-30,3,28,28,,tam,,basarili,
+11473,2017-09-20,basarili,,2017-09-20,2017-10-02,2017-12-29,3,30,30,,tam,,basarili,
+11466,2017-12-18,basarili,,2017-12-18,2018-01-02,2018-03-30,3,32,32,,tam,,basarili,
+11443,2018-03-22,basarili,,2018-03-22,2018-04-02,2018-06-29,3,24,24,,tam,,basarili,
+12512,2018-06-19,basarili,,2018-06-19,2018-07-02,2018-09-30,3,30,30,,tam,,basarili,
+12465,2018-09-19,basarili,,2018-09-19,2018-10-01,2018-12-31,3,24,24,,tam,,basarili,
+12304,2018-12-21,basarili,,2018-12-21,2019-01-02,2019-03-29,3,30,30,,tam,,basarili,
+12070,2019-03-18,basarili,,2019-03-18,2019-04-01,2019-06-28,3,26,26,,tam,,basarili,
+11867,2019-06-21,basarili,,2019-06-21,2019-07-01,2019-09-30,3,28,28,,tam,,basarili,
+11632,2019-09-20,basarili,,2019-09-20,2019-10-01,2019-12-31,3,32,32,endeks_basligi_yok|endeks_cikarim:BIST 100,tam,,basarili,
+11428,2019-12-17,basarili,,2019-12-17,2020-01-01,2020-03-31,5,72,72,,tam,,basarili,
+12557,2020-03-19,basarili,,2020-03-19,2020-04-01,2020-06-30,5,36,36,genislik:BIST LİKİT BANKA:5!=6|genislik:BIST LİKİT BANKA:5!=6|genislik:BIST LİKİT BANKA:5!=6,tam,,basarili,
+12559,2020-06-19,basarili,,2020-06-19,2020-07-01,2020-09-30,5,38,38,genislik:BIST LİKİT BANKA:5!=6|genislik:BIST LİKİT BANKA:5!=6|genislik:BIST LİKİT BANKA:5!=6,tam,,basarili,
+14118,2020-09-18,basarili,,2020-09-18,2020-10-01,2020-12-31,5,38,38,genislik:BIST LİKİT BANKA:9!=6|genislik:BIST LİKİT BANKA:9!=6|genislik:BIST LİKİT BANKA:9!=6,tam,,basarili,
+14132,2020-12-21,basarili,,2020-12-21,2021-01-01,2021-03-31,5,32,32,genislik:BIST LİKİT BANKA:9!=6|genislik:BIST LİKİT BANKA:9!=6|genislik:BIST LİKİT BANKA:9!=6,tam,,basarili,
+14147,2021-03-15,basarili,,2021-03-15,2021-04-01,2021-06-30,5,56,56,genislik:BIST LİKİT BANKA:9!=6|genislik:BIST LİKİT BANKA:9!=6|genislik:BIST LİKİT BANKA:9!=6,tam,,basarili,
+12664,2021-06-18,basarili,,2021-06-18,2021-07-01,2021-09-30,5,48,48,,tam,,basarili,
+14213,2021-09-16,basarili,,2021-09-16,2021-10-01,2021-12-31,6,66,66,,tam,,basarili,
+12771,2021-12-17,basarili,,2021-12-17,2022-01-01,2022-03-31,6,44,44,,tam,,basarili,
+14347,2022-03-22,basarili,,2022-03-22,2022-04-01,2022-06-30,6,43,43,,tam,,basarili,
+14401,2022-06-21,basarili,,2022-06-21,2022-07-01,2022-09-30,6,36,36,,tam,,basarili,
+12960,2022-09-21,basarili,,2022-09-21,2022-10-01,2022-12-31,6,37,36,,tam,,basarili,
+14476,2022-12-19,basarili,,2022-12-19,2023-01-01,2023-03-31,7,55,55,,tam,,basarili,
+14516,2023-03-16,basarili,,2023-03-16,2023-04-01,2023-06-30,7,42,42,,tam,,basarili,
+14545,2023-06-16,basarili,,2023-06-16,2023-07-01,2023-09-30,7,50,50,,tam,,basarili,
+13125,2023-09-21,basarili,,2023-09-21,2023-10-01,2023-12-31,7,59,59,,tam,,basarili,
+14627,2023-12-22,basarili,,2023-12-22,2024-01-01,2024-03-31,7,44,44,,tam,,basarili,
+13200,2024-03-21,basarili,,2024-03-21,2024-04-01,2024-06-30,8,89,89,,tam,,basarili,
+14682,2024-06-13,basarili,,2024-06-13,2024-07-01,2024-09-30,8,84,84,,tam,,basarili,
+14707,2024-09-20,basarili,,2024-09-20,2024-10-01,2024-12-31,8,90,90,,tam,,basarili,
+1367507,2024-12-20,basarisiz,http_kapali,,,,,,,,,,basarisiz,http_kapali
+1409989,2025-03-21,basarisiz,http_kapali,,,,,,,,,,basarisiz,http_kapali
+15121,2025-06-20,basarili,,2025-06-20,2025-07-01,2025-09-30,8,61,61,,tam,,basarili,
+1489616,2025-09-12,basarisiz,http_kapali,,,,,,,,,,basarisiz,http_kapali
+1528220,2025-12-19,basarisiz,http_kapali,,,,,,,,,,basarisiz,http_kapali
+1574461,2026-03-19,basarisiz,http_kapali,,,,,,,,,,basarisiz,http_kapali
+15483,2026-06-19,basarili,,2026-06-19,2026-07-01,2026-09-30,8,55,55,,tam,,basarili,
+15598,2026-09-21,basarili,,2026-09-21,2026-10-01,2026-12-31,8,130,130,,tam,,basarili,

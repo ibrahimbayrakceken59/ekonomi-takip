@@ -1,0 +1,17 @@
+### duyuru sonuçları (v3)
+{"aday": 54, "durum": {"basarisiz": 14, "basarili": 40}, "neden": {"endeks_eksik:BIST 100": 9, "http_kapali": 5}}
+
+### v2 → v3 duyuru durumu
+{"basarili->basarisiz": 1, "basarisiz->basarisiz": 13, "basarili->basarili": 40}
+
+### ana örneklem BIST 100 (yürürlük 2015T4+)
+{"donem": 40, "alinacak": 303, "cikarilacak": 303, "yedek": 154, "kismi": [], "basarisiz": []}
+
+### kod eşleme
+[{"eski": "AVISA", "yeni": "AGESA", "olay": 2, "en_erken_duyuru": "2015-12-22", "yeni_ilk": "2014-11-13", "yeni_ad": "AgeSA Hayat ve Emeklilik Anonim Sirketi", "kural_i": 1, "kural_ii": 1, "tam_pencere": 2, "karar": "kabul"}, {"eski": "GUSGR", "yeni": "TURSG", "olay": 1, "en_erken_duyuru": "2019-09-20", "yeni_ilk": "2010-01-01", "yeni_ad": "Türkiye Sigorta A.S.", "kural_i": 1, "kural_ii": 1, "tam_pencere": 1, "karar": "kabul"}, {"eski": "IPEKE", "yeni": "TRENJ", "olay": 12, "en_erken_duyuru": "2015-09-17", "yeni_ilk": "2010-01-01", "yeni_ad": "TR Dogal Enerji Kaynaklari Arastirma ve Üretim A.S.", "kural_i": 1, "kural_ii": 1, "tam_pencere": 12, "karar": "kabul"}, {"eski": "KOZAA", "yeni": "TRMET", "olay": 7, "en_erken_duyuru": "2015-12-22", "yeni_ilk": "2010-01-01", "yeni_ad": "TR Anadolu Metal Madencilik Isletmeleri A.S.", "kural_i": 1, "kural_ii": 1, "tam_pencere": 7, "karar": "kabul"}, {"eski": "KOZAL", "yeni": "TRALT", "olay": 14, "en_erken_duyuru": "2019-12-17", "yeni_ilk": "2010-02-12", "yeni_ad": "Turk Altin Isletmeleri A.S.", "kural_i": 1, "kural_ii": 1, "tam_pencere": 14, "karar": "kabul"}, {"eski": "TEKST", "yeni": "ICBCT", "olay": 1, "en_erken_duyuru": "2015-09-17", "yeni_ilk": "2010-01-01", "yeni_ad": "ICBC Turkey Bank A.S.", "kural_i": 1, "kural_ii": 1, "tam_pencere": 1, "karar": "kabul"}, {"eski": "YAZIC", "yeni": "AGHOL", "olay": 3, "en_erken_duyuru": "2017-03-20", "yeni_ilk": "2010-01-01", "yeni_ad": "AG Anadolu Grubu Holding A.S.", "kural_i": 1, "kural_ii": 1, "tam_pencere": 3, "karar": "kabul"}]
+
+### BIST 100 ana örneklem kapsaması (v3, eşleme sonrası)
+[{"tur": "alinacak", "olay": 303, "tam": 294, "hic_yok": 8, "esleme_ile": 4, "birlesme": 1}, {"tur": "cikarilacak", "olay": 303, "tam": 292, "hic_yok": 10, "esleme_ile": 6, "birlesme": 3}, {"tur": "yedek", "olay": 154, "tam": 138, "hic_yok": 15, "esleme_ile": 1, "birlesme": 7}]
+
+### hâlâ serisi olmayan kodlar (ana örneklem, BIST 100)
+["ADANA", "ADNAC", "ANACM", "ASGYO", "ASLAN", "BMEKS", "BOLUC", "DGKLB", "INVES", "ITTFH", "KERVT", "KIPA", "KLRHO", "MRDIN", "SAFGY", "SODA", "TRKCM"]

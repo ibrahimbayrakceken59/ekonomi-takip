@@ -1,0 +1,50 @@
+yururluk_bas,duyuru_id,durum,alinacak,cikarilacak,yedek,sorunlar
+2013-07-01,12189,basarisiz,0,0,0,endeks_eksik:BIST 100
+2013-10-01,12137,basarisiz,0,0,0,endeks_eksik:BIST 100
+2014-01-02,12107,basarisiz,0,0,0,endeks_eksik:BIST 100
+2014-04-01,12049,basarisiz,0,0,0,endeks_eksik:BIST 100
+2014-07-01,12025,basarisiz,0,0,0,endeks_eksik:BIST 100
+2014-10-01,11998,basarisiz,0,0,0,endeks_eksik:BIST 100
+2015-01-02,11939,basarisiz,0,0,0,endeks_eksik:BIST 100
+2015-04-01,11877,basarisiz,0,0,0,endeks_eksik:BIST 100
+2015-07-01,11797,basarisiz,0,0,0,endeks_eksik:BIST 100
+2015-10-01,11751,basarili,4,4,5,
+2016-01-04,11669,basarili,3,3,5,
+2016-04-01,11596,basarili,2,2,5,
+2016-07-01,11564,basarili,3,3,5,
+2016-10-03,11532,basarili,2,2,5,
+2017-01-02,11511,basarili,5,5,5,
+2017-04-03,11492,basarili,5,5,5,
+2017-07-03,11503,basarili,5,5,5,
+2017-10-02,11473,basarili,4,4,5,
+2018-01-02,11466,basarili,7,7,5,
+2018-04-02,11443,basarili,5,5,5,
+2018-07-02,12512,basarili,6,6,5,
+2018-10-01,12465,basarili,4,4,5,
+2019-01-02,12304,basarili,5,5,5,
+2019-04-01,12070,basarili,4,4,5,
+2019-07-01,11867,basarili,5,5,5,
+2019-10-01,11632,basarili,6,6,5,
+2020-01-01,11428,basarili,23,23,3,
+2020-04-01,12557,basarili,5,5,3,
+2020-07-01,12559,basarili,4,4,3,
+2020-10-01,14118,basarili,6,6,3,
+2021-01-01,14132,basarili,6,6,3,
+2021-04-01,14147,basarili,11,11,3,
+2021-07-01,12664,basarili,10,10,3,
+2021-10-01,14213,basarili,17,17,3,
+2022-01-01,12771,basarili,9,9,3,
+2022-04-01,14347,basarili,10,10,3,
+2022-07-01,14401,basarili,8,8,3,
+2022-10-01,12960,basarili,8,8,3,
+2023-01-01,14476,basarili,11,11,3,
+2023-04-01,14516,basarili,5,5,3,
+2023-07-01,14545,basarili,9,9,3,
+2023-10-01,13125,basarili,8,8,3,
+2024-01-01,14627,basarili,8,8,3,
+2024-04-01,13200,basarili,10,10,3,
+2024-07-01,14682,basarili,10,10,3,
+2024-10-01,14707,basarili,10,10,3,
+2025-07-01,15121,basarili,10,10,3,
+2026-07-01,15483,basarili,3,3,3,
+2026-10-01,15598,basarili,27,27,3,

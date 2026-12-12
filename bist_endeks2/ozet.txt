@@ -1,0 +1,23 @@
+### robots borsaistanbul.com [403]
+RFC 9309: 4xx → kısıtlama yok (erişilebilir)
+
+### robots www.borsaistanbul.com [403]
+RFC 9309: 4xx → kısıtlama yok (erişilebilir)
+
+### robots www.kap.org.tr [666]
+RFC 9309: 5xx/429/hata → tümü yasak; alan istenmez
+
+### liste
+{"satir": 615, "donemsel": 54, "kap_baglantili_donemsel": 9, "ilk": "2013-06-21", "son": "2026-09-21"}
+
+### duyuru sonuçları
+{"aday": 54, "basarili": 41, "basarisiz_neden": {"eksik:kodlu_satir": 8, "http_kapali": 5}}
+
+### dönem kapsaması
+{"ilk": "2013-07", "son": "2026-10", "beklenen_ceyrek": 54, "bulunan": 41, "eksik": ["2013-10", "2014-01", "2014-04", "2014-07", "2014-10", "2015-01", "2015-04", "2015-07", "2025-01", "2025-04", "2025-10", "2026-01", "2026-04"], "ceyrek_disi_yururluk": []}
+
+### olay kapsaması (endeks × tür)
+[{"endeks": "BIST 100", "tur": "alinacak", "olay": 293, "tam": 280, "hic_yok": 12}, {"endeks": "BIST 100", "tur": "cikarilacak", "olay": 293, "tam": 275, "hic_yok": 17}, {"endeks": "BIST 100", "tur": "yedek", "olay": 144, "tam": 126, "hic_yok": 17}, {"endeks": "BIST 30", "tur": "alinacak", "olay": 36, "tam": 32, "hic_yok": 4}, {"endeks": "BIST 30", "tur": "cikarilacak", "olay": 36, "tam": 32, "hic_yok": 4}, {"endeks": "BIST 30", "tur": "yedek", "olay": 104, "tam": 97, "hic_yok": 7}, {"endeks": "BIST 50", "tur": "alinacak", "olay": 136, "tam": 128, "hic_yok": 8}, {"endeks": "BIST 50", "tur": "cikarilacak", "olay": 135, "tam": 125, "hic_yok": 10}, {"endeks": "BIST 50", "tur": "yedek", "olay": 121, "tam": 117, "hic_yok": 4}, {"endeks": "BIST 500", "tur": "alinacak", "olay": 64, "tam": 50, "hic_yok": 5}, {"endeks": "BIST 500", "tur": "cikarilacak", "olay": 64, "tam": 60, "hic_yok": 4}, {"endeks": "BIST 500", "tur": "yedek", "olay": 18, "tam": 17, "hic_yok": 1}, {"endeks": "BIST BANKA DIŞI LİKİT 10", "tur": "alinacak", "olay": 34, "tam": 29, "hic_yok": 5}, {"endeks": "BIST BANKA DIŞI LİKİT 10", "tur": "cikarilacak", "olay": 34, "tam": 30, "hic_yok": 4}, {"endeks": "BIST BANKA DIŞI LİKİT 10", "tur": "yedek", "olay": 69, "tam": 63, "hic_yok": 6}, {"endeks": "BIST LİKİT BANKA", "tur": "alinacak", "olay": 3, "tam": 3, "hic_yok": 0}, {"endeks": "BIST LİKİT BANKA", "tur": "cikarilacak", "olay": 4, "tam": 4, "hic_yok": 0}, {"endeks": "BIST SÜRDÜRÜLEBİLİRLİK", "tur": "alinacak", "olay": 41, "tam": 41, "hic_yok": 0}, {"endeks": "BIST SÜRDÜRÜLEBİLİRLİK", "tur": "cikarilacak", "olay": 11, "tam": 11, "hic_yok": 0}, {"endeks": "BIST SÜRDÜRÜLEBİLİRLİK 25", "tur": "alinacak", "olay": 25, "tam": 25, "hic_yok": 0}, {"endeks": "BIST SÜRDÜRÜLEBİLİRLİK 25", "tur": "cikarilacak", "olay": 25, "tam": 25, "hic_yok": 0}, {"endeks": "BIST SÜRDÜRÜLEBİLİRLİK 25", "tur": "yedek", "olay": 33, "tam": 33, "hic_yok": 0}, {"endeks": "BIST TEMETTÜ", "tur": "alinacak", "olay": 1, "tam": 0, "hic_yok": 1}, {"endeks": "BIST TEMETTÜ", "tur": "cikarilacak", "olay": 1, "tam": 0, "hic_yok": 1}, {"endeks": "BIST TEMETTÜ 25", "tur": "yedek", "olay": 1, "tam": 0, "hic_yok": 1}]
+
+### yahoo
+{"kod": 381, "seri_bulunamayan": 35, "bulunamayan": ["ADANA", "ADNAC", "ALARKO", "ANACM", "ASLAN", "AVISA", "BATI", "BMEKS", "BOLUC", "DAGHL", "DGKLB", "EFORC", "GSD", "GUSGR", "HALK", "IPEKE", "ITTFH", "KERVT", "KIPA", "KOZAA", "KOZAL", "MARKA", "MRDIN", "NET", "NUH", "OTOKAR", "SAF", "SAFGY", "SELGD", "SODA", "TEKST", "TETMT", "TRAKYA", "TRKCM", "YAZIC"], "arama_aday_bulunan": 0}

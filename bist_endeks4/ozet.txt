@@ -1,0 +1,29 @@
+### takvim denetimi BIST 100 (2015T4–2026T4)
+{"beklenen": 45, "mevcut": 40, "eksik": [["2025T1", "http_kapali"], ["2025T2", "http_kapali"], ["2025T4", "http_kapali"], ["2026T1", "http_kapali"], ["2026T2", "http_kapali"]], "mevcut_alinacak": 303, "mevcut_cikarilacak": 303}
+
+### son 8 çeyrek
+{"2025T1": "basarisiz", "2025T2": "basarisiz", "2025T3": "basarili", "2025T4": "basarisiz", "2026T1": "basarisiz", "2026T2": "basarisiz", "2026T3": "basarili", "2026T4": "basarili"}
+
+### yahoo_kesimi kodları (tüm endeksler)
+["ARTMS", "ASGYO", "AVPGY", "BINHO", "GRTHO", "INVES", "KLRHO", "KTLEV", "MOGAN", "ODINE", "PASEU", "REEDR", "RGYAS", "SKYMD"]
+
+### BIST 100 ana örneklem kapsam eksik nedenleri
+{"alinacak": {"seri_yok": 4, "": 294, "birlesme": 1, "yahoo_kesimi": 4}, "cikarilacak": {"": 292, "seri_yok": 5, "birlesme": 3, "yahoo_kesimi": 3}, "yedek": {"": 138, "seri_yok": 8, "birlesme": 7, "yahoo_kesimi": 1}}
+
+### yahoo_kesimi olayları (BIST 100 ana örneklem)
+[["2022-07", "alinacak", "INVES", "0", "47"], ["2022-10", "cikarilacak", "INVES", "0", "50"], ["2023-01", "alinacak", "KLRHO", "0", "52"], ["2023-07", "cikarilacak", "KLRHO", "0", "50"], ["2024-01", "alinacak", "ASGYO", "0", "49"], ["2024-04", "cikarilacak", "ASGYO", "24", "47"], ["2024-04", "yedek", "BINHO", "25", "47"], ["2024-04", "alinacak", "REEDR", "24", "47"]]
+
+### bölünme kayıtları
+{"kod": 364, "bolunmeli_kod": 210, "bolunme": 444, "istek_hata": {"404": 19}}
+
+### pencere dışı düzeltme doğrulaması
+{"sinif": {"duzeltilmis": 321, "duzeltilmemis": 4, "belirsiz": 25}, "n": 325, "duzeltilmis_payi": 0.988}
+
+### pencere dışı < -%30 günlük düşüş
+{"bolunme_kaydiyla": 2, "kayitsiz": 23, "kayitsiz_orani": 0.92}
+
+### BIST 100 ana örneklem: penceresinde bölünme olan olay
+{"alinacak": {"olay": 303, "bolunmeli": 16}, "cikarilacak": {"olay": 303, "bolunmeli": 5}, "yedek": {"olay": 154, "bolunmeli": 5}}
+
+### önceden yazılı kuralın sonucu
+birincil: Yahoo kapanışı olduğu gibi; bölünmeli olay yalnız duyarlılıkta dışlanır; ayrıca pencere içi açıklanmamış < -%30 düşüşlü olay dışlanır
