@@ -69,3 +69,4 @@ K-HIZ-1,piyasa yapisi,GLOBAL,kripto,Binance toplu arsiv (1 dk),0
 K-HIZ-2,piyasa yapisi,GLOBAL,kripto,Binance toplu arsiv (1 dk),1
 E-HIZ-3,piyasa yapisi,GLOBAL,kripto,OKX herkese açık API (1 dk + işlem geçmişi),0
 K-SIKLIK-1,piyasa yapisi,GLOBAL,kripto,K-TREND-3 ve K-REJIM-1b işlem listeleri (yerelde),1
+B-ENDEKS-1,zorunlu akis,TR,hisse,Borsa Istanbul duyurulari + Yahoo gunluk,0

@@ -18,7 +18,7 @@ sınırsız ilk işlem günü ya da veri hatasıdır.
     L = |r−1| ∈ [%19, %20] olan gün sayısı; H = |r−1| ∈ (%21, %25] olan gün sayısı.
     L ≥ 20 ve H ≤ 0,5·L ise sınır varsayımı DOĞRULANDI → o dönemin eşiği T = %21; aksi halde DOĞRULANMADI → T = %30 (v4 eşiği), iki yön.
 (4) Kayıtsız sıçrama: kısa ve kayıtsız gün çifti, |r−1| > T — iki yön ayrı sayılır: düşüş r < 1−T, yükseliş r > 1+T (simetrik yüzde).
-(5) Kayıt kapsaması (üst sınır tahmini, pencere dışı): kayıtlı büyük işlem = pencere dışı bölünme kaydı, f = pay/payda,
+(5) Kayıt kapsaması (ALT sınır tahmini, pencere dışı; 12 Ara düzeltmesi, eleştiri 2026-12-11 küçük 2a — önceki metin "üst sınır" diyordu): kayıtlı büyük işlem = pencere dışı bölünme kaydı, f = pay/payda,
     f ≥ 1/(1−T) (bedelsiz/bölünme; düzeltilmese düşüş eşiği aşardı) ya da f ≤ 1/(1+T) (ters bölünme). Kapsama = kayıtlı / (kayıtlı + kayıtsız düşüş/yükseliş).
     Kayıtsız sıçramaların bir kısmı veri hatası olabileceğinden kapsama ALT sınırdır (kayıtsız oranı üst sınır).
 (6) Ön kayda aktarılacak birincil dışlama (bu betik pencere içine BAKMAZ; test oturumu uygular): olay penceresi [duyuru −30, yürürlük +30]
@@ -109,6 +109,24 @@ def bantlar(cf):
             for i in range(len(ad)):
                 if kenar[i] < a <= kenar[i + 1] or (i == 0 and a <= kenar[1]):
                     cnt[ad[i]] += 1; break
+        out[dn] = {k: cnt[k] for k in ad}
+    return out
+
+
+def bantlar_mutlak(cf):
+    """12 Ara eki (eleştiri 2026-12-11 küçük 2b): tani() ile AYNI mutlak değer aralıkları (kısa + kayıtsız), dönem başına.
+    Bantlar: [0, %19), [%19, %20] (= L), (%20, %21], (%21, %25] (= H), (%25, %30], > %30. Toplam = n."""
+    ad = ["<19", "19..20", "20..21", "21..25", "25..30", ">30"]
+    out = {}
+    for dn in ("once", "sonra"):
+        cnt = Counter()
+        for c in cf:
+            if c["donem"] != dn or not c["kisa"] or c["kayitli"]:
+                continue
+            a = abs(c["r"] - 1)
+            k = ("<19" if a < 0.19 else "19..20" if a <= 0.20 else "20..21" if a <= 0.21 else
+                 "21..25" if a <= 0.25 else "25..30" if a <= 0.30 else ">30")
+            cnt[k] += 1
         out[dn] = {k: cnt[k] for k in ad}
     return out
 

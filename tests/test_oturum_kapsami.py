@@ -22,3 +22,13 @@ def test_yeni_sicil_kayitlari_oturum_dosyasinda():
         if r.get("kayit_zamani", "") >= BASLANGIC and r["id"] not in kim:
             eksik.append(r["id"])
     assert not eksik, f"oturum dosyasında olmayan sicil kayıtları: {eksik}"
+
+
+def test_push_oncesi_satiri():
+    """Eleştiri 2026-12-11 küçük 3: 2026-12-12 ve sonrası oturum dosyaları push_oncesi.sh çıktısını yazar."""
+    eksik = []
+    for p in glob.glob(os.path.join(KOK, "docs", "oturumlar", "*.md")):
+        ad = os.path.basename(p)
+        if ad[:10] >= "2026-12-12" and "push_oncesi.sh" not in open(p, encoding="utf-8").read():
+            eksik.append(ad)
+    assert not eksik, f"push_oncesi.sh satırı olmayan oturum dosyaları: {eksik}"

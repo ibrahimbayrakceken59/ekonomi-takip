@@ -48,3 +48,10 @@ def test_buyuk_kayit():
     assert v5.buyuk_kayit(1.20, 0.21) is None
     assert v5.buyuk_kayit(0.5, 0.21) == "yukselis"
     assert v5.buyuk_kayit(1.30, 0.30) is None        # 1/0,7 = 1,43
+
+
+def test_bantlar_mutlak_tani_ile_ayni():
+    cf = [_c(1.195)] * 4 + [_c(0.805)] * 3 + [_c(1.205)] * 2 + [_c(0.78)] * 5 + [_c(1.0)] * 7
+    b = v5.bantlar_mutlak(cf)["sonra"]
+    t = v5.tani(cf)["sonra"]
+    assert b["19..20"] == t["L"] == 7 and b["21..25"] == t["H"] == 5 and b["20..21"] == 2 and sum(b.values()) == t["n"]
