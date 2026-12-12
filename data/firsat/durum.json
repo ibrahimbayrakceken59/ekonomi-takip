@@ -1,0 +1,25 @@
+{
+ "asama": {
+  "cimento": "SAKİN",
+  "celik": "SAKİN",
+  "navlun": "SAKİN",
+  "enerji": "SAKİN",
+  "plastik": "SAKİN",
+  "elektrik_ekipmani": "ZAYIFLIYOR",
+  "gida": "ZAYIFLIYOR",
+  "bellek": "ZAYIFLIYOR",
+  "bakir_kablo": "ZAYIFLIYOR",
+  "ekran_karti": "DÜŞÜŞ"
+ },
+ "son_calisma": "2026-12-12 11:54",
+ "raf": {
+  "bellek": "veri birikiyor",
+  "ekran_karti": "veri birikiyor"
+ },
+ "raf_kategori": {
+  "ram": "veri birikiyor",
+  "ssd": "veri birikiyor",
+  "ekran-karti": "veri birikiyor"
+ },
+ "rg_stopaj_bildirilen": []
+}

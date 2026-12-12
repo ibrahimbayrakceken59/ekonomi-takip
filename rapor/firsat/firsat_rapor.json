@@ -1,0 +1,734 @@
+{
+ "zaman": "2026-12-12 11:54",
+ "surum": "1.7",
+ "hafta": "2026-H50",
+ "temalar": [
+  {
+   "tema": "cimento",
+   "ad": "Çimento ve beton",
+   "asama": "SAKİN",
+   "anlam": "Olağan seyir.",
+   "skor": 0.35,
+   "genislik": 0.33,
+   "skor_1ay_once": 0.6,
+   "semboller": [
+    {
+     "sembol": "CIMSA.IS",
+     "z": 1.12,
+     "getiri_3ay": -13.8
+    },
+    {
+     "sembol": "OYAKC.IS",
+     "z": 0.35,
+     "getiri_3ay": -22.9
+    },
+    {
+     "sembol": "AKCNS.IS",
+     "z": -0.09,
+     "getiri_3ay": -28.8
+    }
+   ],
+   "haber_bu_hafta": 0,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Kaba inşaat maliyeti; enerji fiyatına çok duyarlı.",
+   "vaka_testi": [],
+   "alarm_sikligi": {
+    "alarm_sayisi": 8,
+    "yil": 13.7,
+    "yilda": 0.6,
+    "baslangiclar": [
+     "2013-04-19",
+     "2013-12-17",
+     "2018-05-01",
+     "2019-09-18",
+     "2020-06-16",
+     "2023-02-07",
+     "2023-07-20",
+     "2025-01-14"
+    ]
+   }
+  },
+  {
+   "tema": "celik",
+   "ad": "Çelik ve inşaat demiri",
+   "asama": "SAKİN",
+   "anlam": "Olağan seyir.",
+   "skor": 0.13,
+   "genislik": 0.0,
+   "skor_1ay_once": 0.33,
+   "semboller": [
+    {
+     "sembol": "HRC=F",
+     "z": 0.61,
+     "getiri_3ay": 14.9
+    },
+    {
+     "sembol": "KRDMD.IS",
+     "z": 0.15,
+     "getiri_3ay": -23.6
+    },
+    {
+     "sembol": "EREGL.IS",
+     "z": 0.12,
+     "getiri_3ay": -23.3
+    },
+    {
+     "sembol": "NUE",
+     "z": -0.36,
+     "getiri_3ay": -2.9
+    }
+   ],
+   "haber_bu_hafta": 20,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Kaba inşaatın en büyük malzeme kalemi; sözleşmedeki fiyat farkı maddesi için kritik.",
+   "vaka_testi": [],
+   "alarm_sikligi": {
+    "alarm_sayisi": 7,
+    "yil": 13.7,
+    "yilda": 0.5,
+    "baslangiclar": [
+     "2013-08-09",
+     "2014-06-17",
+     "2016-03-30",
+     "2018-03-01",
+     "2021-01-18",
+     "2021-04-16",
+     "2026-04-29"
+    ]
+   }
+  },
+  {
+   "tema": "navlun",
+   "ad": "Konteyner navlunu ve lojistik",
+   "asama": "SAKİN",
+   "anlam": "Olağan seyir.",
+   "skor": -0.23,
+   "genislik": 0.0,
+   "skor_1ay_once": -0.33,
+   "semboller": [
+    {
+     "sembol": "ZIM",
+     "z": -0.01,
+     "getiri_3ay": 15.8
+    },
+    {
+     "sembol": "HLAG.DE",
+     "z": -0.23,
+     "getiri_3ay": -0.1
+    },
+    {
+     "sembol": "MAERSK-B.CO",
+     "z": -1.21,
+     "getiri_3ay": -6.8
+    }
+   ],
+   "haber_bu_hafta": 9,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "İthal malzeme (armatür, vitrifiye, elektronik) fiyatı ve teslim süresi.",
+   "vaka_testi": [
+    {
+     "vaka": "Pandemi navlun krizi",
+     "perakende_baslangic": "2021-03-01",
+     "ilk_olusuyor": "2020-12-14",
+     "olusuyor_onculuk_gun": 77,
+     "ilk_guclu": null,
+     "guclu_onculuk_gun": null,
+     "sonuc": "yakalandı"
+    }
+   ],
+   "alarm_sikligi": {
+    "alarm_sayisi": 6,
+    "yil": 9.9,
+    "yilda": 0.6,
+    "baslangiclar": [
+     "2017-02-01",
+     "2019-08-19",
+     "2020-12-14",
+     "2024-05-28",
+     "2026-01-12",
+     "2026-08-24"
+    ]
+   }
+  },
+  {
+   "tema": "enerji",
+   "ad": "Petrol ve enerji",
+   "asama": "SAKİN",
+   "anlam": "Olağan seyir.",
+   "skor": -1.3,
+   "genislik": 0.33,
+   "skor_1ay_once": 0.29,
+   "semboller": [
+    {
+     "sembol": "NG=F",
+     "z": 1.09,
+     "getiri_3ay": 40.3
+    },
+    {
+     "sembol": "BZ=F",
+     "z": -1.3,
+     "getiri_3ay": -19.0
+    },
+    {
+     "sembol": "XLE",
+     "z": -1.38,
+     "getiri_3ay": -9.2
+    }
+   ],
+   "haber_bu_hafta": 129,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Nakliye, şantiye yakıtı ve tüm malzemelerin üretim maliyeti.",
+   "vaka_testi": [],
+   "alarm_sikligi": {
+    "alarm_sayisi": 7,
+    "yil": 13.7,
+    "yilda": 0.5,
+    "baslangiclar": [
+     "2016-04-12",
+     "2019-03-27",
+     "2020-06-16",
+     "2021-02-01",
+     "2022-03-07",
+     "2026-01-27",
+     "2026-09-15"
+    ]
+   }
+  },
+  {
+   "tema": "plastik",
+   "ad": "Plastik, PVC, yalıtım (petrokimya)",
+   "asama": "SAKİN",
+   "anlam": "Olağan seyir.",
+   "skor": -1.32,
+   "genislik": 0.0,
+   "skor_1ay_once": 0.47,
+   "semboller": [
+    {
+     "sembol": "DOW",
+     "z": -0.42,
+     "getiri_3ay": -10.7
+    },
+    {
+     "sembol": "BZ=F",
+     "z": -1.3,
+     "getiri_3ay": -19.0
+    },
+    {
+     "sembol": "PETKM.IS",
+     "z": -1.35,
+     "getiri_3ay": -42.2
+    },
+    {
+     "sembol": "LYB",
+     "z": -1.35,
+     "getiri_3ay": -24.7
+    }
+   ],
+   "haber_bu_hafta": 0,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "PVC doğrama, boru, yalıtım, boya: ince işler maliyeti.",
+   "vaka_testi": [],
+   "alarm_sikligi": {
+    "alarm_sayisi": 4,
+    "yil": 13.7,
+    "yilda": 0.3,
+    "baslangiclar": [
+     "2015-04-28",
+     "2016-05-12",
+     "2020-06-16",
+     "2026-02-04"
+    ]
+   }
+  },
+  {
+   "tema": "elektrik_ekipmani",
+   "ad": "Trafo ve elektrik ekipmanı (veri merkezi talebi)",
+   "asama": "ZAYIFLIYOR",
+   "anlam": "Zincirin başı geriliyor; fiyat baskısı azalıyor olabilir.",
+   "skor": -1.72,
+   "genislik": 0.0,
+   "skor_1ay_once": -1.98,
+   "semboller": [
+    {
+     "sembol": "HUBB",
+     "z": -0.48,
+     "getiri_3ay": -6.4
+    },
+    {
+     "sembol": "ETN",
+     "z": -1.72,
+     "getiri_3ay": -24.5
+    },
+    {
+     "sembol": "GEV",
+     "z": -1.78,
+     "getiri_3ay": -28.4
+    }
+   ],
+   "haber_bu_hafta": 10,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Bina trafosu, pano, jeneratör teslim süreleri ve fiyatları.",
+   "vaka_testi": [],
+   "alarm_sikligi": {
+    "alarm_sayisi": 10,
+    "yil": 13.7,
+    "yilda": 0.7,
+    "baslangiclar": [
+     "2018-09-20",
+     "2019-03-21",
+     "2019-11-12",
+     "2020-06-17",
+     "2023-06-14",
+     "2024-01-30",
+     "2024-12-04",
+     "2025-07-08"
+    ]
+   }
+  },
+  {
+   "tema": "gida",
+   "ad": "Tahıl ve gıda",
+   "asama": "ZAYIFLIYOR",
+   "anlam": "Zincirin başı geriliyor; fiyat baskısı azalıyor olabilir.",
+   "skor": -1.82,
+   "genislik": 0.0,
+   "skor_1ay_once": -0.02,
+   "semboller": [
+    {
+     "sembol": "ZS=F",
+     "z": -0.17,
+     "getiri_3ay": -1.2
+    },
+    {
+     "sembol": "ZC=F",
+     "z": -1.82,
+     "getiri_3ay": -16.3
+    },
+    {
+     "sembol": "ZW=F",
+     "z": -2.84,
+     "getiri_3ay": -24.4
+    }
+   ],
+   "haber_bu_hafta": 6,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Hane bütçesi ve enflasyon beklentisi (TCMB faiz kararlarını da etkiler).",
+   "vaka_testi": [],
+   "alarm_sikligi": {
+    "alarm_sayisi": 10,
+    "yil": 13.7,
+    "yilda": 0.7,
+    "baslangiclar": [
+     "2016-06-06",
+     "2018-03-01",
+     "2019-06-03",
+     "2020-09-18",
+     "2022-03-01",
+     "2025-11-03",
+     "2026-03-13",
+     "2026-08-28"
+    ]
+   }
+  },
+  {
+   "tema": "bellek",
+   "ad": "Bellek çipleri (RAM, SSD)",
+   "asama": "ZAYIFLIYOR",
+   "anlam": "Zincirin başı geriliyor; fiyat baskısı azalıyor olabilir.",
+   "skor": -1.97,
+   "genislik": 0.0,
+   "skor_1ay_once": -1.31,
+   "semboller": [
+    {
+     "sembol": "MU",
+     "z": -1.24,
+     "getiri_3ay": -22.4
+    },
+    {
+     "sembol": "WDC",
+     "z": -1.57,
+     "getiri_3ay": -32.0
+    },
+    {
+     "sembol": "005930.KS",
+     "z": -1.97,
+     "getiri_3ay": -31.0
+    },
+    {
+     "sembol": "000660.KS",
+     "z": -1.99,
+     "getiri_3ay": -34.5
+    },
+    {
+     "sembol": "STX",
+     "z": -2.17,
+     "getiri_3ay": -38.6
+    }
+   ],
+   "haber_bu_hafta": 34,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Bilgisayar, telefon, ofis donanımı; ileride akıllı bina ve otomasyon ekipmanı maliyeti.",
+   "vaka_testi": [
+    {
+     "vaka": "Yapay zekâ bellek krizi",
+     "perakende_baslangic": "2025-10-15",
+     "ilk_olusuyor": "2025-06-25",
+     "olusuyor_onculuk_gun": 112,
+     "ilk_guclu": "2025-07-03",
+     "guclu_onculuk_gun": 104,
+     "sonuc": "yakalandı"
+    }
+   ],
+   "alarm_sikligi": {
+    "alarm_sayisi": 7,
+    "yil": 13.7,
+    "yilda": 0.5,
+    "baslangiclar": [
+     "2016-07-29",
+     "2017-01-31",
+     "2019-04-08",
+     "2020-11-23",
+     "2022-01-12",
+     "2024-03-08",
+     "2025-06-25"
+    ]
+   },
+   "raf": [
+    {
+     "kategori": "ram",
+     "gun": 15,
+     "urun": 32,
+     "tl_30": null,
+     "usd_30": null,
+     "durum": "veri birikiyor"
+    },
+    {
+     "kategori": "ssd",
+     "gun": 15,
+     "urun": 32,
+     "tl_30": null,
+     "usd_30": null,
+     "durum": "veri birikiyor"
+    }
+   ],
+   "raf_durum": "veri birikiyor",
+   "stok": {
+    "bozulur": false,
+    "likidite": "yuksek",
+    "eskime": "orta",
+    "birim_sermaye": "dusuk",
+    "tutma": "2–4 ay",
+    "risk": "Üreticiler kapasite artırınca fiyat hızla geri döner; yeni nesil (ör. DDR6) eski stoğu ucuzlatır.",
+    "puan": 7,
+    "etiket": "iyi"
+   }
+  },
+  {
+   "tema": "bakir_kablo",
+   "ad": "Bakır ve kablo",
+   "asama": "ZAYIFLIYOR",
+   "anlam": "Zincirin başı geriliyor; fiyat baskısı azalıyor olabilir.",
+   "skor": -1.98,
+   "genislik": 0.0,
+   "skor_1ay_once": -0.97,
+   "semboller": [
+    {
+     "sembol": "SCCO",
+     "z": -1.93,
+     "getiri_3ay": -25.0
+    },
+    {
+     "sembol": "FCX",
+     "z": -1.98,
+     "getiri_3ay": -28.0
+    },
+    {
+     "sembol": "HG=F",
+     "z": -2.08,
+     "getiri_3ay": -16.7
+    }
+   ],
+   "haber_bu_hafta": 11,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Elektrik tesisatı, kablo, topraklama: inşaatta doğrudan maliyet kalemi.",
+   "vaka_testi": [],
+   "alarm_sikligi": {
+    "alarm_sayisi": 11,
+    "yil": 13.7,
+    "yilda": 0.8,
+    "baslangiclar": [
+     "2016-11-10",
+     "2020-01-02",
+     "2020-06-11",
+     "2020-12-03",
+     "2023-01-20",
+     "2024-04-15",
+     "2025-07-08",
+     "2025-10-29"
+    ]
+   }
+  },
+  {
+   "tema": "ekran_karti",
+   "ad": "Ekran kartı (GPU)",
+   "asama": "DÜŞÜŞ",
+   "anlam": "Zincirin başı geniş tabanlı düşüyor; bolluk ve fiyat düşüşü işareti. Alım için beklemek lehte olabilir.",
+   "skor": -2.42,
+   "genislik": 0.0,
+   "skor_1ay_once": -1.23,
+   "semboller": [
+    {
+     "sembol": "AMD",
+     "z": -0.95,
+     "getiri_3ay": -18.6
+    },
+    {
+     "sembol": "TSM",
+     "z": -2.42,
+     "getiri_3ay": -23.2
+    },
+    {
+     "sembol": "NVDA",
+     "z": -2.88,
+     "getiri_3ay": -41.5
+    }
+   ],
+   "haber_bu_hafta": 7,
+   "haber_orani": null,
+   "haber_teyidi": false,
+   "senin_icin": "Bilgisayar parçası alım zamanlaması.",
+   "vaka_testi": [
+    {
+     "vaka": "Pandemi ve kripto ekran kartı kıtlığı",
+     "perakende_baslangic": "2021-01-01",
+     "ilk_olusuyor": "2020-01-02",
+     "olusuyor_onculuk_gun": 365,
+     "ilk_guclu": null,
+     "guclu_onculuk_gun": null,
+     "sonuc": "yakalandı"
+    },
+    {
+     "vaka": "Bellek kaynaklı ekran kartı zamları",
+     "perakende_baslangic": "2025-12-15",
+     "ilk_olusuyor": "2025-07-08",
+     "olusuyor_onculuk_gun": 160,
+     "ilk_guclu": "2025-07-09",
+     "guclu_onculuk_gun": 159,
+     "sonuc": "yakalandı"
+    }
+   ],
+   "alarm_sikligi": {
+    "alarm_sayisi": 11,
+    "yil": 13.7,
+    "yilda": 0.8,
+    "baslangiclar": [
+     "2016-12-08",
+     "2018-09-20",
+     "2020-01-02",
+     "2020-06-15",
+     "2023-01-17",
+     "2024-01-24",
+     "2025-07-08",
+     "2026-06-22"
+    ]
+   },
+   "raf": [
+    {
+     "kategori": "ekran-karti",
+     "gun": 15,
+     "urun": 32,
+     "tl_30": null,
+     "usd_30": null,
+     "durum": "veri birikiyor"
+    }
+   ],
+   "raf_durum": "veri birikiyor",
+   "stok": {
+    "bozulur": false,
+    "likidite": "yuksek",
+    "eskime": "hizli",
+    "birim_sermaye": "orta",
+    "tutma": "1–3 ay",
+    "risk": "Yeni nesil kart duyurusunda eski modeller hızla değer kaybeder; tutma süresini kısa tut.",
+    "puan": 5,
+    "etiket": "orta"
+   }
+  }
+ ],
+ "alinamayan_semboller": [],
+ "mevzuat": {
+  "durum": "tamam",
+  "toplam_baslik": 10,
+  "ilgili": [],
+  "stopaj": []
+ },
+ "sepet": {
+  "aktif_urun": 30,
+  "bugun_gozlem": 30,
+  "bugun_tamam": 30
+ },
+ "mevduat_net_yillik": 35.61,
+ "raf_kategori_durum": {
+  "ram": "veri birikiyor",
+  "ssd": "veri birikiyor",
+  "ekran-karti": "veri birikiyor"
+ },
+ "karne": [],
+ "raf_izleme": [
+  {
+   "kategori": "cep-telefonu",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "laptop-notebook",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "tablet",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "televizyon",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "monitor",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "islemci",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "anakart",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "power-supply",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "usb-bellek",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "akilli-saat",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "klima",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "kombi",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "buzdolabi",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "camasir-makinesi",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "bulasik-makinesi",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "elektrikli-supurge",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "lastik",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "aku",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "gunes-paneli",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "jenerator",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "matkap",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "bisiklet",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "zeytinyagi",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  },
+  {
+   "kategori": "bebek-mamasi",
+   "gun": 15,
+   "tl_30": null,
+   "usd_30": null
+  }
+ ],
+ "raf_alinamayan": [],
+ "yeni_bildirim": []
+}
