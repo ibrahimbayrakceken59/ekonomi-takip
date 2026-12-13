@@ -14,5 +14,5 @@ SATIR=$(echo "$CIKTI" | grep -E "^origin/main \([0-9a-f]{40}\) denetimi yeşil: 
 GECEN=$(echo "$CIKTI" | grep -Eo "[0-9]+ passed" | tail -1)
 printf '\n- it.sh %s: %s; yerel %s\n' "$(date -u +%Y-%m-%dT%H:%MZ)" "$SATIR" "$GECEN" >> "$DOSYA"
 git add "$DOSYA"
-git commit -q -m "Push kaydı (it.sh): $(basename "$DOSYA")"
+git commit -q -m "Push kaydı (it.sh): $(basename "$DOSYA")" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git push origin HEAD:main
