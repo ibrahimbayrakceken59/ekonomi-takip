@@ -99,7 +99,7 @@ describe("bağımsız kesinti bekçisi — 7 Aralık yeniden oynatma", () => {
   });
   it("E-HIZ-3 deney bitince izlenmez", async () => {
     const env: Env & any = { DB: d1(), GH_TOKEN: "x", GH_REPO: "o/r" };
-    const hiz3 = IZLENEN.filter((w) => w.dosya === "hiz3.yml");
+    const hiz3 = [{ dosya: "hiz3.yml", ad: "E-HIZ-3 sanal deney", esik: 6, tetikle: true, bitis: "2026-12-09T14:00:00Z" }];
     const w = dunya(new Date("2026-12-10T00:00:00Z")); const r = await bekci(env, w.f, new Date("2026-12-10T00:00:00Z"), hiz3);
     expect(r.durum["hiz3.yml"].izlenmiyor).toBe("deney bitti"); expect(w.tg.length).toBe(0);
   });

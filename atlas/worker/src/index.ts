@@ -29,13 +29,6 @@ export interface Izlenen { dosya: string; ad: string; esik: number; tetikle: boo
 export const IZLENEN: Izlenen[] = [
   { dosya: "kripto_uyari.yml", ad: "v3 kripto sinyal motoru", esik: BEKCI_ESIK_SAAT, tetikle: true, veriDali: "kripto-uyari-veri" },     // 4 sa + yedek
   { dosya: "sanal_islem.yml", ad: "P1/P2 sanal motor", esik: BEKCI_ESIK_SAAT + 0.5, tetikle: false, veriDali: "sanal-islem-veri" },    // v3'ten sonra
-  { dosya: "hiz3.yml", ad: "E-HIZ-3 sanal deney", esik: 6, tetikle: true, veriDali: "hiz3-veri", bitis: "2026-12-09T14:00:00Z" },     // 4 sa + v3 zinciri
-  { dosya: "kuresel.yml", ad: "Küresel gözlem", esik: 28, tetikle: false, veriDali: "kuresel-veri" },                                     // günlük
-  { dosya: "gunluk.yml", ad: "Günlük rapor ve veri sağlığı", esik: 28, tetikle: false },                                                 // günlük 09:00 + hafta içi
-  { dosya: "firsat.yml", ad: "Fırsat radarı", esik: 30, tetikle: false },
-  { dosya: "golge.yml", ad: "Gölge defter", esik: 30, tetikle: false },
-  { dosya: "halkarz_golge.yml", ad: "Halka arz gölge kaydı", esik: 30, tetikle: false },
-  { dosya: "reverb.yml", ad: "Reverb kalibrasyon", esik: 30, tetikle: false },
 ];
 
 // Bildirim iki yoldan: (1) İKİNCİ KANAL — GitHub'dan bağımsız, doğrudan Telegram. Ayrı bir ATLAS botu; anahtarını kullanıcı
