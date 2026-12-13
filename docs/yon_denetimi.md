@@ -1,13 +1,13 @@
 # Araştırma yönü denetimi (otomatik)
 
 - Son 10 testin %86'i tek ülkede (GLOBAL); tüm geçmişte bu pay %37.
-- Alan yoğunlaşması arttı (HHI 0.193 → son 10: 1.0).
+- Alan yoğunlaşması arttı (HHI 0.187 → son 10: 0.755).
 - Katalogda hiç test edilmemiş gruplar: K.
 - 'finansal piyasa zamanlama' alanında 20 denemenin hiçbiri geçmedi → ölü bölge adayı; yeni test öncesi gerekçe şart.
 
 ```json
 {
- "test_sayisi": 74,
+ "test_sayisi": 75,
  "etiketsiz": [
   "F24-INSAAT-IPTAL",
   "K-REJIM-1c-ILERI-IPTAL",
@@ -29,24 +29,26 @@
   "TR": 0.14
  },
  "alan_pay_tumu": {
-  "finansal piyasa zamanlama": 0.29,
+  "finansal piyasa zamanlama": 0.28,
   "piyasa yapisi": 0.23,
   "hisse kesiti": 0.17,
-  "fiziksel urun fiyati": 0.16,
+  "fiziksel urun fiyati": 0.15,
   "coklu varlik kesiti": 0.04,
   "kesit faktor": 0.04,
   "makro tahmin": 0.01,
   "tuketici talebi": 0.01,
   "mevzuat": 0.01,
   "arastirma meta": 0.01,
-  "opsiyon volatilite primi": 0.01
+  "opsiyon volatilite primi": 0.01,
+  "zorunlu akis": 0.01
  },
  "alan_pay_son10": {
-  "piyasa yapisi": 1.0
+  "piyasa yapisi": 0.86,
+  "zorunlu akis": 0.14
  },
- "hhi_alan_tumu": 0.193,
- "hhi_alan_son10": 1.0,
- "veri_hazir_pay_tumu": 0.59,
+ "hhi_alan_tumu": 0.187,
+ "hhi_alan_son10": 0.755,
+ "veri_hazir_pay_tumu": 0.58,
  "veri_hazir_pay_son10": 0.43,
  "alan_basari": {
   "arastirma meta": {
@@ -90,6 +92,10 @@
    "gecti": 2
   },
   "tuketici talebi": {
+   "n": 1,
+   "gecti": 0
+  },
+  "zorunlu akis": {
    "n": 1,
    "gecti": 0
   }
@@ -158,7 +164,7 @@
  },
  "uyarilar": [
   "Son 10 testin %86'i tek ülkede (GLOBAL); tüm geçmişte bu pay %37.",
-  "Alan yoğunlaşması arttı (HHI 0.193 → son 10: 1.0).",
+  "Alan yoğunlaşması arttı (HHI 0.187 → son 10: 0.755).",
   "Katalogda hiç test edilmemiş gruplar: K.",
   "'finansal piyasa zamanlama' alanında 20 denemenin hiçbiri geçmedi → ölü bölge adayı; yeni test öncesi gerekçe şart."
  ]
